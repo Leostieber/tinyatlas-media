@@ -1,4 +1,5 @@
 {
- "account_renamed": false,
- "note": "Set to true only after Leo confirms that the Instagram account is renamed to @tinyatlas.daily. While false, the weekly run builds and uploads the reels but saves them in Buffer as drafts (saveToDraft: true) and tells Leo in the summary to rename the account and reply 'fertig'."
+ "account_renamed": true,
+ "note": "Set to true only after Leo confirms that the Instagram account is renamed to @tinyatlas.daily. While false, the weekly run builds and uploads the reels but saves them in Buffer as drafts (saveToDraft: true) and tells Leo in the summary to rename the account and reply 'fertig'.",
+ "renamed_on": "2026-12-03"
 }
