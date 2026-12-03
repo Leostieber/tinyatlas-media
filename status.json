@@ -1,5 +1,7 @@
 {
  "account_renamed": true,
  "note": "Set to true only after Leo confirms that the Instagram account is renamed to @tinyatlas.daily. While false, the weekly run builds and uploads the reels but saves them in Buffer as drafts (saveToDraft: true) and tells Leo in the summary to rename the account and reply 'fertig'.",
- "renamed_on": "2026-12-03"
+ "renamed_on": "2026-12-03",
+ "voice": null,
+ "voice_note": "Narrator voice for the reels. null = no voiceover (music + sound effects only) until Leo picks one. Candidates tested 2026-12-03: af_heart, af_bella, am_fenrir (speed 1.0, conversational lines). am_michael was rejected as too robotic."
 }

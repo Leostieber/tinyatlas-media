@@ -21,8 +21,8 @@ for i, (t0, text) in enumerate(lines):
     for _ in range(4):
         audio, sr = k.create(text, voice=voice, speed=speed, lang='en-us')
         dur = len(audio) / sr
-        if dur <= limit or speed >= 1.4: break
-        speed = min(1.4, speed * dur / limit * 1.02)
+        if dur <= limit or speed >= 1.18: break
+        speed = min(1.18, speed * dur / limit * 1.02)
     a = int(t0 * SR); buf[a:a + len(audio)] += audio[: max(0, len(buf) - a)]
     print(f'{t0:5.2f}s  {dur:4.2f}s (limit {limit:4.2f}s, speed {speed:.2f})  {text}')
 buf = buf[: int(total * SR)]

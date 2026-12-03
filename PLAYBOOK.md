@@ -57,14 +57,15 @@ All reels: 9:16, 1080×1920, 30 fps, **15–25 s** including a 3.2 s end card. E
 | **World in 1 Map** | 2 | `WORLD IN 1 MAP` | One surprising fact shown on one map/globe (population, extremes, distances, "countries that …"). Build to a twist at the end. |
 | **Wildcard** | 1 | – | Repeat the best-performing format of the last 2 weeks with a new topic. |
 
-**Voiceover (since 2026-12-03, Leo approved it): every reel gets an English narrator.**
-- Kokoro TTS (open weights, Apache-2.0), voice `am_michael`, speed 1.08 – installed by `kit/setup_voice.sh`.
+**Voiceover: use the narrator voice named in `status.json` → `voice`. If it is null, make reels without voice (and with `isAiGenerated: false`).**
+- Kokoro TTS (open weights, Apache-2.0), speed 1.0 – installed by `kit/setup_voice.sh`. Pass the voice as the 6th argument of `assemble.sh`.
+- Write lines like someone talking, not reading: short, contractions, questions ("See this circle? More than half of all humans live inside it."). No numbers in digits, no lists of more than two names.
 - Write `examples/<name>.voice.json` = `[[start_seconds, "line"], …]`: one short line per text phase, spoken from the
   phase start; the hook line starts at 0.25 s; last line is the follow CTA on the end card (e.g. "Follow for a new map every day.").
-  `voice.py` speeds a line up (max 1.4) if it would run into the next one – if it reports speed > 1.25, shorten the line.
+  `voice.py` speeds a line up (max 1.18) if it would run into the next one – if a line still overlaps, shorten it.
 - Lines say the same as the on-screen text (shorter is fine), never extra claims.
 - `./assemble.sh <name> <events.json> <bpm> <key> examples/<name>.voice.json` ducks the music under the voice.
-- Instagram requires a label for realistic AI-generated audio: always set `isAiGenerated: true` in the Buffer
+- Instagram requires a label for realistic AI-generated audio: with a voiceover set `isAiGenerated: true` in the Buffer
   Instagram metadata.
 
 Retention and follow drivers to use every time:
@@ -119,7 +120,7 @@ create_post(
   dueAt: "<YYYY-MM-DD>T18:30:00+01:00"   # +02:00 in summer time
   text: <caption>,
   assets: [{ video: { url: "https://cdn.jsdelivr.net/gh/Leostieber/tinyatlas-media@<SHA>/media/<file>.mp4" } }],
-  metadata: { instagram: { type: "reel", shouldShareToFeed: true, isAiGenerated: true } }
+  metadata: { instagram: { type: "reel", shouldShareToFeed: true, isAiGenerated: <true if voiceover> } }
 )
 ```
 
