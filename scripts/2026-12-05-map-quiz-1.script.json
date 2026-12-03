@@ -13,8 +13,8 @@
  "beats": [
   {
    "id": "q1",
-   "say": "Name these three countries. Easy one first. Three, two, one.",
-   "speed": 0.92,
+   "say": "Name these three countries. Easy one first. Three. Two. One.",
+   "speed": 0.9,
    "emph": [
     "easy"
    ],
@@ -24,7 +24,8 @@
      "level": "EASY",
      "color": "green"
     }
-   }
+   },
+   "gap_after": 0.8
   },
   {
    "id": "a1",
@@ -43,8 +44,8 @@
   },
   {
    "id": "q2",
-   "say": "Medium now. Ready? Three, two, one.",
-   "speed": 0.92,
+   "say": "Medium now. Ready? Three. Two. One.",
+   "speed": 0.9,
    "emph": [
     "medium"
    ],
@@ -54,7 +55,8 @@
      "level": "MEDIUM",
      "color": "yellow"
     }
-   }
+   },
+   "gap_after": 0.8
   },
   {
    "id": "a2",
@@ -73,8 +75,8 @@
   },
   {
    "id": "q3",
-   "say": "Last one is hard. Ready? Three, two, one.",
-   "speed": 0.92,
+   "say": "Last one is hard. Ready? Three. Two. One.",
+   "speed": 0.9,
    "emph": [
     "hard"
    ],
@@ -84,7 +86,8 @@
      "level": "HARD",
      "color": "coral"
     }
-   }
+   },
+   "gap_after": 0.8
   },
   {
    "id": "a3",

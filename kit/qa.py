@@ -22,9 +22,13 @@ words = [w for b in tl['beats'] for w in b['words']]
 first = words[0]['start']
 check(first <= 0.25, f'first word at {first:.2f}s (≤ 0.25 s)')
 allowed = {}
-for b in tl['beats']:
+for i, b in enumerate(tl['beats']):
     if b.get('gap_before'):
         allowed[b['words'][0]['start']] = b['gap_before'] + 0.15
+    quiz = (b.get('show') or {}).get('quiz') or {}
+    if quiz and not quiz.get('reveal') and i + 1 < len(tl['beats']):   # thinking time before a quiz answer
+        nb = tl['beats'][i + 1]
+        allowed[nb['words'][0]['start']] = b.get('gap_after', 0.1) + nb.get('gap_before', 0) + 0.15
 worst = (0, '', '')
 for a, c in zip(words, words[1:]):
     g = c['start'] - a['end']; lim = allowed.get(c['start'], 0.32)

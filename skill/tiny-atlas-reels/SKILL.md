@@ -16,7 +16,7 @@ studio quality, never a slideshow with text. If a reel is not clearly good, it d
 ## Non-negotiables (a reel that breaks one is not finished)
 
 1. **Voice from the first frame.** The first word starts at ≤ 0.1 s. **No dead air**: ≤ 0.3 s between words, except one
-   deliberate pause of ≤ 0.45 s right before the reveal (`gap_before`).
+   deliberate pause of ≤ 0.45 s right before the reveal (`gap_before`), and the quiz thinking time (see Map Quiz).
 2. **Hook in 1.5 s.** The first spoken line makes a bold claim, a challenge or a curiosity gap in ≤ 8 words. Frame 0 is the
    Instagram cover: a poster (big 2-line title + the most striking picture, set with `cover_at`).
 3. **Something changes at least every 1.2 s** (caption chunks, camera kicks, flights, highlights, counters). The camera never stops.
@@ -133,7 +133,8 @@ Templates: `kit/templates/{circle,map,quiz}.script.json`.
 
 - **Map Lies #N** (scene map): a misconception, made visible through a true-size move, a projection or an overlay at the same
   scale. Reveal with `big` "N×". CTA: part N+1.
-- **Map Quiz** (scene globe): 3 rounds EASY / MEDIUM / HARD. Question beat: "Easy one. Three, two, one." with `quiz`;
+- **Map Quiz** (scene globe): 3 rounds EASY / MEDIUM / HARD. Question beat with `quiz`: "Easy one first. Three. Two. One."
+  (full stops, `speed` 0.9, `gap_after` 0.8 = thinking time with timer and ticks, about 3 s per country in total);
   answer beat with `quiz.reveal`. Outro: "How many did you get? Comment your score."
 - **World in 1 Map** (scene globe): one striking fact with a circle, regions, a counter and a twist at the end.
 - **Wildcard:** the best format of the last two weeks, with a new topic.
