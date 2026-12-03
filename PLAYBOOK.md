@@ -25,6 +25,9 @@ Do not post to any other channel. No liking, following or commenting automation 
 The run happens on Sunday morning and fills **Sunday to Saturday** (7 reels, one per day at 18:30).
 The very first run (Sunday 2026-12-06) must include **Map Lies #2** – Map Lies #1's end card promises it.
 
+0. **Check `status.json`**: if `account_renamed` is false, the Instagram account still has its old name. Then build and
+   upload everything as usual, but create the Buffer posts with `saveToDraft: true` (not scheduled) and open the report
+   with: "Der Account heißt noch nicht @tinyatlas.daily – bitte umbenennen und mir ‚fertig‘ schreiben, dann gehen die Reels raus."
 1. **Set up**: clone this repo (shallow), `cd kit && npm i`. Check `ffmpeg`, `python3` with numpy + scipy.
 2. **Read** `posts.json` (everything already posted: formats, topics, series numbers, countries used).
 3. **Review performance**: `list_posts` for the channel, status `sent`, last 14 days, `includeMetrics: true`.
