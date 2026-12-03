@@ -28,7 +28,7 @@ The very first run (Sunday 2026-12-06) must include **Map Lies #2** – Map Lies
 0. **Check `status.json`**: if `account_renamed` is false, the Instagram account still has its old name. Then build and
    upload everything as usual, but create the Buffer posts with `saveToDraft: true` (not scheduled) and open the report
    with: "Der Account heißt noch nicht @tinyatlas.daily – bitte umbenennen und mir ‚fertig‘ schreiben, dann gehen die Reels raus."
-1. **Set up**: clone this repo (shallow), `cd kit && npm i`. Check `ffmpeg`, `python3` with numpy + scipy.
+1. **Set up**: clone this repo (shallow), `cd kit && npm i && ./setup_voice.sh`. Check `ffmpeg`, `python3` with numpy + scipy.
 2. **Read** `posts.json` (everything already posted: formats, topics, series numbers, countries used).
 3. **Review performance**: `list_posts` for the channel, status `sent`, last 14 days, `includeMetrics: true`.
    Record views/reach, likes, comments, shares, saves into `posts.json` (field `metrics`). Note which format
@@ -56,6 +56,16 @@ All reels: 9:16, 1080×1920, 30 fps, **15–25 s** including a 3.2 s end card. E
 | **Map Quiz** | 2 | `MAP QUIZ` | 3 rounds EASY / MEDIUM / HARD with a 3 s countdown and a reveal (shape quiz, "which is bigger?", "which country is this capital in?" …). Outro: "How many did you get? Drop your score in the comments." End card: "Follow for a *map quiz* every day". |
 | **World in 1 Map** | 2 | `WORLD IN 1 MAP` | One surprising fact shown on one map/globe (population, extremes, distances, "countries that …"). Build to a twist at the end. |
 | **Wildcard** | 1 | – | Repeat the best-performing format of the last 2 weeks with a new topic. |
+
+**Voiceover (since 2026-12-03, Leo approved it): every reel gets an English narrator.**
+- Kokoro TTS (open weights, Apache-2.0), voice `am_michael`, speed 1.08 – installed by `kit/setup_voice.sh`.
+- Write `examples/<name>.voice.json` = `[[start_seconds, "line"], …]`: one short line per text phase, spoken from the
+  phase start; the hook line starts at 0.25 s; last line is the follow CTA on the end card (e.g. "Follow for a new map every day.").
+  `voice.py` speeds a line up (max 1.4) if it would run into the next one – if it reports speed > 1.25, shorten the line.
+- Lines say the same as the on-screen text (shorter is fine), never extra claims.
+- `./assemble.sh <name> <events.json> <bpm> <key> examples/<name>.voice.json` ducks the music under the voice.
+- Instagram requires a label for realistic AI-generated audio: always set `isAiGenerated: true` in the Buffer
+  Instagram metadata.
 
 Retention and follow drivers to use every time:
 - **Hook**: a bold claim or question on frame 0. Frame 0 is the Instagram cover – it must show the hook and the map, no fade-in.
@@ -98,7 +108,7 @@ images or music. If a country's border is disputed in the data, don't feature th
 - Workflow per reel: `node examples/<new>.js stills` → look at the PNGs → `node examples/<new>.js render`
   (writes `out/<name>_main.mp4` and `out/<name>_end.mp4`) → write `<name>.events.json` (sound effects in seconds:
   `whoosh`, `whoosh_long`, `pop`, `tick`, `ding`, `hit`, `riser`) → `./assemble.sh <name> <events.json> <bpm> <midi-key>`
-  → final `out/<name>.mp4` with generated music, -14 LUFS. Vary bpm (90–115) and key (52–62) between reels.
+  `examples/<name>.voice.json` → final `out/<name>.mp4` with music, voice and sound effects, -14 LUFS. Vary bpm (90–115) and key (52–62) between reels.
 - Render the three reel types in parallel processes where possible; one full render per reel.
 
 ## Buffer post
@@ -109,7 +119,7 @@ create_post(
   dueAt: "<YYYY-MM-DD>T18:30:00+01:00"   # +02:00 in summer time
   text: <caption>,
   assets: [{ video: { url: "https://cdn.jsdelivr.net/gh/Leostieber/tinyatlas-media@<SHA>/media/<file>.mp4" } }],
-  metadata: { instagram: { type: "reel", shouldShareToFeed: true } }
+  metadata: { instagram: { type: "reel", shouldShareToFeed: true, isAiGenerated: true } }
 )
 ```
 

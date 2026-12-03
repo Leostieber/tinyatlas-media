@@ -1,4 +1,6 @@
 node_modules/
 kit/out/
+kit/tts/
 out/
+tts/
 *.part.mp4
