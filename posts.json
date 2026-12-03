@@ -1,0 +1,99 @@
+[
+ {
+  "date": "2026-12-03",
+  "slug": "map-lies-1-greenland",
+  "format": "map-lies",
+  "series": 1,
+  "title": "Map Lies #1 – Greenland vs Africa",
+  "topic_keys": [
+   "greenland",
+   "africa",
+   "mercator",
+   "true-size"
+  ],
+  "file": "media/2026-12-03-map-lies-1-greenland.mp4",
+  "commit": "",
+  "buffer_post_id": "",
+  "dueAt": "2026-12-03T18:30:00+01:00",
+  "caption": "Greenland looks as big as Africa on most maps. In reality, Africa is about 14 times bigger. 🌍\n\nThe Mercator map from 1569 was made for sailors: it keeps directions right but stretches everything near the poles.\n\nWhich map lie should I expose next? 👇\nFollow @tinyatlas.daily for Map Lies #2.\n\n#maps #geography #mercator #greenland #africa",
+  "facts": [
+   {
+    "claim": "Africa is about 14x bigger than Greenland (Greenland ~2.17M km², Africa ~30.4M km²)",
+    "sources": [
+     "https://npr.org/2026/01/07/nx-s1-5668482/greenland-mercator-map-size-distortion",
+     "https://geographical.co.uk/news/greenlands-true-size-according-to-five-maps",
+     "https://www.scientificamerican.com/blog/observations/africa-is-way-bigger-than-you-think/"
+    ]
+   },
+   {
+    "claim": "Mercator projection presented in 1569",
+    "sources": [
+     "https://www.iflscience.com/greenland-is-only-216-million-square-kilometers-so-why-does-it-look-as-big-as-africa-on-maps-82218",
+     "https://www.worldatlas.com/articles/is-greenland-larger-than-africa.html"
+    ]
+   }
+  ],
+  "metrics": {}
+ },
+ {
+  "date": "2026-12-04",
+  "slug": "world-in-1-map-1-circle",
+  "format": "world-in-1-map",
+  "series": 1,
+  "title": "More than half of humanity inside one circle",
+  "topic_keys": [
+   "valeriepieris-circle",
+   "population",
+   "asia",
+   "mongolia"
+  ],
+  "file": "media/2026-12-04-world-in-1-map-1-circle.mp4",
+  "commit": "",
+  "buffer_post_id": "",
+  "dueAt": "2026-12-04T18:30:00+01:00",
+  "caption": "More than half of all humans live inside this circle. 🤯\nWithin 4,000 km of Yunnan, China: all of China, India, Bangladesh and Vietnam.\nAnd Mongolia, the least densely populated country on Earth, is inside too.\n\nSave this for your next fun-fact moment 📌\nFollow @tinyatlas.daily to see the world differently.\n\n#maps #geography #population #asia #funfacts",
+  "facts": [
+   {
+    "claim": "~4.32 billion people (~55%) live within 4,000 km of Yunnan, China",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Valeriepieris_circle",
+     "https://blogs.lse.ac.uk/maths/2015/12/16/the-worlds-tightest-cluster-of-people/",
+     "https://arxiv.org/pdf/2307.16728"
+    ]
+   },
+   {
+    "claim": "Mongolia is the least densely populated country",
+    "sources": [
+     "https://www.wikiwand.com/en/articles/Valeriepieris_circle"
+    ]
+   },
+   {
+    "claim": "China, India, Bangladesh, Vietnam, Mongolia fully inside the 4,000 km circle around 24.5N 101.5E",
+    "sources": [
+     "computed with d3.geoDistance on world-atlas 50m (China farthest point 3,920 km)"
+    ]
+   }
+  ],
+  "metrics": {}
+ },
+ {
+  "date": "2026-12-05",
+  "slug": "map-quiz-1-shapes",
+  "format": "map-quiz",
+  "series": 1,
+  "title": "Map Quiz – guess the country (Italy, Madagascar, Austria)",
+  "topic_keys": [
+   "shape-quiz",
+   "italy",
+   "madagascar",
+   "austria"
+  ],
+  "file": "media/2026-12-05-map-quiz-1-shapes.mp4",
+  "commit": "",
+  "buffer_post_id": "",
+  "dueAt": "2026-12-05T18:30:00+01:00",
+  "caption": "3 rounds, 3 countries. Be honest: how many did you get? 🧠\nDrop your score in the comments 👇 and tag the friend who'd get zero.\n\nFollow @tinyatlas.daily for a new map quiz every day.\n\n#mapquiz #geography #quiz #geographyquiz #maps",
+  "facts": [],
+  "metrics": {}
+ }
+]
