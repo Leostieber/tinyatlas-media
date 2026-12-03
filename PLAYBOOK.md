@@ -23,6 +23,7 @@ Do not post to any other channel. No liking, following or commenting automation 
 ## Weekly run – step by step
 
 The run happens on Sunday morning and fills **Sunday to Saturday** (7 reels, one per day at 18:30).
+The very first run (Sunday 2026-12-06) must include **Map Lies #2** – Map Lies #1's end card promises it.
 
 1. **Set up**: clone this repo (shallow), `cd kit && npm i`. Check `ffmpeg`, `python3` with numpy + scipy.
 2. **Read** `posts.json` (everything already posted: formats, topics, series numbers, countries used).
@@ -114,6 +115,8 @@ Caption pattern (English, ≤ 5 hashtags, emojis sparingly):
 2. One or two sentences of context (verified facts only).
 3. Engagement question or "Save this for…" + "Follow @tinyatlas.daily for …" (match the end card).
 4. Hashtags: `#maps #geography` + up to 3 topic tags.
+
+Never write `#` followed by a number in a caption ("Map Lies #2" turns `#2` into a hashtag): write "part 2". On screen `#2` is fine.
 
 ## posts.json schema
 
