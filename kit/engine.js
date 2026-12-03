@@ -143,7 +143,7 @@ function makeReel(scriptFile, timelineFile) {
     const k = X.punch(f, starts, 0.03, 12) * (1 + 0.06 * easeOut(clamp((f - b.s) / len)));
     const [dx, dy] = X.drift(f, 10);
     const orbit = [3.2 * Math.sin(f / 46), 1.8 * Math.cos(f / 58)];
-    if (scene === 'globe') return d3.geoOrthographic().scale(cam.scale * k).translate([540 + dx, CY + dy]).rotate([-cam.center[0] + orbit[0], -cam.center[1] + 8 + orbit[1]]).clipAngle(90);
+    if (scene === 'globe') return d3.geoOrthographic().scale(cam.scale * k).translate([540 + dx, CY + dy]).rotate([-cam.center[0] + orbit[0] * Math.min(1, GLOBE_R / cam.scale), -cam.center[1] + (8 + orbit[1]) * Math.min(1, GLOBE_R / cam.scale)]).clipAngle(90);
     return d3.geoMercator().scale(cam.scale * k).center(cam.center).translate([540 + dx * 1.6, 965 + dy * 1.6]);
   }
 
@@ -153,7 +153,8 @@ function makeReel(scriptFile, timelineFile) {
     const q = s.quiz, feat = country(q.country), b = s.beat;
     const proj = d3.geoMercator().fitExtent([[150, 470], [930, 1180]], feat);
     const p = d3.geoPath(proj, ctx);
-    const age = f - b.s, k = 0.85 + 0.15 * easeOutBack(clamp(age / 8)), sway = Math.sin(f / 20) * 0.012;
+    const age = f - b.s, prog = clamp(age / Math.max(1, b.next - b.s));
+    const k = (0.85 + 0.15 * easeOutBack(clamp(age / 8))) * (1 + 0.1 * prog), sway = Math.sin(f / 14) * 0.03;   // keeps moving while viewers think
     ctx.save(); ctx.translate(540, 825); ctx.scale(k, k); ctx.rotate(sway); ctx.translate(-540, -825);
     ctx.shadowColor = 'rgba(255,255,255,0.55)'; ctx.shadowBlur = 50;
     ctx.beginPath(); p(feat); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();

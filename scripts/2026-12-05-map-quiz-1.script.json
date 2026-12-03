@@ -1,0 +1,138 @@
+{
+ "name": "2026-12-05-map-quiz-1",
+ "scene": "globe",
+ "chip": "MAP QUIZ #1",
+ "title": "Name these\n*3 countries*",
+ "cover_at": 0.9,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 112,
+  "key": 60
+ },
+ "beats": [
+  {
+   "id": "q1",
+   "say": "Name these three countries. Easy one first. Three, two, one.",
+   "speed": 0.92,
+   "emph": [
+    "easy"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Italy",
+     "level": "EASY",
+     "color": "green"
+    }
+   }
+  },
+  {
+   "id": "a1",
+   "say": "Italy! Too easy, right?",
+   "reveal": true,
+   "emph": [
+    "italy"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Italy",
+     "reveal": true,
+     "color": "green"
+    }
+   }
+  },
+  {
+   "id": "q2",
+   "say": "Medium now. Ready? Three, two, one.",
+   "speed": 0.92,
+   "emph": [
+    "medium"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Madagascar",
+     "level": "MEDIUM",
+     "color": "yellow"
+    }
+   }
+  },
+  {
+   "id": "a2",
+   "say": "Madagascar!",
+   "reveal": true,
+   "emph": [
+    "madagascar"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Madagascar",
+     "reveal": true,
+     "color": "yellow"
+    }
+   }
+  },
+  {
+   "id": "q3",
+   "say": "Last one is hard. Ready? Three, two, one.",
+   "speed": 0.92,
+   "emph": [
+    "hard"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Austria",
+     "level": "HARD",
+     "color": "coral"
+    }
+   }
+  },
+  {
+   "id": "a3",
+   "say": "Austria! Did you get it?",
+   "reveal": true,
+   "emph": [
+    "austria"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Austria",
+     "reveal": true,
+     "color": "coral"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "How many did you get? Comment your score.",
+   "emph": [
+    "comment"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      28,
+      12
+     ],
+     "zoom": 0.95
+    },
+    "highlight": [
+     {
+      "country": "Italy",
+      "color": "green"
+     },
+     {
+      "country": "Madagascar",
+      "color": "yellow"
+     },
+     {
+      "country": "Austria",
+      "color": "coral"
+     }
+    ],
+    "follow": {
+     "line": "A new quiz every day"
+    }
+   }
+  }
+ ]
+}

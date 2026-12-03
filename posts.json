@@ -50,7 +50,7 @@
    "asia",
    "mongolia"
   ],
-  "file": "media/2026-12-04-world-in-1-map-1-circle.mp4",
+  "file": "media/2026-12-04-world-circle-v2.mp4",
   "commit": "320096d447a9d99ef4ef6bf7c9311eb3b21f0941",
   "buffer_post_id": "6b118ab810aa201aea4be0ce",
   "dueAt": "2026-12-04T18:30:00+01:00",
@@ -78,8 +78,20 @@
    }
   ],
   "metrics": {},
-  "voice": false,
-  "ai_label": false
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-04-world-circle.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "impossible-sounding",
+  "duration": 20.9,
+  "self_review": {
+   "hook": 4,
+   "clarity": 5,
+   "pacing": 5,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 4
+  }
  },
  {
   "date": "2026-12-05",
@@ -93,14 +105,26 @@
    "madagascar",
    "austria"
   ],
-  "file": "media/2026-12-05-map-quiz-1-shapes.mp4",
+  "file": "media/2026-12-05-map-quiz-1-v2.mp4",
   "commit": "320096d447a9d99ef4ef6bf7c9311eb3b21f0941",
   "buffer_post_id": "6b118abaf87dc2c470f3fb51",
   "dueAt": "2026-12-05T18:30:00+01:00",
   "caption": "3 rounds, 3 countries. Be honest: how many did you get? 🧠\nDrop your score in the comments 👇 and tag the friend who'd get zero.\n\nFollow @tinyatlas.daily for a new map quiz every day.\n\n#mapquiz #geography #quiz #geographyquiz #maps",
   "facts": [],
   "metrics": {},
-  "voice": false,
-  "ai_label": false
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-05-map-quiz-1.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "challenge",
+  "duration": 16.3,
+  "self_review": {
+   "hook": 4,
+   "clarity": 5,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 5
+  }
  }
 ]

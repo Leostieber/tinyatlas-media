@@ -1,0 +1,207 @@
+{
+ "name": "2026-12-04-world-circle",
+ "scene": "globe",
+ "chip": "WORLD IN 1 MAP",
+ "title": "Most humans live\nin *this circle*",
+ "cover_at": 3.2,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 98,
+  "key": 55
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Most humans live inside this one circle.",
+   "emph": [
+    "most"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      101.5,
+      24.5
+     ],
+     "zoom": 0.95
+    },
+    "circle": {
+     "center": [
+      101.5,
+      24.5
+     ],
+     "radius_km": 4000,
+     "draw": 1.1
+    }
+   }
+  },
+  {
+   "id": "reach",
+   "say": "It reaches four thousand kilometers from southern China.",
+   "emph": [
+    "four",
+    "thousand"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      101.5,
+      18
+     ],
+     "zoom": 0.9
+    },
+    "pulse": [
+     101.5,
+     24.5
+    ],
+    "labels": [
+     {
+      "text": "4,000 KM RADIUS",
+      "at": [
+       101.5,
+       -11.5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "inside",
+   "say": "That's over four billion people inside.",
+   "emph": [
+    "billion"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      96,
+      24
+     ],
+     "zoom": 1.3
+    },
+    "counter": {
+     "from": 0,
+     "to": 4000000000,
+     "format": "compact",
+     "suffix": "+",
+     "y": 560
+    }
+   }
+  },
+  {
+   "id": "countries",
+   "say": "All of China, India, Bangladesh and Vietnam.",
+   "emph": [
+    "all"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      92,
+      24
+     ],
+     "zoom": 1.45
+    },
+    "highlight": [
+     {
+      "country": [
+       "China",
+       "India",
+       "Bangladesh",
+       "Vietnam"
+      ],
+      "color": "ice",
+      "outline": true
+     }
+    ],
+    "labels": [
+     {
+      "text": "CHINA",
+      "at": [
+       104,
+       34
+      ]
+     },
+     {
+      "text": "INDIA",
+      "at": [
+       78,
+       21
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "outside",
+   "say": "Outside? The whole rest of the world.",
+   "emph": [
+    "whole"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      15,
+      18
+     ],
+     "zoom": 0.95,
+     "whip": true
+    },
+    "highlight": []
+   }
+  },
+  {
+   "id": "twist",
+   "say": "Plot twist: Mongolia, the emptiest country on Earth, is in there too.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "emptiest"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      104,
+      42
+     ],
+     "zoom": 1.75
+    },
+    "highlight": [
+     {
+      "country": "Mongolia",
+      "color": "coral",
+      "outline": true
+     }
+    ],
+    "labels": [
+     {
+      "text": "MONGOLIA",
+      "at": "Mongolia",
+      "dy": -120
+     }
+    ],
+    "flash": true
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Follow for a new map every day.",
+   "emph": [
+    "follow"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      101.5,
+      24.5
+     ],
+     "zoom": 1.0
+    },
+    "follow": {
+     "line": "A new map every day"
+    }
+   }
+  }
+ ],
+ "caption_accent": "ice"
+}
