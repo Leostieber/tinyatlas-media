@@ -1,0 +1,11 @@
+{
+  "name": "tinyatlas-kit",
+  "private": true,
+  "description": "Render kit for Tiny Atlas map reels (d3-geo + @napi-rs/canvas + ffmpeg)",
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "d3-geo": "3.1.2",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}

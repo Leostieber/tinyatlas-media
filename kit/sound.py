@@ -1,0 +1,135 @@
+"""Procedural soundtrack + sound effects for map reels (no third-party audio).
+usage: python3 sound.py out.wav duration_s '[["whoosh",0.0],["pop",2.6],...]' [bpm] [key]
+"""
+import sys, json
+import numpy as np
+from scipy.signal import butter, sosfilt
+from scipy.io import wavfile
+
+SR = 44100
+rng = np.random.default_rng(7)
+
+def t_(d): return np.arange(int(d * SR)) / SR
+def env_ad(n, a=0.005, d=0.2):
+    t = np.arange(n) / SR
+    e = np.minimum(t / max(a, 1e-4), 1.0) * np.exp(-np.maximum(t - a, 0) / d)
+    return e
+def lp(x, fc, order=2):
+    return sosfilt(butter(order, fc, 'low', fs=SR, output='sos'), x)
+def hp(x, fc, order=2):
+    return sosfilt(butter(order, fc, 'high', fs=SR, output='sos'), x)
+def bp(x, lo, hi, order=2):
+    return sosfilt(butter(order, [lo, hi], 'band', fs=SR, output='sos'), x)
+def note(m): return 440.0 * 2 ** ((m - 69) / 12)
+
+def add(buf, x, at):
+    i = int(at * SR)
+    if i >= len(buf): return
+    n = min(len(x), len(buf) - i)
+    buf[i:i + n] += x[:n]
+
+# ---------- instruments ----------
+def kick():
+    t = t_(0.45); f = 50 + 110 * np.exp(-t * 30)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return np.sin(ph) * env_ad(len(t), 0.002, 0.16) * 0.9
+def clap():
+    n = rng.standard_normal(int(0.25 * SR))
+    x = bp(n, 900, 3500) * env_ad(len(n), 0.002, 0.07)
+    return x * 0.5
+def hat(open_=False):
+    n = rng.standard_normal(int((0.25 if open_ else 0.06) * SR))
+    return hp(n, 7000) * env_ad(len(n), 0.001, 0.09 if open_ else 0.018) * 0.22
+def bass(m, d):
+    t = t_(d); f = note(m)
+    x = np.sign(np.sin(2 * np.pi * f * t)) * 0.4 + np.sin(2 * np.pi * f * t)
+    x = lp(x, 420) * env_ad(len(t), 0.01, d * 0.6)
+    return x * 0.35
+def pad(ms, d):
+    t = t_(d); x = np.zeros_like(t)
+    for m in ms:
+        for det in (-0.08, 0.0, 0.08):
+            f = note(m + det)
+            x += 2 * (t * f % 1) - 1  # saw
+    x = lp(x / (len(ms) * 3), 1600)
+    a = np.minimum(t / 0.4, 1) * np.minimum((d - t) / 0.4, 1)
+    return x * np.clip(a, 0, 1) * 0.16
+def pluck(m, d=0.35):
+    t = t_(d); f = note(m)
+    x = np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)
+    return x * env_ad(len(t), 0.003, 0.12) * 0.12
+
+# ---------- sfx ----------
+def whoosh(d=0.6, rise=True):
+    n = rng.standard_normal(int(d * SR)); t = np.arange(len(n)) / SR
+    out = np.zeros_like(n); seg = 512
+    for i in range(0, len(n), seg):
+        p = i / len(n); fc = 300 + (5000 if rise else -0) * (p if rise else 1 - p)
+        fc = max(200, fc)
+        out[i:i + seg] = bp(n[i:i + seg] if i == 0 else n[i:i + seg], fc * 0.7, min(fc * 1.4, 18000))
+    shape = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2
+    return out * shape * 0.35
+def pop():
+    t = t_(0.12); f = 900 * np.exp(-t * 25) + 300
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return np.sin(ph) * env_ad(len(t), 0.001, 0.03) * 0.35
+def tick():
+    t = t_(0.08)
+    return np.sin(2 * np.pi * 1800 * t) * env_ad(len(t), 0.0005, 0.012) * 0.5
+def ding():
+    t = t_(1.2); x = np.zeros_like(t)
+    for m, a in ((84, 1), (91, 0.5), (96, 0.25)):
+        x += a * np.sin(2 * np.pi * note(m) * t)
+    return x * env_ad(len(t), 0.002, 0.35) * 0.22
+def hit():
+    k = kick(); n = rng.standard_normal(int(0.6 * SR))
+    tail = lp(n, 2500) * env_ad(len(n), 0.002, 0.18) * 0.25
+    out = np.zeros(int(0.8 * SR)); out[:len(k)] += k * 1.1; out[:len(tail)] += tail
+    return out
+def riser(d=1.2):
+    t = t_(d); f = 200 + 1400 * (t / d) ** 2
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = (np.sin(ph) + 0.5 * np.sin(2 * ph)) * (t / d) ** 1.5
+    n = hp(rng.standard_normal(len(t)), 3000) * (t / d) ** 2 * 0.3
+    return (x * 0.12 + n * 0.2)
+
+SFX = {'whoosh': lambda: whoosh(0.6), 'whoosh_long': lambda: whoosh(1.2), 'pop': pop, 'tick': tick,
+       'ding': ding, 'hit': hit, 'riser': lambda: riser(1.2)}
+
+def music(dur, bpm=100, key=57):
+    beat = 60 / bpm; bar = 4 * beat
+    buf = np.zeros(int(dur * SR) + SR)
+    prog = [(0, [0, 3, 7]), (-4, [0, 4, 7]), (3, [0, 4, 7]), (-2, [0, 4, 7])]  # i - VI - III - VII
+    nbars = int(np.ceil(dur / bar))
+    for b in range(nbars):
+        t0 = b * bar; root, tri = prog[b % 4]
+        add(buf, pad([key + root + i for i in tri] + [key + root + 12], bar + 0.2), t0)
+        for s in range(8):
+            ts = t0 + s * beat / 2
+            add(buf, hat(open_=(s == 7)), ts)
+            if s in (0, 3, 4): add(buf, bass(key - 24 + root, beat * 0.9), ts)
+            if s % 2 == 0: add(buf, pluck(key + 12 + root + tri[(s // 2 + b) % 3]), ts)
+        for q in range(4):
+            tq = t0 + q * beat
+            if b == 0 and q < 2: continue  # soft start
+            if q in (0, 2): add(buf, kick(), tq)
+            if q in (1, 3): add(buf, clap(), tq)
+    return buf[:int(dur * SR)]
+
+def main():
+    out, dur, events = sys.argv[1], float(sys.argv[2]), json.loads(sys.argv[3])
+    bpm = float(sys.argv[4]) if len(sys.argv) > 4 else 100
+    key = int(sys.argv[5]) if len(sys.argv) > 5 else 57
+    m = music(dur, bpm, key) * 0.55
+    fx = np.zeros_like(m)
+    for name, at in events:
+        add(fx, SFX[name](), at)
+    mix = m + fx * 0.9
+    # fade out last 0.6 s
+    fade = int(0.6 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
+    mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.89
+    st = np.stack([mix, mix], axis=1)
+    wavfile.write(out, SR, (st * 32767).astype(np.int16))
+
+if __name__ == '__main__':
+    main()

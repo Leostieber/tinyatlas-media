@@ -1,0 +1,4 @@
+node_modules/
+kit/out/
+out/
+*.part.mp4
