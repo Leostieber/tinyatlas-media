@@ -1,0 +1,111 @@
+{
+ "name": "template-map",
+ "scene": "map",
+ "chip": "MAP LIES #1",
+ "cover_at": 5.5,
+ "title": "Your map is\n*lying* to you",
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 104,
+  "key": 57
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Your map has been lying to you.",
+   "emph": [
+    "lying"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -75,
+       -36
+      ],
+      [
+       55,
+       83
+      ]
+     ]
+    },
+    "highlight": [
+     {
+      "country": "Africa",
+      "color": "yellow"
+     }
+    ],
+    "labels": [
+     {
+      "text": "GREENLAND",
+      "at": "Greenland"
+     }
+    ]
+   }
+  },
+  {
+   "id": "drag",
+   "say": "Watch what happens when Greenland moves to the equator.",
+   "move_note": "",
+   "show": {
+    "move": {
+     "country": "Greenland",
+     "to": [
+      21,
+      4
+     ],
+     "dur": 2.2
+    },
+    "dim": 0.25
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "It shrinks. A lot.",
+   "gap_before": 0.3,
+   "reveal": true,
+   "emph": [
+    "shrinks"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -22,
+       -37
+      ],
+      [
+       55,
+       38
+      ]
+     ]
+    },
+    "labels": [
+     {
+      "text": "GREENLAND",
+      "at": "@moved",
+      "dy": -110
+     }
+    ],
+    "big": {
+     "text": "14×",
+     "y": 560
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Follow for part two.",
+   "emph": [
+    "follow"
+   ],
+   "show": {
+    "follow": {
+     "line": "Map Lies part 2 tomorrow"
+    }
+   }
+  }
+ ],
+ "_note": "Template – copy, rename, fact-check and rewrite every line before use. Facts here were checked on 2026-12-03."
+}

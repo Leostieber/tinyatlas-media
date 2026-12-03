@@ -57,16 +57,11 @@ All reels: 9:16, 1080×1920, 30 fps, **15–25 s** including a 3.2 s end card. E
 | **World in 1 Map** | 2 | `WORLD IN 1 MAP` | One surprising fact shown on one map/globe (population, extremes, distances, "countries that …"). Build to a twist at the end. |
 | **Wildcard** | 1 | – | Repeat the best-performing format of the last 2 weeks with a new topic. |
 
-**Voiceover: use the narrator voice named in `status.json` → `voice`. If it is null, make reels without voice (and with `isAiGenerated: false`).**
-- Kokoro TTS (open weights, Apache-2.0), speed 1.0 – installed by `kit/setup_voice.sh`. Pass the voice as the 6th argument of `assemble.sh`.
-- Write lines like someone talking, not reading: short, contractions, questions ("See this circle? More than half of all humans live inside it."). No numbers in digits, no lists of more than two names.
-- Write `examples/<name>.voice.json` = `[[start_seconds, "line"], …]`: one short line per text phase, spoken from the
-  phase start; the hook line starts at 0.25 s; last line is the follow CTA on the end card (e.g. "Follow for a new map every day.").
-  `voice.py` speeds a line up (max 1.18) if it would run into the next one – if a line still overlaps, shorten it.
-- Lines say the same as the on-screen text (shorter is fine), never extra claims.
-- `./assemble.sh <name> <events.json> <bpm> <key> examples/<name>.voice.json` ducks the music under the voice.
-- Instagram requires a label for realistic AI-generated audio: with a voiceover set `isAiGenerated: true` in the Buffer
-  Instagram metadata.
+**How a reel is made (since 2026-12-03): the voice-first pipeline in the skill `tiny-atlas-reels`.**
+Its full text is in `skill/tiny-atlas-reels/SKILL.md` – read it before building anything. In short: script in beats →
+`kit/make.sh SCRIPT voice` (Fenrir narration, no dead air) → `show` directives → `make.sh SCRIPT stills` (review the sheet) →
+`make.sh SCRIPT all` (render + mix + `qa.py`, every check must pass). Voice = `status.json` → `voice` (`am_fenrir`, Leo's choice);
+with a voice set `isAiGenerated: true` in Buffer (Instagram requires the AI label for realistic generated audio).
 
 Retention and follow drivers to use every time:
 - **Hook**: a bold claim or question on frame 0. Frame 0 is the Instagram cover – it must show the hook and the map, no fade-in.
@@ -95,22 +90,15 @@ images or music. If a country's border is disputed in the data, don't feature th
 
 ## Rendering (kit/)
 
-- `kit/lib.js`: canvas 1080×1920, fonts (Inter Display: `IDBlack`, `IDXBold`, `IDBold`, `IDSemi`), colours `C`
-  (bg `#0A0F1F`, land `#26324D`, yellow `#FFC83D`, coral `#FF5D5D`, ice `#8FD8FF`, green `#3DDC97`),
-  map data (`countries50`, `countries110`, `land110`, `byName`), easing, `headline` (rich text, `*word*` = accent),
-  `chip`, `watermark`, `endCard`, `renderScene(out, frames, draw)`, `stillsOnly(prefix, frames, draw)`.
-  A headline that starts at frame 0 is fully visible on frame 0 (cover).
-- `kit/examples/`: the first three reels – copy one as the starting point for a new reel of the same format.
-  - `reel1_truesize.js` (Map Lies: move Greenland to the equator, upright, Mercator, camera zoom)
-  - `reel2_quiz.js` (Map Quiz: 3 shape rounds with countdown ring, reveal + locator globe, outro)
-  - `reel3_circle.js` (World in 1 Map: orthographic globe, geoCircle, inside highlight, twist)
-- Safe zones: keep text between y≈140 and y≈1500; nothing important in the right 140 px below y≈1000 (Instagram buttons)
-  or below y≈1550 (caption).
-- Workflow per reel: `node examples/<new>.js stills` → look at the PNGs → `node examples/<new>.js render`
-  (writes `out/<name>_main.mp4` and `out/<name>_end.mp4`) → write `<name>.events.json` (sound effects in seconds:
-  `whoosh`, `whoosh_long`, `pop`, `tick`, `ding`, `hit`, `riser`) → `./assemble.sh <name> <events.json> <bpm> <midi-key>`
-  `examples/<name>.voice.json` → final `out/<name>.mp4` with music, voice and sound effects, -14 LUFS. Vary bpm (90–115) and key (52–62) between reels.
-- Render the three reel types in parallel processes where possible; one full render per reel.
+Use the voice-first pipeline described in `skill/tiny-atlas-reels/SKILL.md`:
+- `kit/narrate.py` – beat script → continuous Fenrir voice + word-timed `out/NAME.timeline.json`
+- `kit/engine.js` + `kit/fx.js` – globe/map engine driven by `show` directives (lit globe, shadowed map, glow highlights,
+  word-synced captions, cover poster, follow card, loop, grain); custom modules for special ideas
+- `kit/render.js` – stills + contact sheet for review, or the silent picture
+- `kit/finish.sh` + `kit/sound.py` – music with a drop on the reveal, automatic sound design, voice ducking, -14 LUFS
+- `kit/qa.py` – quality gate (dead air, frozen picture, cover, length, loudness)
+- `kit/make.sh SCRIPT voice|stills|all` – all of the above in one command; templates in `kit/templates/`
+- Legacy (first three reels, no voice): `kit/examples/reel*.js`, `kit/assemble.sh`, `kit/voice.py` – don't use for new reels.
 
 ## Buffer post
 

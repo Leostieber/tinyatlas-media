@@ -1,0 +1,127 @@
+{
+ "name": "template-circle",
+ "scene": "globe",
+ "chip": "WORLD IN 1 MAP",
+ "title": "Half of humanity\nlives in *this circle*",
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 100,
+  "key": 55
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Okay, see this circle? More than half of all humans live inside it.",
+   "emph": [
+    "half"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      101.5,
+      24.5
+     ],
+     "zoom": 1.0
+    },
+    "circle": {
+     "center": [
+      101.5,
+      24.5
+     ],
+     "radius_km": 4000,
+     "draw": 1.2
+    }
+   }
+  },
+  {
+   "id": "inside",
+   "say": "That's over four billion people.",
+   "emph": [
+    "four",
+    "billion"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      101.5,
+      24.5
+     ],
+     "zoom": 1.35
+    },
+    "counter": {
+     "from": 0,
+     "to": 4000000000,
+     "format": "compact",
+     "suffix": "+",
+     "y": 560
+    }
+   }
+  },
+  {
+   "id": "outside",
+   "say": "And outside? Everyone else.",
+   "emph": [
+    "everyone"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      20,
+      20
+     ],
+     "zoom": 0.95,
+     "whip": true
+    },
+    "dim": 0
+   }
+  },
+  {
+   "id": "twist",
+   "say": "Plot twist: even the emptiest country on Earth is in there.",
+   "gap_before": 0.3,
+   "emph": [
+    "emptiest"
+   ],
+   "reveal": true,
+   "show": {
+    "camera": {
+     "center": [
+      104,
+      40
+     ],
+     "zoom": 1.6
+    },
+    "highlight": [
+     {
+      "country": "Mongolia",
+      "color": "coral",
+      "outline": true
+     }
+    ],
+    "labels": [
+     {
+      "text": "MONGOLIA",
+      "at": "Mongolia",
+      "dy": -120
+     }
+    ],
+    "flash": true
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Follow for a new map every day.",
+   "emph": [
+    "follow"
+   ],
+   "show": {
+    "follow": {
+     "line": "A new map every day"
+    }
+   }
+  }
+ ],
+ "cover_at": 2.6,
+ "_note": "Template – copy, rename, fact-check and rewrite every line before use. Facts here were checked on 2026-12-03."
+}

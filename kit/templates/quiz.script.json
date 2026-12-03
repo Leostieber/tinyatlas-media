@@ -1,0 +1,47 @@
+{
+ "name": "template-quiz",
+ "scene": "globe",
+ "chip": "MAP QUIZ",
+ "cover_at": 1.2,
+ "title": "Name this country\nin *3 seconds*",
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 112,
+  "key": 60
+ },
+ "beats": [
+  {
+   "id": "q1",
+   "say": "Easy one first. Three, two, one.",
+   "show": {
+    "quiz": {
+     "country": "Italy",
+     "level": "EASY",
+     "color": "green"
+    }
+   }
+  },
+  {
+   "id": "a1",
+   "say": "Italy!",
+   "show": {
+    "quiz": {
+     "country": "Italy",
+     "reveal": true,
+     "color": "green"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Comment your score.",
+   "show": {
+    "follow": {
+     "line": "A new quiz every day"
+    }
+   }
+  }
+ ],
+ "_note": "Template – copy, rename, fact-check and rewrite every line before use. Facts here were checked on 2026-12-03."
+}

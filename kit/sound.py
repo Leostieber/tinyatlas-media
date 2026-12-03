@@ -93,10 +93,25 @@ def riser(d=1.2):
     n = hp(rng.standard_normal(len(t)), 3000) * (t / d) ** 2 * 0.3
     return (x * 0.12 + n * 0.2)
 
-SFX = {'whoosh': lambda: whoosh(0.6), 'whoosh_long': lambda: whoosh(1.2), 'pop': pop, 'tick': tick,
-       'ding': ding, 'hit': hit, 'riser': lambda: riser(1.2)}
+def pop_soft():
+    return pop() * 0.45
+def whip():
+    return whoosh(0.28) * 1.2
+def impact():
+    t = t_(1.2); f = 38 + 70 * np.exp(-t * 18)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(len(t), 0.002, 0.45)
+    n = lp(rng.standard_normal(len(t)), 900) * env_ad(len(t), 0.001, 0.12) * 0.5
+    return (body + n) * 0.8
+def shimmer():
+    t = t_(0.9); x = np.zeros_like(t)
+    for m in (96, 100, 103, 108):
+        x += np.sin(2 * np.pi * note(m) * t) * env_ad(len(t), 0.004 + (m - 96) * 0.002, 0.25)
+    return x * 0.05
 
-def music(dur, bpm=100, key=57):
+SFX = {'whoosh': lambda: whoosh(0.6), 'whoosh_long': lambda: whoosh(1.2), 'pop': pop, 'pop_soft': pop_soft, 'tick': tick,
+       'ding': ding, 'hit': hit, 'riser': lambda: riser(1.2), 'whip': whip, 'impact': impact, 'shimmer': shimmer}
+
+def music(dur, bpm=100, key=57, drums=True):
     beat = 60 / bpm; bar = 4 * beat
     buf = np.zeros(int(dur * SR) + SR)
     prog = [(0, [0, 3, 7]), (-4, [0, 4, 7]), (3, [0, 4, 7]), (-2, [0, 4, 7])]  # i - VI - III - VII
@@ -111,12 +126,82 @@ def music(dur, bpm=100, key=57):
             if s % 2 == 0: add(buf, pluck(key + 12 + root + tri[(s // 2 + b) % 3]), ts)
         for q in range(4):
             tq = t0 + q * beat
+            if not drums: continue
             if b == 0 and q < 2: continue  # soft start
             if q in (0, 2): add(buf, kick(), tq)
             if q in (1, 3): add(buf, clap(), tq)
     return buf[:int(dur * SR)]
 
+def auto_events(tl):
+    """Sound design derived from the narration timeline (beat starts, camera moves, reveals, quizzes)."""
+    ev = []; beats = tl['beats']
+    for i, b in enumerate(beats):
+        t = b['start']; sh = b.get('show') or {}; cam = sh.get('camera') or {}; quiz = sh.get('quiz') or {}
+        nxt = beats[i + 1]['start'] if i + 1 < len(beats) else tl['duration']
+        if 'sfx' in b:
+            for spec in b['sfx']:
+                name, _, off = spec.partition('@'); ev.append([name, max(0.0, t + float(off or 0))])
+        elif i == 0:
+            ev.append(['impact', 0.0])
+        elif cam.get('whip'):
+            ev.append(['whip', max(0.0, t - 0.06)])
+        elif cam or quiz.get('reveal'):
+            ev.append(['whoosh', max(0.0, t - 0.12)])
+        else:
+            ev.append(['pop_soft', t])
+        if b.get('reveal') or quiz.get('reveal'):
+            ev += [['riser', max(0.0, t - 1.2)], ['hit', t], ['shimmer', t + 0.05]]
+        if quiz and not quiz.get('reveal'):
+            k = t + 0.5
+            while k < nxt - 0.2:
+                ev.append(['tick', k]); k += 0.5
+        if sh.get('big') or sh.get('counter'):
+            ev.append(['pop', t + 0.05])
+        if sh.get('follow'):
+            ev.append(['pop', t + 0.25])
+    return ev
+
+def main_timeline(args):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--timeline', required=True); ap.add_argument('--script', required=True)
+    ap.add_argument('--music', required=True); ap.add_argument('--sfx', required=True)
+    a = ap.parse_args(args)
+    tl = json.load(open(a.timeline)); sc = json.load(open(a.script))
+    by_id = {b['id']: b for b in sc.get('beats', [])}
+    for b in tl['beats']:                      # visuals/sfx come from the script, timing from the timeline
+        sb = by_id.get(b['id'])
+        if sb:
+            for key in ('show', 'reveal', 'sfx'):
+                if key in sb: b[key] = sb[key]
+                elif key in b: del b[key]
+    m = sc.get('music', {}); bpm = float(m.get('bpm', 100)); key = int(m.get('key', 57))
+    dur = tl['duration']; bar = 4 * 60 / bpm
+    reveals = [b['start'] for b in tl['beats'] if b.get('reveal') or ((b.get('show') or {}).get('quiz') or {}).get('reveal')]
+    drop = m.get('drop_at', reveals[0] if reveals else None)
+    shift = ((bar - (drop % bar)) % bar) if drop else 0.0
+    full = music(dur + bar + 1, bpm, key, drums=True)
+    if drop:
+        build = lp(music(dur + bar + 1, bpm, key, drums=False), 900)
+        i0 = int((drop + shift) * SR); x = int(0.04 * SR)
+        env = np.zeros(len(full)); env[i0:] = 1.0; env[i0 - x:i0] = np.linspace(0, 1, x)
+        full = build * (1 - env) + full * env
+    mus = full[int(shift * SR):int(shift * SR) + int(dur * SR)]
+    fade = int(0.5 * SR); mus[-fade:] *= np.linspace(1, 0, fade)
+    fx = np.zeros(int(dur * SR) + SR)
+    events = auto_events(tl) + m.get('extra_events', [])
+    for name, at in events:
+        add(fx, SFX[name](), at)
+    fx = fx[:int(dur * SR)]
+    for arr, out in ((mus, a.music), (fx, a.sfx)):
+        pk = np.max(np.abs(arr)) or 1.0
+        st = np.stack([arr / pk * 0.89] * 2, axis=1)
+        wavfile.write(out, SR, (st * 32767).astype(np.int16))
+    print(f"music {bpm:.0f} bpm key {key}  drop {drop if drop is None else round(drop, 2)}  sfx events {len(events)}")
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1].startswith('--'):
+        return main_timeline(sys.argv[1:])
     out, dur, events = sys.argv[1], float(sys.argv[2]), json.loads(sys.argv[3])
     bpm = float(sys.argv[4]) if len(sys.argv) > 4 else 100
     key = int(sys.argv[5]) if len(sys.argv) > 5 else 57
