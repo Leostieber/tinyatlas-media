@@ -33,7 +33,10 @@
     ]
    }
   ],
-  "metrics": {}
+  "metrics": {},
+  "voice": false,
+  "ai_label": false,
+  "sent_at": "2026-12-03T18:31+01:00"
  },
  {
   "date": "2026-12-04",
@@ -47,8 +50,8 @@
    "asia",
    "mongolia"
   ],
-  "file": "media/2026-12-04-world-in-1-map-1-circle.mp4",
-  "commit": "320096d447a9d99ef4ef6bf7c9311eb3b21f0941",
+  "file": "media/2026-12-04-world-in-1-map-1-circle-voice.mp4",
+  "commit": "32394918a847f10ae57cd4f3d45bfb01699bd23e",
   "buffer_post_id": "6b118ab810aa201aea4be0ce",
   "dueAt": "2026-12-04T18:30:00+01:00",
   "caption": "More than half of all humans live inside this circle. 🤯\nWithin 4,000 km of Yunnan, China: all of China, India, Bangladesh and Vietnam.\nAnd Mongolia, the least densely populated country on Earth, is inside too.\n\nSave this for your next fun-fact moment 📌\nFollow @tinyatlas.daily to see the world differently.\n\n#maps #geography #population #asia #funfacts",
@@ -74,7 +77,9 @@
     ]
    }
   ],
-  "metrics": {}
+  "metrics": {},
+  "voice": true,
+  "ai_label": true
  },
  {
   "date": "2026-12-05",
@@ -88,12 +93,14 @@
    "madagascar",
    "austria"
   ],
-  "file": "media/2026-12-05-map-quiz-1-shapes.mp4",
-  "commit": "320096d447a9d99ef4ef6bf7c9311eb3b21f0941",
+  "file": "media/2026-12-05-map-quiz-1-shapes-voice.mp4",
+  "commit": "32394918a847f10ae57cd4f3d45bfb01699bd23e",
   "buffer_post_id": "6b118abaf87dc2c470f3fb51",
   "dueAt": "2026-12-05T18:30:00+01:00",
   "caption": "3 rounds, 3 countries. Be honest: how many did you get? 🧠\nDrop your score in the comments 👇 and tag the friend who'd get zero.\n\nFollow @tinyatlas.daily for a new map quiz every day.\n\n#mapquiz #geography #quiz #geographyquiz #maps",
   "facts": [],
-  "metrics": {}
+  "metrics": {},
+  "voice": true,
+  "ai_label": true
  }
 ]
