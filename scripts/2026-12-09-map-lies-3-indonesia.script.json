@@ -1,0 +1,227 @@
+{
+ "name": "2026-12-09-map-lies-3-indonesia",
+ "scene": "map",
+ "chip": "MAP LIES #3",
+ "title": "Indonesia is\n*secretly huge*",
+ "cover_at": 1.2,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 102,
+  "key": 61
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Indonesia is way bigger than your map shows.",
+   "emph": [
+    "bigger"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -20,
+       -14
+      ],
+      [
+       146,
+       66
+      ]
+     ]
+    },
+    "highlight": [
+     {
+      "country": "Indonesia",
+      "color": "yellow"
+     }
+    ],
+    "labels": [
+     {
+      "text": "INDONESIA",
+      "at": [
+       118,
+       -1
+      ],
+      "dy": -90
+     }
+    ]
+   }
+  },
+  {
+   "id": "setup",
+   "say": "Your map inflates Europe, so Indonesia looks tiny.",
+   "emph": [
+    "tiny"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -12,
+       -12
+      ],
+      [
+       142,
+       64
+      ]
+     ]
+    },
+    "highlight": [
+     {
+      "country": "Indonesia",
+      "color": "yellow"
+     }
+    ],
+    "labels": [
+     {
+      "text": "LOOKS TINY",
+      "at": [
+       118,
+       -1
+      ],
+      "dy": -90,
+      "color": "yellow"
+     },
+     {
+      "text": "EUROPE · INFLATED",
+      "at": [
+       16,
+       52
+      ],
+      "color": "coral",
+      "size": 42
+     }
+    ]
+   }
+  },
+  {
+   "id": "move",
+   "say": "So let's drop it onto Europe, at true size.",
+   "emph": [
+    "true"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -30,
+       30
+      ],
+      [
+       62,
+       66
+      ]
+     ],
+     "move": {
+      "dur": 2.2
+     }
+    },
+    "highlight": [],
+    "move": {
+     "country": "Indonesia",
+     "to": [
+      18,
+      53.5
+     ],
+     "dur": 2.6
+    },
+    "dim": 0.15
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "It reaches from Ireland all the way to the Caspian Sea.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "caspian"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -20,
+       33
+      ],
+      [
+       68,
+       64
+      ]
+     ]
+    },
+    "labels": [
+     {
+      "text": "IRELAND",
+      "at": [
+       -8,
+       53.3
+      ],
+      "dy": -70
+     },
+     {
+      "text": "CASPIAN SEA",
+      "at": [
+       50.5,
+       41
+      ],
+      "dy": 50
+     }
+    ],
+    "flash": true
+   }
+  },
+  {
+   "id": "twist",
+   "say": "And it's made of over fourteen thousand islands.",
+   "emph": [
+    "fourteen",
+    "thousand"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -22,
+       36
+      ],
+      [
+       56,
+       62
+      ]
+     ]
+    },
+    "big": {
+     "text": "14,000+ ISLANDS",
+     "y": 560,
+     "color": "coral",
+     "size": 120
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Follow for map lies part four.",
+   "emph": [
+    "follow"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -30,
+       28
+      ],
+      [
+       62,
+       66
+      ]
+     ]
+    },
+    "follow": {
+     "line": "Map Lies #4 on Saturday"
+    }
+   }
+  }
+ ]
+}
