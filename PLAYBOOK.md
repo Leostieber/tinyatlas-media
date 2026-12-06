@@ -87,6 +87,9 @@ the most remote capital; Europe placed over the USA at the same scale; island sh
 Israel/Palestine, South China Sea claims…), wars and conflicts, disasters and deaths, politics and elections,
 religion, comparisons of ethnic groups, anything about real private persons, national flags, logos, copyrighted
 images or music. If a country's border is disputed in the data, don't feature that country's outline.
+In the map data Crimea belongs to Russia, so Ukraine's (and Russia's) outline counts as disputed: don't highlight the
+"Europe" region or either country; use labels instead. Prefer figures every source agrees on (e.g. Indonesia: say
+"more than 14,000 islands" – official named count 14,572 – not "17,000+").
 
 ## Rendering (kit/)
 

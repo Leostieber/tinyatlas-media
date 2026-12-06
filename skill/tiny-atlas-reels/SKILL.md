@@ -110,6 +110,14 @@ Beat keys: `id`, `say`, `emph`, `gap_before`, `gap_after`, `reveal`, `sfx` (e.g.
 | `quiz` | `{country, level, color}` silhouette and timer; `{country, reveal:true}` flies to it on the globe |
 | `follow` | `{line}` follow card from this beat on |
 | `flash` | white flash on the first word |
+| `place` | `[{country, to:[lon,lat], color}]` true-size copy popped in somewhere else (this beat only), e.g. "+1 Germany" |
+| `line` | `{lat, from, to, draw, color}` a latitude line that draws itself; persists, `lines: []` clears |
+| `moon` | `{space:[x,y]}` Moon floating at true scale next to the globe, then `{at:[lon,lat], dur}` drops it onto the surface (cap of 1,737 km) |
+| `orbit` | `{alt_km:400, tilt, label}` satellite ring at true altitude with a moving station; `null` clears |
+
+Also: `labels[].xy` = fixed screen position, `labels[].size`; `big.x`/`big.maxW`; `quiz.label` (display name, e.g. "UK");
+`pulse` takes one point or a list. Country parts: "Contiguous USA", "Alaska", "Mainland Australia".
+Map scene: a `bbox` is fitted between header and captions (y 420–1210), so captions never cover the subject.
 
 Colours carry meaning: yellow = subject or answer, coral = twist or contrast, ice = the thing that moves, green = quiz.
 Natural Earth short names: "United States of America", "Dem. Rep. Congo", "Central African Rep.", "Bosnia and Herz.",

@@ -400,5 +400,119 @@
    "polish": 4,
    "cta": 5
   }
+ },
+ {
+  "date": "2026-12-11",
+  "slug": "world-in-1-map-3-moon",
+  "format": "world-in-1-map",
+  "series": 3,
+  "title": "Australia is wider than the Moon",
+  "topic_keys": [
+   "australia",
+   "moon",
+   "width",
+   "surface-area"
+  ],
+  "file": "media/2026-12-11-world-in-1-map-3-moon.mp4",
+  "commit": "7fa8a4d7b40b593aaad0d4c54a548f6cf4889bac",
+  "buffer_post_id": "6b1536076f7991d6c534c521",
+  "dueAt": "2026-12-11T18:30:00+01:00",
+  "caption": "Australia is wider than the Moon. 🌕\n\nThe Moon is about 3,476 km across. Australia measures almost 4,000 km from east to west, so it pokes out on both sides. But by surface area, the Moon is almost five times bigger.\n\nSave this for your next trivia night 📌\nFollow @tinyatlas.daily for a new map every day.\n\n#maps #geography #australia #moon #funfacts",
+  "facts": [
+   {
+    "claim": "Moon diameter about 3,476 km (equatorial), Australia almost 4,000 km east to west, so Australia is (slightly) wider",
+    "sources": [
+     "https://www.snopes.com/fact-check/australia-wider-than-earths-moon/",
+     "https://theconversation.com/how-big-is-the-moon-let-me-compare-118840",
+     "computed: Steep Point–Cape Byron 3,987 km; mainland extremes in world-atlas 50m 4,024 km"
+    ]
+   },
+   {
+    "claim": "Moon surface 37.94M km² vs Australia ~7.69M km²: almost five times (4.9×)",
+    "sources": [
+     "https://www.snopes.com/fact-check/australia-wider-than-earths-moon/",
+     "https://theconversation.com/how-big-is-the-moon-let-me-compare-118840"
+    ]
+   },
+   {
+    "claim": "A Moon-sized cap (radius 1,737 km) centred at 133.3°E 25.8°S leaves Australia's west and east ends outside",
+    "sources": [
+     "computed: d3.geoCircle + d3.geoContains on world-atlas 50m"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-11-world-in-1-map-3-moon.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "impossible-sounding",
+  "duration": 18.7,
+  "qa": "PASS (all 12 checks)",
+  "self_review": {
+   "hook": 5,
+   "clarity": 5,
+   "pacing": 4,
+   "payoff": 5,
+   "polish": 4,
+   "cta": 4
+  }
+ },
+ {
+  "date": "2026-12-12",
+  "slug": "map-lies-4-latitude",
+  "format": "map-lies",
+  "series": 4,
+  "wildcard": true,
+  "title": "Map Lies #4 – Rome is north of New York (and London north of Calgary)",
+  "topic_keys": [
+   "latitude",
+   "rome",
+   "new-york",
+   "london",
+   "calgary",
+   "europe"
+  ],
+  "file": "media/2026-12-12-map-lies-4-latitude.mp4",
+  "commit": "7fa8a4d7b40b593aaad0d4c54a548f6cf4889bac",
+  "buffer_post_id": "6b15360a917a597febae1cec",
+  "dueAt": "2026-12-12T18:30:00+01:00",
+  "caption": "Rome is farther north than New York. 🧭\n\nRome sits at about 41.9°N, New York at 40.7°N. And London (51.5°N) is even farther north than Calgary (51.0°N). Europe is much farther north than most maps make you feel.\n\nSend this to someone who still trusts maps 👇\nFollow @tinyatlas.daily for Map Lies part 5 next week.\n\n#maps #geography #latitude #europe #mapfacts",
+  "facts": [
+   {
+    "claim": "Rome 41.89°N is north of New York City 40.71°N",
+    "sources": [
+     "https://www.geodatos.net/en/coordinates/italy/rome",
+     "https://time-ok.com/coordinates/rome",
+     "https://worldatlas.com/geography/how-far-north-most-of-europe-actually-sits-compared-to-the-us.html",
+     "https://www.geodatos.net/en/coordinates/united-states/new-york-city",
+     "https://latitude.to/articles-by-country/us/united-states/11/new-york-city"
+    ]
+   },
+   {
+    "claim": "London 51.5°N is north of Calgary 51.05°N",
+    "sources": [
+     "https://www.livescience.com/planet-earth/weather/why-do-european-cities-have-milder-winters-than-those-in-north-america-despite-being-at-the-same-latitude",
+     "https://www.geodatos.net/en/coordinates/canada/calgary"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-12-map-lies-4-latitude.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "contradiction",
+  "duration": 15.4,
+  "qa": "PASS (all 12 checks)",
+  "note": "Wildcard: Map Lies had the most reach last week (Map Lies #1: 313 reach / 360 views).",
+  "self_review": {
+   "hook": 5,
+   "clarity": 4,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 4
+  }
  }
 ]
