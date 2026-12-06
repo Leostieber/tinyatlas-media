@@ -33,7 +33,18 @@
     ]
    }
   ],
-  "metrics": {},
+  "metrics": {
+   "as_of": "2026-12-05T16:57Z",
+   "views": 360,
+   "reach": 313,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "avg_watch_s": 6.75,
+   "watch_min": 35.87,
+   "eng_rate_pct": 0.64
+  },
   "voice": false,
   "ai_label": false,
   "sent_at": "2026-12-03T18:31+01:00"
@@ -51,7 +62,7 @@
    "mongolia"
   ],
   "file": "media/2026-12-04-world-circle-v2.mp4",
-  "commit": "320096d447a9d99ef4ef6bf7c9311eb3b21f0941",
+  "commit": "e3aae2165ececbfb06d35f7cfa11c7926f37bafa",
   "buffer_post_id": "6b118ab810aa201aea4be0ce",
   "dueAt": "2026-12-04T18:30:00+01:00",
   "caption": "More than half of all humans live inside this circle. 🤯\nWithin 4,000 km of Yunnan, China: all of China, India, Bangladesh and Vietnam.\nAnd Mongolia, the least densely populated country on Earth, is inside too.\n\nSave this for your next fun-fact moment 📌\nFollow @tinyatlas.daily to see the world differently.\n\n#maps #geography #population #asia #funfacts",
@@ -77,7 +88,18 @@
     ]
    }
   ],
-  "metrics": {},
+  "metrics": {
+   "as_of": "2026-12-05T16:57Z",
+   "views": 153,
+   "reach": 132,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "avg_watch_s": 8.58,
+   "watch_min": 18.74,
+   "eng_rate_pct": 1.52
+  },
   "voice": "am_fenrir",
   "ai_label": true,
   "script": "scripts/2026-12-04-world-circle.script.json",
@@ -91,7 +113,8 @@
    "payoff": 4,
    "polish": 4,
    "cta": 4
-  }
+  },
+  "sent_at": "2026-12-04T18:33+01:00"
  },
  {
   "date": "2026-12-05",
@@ -106,12 +129,15 @@
    "austria"
   ],
   "file": "media/2026-12-05-map-quiz-1-v3.mp4",
-  "commit": "320096d447a9d99ef4ef6bf7c9311eb3b21f0941",
+  "commit": "620dcc7d51adb8d03290f43702401b1fc5b81ac9",
   "buffer_post_id": "6b118abaf87dc2c470f3fb51",
   "dueAt": "2026-12-05T18:30:00+01:00",
   "caption": "3 rounds, 3 countries. Be honest: how many did you get? 🧠\nDrop your score in the comments 👇 and tag the friend who'd get zero.\n\nFollow @tinyatlas.daily for a new map quiz every day.\n\n#mapquiz #geography #quiz #geographyquiz #maps",
   "facts": [],
-  "metrics": {},
+  "metrics": {
+   "as_of": "2026-12-06",
+   "note": "no metrics yet in Buffer (posted 2026-12-05 18:33, metrics refresh daily)"
+  },
   "voice": "am_fenrir",
   "ai_label": true,
   "script": "scripts/2026-12-05-map-quiz-1.script.json",
@@ -126,6 +152,62 @@
    "polish": 4,
    "cta": 5
   },
-  "note": "v3: slower countdown + 0.8 s thinking pause per round (Leo: more thinking time)"
+  "note": "v3: slower countdown + 0.8 s thinking pause per round (Leo: more thinking time)",
+  "sent_at": "2026-12-05T18:33+01:00",
+  "instagram": "https://www.instagram.com/reel/Dgk0oYPs8iY/"
+ },
+ {
+  "date": "2026-12-06",
+  "slug": "map-lies-2-brazil",
+  "format": "map-lies",
+  "series": 2,
+  "title": "Map Lies #2 – Brazil is bigger than mainland USA",
+  "topic_keys": [
+   "brazil",
+   "contiguous-usa",
+   "germany",
+   "mercator",
+   "true-size"
+  ],
+  "file": "media/2026-12-06-map-lies-2-brazil.mp4",
+  "commit": "791d6be33efe4938848fb302975006d0602a27b5",
+  "buffer_post_id": "6b1531051c202fc1dc73fdfa",
+  "dueAt": "2026-12-06T18:30:00+01:00",
+  "caption": "Brazil is bigger than the entire mainland US. 🌎\n\nOn most maps it looks way smaller: the Mercator projection stretches everything far from the equator. Brazil covers about 8.5 million km², the lower 48 states about 8.1 million km². The difference is bigger than Germany.\n\nSend this to someone who still trusts maps 👇\nFollow @tinyatlas.daily for Map Lies part 3 on Wednesday.\n\n#maps #geography #mercator #brazil #usa",
+  "facts": [
+   {
+    "claim": "Brazil (8,515,767 km²) is bigger than the contiguous US (8,080,464 km²); difference ~431,000–435,000 km²",
+    "sources": [
+     "https://agenciadenoticias.ibge.gov.br/en/agencia-press-room/12321-asi-ibge-presents-brazils-new-territorial-area-8-8515767049-km.html",
+     "https://en.wikipedia.org/wiki/Contiguous_United_States",
+     "https://www.worldatlas.com/articles/what-is-larger-the-us-or-brazil.html",
+     "computed: d3.geoArea world-atlas 50m Brazil 8.50M km², contiguous US 7.93M km²"
+    ]
+   },
+   {
+    "claim": "The difference is bigger than Germany (~357,600 km²)",
+    "sources": [
+     "https://www.cia.gov/the-world-factbook/countries/germany/summaries",
+     "https://en.wikipedia.com/wiki/Germany",
+     "computed: d3.geoArea Germany 356,163 km²"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-06-map-lies-2-brazil.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "contradiction",
+  "duration": 15.5,
+  "qa": "PASS (all 12 checks)",
+  "self_review": {
+   "hook": 4,
+   "clarity": 5,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 4
+  }
  }
 ]
