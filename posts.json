@@ -244,5 +244,65 @@
    "polish": 4,
    "cta": 5
   }
+ },
+ {
+  "date": "2026-12-08",
+  "slug": "world-in-1-map-2-point-nemo",
+  "format": "world-in-1-map",
+  "series": 2,
+  "title": "The loneliest spot on Earth – Point Nemo",
+  "topic_keys": [
+   "point-nemo",
+   "pacific",
+   "iss",
+   "spacecraft-cemetery",
+   "pole-of-inaccessibility"
+  ],
+  "file": "media/2026-12-08-world-in-1-map-2-point-nemo.mp4",
+  "commit": "0e6889ea4edd37a78d3f64dc4a9235271d67277e",
+  "buffer_post_id": "6b15327ab4760ec00e6885c7",
+  "dueAt": "2026-12-08T18:30:00+01:00",
+  "caption": "The loneliest spot on Earth: Point Nemo. 🌊\n\nIt's the point in the ocean farthest from any land: about 2,688 km to the nearest island. When the space station passes overhead, the closest humans are the astronauts, only about 400 km up. It's so remote that old spacecraft are brought down in this area on purpose.\n\nSend this to your introvert friend 👇\nFollow @tinyatlas.daily for a new map every day.\n\n#maps #geography #pointnemo #pacificocean #space",
+  "facts": [
+   {
+    "claim": "Point Nemo (48°52.6′S 123°23.6′W) is the ocean point farthest from land, about 2,688 km from the nearest land (Ducie Island, Motu Nui, Maher Island)",
+    "sources": [
+     "https://oceanservice.noaa.gov/facts/nemo.html",
+     "https://www.skyatnightmagazine.com/earth-from-space/point-nemo"
+    ]
+   },
+   {
+    "claim": "ISS orbits ~400 km up, so astronauts are often the closest humans to Point Nemo",
+    "sources": [
+     "https://www.skyatnightmagazine.com/earth-from-space/point-nemo",
+     "https://spacedaily.com/t-point-nemo-sits-so-far-from-any-coastline-that-the-closest-humans-to-it-are-often-the-astronauts-aboard-the-international-space-station-passing-overhead-not-anyone-standing-on-land/",
+     "computed: 400 km < 2,688 km"
+    ]
+   },
+   {
+    "claim": "Old spacecraft are deliberately de-orbited into the area (spacecraft cemetery; Mir 2001, ISS planned ~2031)",
+    "sources": [
+     "https://www.skyatnightmagazine.com/earth-from-space/point-nemo",
+     "https://www.space.com/space-exploration/international-space-station/meet-point-nemo-where-the-international-space-station-will-die-in-2030",
+     "https://www.nbcnews.com/science/space/nasa-plans-watery-end-space-station-2031-rcna14576"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-08-world-in-1-map-2-point-nemo.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "superlative",
+  "duration": 21.1,
+  "qa": "PASS (all 12 checks)",
+  "self_review": {
+   "hook": 4,
+   "clarity": 4,
+   "pacing": 4,
+   "payoff": 5,
+   "polish": 4,
+   "cta": 4
+  }
  }
 ]
