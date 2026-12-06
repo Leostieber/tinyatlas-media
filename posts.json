@@ -364,5 +364,41 @@
    "polish": 4,
    "cta": 4
   }
+ },
+ {
+  "date": "2026-12-10",
+  "slug": "map-quiz-3-islands",
+  "format": "map-quiz",
+  "series": 3,
+  "title": "Map Quiz #3 – island edition (UK, Iceland, Sri Lanka)",
+  "topic_keys": [
+   "shape-quiz",
+   "islands",
+   "united-kingdom",
+   "iceland",
+   "sri-lanka"
+  ],
+  "file": "media/2026-12-10-map-quiz-3.mp4",
+  "commit": "c6d45687531760d432df87939b50ea139d877509",
+  "buffer_post_id": "6b1535521c202fc1dc764e09",
+  "dueAt": "2026-12-10T18:30:00+01:00",
+  "caption": "Island edition: can you name all three? 🏝️\n\nEasy, medium, hard. Three seconds each, no pausing.\n\nDrop your score in the comments 👇 and tag the friend who'd get zero.\nFollow @tinyatlas.daily for a new map every day.\n\n#mapquiz #geography #quiz #islands #maps",
+  "facts": [],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-10-map-quiz-3.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "challenge",
+  "duration": 18.9,
+  "qa": "PASS (all 12 checks)",
+  "self_review": {
+   "hook": 4,
+   "clarity": 5,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 5
+  }
  }
 ]
