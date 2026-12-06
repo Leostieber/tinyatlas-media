@@ -1,0 +1,191 @@
+{
+ "name": "2026-12-11-world-in-1-map-3-moon",
+ "scene": "globe",
+ "chip": "WORLD IN 1 MAP",
+ "title": "Australia is *wider*\nthan the Moon",
+ "cover_at": 9.4,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 106,
+  "key": 56
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Australia is wider than the Moon.",
+   "emph": [
+    "wider"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      134,
+      -24
+     ],
+     "zoom": 1.15
+    },
+    "highlight": [
+     {
+      "country": "Australia",
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "setup",
+   "say": "Sounds fake, right? The Moon looks massive.",
+   "emph": [
+    "massive"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      128,
+      -18
+     ],
+     "zoom": 0.78
+    },
+    "moon": {
+     "space": [
+      780,
+      520
+     ]
+    },
+    "labels": [
+     {
+      "text": "MOON · TRUE SCALE",
+      "xy": [
+       780,
+       520
+      ],
+      "dy": -145
+     }
+    ]
+   }
+  },
+  {
+   "id": "size",
+   "say": "But it's only about three and a half thousand kilometers across.",
+   "emph": [
+    "thousand"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      121,
+      -15
+     ],
+     "zoom": 0.9,
+     "move": {
+      "dur": 3.0
+     }
+    },
+    "big": {
+     "text": "3,476 KM",
+     "x": 330,
+     "y": 520,
+     "color": "white",
+     "size": 110,
+     "maxW": 440
+    }
+   }
+  },
+  {
+   "id": "drop",
+   "say": "Now drop it onto Australia.",
+   "emph": [
+    "drop"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      133.5,
+      -25
+     ],
+     "zoom": 1.35,
+     "move": {
+      "dur": 1.3
+     }
+    },
+    "moon": {
+     "at": [
+      133.3,
+      -25.8
+     ],
+     "dur": 1.3,
+     "alpha": 0.9
+    }
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "Look! Australia pokes out on both sides.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "both"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      133.5,
+      -25.5
+     ],
+     "zoom": 1.5
+    },
+    "big": {
+     "text": "WIDER",
+     "y": 560
+    },
+    "pulse": [
+     113.2,
+     -26.1
+    ],
+    "flash": true
+   }
+  },
+  {
+   "id": "twist",
+   "say": "But by surface, the Moon is almost five times bigger.",
+   "emph": [
+    "five"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      133.5,
+      -26
+     ],
+     "zoom": 1.25
+    },
+    "big": {
+     "text": "4.9× THE AREA",
+     "y": 560,
+     "color": "coral",
+     "size": 110
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Save this for your next trivia night.",
+   "emph": [
+    "save"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      134,
+      -24
+     ],
+     "zoom": 1.15
+    },
+    "follow": {
+     "line": "A new map every day"
+    }
+   }
+  }
+ ]
+}

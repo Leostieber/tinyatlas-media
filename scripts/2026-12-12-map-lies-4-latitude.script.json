@@ -1,0 +1,311 @@
+{
+ "name": "2026-12-12-map-lies-4-latitude",
+ "scene": "map",
+ "chip": "MAP LIES #4",
+ "title": "Rome is *north*\nof New York",
+ "cover_at": 8.2,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 100,
+  "key": 59
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Rome is farther north than New York.",
+   "emph": [
+    "north"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -90,
+       28
+      ],
+      [
+       24,
+       56
+      ]
+     ]
+    },
+    "pulse": [
+     [
+      12.48,
+      41.89
+     ],
+     [
+      -74.0,
+      40.71
+     ]
+    ],
+    "labels": [
+     {
+      "text": "ROME",
+      "at": [
+       12.48,
+       41.89
+      ],
+      "dy": -60,
+      "color": "yellow",
+      "size": 44
+     },
+     {
+      "text": "NEW YORK",
+      "at": [
+       -74.0,
+       40.71
+      ],
+      "dy": -60,
+      "size": 44
+     }
+    ],
+    "highlight": [
+     {
+      "country": "Italy",
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "setup",
+   "say": "I know. Rome feels sunny and southern.",
+   "emph": [
+    "southern"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       2,
+       35
+      ],
+      [
+       24,
+       48
+      ]
+     ]
+    },
+    "highlight": [
+     {
+      "country": "Italy",
+      "color": "yellow"
+     }
+    ],
+    "pulse": [
+     12.48,
+     41.89
+    ],
+    "labels": [
+     {
+      "text": "ROME · 41.9°N",
+      "at": [
+       12.48,
+       41.89
+      ],
+      "dy": -60
+     }
+    ]
+   }
+  },
+  {
+   "id": "follow",
+   "say": "So follow its latitude across the ocean.",
+   "emph": [
+    "latitude"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -84,
+       30
+      ],
+      [
+       20,
+       54
+      ]
+     ],
+     "move": {
+      "dur": 2.0
+     }
+    },
+    "line": {
+     "lat": 41.89,
+     "from": 12.48,
+     "to": -82,
+     "draw": 2.0,
+     "color": "yellow"
+    }
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "New York sits below the line.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "below"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -79,
+       37
+      ],
+      [
+       -69,
+       45
+      ]
+     ]
+    },
+    "highlight": [],
+    "pulse": [
+     -74.0,
+     40.71
+    ],
+    "labels": [
+     {
+      "text": "NEW YORK · 40.7°N",
+      "at": [
+       -74.0,
+       40.71
+      ],
+      "dy": 60
+     },
+     {
+      "text": "ROME'S LATITUDE",
+      "at": [
+       -74.5,
+       41.89
+      ],
+      "dy": -50,
+      "color": "yellow"
+     }
+    ],
+    "flash": true
+   }
+  },
+  {
+   "id": "london",
+   "say": "Now do the same with London.",
+   "emph": [
+    "london"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -56,
+       38
+      ],
+      [
+       18,
+       60
+      ]
+     ],
+     "move": {
+      "dur": 1.2
+     }
+    },
+    "line": {
+     "lat": 51.51,
+     "from": -0.13,
+     "to": -118,
+     "draw": 2.2,
+     "color": "coral"
+    },
+    "pulse": [
+     -0.13,
+     51.51
+    ],
+    "labels": [
+     {
+      "text": "LONDON · 51.5°N",
+      "at": [
+       -0.13,
+       51.51
+      ],
+      "dy": -55,
+      "color": "coral"
+     }
+    ],
+    "highlight": []
+   }
+  },
+  {
+   "id": "calgary",
+   "say": "It's even farther north than Calgary.",
+   "emph": [
+    "calgary"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -118,
+       48.6
+      ],
+      [
+       -110,
+       53.4
+      ]
+     ],
+     "move": {
+      "dur": 1.3
+     }
+    },
+    "pulse": [
+     -114.07,
+     51.05
+    ],
+    "labels": [
+     {
+      "text": "CALGARY · 51.0°N",
+      "at": [
+       -114.07,
+       51.05
+      ],
+      "dy": 60
+     },
+     {
+      "text": "LONDON'S LATITUDE",
+      "at": [
+       -114.07,
+       51.51
+      ],
+      "dy": -50,
+      "color": "coral"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Follow for map lies part five.",
+   "emph": [
+    "follow"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -122,
+       30
+      ],
+      [
+       24,
+       60
+      ]
+     ]
+    },
+    "follow": {
+     "line": "Map Lies #5 next week"
+    }
+   }
+  }
+ ]
+}
