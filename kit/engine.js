@@ -207,10 +207,10 @@ function drawOrbit(ctx, f, s, proj) {
   const a = (o.phase || 0.9) + (f - o.s) / (o.speed || 40), p = P(a);
   if (draw >= 1 && !hidden(a, p)) {
     ctx.save(); ctx.fillStyle = '#fff'; ctx.shadowColor = color; ctx.shadowBlur = 24;
-    ctx.translate(p[0], p[1]); ctx.rotate(rot);
+    ctx.translate(p[0], p[1]); ctx.rotate(rot); ctx.scale(1.5, 1.5);
     ctx.fillRect(-16, -3, 32, 6); ctx.fillStyle = color; ctx.fillRect(-26, -9, 9, 18); ctx.fillRect(17, -9, 9, 18);
     ctx.restore();
-    if (o.label) X.label(ctx, o.label, p[0], p[1] - 46, { size: 32, color: '#fff', alpha: clamp((f - o.s - 10) / 6) });
+    if (o.label) X.label(ctx, o.label, p[0], p[1] - 62, { size: 40, color: '#fff', alpha: clamp((f - o.s - 10) / 6) });
   }
 }
 
@@ -264,7 +264,8 @@ function makeReel(scriptFile, timelineFile) {
     const bw = 700, x0 = 540 - bw / 2, y = 1180;
     ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.14)'; L.roundRect(ctx, x0, y, bw, 16, 8); ctx.fill();
     ctx.fillStyle = col(q.color); ctx.shadowColor = col(q.color); ctx.shadowBlur = 16; L.roundRect(ctx, x0, y, Math.max(16, bw * (1 - t)), 16, 8); ctx.fill(); ctx.restore();
-    if (q.level) L.chip(ctx, q.level, 540, 420, { bg: col(q.color), size: 34 });
+    // level chip only once the big cover title has collapsed into the header (else they overlap)
+    if (q.level) L.chip(ctx, q.level, 540, 420, { bg: col(q.color), size: 34, alpha: clamp((f - 40) / 6) });
   }
 
   const coverF = script.cover_at != null ? Math.round(script.cover_at * 30) : 0;

@@ -1,0 +1,141 @@
+{
+ "name": "2026-12-07-map-quiz-2",
+ "scene": "globe",
+ "chip": "MAP QUIZ #2",
+ "title": "Can you name\n*all three?*",
+ "cover_at": 1.0,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 114,
+  "key": 58
+ },
+ "beats": [
+  {
+   "id": "q1",
+   "say": "Bet you can't name all three. Easy one first. Three. Two. One.",
+   "speed": 0.9,
+   "emph": [
+    "easy"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Mexico",
+     "level": "EASY",
+     "color": "green"
+    }
+   },
+   "gap_after": 0.8
+  },
+  {
+   "id": "a1",
+   "say": "Mexico! Warming up, right?",
+   "reveal": true,
+   "emph": [
+    "mexico"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Mexico",
+     "reveal": true,
+     "color": "green"
+    }
+   }
+  },
+  {
+   "id": "q2",
+   "say": "Medium now. Ready? Three. Two. One.",
+   "speed": 0.9,
+   "emph": [
+    "medium"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Vietnam",
+     "level": "MEDIUM",
+     "color": "yellow"
+    }
+   },
+   "gap_after": 0.8
+  },
+  {
+   "id": "a2",
+   "say": "Vietnam! That long coast gives it away.",
+   "reveal": true,
+   "emph": [
+    "vietnam"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Vietnam",
+     "reveal": true,
+     "color": "yellow"
+    }
+   }
+  },
+  {
+   "id": "q3",
+   "say": "Last one is hard. Three. Two. One.",
+   "speed": 0.9,
+   "emph": [
+    "hard"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Hungary",
+     "level": "HARD",
+     "color": "coral"
+    }
+   },
+   "gap_after": 0.8
+  },
+  {
+   "id": "a3",
+   "say": "Hungary! Did you get it?",
+   "reveal": true,
+   "emph": [
+    "hungary"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Hungary",
+     "reveal": true,
+     "color": "coral"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "How many did you get? Comment your score.",
+   "emph": [
+    "comment"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      68,
+      30
+     ],
+     "zoom": 1.05
+    },
+    "highlight": [
+     {
+      "country": "Mexico",
+      "color": "green"
+     },
+     {
+      "country": "Vietnam",
+      "color": "yellow"
+     },
+     {
+      "country": "Hungary",
+      "color": "coral"
+     }
+    ],
+    "follow": {
+     "line": "A new map every day"
+    }
+   }
+  }
+ ]
+}
