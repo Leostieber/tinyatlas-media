@@ -1,0 +1,224 @@
+{
+ "name": "2026-12-06-map-lies-2-brazil",
+ "scene": "map",
+ "chip": "MAP LIES #2",
+ "title": "Brazil is *bigger*\nthan mainland USA",
+ "cover_at": 1.3,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 108,
+  "key": 53
+ },
+ "caption_accent": "yellow",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Brazil is bigger than the mainland US.",
+   "emph": [
+    "bigger"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -126,
+       -36
+      ],
+      [
+       -30,
+       61
+      ]
+     ]
+    },
+    "highlight": [
+     {
+      "country": "Brazil",
+      "color": "yellow"
+     },
+     {
+      "country": "Contiguous USA",
+      "color": "coral"
+     }
+    ],
+    "labels": [
+     {
+      "text": "BRAZIL",
+      "at": "Brazil"
+     },
+     {
+      "text": "MAINLAND US",
+      "at": "Contiguous USA"
+     }
+    ]
+   }
+  },
+  {
+   "id": "setup",
+   "say": "I know. On your map, it looks way smaller.",
+   "emph": [
+    "smaller"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -124,
+       -30
+      ],
+      [
+       -40,
+       50
+      ]
+     ]
+    },
+    "labels": [
+     {
+      "text": "LOOKS SMALLER",
+      "at": "Brazil",
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "move",
+   "say": "So let's slide Brazil north, at its true size.",
+   "emph": [
+    "true"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -128,
+       0
+      ],
+      [
+       -50,
+       55
+      ]
+     ],
+     "move": {
+      "dur": 2.0
+     }
+    },
+    "highlight": [
+     {
+      "country": "Contiguous USA",
+      "color": "coral"
+     }
+    ],
+    "move": {
+     "country": "Brazil",
+     "to": [
+      -97,
+      38.5
+     ],
+     "dur": 2.4
+    },
+    "dim": 0.2
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "Look. It covers almost all of it.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "covers"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -127,
+       18
+      ],
+      [
+       -62,
+       52
+      ]
+     ]
+    },
+    "labels": [
+     {
+      "text": "BRAZIL",
+      "at": "@moved",
+      "dy": -10
+     }
+    ],
+    "big": {
+     "text": "BIGGER",
+     "y": 560
+    },
+    "flash": true
+   }
+  },
+  {
+   "id": "twist",
+   "say": "Brazil wins by more than a whole Germany.",
+   "emph": [
+    "germany"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -127,
+       15
+      ],
+      [
+       -52,
+       52
+      ]
+     ]
+    },
+    "place": [
+     {
+      "country": "Germany",
+      "to": [
+       -63,
+       31
+      ],
+      "color": "coral"
+     }
+    ],
+    "labels": [
+     {
+      "text": "+1 GERMANY",
+      "at": [
+       -63,
+       25.2
+      ],
+      "color": "coral"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Follow for map lies part three.",
+   "emph": [
+    "follow"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -128,
+       5
+      ],
+      [
+       -50,
+       55
+      ]
+     ]
+    },
+    "follow": {
+     "line": "Map Lies #3 on Wednesday"
+    }
+   }
+  }
+ ]
+}

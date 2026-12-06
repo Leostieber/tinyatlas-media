@@ -34,14 +34,27 @@ const REGIONS = {
   'South America': '032 068 076 152 170 218 328 600 604 740 858 862'.split(' '),
 };
 const cache = {};
+// parts of one country, cut by the centroid of each polygon: {of, lon:[min,max], lat:[min,max]}
+const PARTS = {
+  'Contiguous USA': { of: 'United States of America', lon: [-126, -60], lat: [23, 50] },
+  'Alaska': { of: 'United States of America', lon: [-180, -129], lat: [50, 72], also: { lon: [170, 180], lat: [50, 56] } },
+  'Mainland Australia': { of: 'Australia', lon: [112, 154.5], lat: [-40, -10] },
+};
+function partOf(spec) {
+  const src = L.byName(spec.of), polys = src.geometry.type === 'MultiPolygon' ? src.geometry.coordinates : [src.geometry.coordinates];
+  const inBox = (c, b) => c[0] >= b.lon[0] && c[0] <= b.lon[1] && c[1] >= b.lat[0] && c[1] <= b.lat[1];
+  const keep = polys.filter(p => { const c = d3.geoCentroid({ type: 'Polygon', coordinates: p }); return inBox(c, spec) || (spec.also && inBox(c, spec.also)); });
+  return { type: 'Feature', id: src.id, properties: { name: spec.name }, geometry: { type: 'MultiPolygon', coordinates: keep } };
+}
 // name of a country (Natural Earth short name, e.g. "United States of America", "Dem. Rep. Congo"), a region above,
-// or an array of names → GeoJSON feature / feature collection
+// a part above, or an array of names → GeoJSON feature / feature collection
 const country = name => {
   const key = Array.isArray(name) ? name.join('|') : name;
   if (cache[key]) return cache[key];
   let f;
   if (Array.isArray(name)) f = { type: 'FeatureCollection', features: name.map(n => country(n)) };
   else if (REGIONS[name]) f = { type: 'FeatureCollection', features: L.countries50.filter(c => REGIONS[name].includes(c.id) || (name === 'Africa' && c.properties.name === 'Somaliland') || (name === 'Europe' && c.properties.name === 'Kosovo')) };
+  else if (PARTS[name]) f = partOf({ ...PARTS[name], name });
   else f = L.byName(name);
   if (!f) {
     const near = L.countries50.map(c => c.properties.name).filter(n => n.toLowerCase().includes(String(name).toLowerCase().slice(0, 4)));
@@ -65,8 +78,9 @@ const mapCoords = (geom, fn) => { const m = c => (typeof c[0] === 'number' ? fn(
 
 // ---------------------------------------------------------------- cameras
 const GLOBE_R = 470, CY = 990;
+// the bbox is fitted between the title header and the captions (y 420–1210), so captions never cover the subject
 function mapCamFromBox(box) {
-  const p = d3.geoMercator().fitExtent([[60, 430], [1020, 1500]], { type: 'MultiPoint', coordinates: [box[0], box[1], [box[0][0], box[1][1]], [box[1][0], box[0][1]]] });
+  const p = d3.geoMercator().fitExtent([[60, 420], [1020, 1210]], { type: 'MultiPoint', coordinates: [box[0], box[1], [box[0][0], box[1][1]], [box[1][0], box[0][1]]] });
   return { center: p.invert([540, 965]), scale: p.scale() };
 }
 function camOf(scene, spec) {
@@ -86,11 +100,11 @@ function countryCam(feat) {            // globe camera that frames one country
 // ---------------------------------------------------------------- build per-beat state
 function buildStates(script, tl) {
   const scene = script.scene || 'globe';
-  const st = []; let prev = { cam: null, highlight: [], circle: null, dim: 0, moved: null, follow: null };
+  const st = []; let prev = { cam: null, highlight: [], circle: null, dim: 0, moved: null, follow: null, moon: null, orbit: null };
   tl.beats.forEach((b, i) => {
     const sh = b.show || {};
     const s = { ...prev, beat: b, labels: sh.labels || [], pulse: sh.pulse || null, big: sh.big || null, counter: sh.counter || null,
-      quiz: sh.quiz || null, flash: !!sh.flash, whip: !!(sh.camera && sh.camera.whip) };
+      quiz: sh.quiz || null, flash: !!sh.flash, whip: !!(sh.camera && sh.camera.whip), place: sh.place || null };
     s.prevCam = prev.cam;
     if (sh.camera) s.cam = camOf(scene, sh.camera);
     if (sh.quiz && sh.quiz.reveal) s.cam = countryCam(country(sh.quiz.country));
@@ -98,6 +112,9 @@ function buildStates(script, tl) {
     s.moveDur = Math.round(((sh.camera && sh.camera.move && sh.camera.move.dur) || (s.whip ? 0.35 : 0.9)) * 30);
     if (sh.highlight) s.highlight = sh.highlight;
     if ('circle' in sh) s.circle = sh.circle;
+    if ('moon' in sh) s.moon = sh.moon ? { ...sh.moon, s: b.s } : null;
+    if ('orbit' in sh) s.orbit = sh.orbit ? { ...sh.orbit, s: (prev.orbit && sh.orbit.keep) ? prev.orbit.s : b.s } : null;
+    s.prevMoon = prev.moon;
     if ('dim' in sh) s.dim = sh.dim;
     if (sh.follow) s.follow = { ...sh.follow, s: b.s };
     if (sh.move) {
@@ -111,6 +128,90 @@ function buildStates(script, tl) {
     prev = s;
   });
   return st;
+}
+
+// ---------------------------------------------------------------- moon & orbit (globe scene)
+// a procedural moon disc (no photo): lit sphere, dark maria, craters
+const MARIA = [[-0.28, -0.22, 0.34, 0.26], [0.18, -0.3, 0.22, 0.17], [0.1, 0.12, 0.3, 0.2], [-0.32, 0.28, 0.18, 0.14], [0.36, 0.1, 0.14, 0.2]];
+const CRATERS = [[0.42, 0.5, 0.09], [-0.5, -0.05, 0.07], [0.05, 0.62, 0.06], [-0.1, -0.6, 0.05], [0.55, -0.35, 0.06], [-0.6, 0.45, 0.05], [0.25, 0.32, 0.04], [-0.2, 0.05, 0.05], [0.68, 0.12, 0.04], [-0.42, -0.5, 0.04], [0.1, -0.1, 0.03], [0.4, -0.62, 0.035]];
+function moonDisc(ctx, x, y, r, { alpha = 1, glow = 34 } = {}) {
+  if (r <= 0.5 || alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha;
+  ctx.shadowColor = 'rgba(230,236,255,0.65)'; ctx.shadowBlur = glow;
+  const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.05, x, y, r * 1.02);
+  g.addColorStop(0, '#f1f2f5'); g.addColorStop(0.6, '#b9bdc6'); g.addColorStop(1, '#6f7482');
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fillStyle = g; ctx.fill();
+  ctx.shadowBlur = 0; ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.clip();
+  ctx.fillStyle = 'rgba(88,94,110,0.38)';
+  MARIA.forEach(([dx, dy, rx, ry]) => { ctx.beginPath(); ctx.ellipse(x + dx * r, y + dy * r, rx * r, ry * r, 0.4, 0, 6.283); ctx.fill(); });
+  CRATERS.forEach(([dx, dy, rr]) => {
+    ctx.beginPath(); ctx.arc(x + dx * r, y + dy * r, rr * r, 0, 6.283); ctx.fillStyle = 'rgba(70,74,88,0.42)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x + dx * r + rr * r * 0.18, y + dy * r + rr * r * 0.18, rr * r, -2.4, 0.8); ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = Math.max(1, r * 0.012); ctx.stroke();
+  });
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.restore();
+}
+// screen position and radius of a cap of radius_km around [lon,lat]
+function capScreen(proj, at, km) {
+  const c = proj(at); if (!c) return null;
+  const ring = d3.geoCircle().center(at).radius(km / 6371 * 180 / Math.PI).precision(10)().coordinates[0];
+  const ok = ring.map(p => proj(p)).filter(Boolean); if (!ok.length) return null;
+  return { x: c[0], y: c[1], r: ok.reduce((a, p) => a + Math.hypot(p[0] - c[0], p[1] - c[1]), 0) / ok.length };
+}
+function drawMoon(ctx, f, s, proj, path) {
+  const m = s.moon; if (!m) return;
+  const km = m.radius_km || 1737.4;
+  const spaceDisc = sp => ({ x: sp[0], y: sp[1], r: proj.scale() * km / 6371 });
+  if (!m.at) {           // floating in space next to the globe, true scale
+    const d = spaceDisc(m.space || [840, 520]);
+    const k = s.prevMoon ? 1 : easeOutBack(clamp((f - m.s + 2) / 10));
+    moonDisc(ctx, d.x, d.y, d.r * k, { alpha: clamp((f - m.s + 2) / 5) });
+    return;
+  }
+  const target = capScreen(proj, m.at, km);
+  const t = s.prevMoon && !s.prevMoon.at ? easeInOut(clamp((f - m.s) / ((m.dur || 1.4) * 30))) : 1;
+  if (t < 1 && target) {
+    const a = spaceDisc(s.prevMoon.space || [840, 520]);
+    moonDisc(ctx, lerp(a.x, target.x, t), lerp(a.y, target.y, t), lerp(a.r, target.r, t), { glow: 40 });
+    return;
+  }
+  // landed: the moon as a cap of the same radius on the globe surface
+  const cap = d3.geoCircle().center(m.at).radius(km / 6371 * 180 / Math.PI).precision(1)();
+  if (!target) return;
+  ctx.save(); ctx.globalAlpha = m.alpha != null ? m.alpha : 0.9;
+  ctx.beginPath(); path(cap); ctx.clip();
+  moonDisc(ctx, target.x, target.y, target.r * 1.04, { glow: 0 });
+  ctx.restore();
+  ctx.save(); ctx.beginPath(); path(cap); ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 3; ctx.shadowColor = '#fff'; ctx.shadowBlur = 18; ctx.stroke(); ctx.restore();
+}
+// a satellite orbit ring around the globe (true altitude), with the satellite moving along it
+function drawOrbit(ctx, f, s, proj) {
+  const o = s.orbit; if (!o) return;
+  const [cx, cy] = proj.translate(), r = proj.scale();
+  const rx = r * (1 + (o.alt_km || 400) / 6371) * 1.0, ry = rx * (o.tilt || 0.28), rot = o.rot || -0.22;
+  const draw = clamp((f - o.s + 2) / 14);
+  const P = a => { const x = rx * Math.cos(a), y = ry * Math.sin(a); return [cx + x * Math.cos(rot) - y * Math.sin(rot), cy + x * Math.sin(rot) + y * Math.cos(rot)]; };
+  const hidden = (a, p) => Math.sin(a) < 0 && Math.hypot(p[0] - cx, p[1] - cy) < r;   // back half behind the globe
+  const color = col(o.color || 'ice');
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.shadowColor = color; ctx.shadowBlur = 16;
+  const N = 220, upto = Math.floor(N * draw);
+  ctx.beginPath(); let pen = false;
+  for (let i = 0; i <= upto; i++) {
+    const a = (i / N) * Math.PI * 2, p = P(a);
+    if (hidden(a, p)) { pen = false; continue; }
+    if (!pen) { ctx.moveTo(p[0], p[1]); pen = true; } else ctx.lineTo(p[0], p[1]);
+  }
+  ctx.stroke(); ctx.restore();
+  // the satellite
+  const a = (o.phase || 0.9) + (f - o.s) / (o.speed || 40), p = P(a);
+  if (draw >= 1 && !hidden(a, p)) {
+    ctx.save(); ctx.fillStyle = '#fff'; ctx.shadowColor = color; ctx.shadowBlur = 24;
+    ctx.translate(p[0], p[1]); ctx.rotate(rot);
+    ctx.fillRect(-16, -3, 32, 6); ctx.fillStyle = color; ctx.fillRect(-26, -9, 9, 18); ctx.fillRect(17, -9, 9, 18);
+    ctx.restore();
+    if (o.label) X.label(ctx, o.label, p[0], p[1] - 46, { size: 32, color: '#fff', alpha: clamp((f - o.s - 10) / 6) });
+  }
 }
 
 // ---------------------------------------------------------------- reel
@@ -215,8 +316,11 @@ function makeReel(scriptFile, timelineFile) {
         }
       };
       let path;
-      if (scene === 'globe' || (s.quiz && s.quiz.reveal)) path = X.globe(ctx, proj, { layers });
-      else {
+      if (scene === 'globe' || (s.quiz && s.quiz.reveal)) {
+        path = X.globe(ctx, proj, { layers });
+        drawOrbit(ctx, f, s, proj);
+        drawMoon(ctx, f, s, proj, path);
+      } else {
         const skip = s.moved ? [s.moved.feat] : null;
         path = X.flatMap(ctx, proj, { skip, dim: s.dim });
         layers(path, proj);
@@ -233,6 +337,16 @@ function makeReel(scriptFile, timelineFile) {
         X.highlight(ctx, path, g, { color: C.ice, glow: 40, lift: 6 });
         s._movedNow = d3.geoCentroid(g);
       }
+      // true-size copies placed somewhere else (this beat only): place:[{country, to:[lon,lat], color}]
+      (s.place || []).forEach(pl => {
+        const feat = country(pl.country), fn = mover(d3.geoCentroid(feat), pl.to, 1);
+        const g = { type: 'Feature', geometry: feat.type === 'FeatureCollection' ? { type: 'GeometryCollection', geometries: feat.features.map(x => mapCoords(x.geometry, fn)) } : mapCoords(feat.geometry, fn) };
+        const t = easeOutBack(clamp((f - b.s + 2) / 9));
+        const c = proj(pl.to);
+        ctx.save(); if (c) { ctx.translate(c[0], c[1]); ctx.scale(t, t); ctx.translate(-c[0], -c[1]); }
+        X.highlight(ctx, path, g, { color: col(pl.color || 'coral'), glow: 36, lift: 4, alpha: clamp((f - b.s + 2) / 5) });
+        ctx.restore();
+      });
       // labels & pulses
       s.labels.forEach(lb => {
         const at = lb.at === '@moved' ? s._movedNow : (typeof lb.at === 'string' ? d3.geoCentroid(country(lb.at)) : lb.at);
@@ -248,7 +362,7 @@ function makeReel(scriptFile, timelineFile) {
     // hero numbers / words
     if (s.big) X.heroText(ctx, s.big.text, 540, s.big.y || 640, { size: s.big.size || 190, color: col(s.big.color), pop: 0.6 + 0.4 * easeOutBack(clamp((f - b.s) / 7)), alpha: clamp((f - b.s) / 3) });
     if (s.counter) { const c = s.counter; const txt = X.countText(f, b.s, b.s + Math.max(12, Math.round((b.e - b.s) * 0.75)), c.from || 0, c.to, c.format) + (c.suffix || ''); X.heroText(ctx, txt, 540, c.y || 600, { size: c.size || 110, color: col(c.color), alpha: clamp((f - b.s) / 3) }); }
-    if (s.quiz && s.quiz.reveal) X.heroText(ctx, s.quiz.country.toUpperCase(), 540, 470, { size: 130, color: col(s.quiz.color || 'yellow'), pop: 0.5 + 0.5 * easeOutBack(clamp((f - b.s) / 8)), alpha: clamp((f - b.s) / 3) });
+    if (s.quiz && s.quiz.reveal) X.heroText(ctx, (s.quiz.label || s.quiz.country).toUpperCase(), 540, 470, { size: 130, color: col(s.quiz.color || 'yellow'), pop: 0.5 + 0.5 * easeOutBack(clamp((f - b.s) / 8)), alpha: clamp((f - b.s) / 3) });
 
     // legibility gradient at the top, title, captions, follow card
     const g = ctx.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, 'rgba(4,6,15,0.92)'); g.addColorStop(1, 'rgba(4,6,15,0)');
