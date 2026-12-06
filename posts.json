@@ -304,5 +304,65 @@
    "polish": 4,
    "cta": 4
   }
+ },
+ {
+  "date": "2026-12-09",
+  "slug": "map-lies-3-indonesia",
+  "format": "map-lies",
+  "series": 3,
+  "title": "Map Lies #3 – Indonesia on Europe at true size",
+  "topic_keys": [
+   "indonesia",
+   "europe",
+   "ireland",
+   "caspian-sea",
+   "true-size",
+   "mercator"
+  ],
+  "file": "media/2026-12-09-map-lies-3-indonesia.mp4",
+  "commit": "611e6c2dafa2fc301fe523b5d2f1db3c291005d1",
+  "buffer_post_id": "6b1534331c202fc1dc75ca30",
+  "dueAt": "2026-12-09T18:30:00+01:00",
+  "caption": "Indonesia is way bigger than your map shows. 🌏\n\nPlaced on Europe at its true size, it reaches from Ireland all the way to the Caspian Sea: about 5,100 km from end to end. And it's made of more than 14,000 islands.\n\nSend this to someone who still trusts maps 👇\nFollow @tinyatlas.daily for Map Lies part 4 on Saturday.\n\n#maps #geography #indonesia #truesize #mercator",
+  "facts": [
+   {
+    "claim": "Indonesia spans about 5,100 km east to west",
+    "sources": [
+     "https://britannica.com/eb/article-22819/Indonesia",
+     "computed: d3.geoDistance between extreme points in world-atlas 50m = 5,175 km"
+    ]
+   },
+   {
+    "claim": "Moved at true size with its centroid to 18°E 53.5°N, Indonesia covers ~90% of Ireland and reaches into the Caspian Sea",
+    "sources": [
+     "computed: engine mover + d3.geoContains (Ireland grid 90% covered, 7/12 Caspian sample points inside)"
+    ]
+   },
+   {
+    "claim": "More than 14,000 islands (official UN-registered count 14,572 named islands in 2017; older estimates 17,508 and up to 18,306)",
+    "sources": [
+     "https://news.mongabay.com/2017/01/indonesia-adds-more-than-1100-to-the-official-tally-of-its-islands",
+     "https://www.smithsonianmag.com/smart-news/indonesias-trying-figure-out-how-many-islands-it-contains-180963606/",
+     "https://www.britannica.com/summary/Indonesia"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-09-map-lies-3-indonesia.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "contradiction",
+  "duration": 17.4,
+  "qa": "PASS (all 12 checks)",
+  "notes": "Europe region not highlighted: in the map data Crimea belongs to Russia, so Ukraine's outline counts as disputed. Island claim lowered from 17,000+ to 14,000+ because sources disagree.",
+  "self_review": {
+   "hook": 4,
+   "clarity": 5,
+   "pacing": 4,
+   "payoff": 5,
+   "polish": 4,
+   "cta": 4
+  }
  }
 ]
