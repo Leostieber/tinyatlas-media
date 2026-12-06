@@ -1,0 +1,201 @@
+{
+ "name": "2026-12-08-world-in-1-map-2-point-nemo",
+ "scene": "globe",
+ "chip": "WORLD IN 1 MAP",
+ "title": "The *loneliest* spot\non planet Earth",
+ "cover_at": 7.9,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 98,
+  "key": 52
+ },
+ "caption_accent": "yellow",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "This is the loneliest spot on Earth.",
+   "emph": [
+    "loneliest"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -123.4,
+      -32
+     ],
+     "zoom": 0.95
+    },
+    "pulse": [
+     -123.39,
+     -48.88
+    ]
+   }
+  },
+  {
+   "id": "name",
+   "say": "Point Nemo. Nowhere is farther from land.",
+   "emph": [
+    "farther"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -123.4,
+      -44
+     ],
+     "zoom": 1.45
+    },
+    "pulse": [
+     -123.39,
+     -48.88
+    ],
+    "labels": [
+     {
+      "text": "POINT NEMO",
+      "at": [
+       -123.39,
+       -48.88
+      ],
+      "dy": -80
+     }
+    ]
+   }
+  },
+  {
+   "id": "distance",
+   "say": "The nearest land is over two thousand six hundred kilometers away.",
+   "emph": [
+    "thousand"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -123,
+      -40
+     ],
+     "zoom": 1.05,
+     "move": {
+      "dur": 1.2
+     }
+    },
+    "circle": {
+     "center": [
+      -123.39,
+      -48.88
+     ],
+     "radius_km": 2688,
+     "draw": 1.6,
+     "color": "yellow"
+    },
+    "pulse": [
+     -123.39,
+     -48.88
+    ],
+    "counter": {
+     "from": 0,
+     "to": 2688,
+     "format": "int",
+     "suffix": " KM",
+     "y": 560
+    }
+   }
+  },
+  {
+   "id": "rehook",
+   "say": "So who's the closest human?",
+   "emph": [
+    "closest"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -112,
+      -24
+     ],
+     "zoom": 0.68,
+     "whip": true
+    }
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "Astronauts. The space station is only four hundred kilometers up.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "astronauts"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -112,
+      -24
+     ],
+     "zoom": 0.74
+    },
+    "orbit": {
+     "alt_km": 400,
+     "tilt": 0.3,
+     "rot": -0.25,
+     "label": "ISS · 400 KM UP",
+     "color": "ice",
+     "phase": 1.2,
+     "speed": 55
+    },
+    "flash": true
+   }
+  },
+  {
+   "id": "twist",
+   "say": "It's so empty, old spacecraft get crashed out here on purpose.",
+   "emph": [
+    "spacecraft"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -123.4,
+      -44
+     ],
+     "zoom": 1.3
+    },
+    "orbit": null,
+    "pulse": [
+     -123.39,
+     -48.88
+    ],
+    "labels": [
+     {
+      "text": "SPACECRAFT CEMETERY",
+      "at": [
+       -123.39,
+       -48.88
+      ],
+      "dy": -80,
+      "color": "coral"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Send this to your introvert friend.",
+   "emph": [
+    "introvert"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -123.4,
+      -34
+     ],
+     "zoom": 0.95
+    },
+    "follow": {
+     "line": "A new map every day"
+    }
+   }
+  }
+ ]
+}
