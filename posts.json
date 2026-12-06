@@ -209,5 +209,40 @@
    "polish": 4,
    "cta": 4
   }
+ },
+ {
+  "date": "2026-12-07",
+  "slug": "map-quiz-2-shapes",
+  "format": "map-quiz",
+  "series": 2,
+  "title": "Map Quiz #2 – guess the country (Mexico, Vietnam, Hungary)",
+  "topic_keys": [
+   "shape-quiz",
+   "mexico",
+   "vietnam",
+   "hungary"
+  ],
+  "file": "media/2026-12-07-map-quiz-2.mp4",
+  "commit": "cf9c1fd3817a81b0bc66eb2949d5ea88cd004a2b",
+  "buffer_post_id": "6b15320b917a597febabe397",
+  "dueAt": "2026-12-07T18:30:00+01:00",
+  "caption": "Three shapes, three seconds each. How many can you name? 🧠\n\nEasy, medium, hard. No cheating, no pausing.\n\nDrop your score in the comments 👇 and tag the friend who'd get zero.\nFollow @tinyatlas.daily for a new map every day.\n\n#mapquiz #geography #quiz #geographyquiz #maps",
+  "facts": [],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-07-map-quiz-2.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "challenge",
+  "duration": 20.1,
+  "qa": "PASS (all 12 checks)",
+  "self_review": {
+   "hook": 4,
+   "clarity": 5,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 5
+  }
  }
 ]
