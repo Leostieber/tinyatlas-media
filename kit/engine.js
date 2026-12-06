@@ -100,7 +100,7 @@ function countryCam(feat) {            // globe camera that frames one country
 // ---------------------------------------------------------------- build per-beat state
 function buildStates(script, tl) {
   const scene = script.scene || 'globe';
-  const st = []; let prev = { cam: null, highlight: [], circle: null, dim: 0, moved: null, follow: null, moon: null, orbit: null };
+  const st = []; let prev = { cam: null, highlight: [], circle: null, dim: 0, moved: null, follow: null, moon: null, orbit: null, lines: [] };
   tl.beats.forEach((b, i) => {
     const sh = b.show || {};
     const s = { ...prev, beat: b, labels: sh.labels || [], pulse: sh.pulse || null, big: sh.big || null, counter: sh.counter || null,
@@ -112,6 +112,8 @@ function buildStates(script, tl) {
     s.moveDur = Math.round(((sh.camera && sh.camera.move && sh.camera.move.dur) || (s.whip ? 0.35 : 0.9)) * 30);
     if (sh.highlight) s.highlight = sh.highlight;
     if ('circle' in sh) s.circle = sh.circle;
+    if (sh.line) s.lines = [...(prev.lines || []), { ...sh.line, s: b.s }];
+    if ('lines' in sh && !(sh.lines || []).length) s.lines = [];
     if ('moon' in sh) s.moon = sh.moon ? { ...sh.moon, s: b.s } : null;
     if ('orbit' in sh) s.orbit = sh.orbit ? { ...sh.orbit, s: (prev.orbit && sh.orbit.keep) ? prev.orbit.s : b.s } : null;
     s.prevMoon = prev.moon;
@@ -310,6 +312,20 @@ function makeReel(scriptFile, timelineFile) {
           X.highlight(ctx, path, featOf(h), { color: col(h.color), alpha: was ? 1 : fadeIn });
           if (h.outline) X.drawOn(ctx, pr, featOf(h), clamp((f - b.s) / 24), { color: '#fff', width: 3 });
         });
+        // latitude lines (parallels) that draw themselves: line:{lat, from, to, color, draw}
+        (s.lines || []).forEach(l => {
+          const n = Math.max(2, Math.ceil(Math.abs(l.to - l.from) * 2)), t = easeInOut(clamp((f - l.s + 2) / ((l.draw || 1.2) * 30)));
+          const pts = Array.from({ length: n + 1 }, (_, i) => [lerp(l.from, l.to, i / n), l.lat]);
+          const k = t * n, full = Math.floor(k), part = pts.slice(0, full + 1);
+          if (full < n) part.push([lerp(pts[full][0], pts[full + 1][0], k - full), l.lat]);
+          if (part.length < 2) return;
+          const c = col(l.color || 'yellow');
+          ctx.save(); ctx.strokeStyle = c; ctx.lineWidth = l.width || 5; ctx.lineCap = 'round'; ctx.shadowColor = c; ctx.shadowBlur = 18;
+          if (l.dash) ctx.setLineDash(l.dash);
+          ctx.beginPath(); path({ type: 'LineString', coordinates: part }); ctx.stroke(); ctx.restore();
+          const head = pr(part[part.length - 1]);
+          if (head && t < 1) { ctx.save(); ctx.fillStyle = '#fff'; ctx.shadowColor = c; ctx.shadowBlur = 24; ctx.beginPath(); ctx.arc(head[0], head[1], 9, 0, 6.283); ctx.fill(); ctx.restore(); }
+        });
         if (s.quiz && s.quiz.reveal) {
           const feat = country(s.quiz.country);
           X.highlight(ctx, path, feat, { color: col(s.quiz.color || 'yellow'), alpha: clamp((f - b.s) / 6) });
@@ -350,18 +366,21 @@ function makeReel(scriptFile, timelineFile) {
       });
       // labels & pulses
       s.labels.forEach(lb => {
-        const at = lb.at === '@moved' ? s._movedNow : (typeof lb.at === 'string' ? d3.geoCentroid(country(lb.at)) : lb.at);
-        const p = at && proj(at);
+        const at = lb.xy ? null : lb.at === '@moved' ? s._movedNow : (typeof lb.at === 'string' ? d3.geoCentroid(country(lb.at)) : lb.at);
+        const p = lb.xy || (at && proj(at));   // xy: fixed screen position (e.g. something floating in space)
         if (p) X.label(ctx, lb.text, p[0], p[1] + (lb.dy || 0), { alpha: clamp((f - b.s) / 6), size: lb.size || 38, color: lb.color ? col(lb.color) : '#fff' });
       });
-      if (s.pulse) { const at = typeof s.pulse === 'string' ? d3.geoCentroid(country(s.pulse)) : s.pulse; const p = proj(at); if (p) X.pulse(ctx, p[0], p[1], f, C.yellow); }
+      if (s.pulse) {
+        const list = Array.isArray(s.pulse) && (Array.isArray(s.pulse[0]) || typeof s.pulse[0] === 'object') ? s.pulse : [s.pulse];
+        list.forEach(pu => { const at = typeof pu === 'string' ? d3.geoCentroid(country(pu)) : (Array.isArray(pu) ? pu : pu.at); const p = proj(at); if (p) X.pulse(ctx, p[0], p[1], f, pu.color ? col(pu.color) : C.yellow); });
+      }
     }
     if (s.whip && f >= b.s - 3 && f < b.s - 3 + s.moveDur) {   // motion streak on the picture only, never on text
       const c0 = projFor(camAt(f - 1, si), f - 1)(s.cam.center) || [540, 960], c1 = proj(s.cam.center) || [540, 960];
       X.streak(ctx, (c1[0] - c0[0]) * 0.8, (c1[1] - c0[1]) * 0.8, 6);
     }
     // hero numbers / words
-    if (s.big) X.heroText(ctx, s.big.text, 540, s.big.y || 640, { size: s.big.size || 190, color: col(s.big.color), pop: 0.6 + 0.4 * easeOutBack(clamp((f - b.s) / 7)), alpha: clamp((f - b.s) / 3) });
+    if (s.big) X.heroText(ctx, s.big.text, s.big.x || 540, s.big.y || 640, { maxW: s.big.maxW || 960, size: s.big.size || 190, color: col(s.big.color), pop: 0.6 + 0.4 * easeOutBack(clamp((f - b.s) / 7)), alpha: clamp((f - b.s) / 3) });
     if (s.counter) { const c = s.counter; const txt = X.countText(f, b.s, b.s + Math.max(12, Math.round((b.e - b.s) * 0.75)), c.from || 0, c.to, c.format) + (c.suffix || ''); X.heroText(ctx, txt, 540, c.y || 600, { size: c.size || 110, color: col(c.color), alpha: clamp((f - b.s) / 3) }); }
     if (s.quiz && s.quiz.reveal) X.heroText(ctx, (s.quiz.label || s.quiz.country).toUpperCase(), 540, 470, { size: 130, color: col(s.quiz.color || 'yellow'), pop: 0.5 + 0.5 * easeOutBack(clamp((f - b.s) / 8)), alpha: clamp((f - b.s) / 3) });
 

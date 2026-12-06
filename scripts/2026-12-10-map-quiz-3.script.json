@@ -1,0 +1,143 @@
+{
+ "name": "2026-12-10-map-quiz-3",
+ "scene": "globe",
+ "chip": "MAP QUIZ #3",
+ "title": "Island edition:\n*name all three*",
+ "cover_at": 1.0,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 110,
+  "key": 55
+ },
+ "beats": [
+  {
+   "id": "q1",
+   "say": "Island edition. Name all three. Easy first. Three. Two. One.",
+   "speed": 0.9,
+   "emph": [
+    "island"
+   ],
+   "show": {
+    "quiz": {
+     "country": "United Kingdom",
+     "level": "EASY",
+     "color": "green"
+    }
+   },
+   "gap_after": 0.8
+  },
+  {
+   "id": "a1",
+   "say": "The UK! Nice start.",
+   "reveal": true,
+   "emph": [
+    "uk"
+   ],
+   "show": {
+    "quiz": {
+     "country": "United Kingdom",
+     "label": "UK",
+     "reveal": true,
+     "color": "green"
+    }
+   }
+  },
+  {
+   "id": "q2",
+   "say": "Medium now. Ready? Three. Two. One.",
+   "speed": 0.9,
+   "emph": [
+    "medium"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Iceland",
+     "level": "MEDIUM",
+     "color": "yellow"
+    }
+   },
+   "gap_after": 0.8
+  },
+  {
+   "id": "a2",
+   "say": "Iceland! Way up north.",
+   "reveal": true,
+   "emph": [
+    "iceland"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Iceland",
+     "reveal": true,
+     "color": "yellow"
+    }
+   }
+  },
+  {
+   "id": "q3",
+   "say": "Last one is hard. Three. Two. One.",
+   "speed": 0.9,
+   "emph": [
+    "hard"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Sri Lanka",
+     "level": "HARD",
+     "color": "coral"
+    }
+   },
+   "gap_after": 0.8
+  },
+  {
+   "id": "a3",
+   "say": "Sri Lanka! Did you get it?",
+   "reveal": true,
+   "emph": [
+    "sri",
+    "lanka"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Sri Lanka",
+     "reveal": true,
+     "color": "coral"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "How many did you get? Comment your score.",
+   "emph": [
+    "comment"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      32,
+      40
+     ],
+     "zoom": 1.1
+    },
+    "highlight": [
+     {
+      "country": "United Kingdom",
+      "color": "green"
+     },
+     {
+      "country": "Iceland",
+      "color": "yellow"
+     },
+     {
+      "country": "Sri Lanka",
+      "color": "coral"
+     }
+    ],
+    "follow": {
+     "line": "A new map every day"
+    }
+   }
+  }
+ ]
+}
