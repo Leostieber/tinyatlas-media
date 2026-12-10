@@ -78,6 +78,14 @@ part…") → Reveal (`gap_before` 0.3–0.4, `reveal: true`) → CTA (≤ 6 wor
 - If a name gets stressed oddly, rephrase or add an IPA override in `pron`.
 - Use one `emph` word per beat. It turns yellow in the captions.
 
+**Caption follow line** (always in the caption, rotate, never the same twice in a row; series hooks go after it):
+- "Follow @tinyatlas.daily and level up your geography, one map at a time."
+- "Follow @tinyatlas.daily: a few seconds a day and you'll know the world better than your friends."
+- "Follow @tinyatlas.daily to sharpen your geography with a new map every day."
+- "Want to actually know the world? Follow @tinyatlas.daily."
+- "Follow @tinyatlas.daily and win every geography argument from now on."
+- "Follow @tinyatlas.daily: one map a day, and the world starts making sense."
+
 **CTA lines** (match what really comes next):
 - "Follow for part two." Only when part two is in the next batch.
 - "Comment your score." For quizzes.
@@ -141,9 +149,10 @@ Templates: `kit/templates/{circle,map,quiz}.script.json`.
 
 - **Map Lies #N** (scene map): a misconception, made visible through a true-size move, a projection or an overlay at the same
   scale. Reveal with `big` "N×". CTA: part N+1.
-- **Map Quiz** (scene globe): 3 rounds EASY / MEDIUM / HARD. Question beat with `quiz`: "Easy one first. Three. Two. One."
-  (full stops, `speed` 0.9, `gap_after` 0.8 = thinking time with timer and ticks, about 3 s per country in total);
-  answer beat with `quiz.reveal`. Outro: "How many did you get? Comment your score."
+- **Map Quiz** (scene globe): 3 rounds EASY / MEDIUM / HARD. Question beat with `quiz`: a short line ("Medium now. Ready?")
+  plus `"countdown": {"from": 3, "every": 1.0}` and `gap_after` 0.45. narrate.py speaks "Three. Two. One." itself, one number
+  per second in strict rhythm with the ticks (never write the countdown into `say`). Answer beat with `quiz.reveal`.
+  Outro: "How many did you get? Comment your score."
 - **World in 1 Map** (scene globe): one striking fact with a circle, regions, a counter and a twist at the end.
 - **Wildcard:** the best format of the last two weeks, with a new topic.
 

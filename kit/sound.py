@@ -152,9 +152,13 @@ def auto_events(tl):
         if b.get('reveal') or quiz.get('reveal'):
             ev += [['riser', max(0.0, t - 1.2)], ['hit', t], ['shimmer', t + 0.05]]
         if quiz and not quiz.get('reveal'):
-            k = t + 0.5
-            while k < nxt - 0.2:
-                ev.append(['tick', k]); k += 0.5
+            cdw = [w['start'] for w in b.get('words', []) if w.get('cd')]
+            if cdw:                      # tick exactly on each spoken number
+                ev += [['tick', s0] for s0 in cdw]
+            else:
+                k = t + 0.5
+                while k < nxt - 0.2:
+                    ev.append(['tick', k]); k += 0.5
         if sh.get('big') or sh.get('counter'):
             ev.append(['pop', t + 0.05])
         if sh.get('follow'):

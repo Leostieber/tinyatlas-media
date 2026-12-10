@@ -184,12 +184,31 @@ def main():
             for wd in words:
                 if wd[1] >= at:
                     wd[1] -= amount; wd[2] -= amount
+        cd = b.get('countdown')
+        if cd:
+            # metronomic countdown: each number synthesised on its own and placed exactly `every` seconds apart,
+            # so the thinking time is the countdown itself (no rushed numbers, no odd silence after "one")
+            cd = cd if isinstance(cd, dict) else {'from': int(cd)}
+            names = ['one', 'two', 'three', 'four', 'five'][:int(cd.get('from', 3))][::-1]
+            every = float(cd.get('every', 1.0)); lead = float(cd.get('lead', 0.45))
+            t_num = words[-1][2] + lead
+            for name in names:
+                a2, sp2 = synth_beat(k, name.capitalize() + '.', voice, float(cd.get('speed', 0.95)), {})
+                pw2 = phon_words(sp2)
+                n0 = max(0.0, pw2[0]['start'] - 0.02); n1 = tail_end(a2, pw2[-1]['end'], float(np.max(np.abs(a2))) or 1.0)
+                clip = a2[int(n0 * SR):int(n1 * SR)]
+                need = int((t_num + len(clip) / SR + 0.05) * SR)
+                if need > len(seg):
+                    seg = np.concatenate([seg, np.zeros(need - len(seg), dtype=np.float32)])
+                a = int(t_num * SR); seg[a:a + len(clip)] += clip
+                words.append([name.capitalize() + '.', t_num + (pw2[0]['start'] - n0), t_num + (pw2[-1]['end'] - n0), True])
+                t_num += every
         t += float(b.get('gap_before', 0.0))
         start = t
         pieces.append((start, seg))
         emph = {norm(e) for e in b.get('emph', [])}
-        wl = [{'w': caption_form(w), 'raw': w, 'start': round(start + s, 3), 'end': round(start + e, 3),
-               'emph': norm(w) in emph} for (w, s, e) in words]
+        wl = [{'w': caption_form(wd[0]), 'raw': wd[0], 'start': round(start + wd[1], 3), 'end': round(start + wd[2], 3),
+               'emph': norm(wd[0]) in emph, **({'cd': True} if len(wd) > 3 else {})} for wd in words]
         speech_end = start + words[-1][2]
         bo = {kk: vv for kk, vv in b.items() if kk not in ('say',)}
         bo.update({'say': text, 'start': round(wl[0]['start'], 3), 'end': round(speech_end, 3), 'words': wl})
@@ -204,7 +223,7 @@ def main():
     track = track / pk * 0.9
     sf.write(prefix + '.voice.wav', track, SR, subtype='PCM_16')
     allw = [w for b in beats_out for w in b['words']]
-    gaps = [(allw[i + 1]['start'] - allw[i]['end'], allw[i]['raw'], allw[i + 1]['raw']) for i in range(len(allw) - 1)]
+    gaps = [(allw[i + 1]['start'] - allw[i]['end'], allw[i]['raw'], allw[i + 1]['raw'], allw[i + 1]['start']) for i in range(len(allw) - 1)]
     fps = 30
     tl = {'fps': fps, 'duration': round(duration, 3), 'frames': int(np.ceil(duration * fps)), 'voice': voice,
           'speed': speed, 'beats': beats_out,
@@ -218,6 +237,8 @@ def main():
           f"{tl['stats']['words_per_second']} words/s  first word at {beats_out[0]['start']:.2f}s")
     for b in beats_out:
         print(f"  {b['id']:<10} {b['start']:6.2f}–{b['end']:6.2f}s  {b['say']}")
+    cdstart = {w['start'] for w in allw if w.get('cd')}
+    gaps = [g for g in gaps if g[3] not in cdstart] if gaps and len(gaps[0]) > 3 else gaps
     long = [g for g in gaps if g[0] > 0.3]
     for g in long:
         print(f"  pause {g[0]:.2f}s between '{g[1]}' and '{g[2]}'")

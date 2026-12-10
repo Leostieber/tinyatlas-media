@@ -8,7 +8,7 @@ KIT="$(cd "$(dirname "$0")" && pwd)"; SCRIPT="$(cd "$(dirname "$1")" && pwd)/$(b
 NAME=$(python3 -c "import json,os,sys; s=json.load(open(sys.argv[1])); print(s.get('name') or os.path.basename(sys.argv[1]).replace('.script.json','').replace('.json',''))" "$SCRIPT")
 cd "$KIT"; mkdir -p out
 # re-record the voice only when the spoken text changed
-SAY=$(python3 -c "import json,sys,hashlib; s=json.load(open(sys.argv[1])); print(hashlib.md5(json.dumps([s.get('voice'),s.get('speed'),s.get('pron'),[(b.get('id'),b.get('say'),b.get('gap_before'),b.get('gap_after'),b.get('speed')) for b in s['beats']]]).encode()).hexdigest())" "$SCRIPT")
+SAY=$(python3 -c "import json,sys,hashlib; s=json.load(open(sys.argv[1])); print(hashlib.md5(json.dumps([s.get('voice'),s.get('speed'),s.get('pron'),[(b.get('id'),b.get('say'),b.get('gap_before'),b.get('gap_after'),b.get('speed'),b.get('countdown')) for b in s['beats']]]).encode()).hexdigest())" "$SCRIPT")
 if [ "$MODE" = voice ] || [ ! -f "out/$NAME.timeline.json" ] || [ "$(cat out/$NAME.say.md5 2>/dev/null)" != "$SAY" ]; then
   python3 narrate.py "$SCRIPT" "out/$NAME" 2>&1 | grep -v -i "warn"; echo "$SAY" > "out/$NAME.say.md5"
 fi

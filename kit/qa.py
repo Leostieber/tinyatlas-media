@@ -31,11 +31,20 @@ for i, b in enumerate(tl['beats']):
         allowed[nb['words'][0]['start']] = b.get('gap_after', 0.1) + nb.get('gap_before', 0) + 0.15
 worst = (0, '', '')
 for a, c in zip(words, words[1:]):
+    if c.get('cd'):          # countdown numbers are spaced on purpose
+        continue
     g = c['start'] - a['end']; lim = allowed.get(c['start'], 0.32)
     if g > lim and g - lim > worst[0]:
         worst = (g - lim, a['raw'], c['raw'])
 check(worst[0] == 0, 'no dead air between words' if worst[0] == 0 else f'dead air: {worst[0] + 0.32:.2f}s between "{worst[1]}" and "{worst[2]}"')
-wps = tl['stats']['words_per_second']
+# speaking rate without the deliberate countdown stretches
+span = tl['beats'][-1]['end'] - tl['beats'][0]['start']; n = 0
+for b in tl['beats']:
+    ws = b['words']; cd = [i for i, w in enumerate(ws) if w.get('cd')]
+    n += len(ws) - len(cd)
+    if cd and cd[0] > 0:
+        span -= ws[cd[-1]]['end'] - ws[cd[0] - 1]['end']
+wps = round(n / max(0.1, span), 2)
 check(2.3 <= wps <= 3.5, f'speaking rate {wps} words/s (2.3–3.5)')
 speech_end = tl['beats'][-1]['end']
 check(dur - speech_end <= 1.6, f'picture after last word {dur - speech_end:.1f}s (≤ 1.6 s, no dead end card)')

@@ -13,7 +13,7 @@
  "beats": [
   {
    "id": "q1",
-   "say": "Easy one first. Three. Two. One.",
+   "say": "Easy one first.",
    "show": {
     "quiz": {
      "country": "Italy",
@@ -21,8 +21,11 @@
      "color": "green"
     }
    },
-   "speed": 0.9,
-   "gap_after": 0.8
+   "gap_after": 0.45,
+   "countdown": {
+    "from": 3,
+    "every": 1.0
+   }
   },
   {
    "id": "a1",

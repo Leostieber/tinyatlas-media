@@ -13,8 +13,7 @@
  "beats": [
   {
    "id": "q1",
-   "say": "Island edition. Name all three. Easy first. Three. Two. One.",
-   "speed": 0.9,
+   "say": "Island edition. Name all three. Easy first.",
    "emph": [
     "island"
    ],
@@ -25,7 +24,11 @@
      "color": "green"
     }
    },
-   "gap_after": 0.8
+   "gap_after": 0.45,
+   "countdown": {
+    "from": 3,
+    "every": 1.0
+   }
   },
   {
    "id": "a1",
@@ -45,8 +48,7 @@
   },
   {
    "id": "q2",
-   "say": "Medium now. Ready? Three. Two. One.",
-   "speed": 0.9,
+   "say": "Medium now. Ready?",
    "emph": [
     "medium"
    ],
@@ -57,7 +59,11 @@
      "color": "yellow"
     }
    },
-   "gap_after": 0.8
+   "gap_after": 0.45,
+   "countdown": {
+    "from": 3,
+    "every": 1.0
+   }
   },
   {
    "id": "a2",
@@ -76,8 +82,7 @@
   },
   {
    "id": "q3",
-   "say": "Last one is hard. Three. Two. One.",
-   "speed": 0.9,
+   "say": "Last one is hard.",
    "emph": [
     "hard"
    ],
@@ -88,7 +93,11 @@
      "color": "coral"
     }
    },
-   "gap_after": 0.8
+   "gap_after": 0.45,
+   "countdown": {
+    "from": 3,
+    "every": 1.0
+   }
   },
   {
    "id": "a3",

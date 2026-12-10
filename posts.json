@@ -378,7 +378,7 @@
    "iceland",
    "sri-lanka"
   ],
-  "file": "media/2026-12-10-map-quiz-3.mp4",
+  "file": "media/2026-12-10-map-quiz-3-v2.mp4",
   "commit": "c6d45687531760d432df87939b50ea139d877509",
   "buffer_post_id": "6b1535521c202fc1dc764e09",
   "dueAt": "2026-12-10T18:30:00+01:00",
@@ -390,7 +390,7 @@
   "script": "scripts/2026-12-10-map-quiz-3.script.json",
   "pipeline": "voice-first v1",
   "hook_type": "challenge",
-  "duration": 18.9,
+  "duration": 23.1,
   "qa": "PASS (all 12 checks)",
   "self_review": {
    "hook": 4,
@@ -399,7 +399,8 @@
    "payoff": 4,
    "polish": 4,
    "cta": 5
-  }
+  },
+  "note": "v2: metronomic countdown (Leo: old one too fast, odd pauses)"
  },
  {
   "date": "2026-12-11",
