@@ -153,6 +153,12 @@ Templates: `kit/templates/{circle,map,quiz}.script.json`.
   plus `"countdown": {"from": 3, "every": 1.0}` and `gap_after` 0.45. narrate.py speaks "Three. Two. One." itself, one number
   per second in strict rhythm with the ticks (never write the countdown into `say`). Answer beat with `quiz.reveal`.
   Outro: "How many did you get? Comment your score."
+  **Collection across all quizzes (Leo's wish):** every country found in an earlier quiz stays marked in teal on the globe, and
+  a `N/193 FOUND` counter ticks up on each reveal and sits over the recap with a progress bar. The engine reads all
+  earlier-dated quiz scripts in `scripts/` and stops the render if a country was already found or is not one of the
+  193 UN member states (`kit/data/un_members.json`; Tuvalu still needs its own shape). So pick only unfound countries, until
+  all 193 are done. A quiz that is dropped and never posted gets its script renamed to `*.dropped.json`. Frame the recap
+  camera so that most found countries are visible, and the outro may say the progress in words ("Twelve down.").
 - **World in 1 Map** (scene globe): one striking fact with a circle, regions, a counter and a twist at the end.
 - **Wildcard:** the best format of the last two weeks, with a new topic.
 

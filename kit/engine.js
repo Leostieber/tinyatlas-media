@@ -19,6 +19,10 @@
 //   quiz:      {country:"Italy", level:"EASY", color:"green"} silhouette + timer; {country, reveal:true} flies to it
 //   follow:    {line:"Map Lies #3 tomorrow"}  follow card from this beat on
 //   flash:     true  white flash on the first word
+// Quiz progress: in a reel with quiz reveals, every country revealed in an earlier-dated quiz script (scripts/*.script.json)
+// stays marked on the globe, this reel's answers join the set when revealed, and a "N/193 FOUND" pill counts them.
+// The pool is the 193 UN member states (data/un_members.json). Repeating a found country stops the render.
+// A quiz that was never posted must be renamed (e.g. to *.dropped.json) so its countries count as unfound again.
 const fs = require('fs');
 const path = require('path');
 const L = require('./lib');
@@ -27,6 +31,7 @@ const { W, H, C, d3, clamp, lerp, easeOut, easeInOut, easeOutBack } = L;
 
 const COLORS = { yellow: C.yellow, coral: C.coral, ice: C.ice, green: '#3DDC97', white: '#ffffff', sub: C.sub };
 const col = c => (c ? COLORS[c] || c : C.yellow);
+const FOUND = '#35D0BA';
 // regions by ISO 3166 numeric code (stable across map versions); transcontinental Russia/Turkey/Kazakhstan left out
 const REGIONS = {
   Africa: '012 024 204 072 854 108 120 132 140 148 174 178 180 384 262 818 226 232 748 231 266 270 288 324 624 404 426 430 434 450 454 466 478 480 504 508 516 562 566 646 678 686 690 694 706 710 728 729 834 768 788 800 894 716 732'.split(' '),
@@ -230,6 +235,61 @@ function makeReel(scriptFile, timelineFile) {
   const last = tl.beats[tl.beats.length - 1];
   const featOf = h => country(h.country);
 
+  // ---- quiz progress across reels
+  const revealNames = sc => (sc.beats || []).map(x => x.show && x.show.quiz).filter(q => q && q.reveal).map(q => q.country);
+  const PROG = (() => {
+    const mine = revealNames(script);
+    if (!mine.length || script.progress === false) return null;
+    const date = String(script.name || '').slice(0, 10), dir = path.dirname(scriptFile), before = [];
+    fs.readdirSync(dir).filter(n => n.endsWith('.script.json') && n.slice(0, 10) < date).sort().forEach(n => {
+      let sc; try { sc = JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')); } catch (err) { return; }
+      revealNames(sc).forEach(c => { if (!before.some(x => x.name === c)) before.push({ name: c, from: n }); });
+    });
+    const pool = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'un_members.json'), 'utf8'));
+    mine.forEach(c => {
+      if (!pool.names.includes(c)) throw new Error(`quiz country is not in the pool of UN member states (kit/data/un_members.json): ${c}`);
+      const dup = before.find(x => x.name === c);
+      if (dup) throw new Error(`quiz country was already found in ${dup.from}: ${c}. Pick one that is still unfound.`);
+    });
+    return { before: before.map(x => x.name), total: pool.total };
+  })();
+  const revealsHere = PROG ? states.filter(x => x.quiz && x.quiz.reveal).map(x => ({ name: x.quiz.country, s: x.beat.s })) : [];
+  const lastReveal = revealsHere.length ? revealsHere[revealsHere.length - 1].s : Infinity;
+  const TICK = 12;   // the counter ticks up shortly after the country name pops
+  const foundAt = f => (PROG ? PROG.before.length + revealsHere.filter(r => f >= r.s + TICK).length : 0);
+  function drawFound(ctx, f, s, path) {
+    if (!PROG) return;
+    const cur = s.quiz && s.quiz.reveal ? s.quiz.country : null, hl = new Set((s.highlight || []).map(h => h.country));
+    const list = [...PROG.before, ...revealsHere.filter(r => r.name !== cur && f >= r.s).map(r => r.name)];
+    ctx.save();
+    list.forEach(n => {
+      if (hl.has(n)) return;
+      ctx.beginPath(); path(country(n));
+      ctx.globalAlpha = 0.6; ctx.fillStyle = FOUND; ctx.fill();
+      ctx.globalAlpha = 0.85; ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.stroke();
+    });
+    ctx.restore();
+  }
+  function drawProgress(ctx, f, s, b, fade) {
+    if (!PROG || fade <= 0) return;
+    const onReveal = s.quiz && s.quiz.reveal, after = f >= lastReveal && !s.quiz;
+    if (!onReveal && !after) return;
+    const n = foundAt(f), justTicked = revealsHere.find(r => f >= r.s + TICK && f < r.s + TICK + 10);
+    const pop = justTicked ? 1 + 0.22 * (1 - easeOut(clamp((f - justTicked.s - TICK) / 10))) : 1;
+    const y = onReveal ? 378 : 470, size = onReveal ? 32 : 44;
+    const alpha = fade * (onReveal ? clamp((f - b.s - 4) / 6) : 1);
+    ctx.save(); ctx.translate(540, y); ctx.scale(pop, pop); ctx.translate(-540, -y);
+    L.chip(ctx, `${n}/${PROG.total} FOUND`, 540, y, { bg: FOUND, size, alpha });
+    ctx.restore();
+    if (after) {   // the long way to go: a thin bar of all 193
+      const bw = 520, x0 = 540 - bw / 2, by = y + 58;
+      ctx.save(); ctx.globalAlpha = alpha;
+      ctx.fillStyle = 'rgba(255,255,255,0.16)'; L.roundRect(ctx, x0, by, bw, 12, 6); ctx.fill();
+      ctx.fillStyle = FOUND; ctx.shadowColor = FOUND; ctx.shadowBlur = 14; L.roundRect(ctx, x0, by, Math.max(12, bw * n / PROG.total), 12, 6); ctx.fill();
+      ctx.restore();
+    }
+  }
+
   function camAt(f, si) {
     const s = states[si];
     if (!s.prevCam || si === 0) return s.cam;
@@ -303,6 +363,7 @@ function makeReel(scriptFile, timelineFile) {
           ctx.save(); ctx.shadowColor = col(c.color); ctx.shadowBlur = 26; ctx.beginPath(); path({ type: 'LineString', coordinates: ring.slice(0, n) });
           ctx.strokeStyle = col(c.color); ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
         }
+        drawFound(ctx, f, s, path);
         // highlights: fade new in, old out
         const fadeIn = clamp((f - b.s + 2) / 8);
         const prevOnly = (s.prevHighlight || []).filter(h => !s.highlight.some(n => n.country === h.country));
@@ -384,6 +445,7 @@ function makeReel(scriptFile, timelineFile) {
     if (s.counter) { const c = s.counter; const txt = X.countText(f, b.s, b.s + Math.max(12, Math.round((b.e - b.s) * 0.75)), c.from || 0, c.to, c.format) + (c.suffix || ''); X.heroText(ctx, txt, 540, c.y || 600, { size: c.size || 110, color: col(c.color), alpha: clamp((f - b.s) / 3) }); }
     if (s.quiz && s.quiz.reveal) X.heroText(ctx, (s.quiz.label || s.quiz.country).toUpperCase(), 540, 470, { size: 130, color: col(s.quiz.color || 'yellow'), pop: 0.5 + 0.5 * easeOutBack(clamp((f - b.s) / 8)), alpha: clamp((f - b.s) / 3) });
 
+    drawProgress(ctx, f, s, b, isCover ? 0 : 1 - clamp((loopT - 0.3) / 0.2));
     // legibility gradient at the top, title, captions, follow card
     const g = ctx.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, 'rgba(4,6,15,0.92)'); g.addColorStop(1, 'rgba(4,6,15,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, 420);

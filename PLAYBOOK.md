@@ -141,3 +141,5 @@ Never write `#` followed by a number in a caption ("Map Lies #2" turns `#2` into
 - Countdown in quizzes is now metronomic (one number per second, see skill). Leo found the old one too fast and oddly paused.
 - Proposed to Leo on 2026-12-10, not active until the weekly task prompt says so: posting time test, alternate 18:30 (US midday, Europe evening) and 01:30 Europe/Vienna (US evening,
   19:30 New York). Compare reach after 48 h within the same format; after two weeks keep the better slot.
+- 2026-12-10: Leo wants the countries guessed in quizzes to stay marked until all are done. Since Map Quiz #3 the globe keeps
+  all found countries in teal with a "N/193 FOUND" counter (pool: UN member states). See the skill, Map Quiz.
