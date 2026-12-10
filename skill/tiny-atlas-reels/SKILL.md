@@ -145,7 +145,7 @@ captions, title card, follow card, vignette, grain, loop.
 
 Templates: `kit/templates/{circle,map,quiz}.script.json`.
 
-## Formats (weekly mix: 2 / 2 / 2 / 1)
+## Formats (default mix 2 / 2 / 2 / 1; the learnings in PLAYBOOK.md override it)
 
 - **Map Lies #N** (scene map): a misconception, made visible through a true-size move, a projection or an overlay at the same
   scale. Reveal with `big` "N×". CTA: part N+1.
