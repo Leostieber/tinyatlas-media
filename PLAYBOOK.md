@@ -135,8 +135,9 @@ Never write `#` followed by a number in a caption ("Map Lies #2" turns `#2` into
 ## Learnings (update every weekly run)
 
 - 2026-12-10, first 7 reels: Map Lies and World in 1 Map reach about 1,000–1,500 views each; Map Quizzes only about 130–180.
-  Best so far: Map Lies #3 Indonesia (1,413 views, 13.5 s average watch time of 17.4 s). Until a quiz passes 500 views,
-  make at most 1 quiz per week and give the free slot to Map Lies / World in 1 Map.
+  Best so far: Map Lies #3 Indonesia (1,413 views, 13.5 s average watch time of 17.4 s).
+  Proposed to Leo on 2026-12-10, not active until the weekly task prompt says so: at most 1 quiz per week until a quiz
+  passes 500 views, free slot to Map Lies / World in 1 Map.
 - Countdown in quizzes is now metronomic (one number per second, see skill). Leo found the old one too fast and oddly paused.
-- Posting time test from 2026-12-13: alternate 18:30 (US midday, Europe evening) and 01:30 Europe/Vienna (US evening,
+- Proposed to Leo on 2026-12-10, not active until the weekly task prompt says so: posting time test, alternate 18:30 (US midday, Europe evening) and 01:30 Europe/Vienna (US evening,
   19:30 New York). Compare reach after 48 h within the same format; after two weeks keep the better slot.
