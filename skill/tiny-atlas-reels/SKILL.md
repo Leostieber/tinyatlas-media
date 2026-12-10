@@ -102,7 +102,7 @@ Script top level: `name`, `scene` ("globe" or "map"), `chip` (series label, e.g.
 `voice`, `speed`, `caption_accent` ("ice" or "coral" when the subject is yellow), `loop` (default true),
 `module` (custom animation file).
 
-Beat keys: `id`, `say`, `emph`, `gap_before`, `gap_after`, `reveal`, `sfx` (e.g. `["impact@0.1"]`), `show`:
+Beat keys: `id`, `say`, `emph`, `gap_before`, `gap_after`, `reveal`, `sfx` (e.g. `["impact@0.1"]`), `countdown`, `show`:
 
 | directive | effect |
 |---|---|
@@ -160,7 +160,7 @@ Templates: `kit/templates/{circle,map,quiz}.script.json`.
 
 The voice is `am_fenrir` at speed 1.05 (1.0–1.1). Music is generated per reel: vary `bpm` and `key`. It plays filtered until
 the first reveal, then drops into the full beat. Effects follow the timeline automatically: impact at the start, whoosh on
-flights, whip on whips, ticks during quiz timers, riser + hit + shimmer on reveals, pop on hero numbers and the follow card.
+flights, whip on whips, ticks on the countdown numbers, riser + hit + shimmer on reveals, pop on hero numbers and the follow card.
 Add more with the beat `sfx` (`whoosh`, `whoosh_long`, `whip`, `pop`, `pop_soft`, `tick`, `ding`, `hit`, `impact`, `riser`, `shimmer`).
 
 ## Self-review (score 1–5, average ≥ 4, nothing below 3)
