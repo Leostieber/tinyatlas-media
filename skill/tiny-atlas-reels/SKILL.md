@@ -75,7 +75,8 @@ part…") → Reveal (`gap_before` 0.3–0.4, `reveal: true`) → CTA (≤ 6 wor
 - Write numbers as words ("fourteen times", "four billion"). No digits, symbols, units as abbreviations (write "kilometers"),
   hyphens or brackets.
 - Commas make short breaths. Full stops make longer ones. Don't split a thought across beats.
-- If a name gets stressed oddly, rephrase or add an IPA override in `pron`.
+- If a name gets stressed oddly, rephrase or add an IPA override in `pron` (e.g. `"Kiribati": "kˈɪɹɪbæs"`).
+- Fenrir speaks about 3.3 words/s on short words. To stay ≤ 3.2, cut words, add `gap_after: 0.25` on two or three beats, or use speed 1.0.
 - Use one `emph` word per beat. It turns yellow in the captions.
 
 **Caption follow line** (always in the caption, rotate, never the same twice in a row; series hooks go after it):
@@ -119,12 +120,14 @@ Beat keys: `id`, `say`, `emph`, `gap_before`, `gap_after`, `reveal`, `sfx` (e.g.
 | `follow` | `{line}` follow card from this beat on |
 | `flash` | white flash on the first word |
 | `place` | `[{country, to:[lon,lat], color}]` true-size copy popped in somewhere else (this beat only), e.g. "+1 Germany" |
-| `line` | `{lat, from, to, draw, color}` a latitude line that draws itself; persists, `lines: []` clears |
+| `line` | `{lat, from, to, draw, color}` a latitude line that draws itself (from/to = longitudes); `{lon, from, to}` draws a meridian (from/to = latitudes); persists, `lines: []` clears |
 | `moon` | `{space:[x,y]}` Moon floating at true scale next to the globe, then `{at:[lon,lat], dur}` drops it onto the surface (cap of 1,737 km) |
 | `orbit` | `{alt_km:400, tilt, label}` satellite ring at true altitude with a moving station; `null` clears |
 
 Also: `labels[].xy` = fixed screen position, `labels[].size`; `big.x`/`big.maxW`; `quiz.label` (display name, e.g. "UK");
-`pulse` takes one point or a list. Country parts: "Contiguous USA", "Alaska", "Mainland Australia".
+`pulse` takes one point or a list. Country parts: "Contiguous USA", "Alaska", "Mainland Australia", "Mainland Norway" (no Svalbard).
+A `whip` streaks everything drawn under it, labels included: on a beat with labels use a fast `move:{dur:0.8}` instead.
+Quiz reels loop by themselves: over the last ~0.5 s the opening silhouette fades back in over space (`quiz_loop: false` turns it off).
 Map scene: a `bbox` is fitted between header and captions (y 420–1210), so captions never cover the subject.
 
 Colours carry meaning: yellow = subject or answer, coral = twist or contrast, ice = the thing that moves, green = quiz.

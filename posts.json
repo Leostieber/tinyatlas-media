@@ -937,5 +937,71 @@
    "polish": 4,
    "cta": 5
   }
+ },
+ {
+  "date": "2026-12-19",
+  "slug": "map-lies-7-peru",
+  "format": "map-lies",
+  "series": 7,
+  "wildcard": true,
+  "title": "Map Lies #7 – Peru is bigger than Norway, Sweden and Finland combined",
+  "topic_keys": [
+   "peru",
+   "norway",
+   "sweden",
+   "finland",
+   "nordics",
+   "true-size",
+   "mercator",
+   "south-america"
+  ],
+  "file": "media/2026-12-19-map-lies-7-peru.mp4",
+  "commit": "c394322895657c9b58875824fb239012b5f8ed34",
+  "buffer_post_id": "6b1e76ae2efac0defc0e6681",
+  "dueAt": "2026-12-19T18:30:00+01:00",
+  "caption": "Peru is bigger than Norway, Sweden and Finland combined. 🌎\n\nYour map blows up the far north and squeezes everything near the equator. Peru covers about 1.29 million km². Mainland Norway, Sweden and Finland together: about 1.11 million km². And Peru is only the third-largest country in South America.\n\nSend this to someone who still trusts maps 👇\nFollow @tinyatlas.daily and win every geography argument from now on. Map Lies part 8 drops next week.\n\n#maps #geography #peru #truesize #mercator",
+  "facts": [
+   {
+    "claim": "Peru 1,285,216 km² is bigger than Norway + Sweden + Finland under every figure checked: CIA 323,802 + 450,295 + 338,145 = 1,112,242; with Svalbard (385,207) and Statistics Finland (338,491) 1,173,993; even with Finland's sea water 1,226,408",
+    "sources": [
+     "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1872/cap01/cap01.pdf (Peru 1,285,215.6 km²)",
+     "CIA World Factbook via github.com/factbook/factbook.json (Peru 1,285,216; Norway mainland 323,802; Sweden 450,295; Finland 338,145)",
+     "https://www.ssb.no/409878/land-and-fresh-water.square-kilometres (Norway mainland 323,809)",
+     "https://stat.fi/tup/suoluk/suoluk_alue_en.html (Finland 338,491)",
+     "computed: d3.geoArea world-atlas 50m Peru 1,296,279 vs mainland Norway 322,227 + Sweden 442,970 + Finland 330,482"
+    ]
+   },
+   {
+    "claim": "Peru is the third-largest country in South America after Brazil and Argentina",
+    "sources": [
+     "https://en.wikipedia.org/wiki/List_of_South_American_countries_by_area (UN Demographic Yearbook 2021)",
+     "https://www.worldatlas.com/articles/the-largest-countries-in-south-america.html",
+     "https://theodora.com/wfb2011/peru/peru_geography.html"
+    ]
+   },
+   {
+    "claim": "Peru moved at true size to 18°W 63°N sits beside the three without overlapping (same latitude, fair Mercator comparison)",
+    "sources": [
+     "computed: engine mover + d3.geoContains"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-19-map-lies-7-peru.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "contradiction",
+  "duration": 16.8,
+  "qa": "PASS (all 12 checks)",
+  "note": "Wildcard: Map Lies were the best format of the last two weeks (Map Lies #2–#4: 1,396–1,506 views each). Argentina only labelled, not highlighted (Falklands claim). Norway shown as mainland (Svalbard excluded) to match the 1.11M figure.",
+  "self_review": {
+   "hook": 5,
+   "clarity": 4,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 4
+  }
  }
 ]

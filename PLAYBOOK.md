@@ -141,5 +141,14 @@ Never write `#` followed by a number in a caption ("Map Lies #2" turns `#2` into
 - Countdown in quizzes is now metronomic (one number per second, see skill). Leo found the old one too fast and oddly paused.
 - Proposed to Leo on 2026-12-10, not active until the weekly task prompt says so: posting time test, alternate 18:30 (US midday, Europe evening) and 01:30 Europe/Vienna (US evening,
   19:30 New York). Compare reach after 48 h within the same format; after two weeks keep the better slot.
+- 2026-12-13, second week (metrics as of 13 Dec 05:00 UTC): every voiced Map Lies passed 1,000 views (Brazil 1,506 views /
+  1,185 reach, Indonesia 1,421 with 20 likes, 2 saves and 13.5 s average watch time, Rome–New York 1,396 within ~11 h).
+  World in 1 Map is mixed: Point Nemo 1,259, but the Moon reel only 113 and the circle 159. Quizzes stay at 120–176.
+  Comments are 0 on every post, shares 1 and saves 3 in total: the reels get watched but not yet passed on.
+  The quiz cap and the posting-time test are still only proposals: the weekly prompt of 13 Dec asked for 2 quizzes at 18:30.
+- 2026-12-13, craft: Fenrir runs ~3.3 words/s on short words (cut words, `gap_after` 0.25 or speed 1.0). A `whip` smears labels.
+  Quiz reels whose first silhouette is big (Canada) failed the loop check, so the engine now fades the opening silhouette back
+  in at the end. New: meridian lines (`line: {lon}`), part "Mainland Norway". Countries with claimed territory outside their
+  outline (Argentina, Japan, China, India …) are only labelled, never highlighted.
 - 2026-12-10: Leo wants the countries guessed in quizzes to stay marked until all are done. Since Map Quiz #3 the globe keeps
   all found countries in teal with a "N/193 FOUND" counter (pool: UN member states). See the skill, Map Quiz.
