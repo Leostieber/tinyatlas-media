@@ -130,6 +130,13 @@ A `whip` streaks everything drawn under it, labels included: on a beat with labe
 Quiz reels loop by themselves: over the last ~0.5 s the opening silhouette fades back in over space (`quiz_loop: false` turns it off).
 Map scene: a `bbox` is fitted between header and captions (y 420–1210), so captions never cover the subject.
 
+**The look (since 13 Dec, automatic):** land carries real relief (hillshade from NASA-derived elevation, `kit/data`), which
+fades out when the camera zooms closer than the data can resolve. Every highlight is a raised 3D tile with walls, a drop
+shadow, a lit top face and glow; `highlight[].depth` (px, default 12) makes it rise higher, and a depth change between beats
+grows smoothly (Lesotho's plateau: `depth: 46`). Beats with `reveal: true` and quiz reveals get a shockwave and sparkle
+burst; hero texts get a light sweep. Quiz countdowns show big digits in a ring that empties each second (captions pause).
+Moved and placed copies have no relief, because it would show the terrain underneath, not their own.
+
 Colours carry meaning: yellow = subject or answer, coral = twist or contrast, ice = the thing that moves, green = quiz.
 Natural Earth short names: "United States of America", "Dem. Rep. Congo", "Central African Rep.", "Bosnia and Herz.",
 "Czechia", "Côte d'Ivoire". On an unknown name the engine suggests close matches.
@@ -181,4 +188,4 @@ glow, motion, sound) · CTA fit. Write the scores into the log entry.
 
 No dead air, frozen holds, end cards, walls of text or emoji in the video. No digits in the narration. No unverified facts.
 No disputed borders, wars, disasters, politics, religion or comparisons of ethnic groups. No third-party footage, music, logos
-or flags. No automated liking, following or commenting. Never touch the old chalet drafts in Buffer.
+or flags (public-domain map data such as the NASA-derived relief is fine). No automated liking, following or commenting. Never touch the old chalet drafts in Buffer.

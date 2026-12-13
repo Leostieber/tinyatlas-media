@@ -152,3 +152,7 @@ Never write `#` followed by a number in a caption ("Map Lies #2" turns `#2` into
   outline (Argentina, Japan, China, India …) are only labelled, never highlighted.
 - 2026-12-10: Leo wants the countries guessed in quizzes to stay marked until all are done. Since Map Quiz #3 the globe keeps
   all found countries in teal with a "N/193 FOUND" counter (pool: UN member states). See the skill, Map Quiz.
+- 2026-12-13: Leo asked for much better animations ("richtig gut"). New look in the engine: relief on all land, 3D tiles
+  for highlights (with `depth`), reveal bursts, light sweeps on hero text, countdown digits. The six reels of 14–19 Dec were
+  re-rendered with it. Watch whether average watch time and likes move against the week before.
+

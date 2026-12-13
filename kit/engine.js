@@ -266,8 +266,8 @@ function makeReel(scriptFile, timelineFile) {
     list.forEach(n => {
       if (hl.has(n)) return;
       ctx.beginPath(); path(country(n));
-      ctx.globalAlpha = 0.6; ctx.fillStyle = FOUND; ctx.fill();
-      ctx.globalAlpha = 0.85; ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.stroke();
+      ctx.globalAlpha = 0.34; ctx.fillStyle = FOUND; ctx.fill();
+      ctx.globalAlpha = 0.9; ctx.lineWidth = 2; ctx.strokeStyle = FOUND; ctx.stroke();
     });
     ctx.restore();
   }
@@ -319,16 +319,48 @@ function makeReel(scriptFile, timelineFile) {
     const p = d3.geoPath(proj, ctx);
     const age = f - b.s, prog = clamp(age / Math.max(1, b.next - b.s));
     const k = (0.85 + 0.15 * easeOutBack(clamp(age / 8))) * (1 + 0.1 * prog), sway = Math.sin(f / 14) * 0.03;   // keeps moving while viewers think
+    X.RELIEF.canvas = X.reliefCanvas(proj, 'map');
     ctx.save(); ctx.translate(540, 825); ctx.scale(k, k); ctx.rotate(sway); ctx.translate(-540, -825);
-    ctx.shadowColor = 'rgba(255,255,255,0.55)'; ctx.shadowBlur = 50;
-    ctx.beginPath(); p(feat); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
-    // timer bar over the beat
-    const t = clamp((f - b.s) / Math.max(1, b.next - b.s));
-    const bw = 700, x0 = 540 - bw / 2, y = 1180;
-    ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.14)'; L.roundRect(ctx, x0, y, bw, 16, 8); ctx.fill();
-    ctx.fillStyle = col(q.color); ctx.shadowColor = col(q.color); ctx.shadowBlur = 16; L.roundRect(ctx, x0, y, Math.max(16, bw * (1 - t)), 16, 8); ctx.fill(); ctx.restore();
+    X.highlight(ctx, p, feat, { color: '#EEF3FF', glow: 46, lift: 0, depth: 16, alpha: clamp(age / 6) });
+    ctx.restore();
+    const cds = b.words.filter(w => w.cd);
+    if (cds.length) drawCountdown(ctx, f, s, cds);
+    else {   // timer bar over the beat
+      const t = clamp((f - b.s) / Math.max(1, b.next - b.s));
+      const bw = 700, x0 = 540 - bw / 2, y = 1180;
+      ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.14)'; L.roundRect(ctx, x0, y, bw, 16, 8); ctx.fill();
+      ctx.fillStyle = col(q.color); ctx.shadowColor = col(q.color); ctx.shadowBlur = 16; L.roundRect(ctx, x0, y, Math.max(16, bw * (1 - t)), 16, 8); ctx.fill(); ctx.restore();
+    }
     // level chip only once the big cover title has collapsed into the header (else they overlap)
     if (q.level) L.chip(ctx, q.level, 540, 420, { bg: col(q.color), size: 34, alpha: clamp((f - 40) / 6) });
+  }
+
+  // spoken "Three. Two. One." shown as big digits in a ring that empties with each second
+  const DIG = { three: 3, two: 2, one: 1, four: 4, five: 5 };
+  function drawCountdown(ctx, f, s, cds) {
+    const b = s.beat; let k = -1;
+    cds.forEach((w, i) => { if (f >= w.s - 2) k = i; });
+    if (k < 0) return;
+    const w = cds[k], n = DIG[String(w.raw || w.w).toLowerCase().replace(/[^a-z]/g, '')] || cds.length - k;
+    const age = f - (w.s - 2), end = cds[k + 1] ? cds[k + 1].s - 2 : b.next, span = Math.max(8, end - (w.s - 2));
+    const c = col(s.quiz.color), y = 1300, R = 122;
+    ctx.save(); ctx.globalAlpha = clamp(age / 3);
+    ctx.fillStyle = 'rgba(6,10,24,0.55)'; ctx.beginPath(); ctx.arc(540, y, R, 0, 6.283); ctx.fill();
+    ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.beginPath(); ctx.arc(540, y, R, 0, 6.283); ctx.stroke();
+    ctx.strokeStyle = c; ctx.shadowColor = c; ctx.shadowBlur = 22;
+    ctx.beginPath(); ctx.arc(540, y, R, -Math.PI / 2, -Math.PI / 2 + 6.283 * (1 - clamp(age / span))); ctx.stroke();
+    ctx.restore();
+    X.heroText(ctx, String(n), 540, y + 8, { size: 180, color: c, alpha: clamp(age / 2), pop: 1 + 0.5 * (1 - easeOut(clamp(age / 7))) });
+    if (age < 12) X.burst(ctx, 540, y, age * 1.5, c, 0.38);
+  }
+
+  // where a reveal happens on screen (for the burst)
+  function revealPoint(s, proj) {
+    if (s.quiz && s.quiz.reveal) { const p = proj(d3.geoCentroid(country(s.quiz.country))); if (p) return p; }
+    if (s.big) return [s.big.x || 540, s.big.y || 640];
+    if (s.counter) return [540, s.counter.y || 600];
+    if (s.highlight && s.highlight.length) { const p = proj(d3.geoCentroid(featOf(s.highlight[s.highlight.length - 1]))); if (p) return p; }
+    return [540, 900];
   }
 
   const coverF = script.cover_at != null ? Math.round(script.cover_at * 30) : 0;
@@ -370,8 +402,11 @@ function makeReel(scriptFile, timelineFile) {
         const prevOnly = (s.prevHighlight || []).filter(h => !s.highlight.some(n => n.country === h.country));
         prevOnly.forEach(h => X.highlight(ctx, path, featOf(h), { color: col(h.color), alpha: 1 - fadeIn }));
         s.highlight.forEach(h => {
-          const was = (s.prevHighlight || []).some(p => p.country === h.country);
-          X.highlight(ctx, path, featOf(h), { color: col(h.color), alpha: was ? 1 : fadeIn });
+          const pw = (s.prevHighlight || []).find(p => p.country === h.country), was = !!pw;
+          // depth: how far the tile rises (px). A change of depth between beats grows smoothly (e.g. a high plateau)
+          const d1 = h.depth != null ? h.depth : 12, d0 = pw && pw.depth != null ? pw.depth : 12;
+          const depth = was ? lerp(d0, d1, easeOutBack(clamp((f - b.s) / 16))) : d1;
+          X.highlight(ctx, path, featOf(h), { color: col(h.color), alpha: was ? 1 : fadeIn, depth });
           if (h.outline) X.drawOn(ctx, pr, featOf(h), clamp((f - b.s) / 24), { color: '#fff', width: 3 });
         });
         // lines that draw themselves: parallels line:{lat, from, to} (from/to = longitudes) or meridians line:{lon, from, to} (from/to = latitudes)
@@ -414,7 +449,7 @@ function makeReel(scriptFile, timelineFile) {
         const fn = mover(s.moved.origin, cur, 1);
         const g = { type: 'Feature', geometry: mapCoords(feat.geometry, fn) };
         ctx.save(); ctx.setLineDash([12, 10]); ctx.beginPath(); path(feat); ctx.strokeStyle = 'rgba(143,216,255,0.85)'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
-        X.highlight(ctx, path, g, { color: C.ice, glow: 40, lift: 6 });
+        X.highlight(ctx, path, g, { color: C.ice, glow: 40, lift: 6, relief: false });
         s._movedNow = d3.geoCentroid(g);
       }
       // true-size copies placed somewhere else (this beat only): place:[{country, to:[lon,lat], color}]
@@ -424,7 +459,7 @@ function makeReel(scriptFile, timelineFile) {
         const t = easeOutBack(clamp((f - b.s + 2) / 9));
         const c = proj(pl.to);
         ctx.save(); if (c) { ctx.translate(c[0], c[1]); ctx.scale(t, t); ctx.translate(-c[0], -c[1]); }
-        X.highlight(ctx, path, g, { color: col(pl.color || 'coral'), glow: 36, lift: 4, alpha: clamp((f - b.s + 2) / 5) });
+        X.highlight(ctx, path, g, { color: col(pl.color || 'coral'), glow: 36, lift: 4, alpha: clamp((f - b.s + 2) / 5), relief: false });
         ctx.restore();
       });
       // labels & pulses
@@ -443,9 +478,14 @@ function makeReel(scriptFile, timelineFile) {
       X.streak(ctx, (c1[0] - c0[0]) * 0.8, (c1[1] - c0[1]) * 0.8, 6);
     }
     // hero numbers / words
-    if (s.big) X.heroText(ctx, s.big.text, s.big.x || 540, s.big.y || 640, { maxW: s.big.maxW || 960, size: s.big.size || 190, color: col(s.big.color), pop: 0.6 + 0.4 * easeOutBack(clamp((f - b.s) / 7)), alpha: clamp((f - b.s) / 3) });
+    if ((b.reveal || (s.quiz && s.quiz.reveal)) && !isCover) {
+      const rp = revealPoint(s, proj), c = s.quiz ? col(s.quiz.color || 'yellow') : col((s.big && s.big.color) || (s.counter && s.counter.color) || 'yellow');
+      X.burst(ctx, rp[0], rp[1], f - b.s - 1, c);
+    }
+    const sweep = clamp((f - b.s - 5) / 16);
+    if (s.big) X.heroText(ctx, s.big.text, s.big.x || 540, s.big.y || 640, { maxW: s.big.maxW || 960, size: s.big.size || 190, color: col(s.big.color), pop: 0.6 + 0.4 * easeOutBack(clamp((f - b.s) / 7)), alpha: clamp((f - b.s) / 3), sweep });
     if (s.counter) { const c = s.counter; const txt = X.countText(f, b.s, b.s + Math.max(12, Math.round((b.e - b.s) * 0.75)), c.from || 0, c.to, c.format) + (c.suffix || ''); X.heroText(ctx, txt, 540, c.y || 600, { size: c.size || 110, color: col(c.color), alpha: clamp((f - b.s) / 3) }); }
-    if (s.quiz && s.quiz.reveal) X.heroText(ctx, (s.quiz.label || s.quiz.country).toUpperCase(), 540, 470, { size: 130, color: col(s.quiz.color || 'yellow'), pop: 0.5 + 0.5 * easeOutBack(clamp((f - b.s) / 8)), alpha: clamp((f - b.s) / 3) });
+    if (s.quiz && s.quiz.reveal) X.heroText(ctx, (s.quiz.label || s.quiz.country).toUpperCase(), 540, 470, { size: 130, color: col(s.quiz.color || 'yellow'), pop: 0.5 + 0.5 * easeOutBack(clamp((f - b.s) / 8)), alpha: clamp((f - b.s) / 3), sweep });
 
     // quiz loop: the opening silhouette (frame 0 / cover) fades back in over space, so the last frame flows into the first
     if (loop && loopT > 0 && !isCover && !s.quiz && states[0].quiz && !states[0].quiz.reveal && script.quiz_loop !== false) {
@@ -461,7 +501,7 @@ function makeReel(scriptFile, timelineFile) {
     let titleF = f;
     if (loop && loopT > 0) titleF = Math.round(lerp(f, 0, loopT));   // title grows back for the loop
     X.titleCard(ctx, isCover || (loop && loopT > 0.5) ? 0 : titleF, { title: script.title, chip: script.chip, collapse });
-    if (!isCover && !(loop && loopT > 0.6)) X.captions(ctx, f, tl, { accent: col(script.caption_accent || 'yellow') });
+    if (!isCover && !(loop && loopT > 0.6)) X.captions(ctx, f, tl, { accent: col(script.caption_accent || 'yellow'), skip: ch => ch.words.some(w => w.cd) });
     const fol = s.follow; if (!isCover && fol && !(loop && loopT > 0.5)) X.followChip(ctx, f, fol.s, { line: fol.line });
     X.vignette(ctx, 0.5);
     X.grain(ctx, f, 0.05);

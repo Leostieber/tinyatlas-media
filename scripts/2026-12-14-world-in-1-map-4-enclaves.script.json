@@ -258,7 +258,8 @@
      },
      {
       "country": "Lesotho",
-      "color": "yellow"
+      "color": "yellow",
+      "depth": 46
      }
     ],
     "big": {

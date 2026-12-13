@@ -676,7 +676,7 @@
    "south-africa",
    "elevation"
   ],
-  "file": "media/2026-12-14-world-in-1-map-4-enclaves.mp4",
+  "file": "media/2026-12-14-world-in-1-map-4-enclaves-v2.mp4",
   "commit": "3bbb637f1841bb99c354ab29dba71d53240fe5fa",
   "buffer_post_id": "6b1e6eab57640054286d2097",
   "dueAt": "2026-12-14T18:30:00+01:00",
@@ -729,7 +729,8 @@
    "payoff": 4,
    "polish": 4,
    "cta": 4
-  }
+  },
+  "note": "v2: new look (relief, 3D tiles, reveal bursts, countdown digits), re-rendered 13 Dec on Leo's request"
  },
  {
   "date": "2026-12-15",
@@ -744,7 +745,7 @@
    "switzerland",
    "czechia"
   ],
-  "file": "media/2026-12-15-map-quiz-4.mp4",
+  "file": "media/2026-12-15-map-quiz-4-v2.mp4",
   "commit": "da883479d6aeec56f7653c35d82c8f3ebf1efc17",
   "buffer_post_id": "6b1e7057bee0e9daaed2e0d4",
   "dueAt": "2026-12-15T18:30:00+01:00",
@@ -765,7 +766,7 @@
   "hook_type": "challenge",
   "duration": 23.2,
   "qa": "PASS (all 12 checks)",
-  "note": "Loop: the first beat's camera (small globe over Greece) is where the loop ends; Greece's large silhouette on frame 0 made the default globe end 18.1 (WARN).",
+  "note": "Loop: the first beat's camera (small globe over Greece) is where the loop ends; Greece's large silhouette on frame 0 made the default globe end 18.1 (WARN). | v2: new look (relief, 3D tiles, reveal bursts, countdown digits), re-rendered 13 Dec on Leo's request",
   "self_review": {
    "hook": 4,
    "clarity": 5,
@@ -788,7 +789,7 @@
    "true-size",
    "mercator"
   ],
-  "file": "media/2026-12-16-map-lies-6-chile.mp4",
+  "file": "media/2026-12-16-map-lies-6-chile-v2.mp4",
   "commit": "beef7cac270ed9440a1dc821ba554f22001e511e",
   "buffer_post_id": "6b1e71d474fb133409461e54",
   "dueAt": "2026-12-16T18:30:00+01:00",
@@ -830,7 +831,7 @@
   "hook_type": "scale-shock",
   "duration": 15.5,
   "qa": "PASS (all 12 checks)",
-  "note": "Voice speed 1.0 (instead of 1.05) to stay under 3.2 words/s.",
+  "note": "Voice speed 1.0 (instead of 1.05) to stay under 3.2 words/s. | v2: new look (relief, 3D tiles, reveal bursts, countdown digits), re-rendered 13 Dec on Leo's request",
   "self_review": {
    "hook": 4,
    "clarity": 5,
@@ -854,7 +855,7 @@
    "new-year",
    "time-zones"
   ],
-  "file": "media/2026-12-17-world-in-1-map-5-kiribati.mp4",
+  "file": "media/2026-12-17-world-in-1-map-5-kiribati-v2.mp4",
   "commit": "9b5d6cff136021c48da4f5eb08ed056c268607ad",
   "buffer_post_id": "6b1e72ce4e5641fbccb6036d",
   "dueAt": "2026-12-17T18:30:00+01:00",
@@ -885,7 +886,7 @@
   "hook_type": "only-one",
   "duration": 16.6,
   "qa": "PASS (all 12 checks)",
-  "note": "Pronunciation override Kiribati → KIR-i-bas (pron). New engine feature: line {lon, from, to} draws a meridian.",
+  "note": "Pronunciation override Kiribati → KIR-i-bas (pron). New engine feature: line {lon, from, to} draws a meridian. | v2: new look (relief, 3D tiles, reveal bursts, countdown digits), re-rendered 13 Dec on Leo's request",
   "self_review": {
    "hook": 4,
    "clarity": 4,
@@ -907,7 +908,7 @@
    "saudi-arabia",
    "kazakhstan"
   ],
-  "file": "media/2026-12-18-map-quiz-5.mp4",
+  "file": "media/2026-12-18-map-quiz-5-v2.mp4",
   "commit": "c1809fb797a3cd38bffa682620bced34849e46e5",
   "buffer_post_id": "6b1e73a474fb133409467808",
   "dueAt": "2026-12-18T18:30:00+01:00",
@@ -928,7 +929,7 @@
   "hook_type": "challenge",
   "duration": 23.9,
   "qa": "PASS (all 12 checks)",
-  "note": "First reel with the engine's quiz loop: the opening silhouette fades back in over the last ~0.5 s.",
+  "note": "First reel with the engine's quiz loop: the opening silhouette fades back in over the last ~0.5 s. | v2: new look (relief, 3D tiles, reveal bursts, countdown digits), re-rendered 13 Dec on Leo's request",
   "self_review": {
    "hook": 4,
    "clarity": 5,
@@ -955,7 +956,7 @@
    "mercator",
    "south-america"
   ],
-  "file": "media/2026-12-19-map-lies-7-peru.mp4",
+  "file": "media/2026-12-19-map-lies-7-peru-v2.mp4",
   "commit": "c394322895657c9b58875824fb239012b5f8ed34",
   "buffer_post_id": "6b1e76ae2efac0defc0e6681",
   "dueAt": "2026-12-19T18:30:00+01:00",
@@ -994,7 +995,7 @@
   "hook_type": "contradiction",
   "duration": 16.8,
   "qa": "PASS (all 12 checks)",
-  "note": "Wildcard: Map Lies were the best format of the last two weeks (Map Lies #2–#4: 1,396–1,506 views each). Argentina only labelled, not highlighted (Falklands claim). Norway shown as mainland (Svalbard excluded) to match the 1.11M figure.",
+  "note": "Wildcard: Map Lies were the best format of the last two weeks (Map Lies #2–#4: 1,396–1,506 views each). Argentina only labelled, not highlighted (Falklands claim). Norway shown as mainland (Svalbard excluded) to match the 1.11M figure. | v2: new look (relief, 3D tiles, reveal bursts, countdown digits), re-rendered 13 Dec on Leo's request",
   "self_review": {
    "hook": 5,
    "clarity": 4,

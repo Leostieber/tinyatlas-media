@@ -1,6 +1,7 @@
 // High-end building blocks for Tiny Atlas reels (voice-first).
 // Everything here is timed in frames (30 fps) and reads a narrate.py timeline.
 const fs = require('fs');
+const path = require('path');
 const { createCanvas } = require('@napi-rs/canvas');
 const L = require('./lib');
 const { W, H, C, d3, clamp, lerp, easeOut, easeInOut, easeOutBack } = L;
@@ -115,8 +116,76 @@ function streak(ctx, dx, dy, n = 6) {
   ctx.restore();
 }
 
+// ---------------------------------------------------------------- colour helpers
+const rgbOf = c => {
+  if (c[0] === '#') { const h = c.length === 4 ? c.slice(1).split('').map(x => x + x).join('') : c.slice(1, 7); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); }
+  const m = c.match(/[\d.]+/g); return m ? m.slice(0, 3).map(Number) : [255, 255, 255];
+};
+const mix = (a, b, t, alpha = 1) => { const x = rgbOf(a), y = rgbOf(b); return `rgba(${x.map((v, i) => Math.round(lerp(v, y[i], t))).join(',')},${alpha})`; };
+
+// ---------------------------------------------------------------- relief
+// Hillshade from NASA-derived elevation (data/earth-topology.png via the three-globe npm package; see data/README.md).
+// 128 = flat; rendered per frame at half size for the current projection and laid over land with 'hard-light'.
+const REL = (() => {
+  const buf = fs.readFileSync(path.join(__dirname, 'data', 'relief_2048x1024.u8'));
+  return { w: 2048, h: 1024, d: new Uint8Array(buf.buffer, buf.byteOffset, buf.length) };
+})();
+const RW = 540, RH = 960;
+let RCAN = null, RIMG = null;
+function sampleRel(lon, lat) {
+  const w = REL.w, d = REL.d;
+  let u = (lon + 180) / 360 * w - 0.5; u = ((u % w) + w) % w;
+  const v = clamp((90 - lat) / 180 * REL.h - 0.5, 0, REL.h - 1.001);
+  const x0 = u | 0, y0 = v | 0, fx = u - x0, fy = v - y0, x1 = (x0 + 1) % w, r0 = y0 * w, r1 = r0 + w;
+  return (d[r0 + x0] * (1 - fx) + d[r0 + x1] * fx) * (1 - fy) + (d[r1 + x0] * (1 - fx) + d[r1 + x1] * fx) * fy;
+}
+// kind: 'globe' (d3 orthographic) or 'map' (any d3 projection with invert, e.g. Mercator)
+function reliefCanvas(proj, kind) {
+  // the texture has ~20 km pixels: fade the relief out as the camera zooms past what it can resolve
+  const mag = 19.5 * proj.scale() / 6371;
+  RELIEF.k = clamp((8 - mag) / 5);
+  if (RELIEF.k <= 0) return null;
+  if (!RCAN) { RCAN = createCanvas(RW, RH); RIMG = RCAN.getContext('2d').createImageData(RW, RH); }
+  const px = RIMG.data, sx = W / RW, D = Math.PI / 180;
+  if (kind === 'globe') {
+    const [tx, ty] = proj.translate(), k = proj.scale(), rot = proj.rotate(), rl = rot[0], cp = Math.cos(rot[1] * D), sp = Math.sin(rot[1] * D);
+    for (let j = 0; j < RH; j++) {
+      const Y = -((j + 0.5) * sx - ty) / k;
+      for (let i = 0; i < RW; i++) {
+        const X = ((i + 0.5) * sx - tx) / k, r2 = X * X + Y * Y, o = (j * RW + i) * 4;
+        let v = 128;
+        if (r2 < 1) {
+          const dep = Math.sqrt(1 - r2);
+          const lon = Math.atan2(X, dep * cp + Y * sp) / D - rl, lat = Math.asin(clamp(Y * cp - dep * sp, -1, 1)) / D;
+          v = 128 + (sampleRel(lon, lat) - 128) * Math.min(1, dep * 3);   // calm at the limb
+        }
+        px[o] = px[o + 1] = px[o + 2] = v; px[o + 3] = 255;
+      }
+    }
+  } else {
+    const a = proj.invert([0, H / 2]), b = proj.invert([W, H / 2]);
+    let dl = b[0] - a[0]; if (dl < 0) dl += 360;
+    for (let j = 0; j < RH; j++) {
+      const ll = proj.invert([W / 2, (j + 0.5) * sx]), lat = ll ? ll[1] : 0;
+      for (let i = 0; i < RW; i++) {
+        const o = (j * RW + i) * 4, v = sampleRel(a[0] + dl * (i + 0.5) / RW, lat);
+        px[o] = px[o + 1] = px[o + 2] = v; px[o + 3] = 255;
+      }
+    }
+  }
+  RCAN.getContext('2d').putImageData(RIMG, 0, 0);
+  return RCAN;
+}
+const RELIEF = { canvas: null, alpha: 0.75, k: 1 };
+function drawRelief(ctx, canvas, { alpha = RELIEF.alpha, dy = 0 } = {}) {
+  if (!canvas || RELIEF.k <= 0) return;
+  ctx.save(); ctx.globalCompositeOperation = 'hard-light'; ctx.globalAlpha = alpha * RELIEF.k;
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(canvas, 0, dy, W, H); ctx.restore();
+}
+
 // ---------------------------------------------------------------- globe & map
-function globe(ctx, proj, { layers = null, landColor = '#2B3B66', detail = null } = {}) {
+function globe(ctx, proj, { layers = null, landColor = '#2E4070', detail = null, relief = true } = {}) {
   const [cx, cy] = proj.translate(), r = proj.scale();
   const fine = detail === null ? r > 900 : detail;
   const path = d3.geoPath(proj, ctx);
@@ -130,6 +199,8 @@ function globe(ctx, proj, { layers = null, landColor = '#2B3B66', detail = null 
   ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = oc; ctx.fill();
   ctx.beginPath(); path(d3.geoGraticule10()); ctx.strokeStyle = 'rgba(140,175,255,0.08)'; ctx.lineWidth = 1; ctx.stroke();
   ctx.beginPath(); path(fine ? L.land50 : L.land110); ctx.fillStyle = landColor; ctx.fill();
+  RELIEF.canvas = relief ? reliefCanvas(proj, 'globe') : null;
+  if (relief) { ctx.save(); ctx.beginPath(); path({ type: 'Sphere' }); ctx.clip(); drawRelief(ctx, RELIEF.canvas); ctx.restore(); }
   ctx.beginPath(); path(L.borders110); ctx.strokeStyle = 'rgba(8,12,28,0.55)'; ctx.lineWidth = 1; ctx.stroke();
   if (layers) layers(path, proj);
   // terminator shading + specular + rim
@@ -145,7 +216,7 @@ function globe(ctx, proj, { layers = null, landColor = '#2B3B66', detail = null 
   return path;
 }
 
-function flatMap(ctx, proj, { features = L.countries50, landColor = '#2A3A63', skip = null, dim = 0 } = {}) {
+function flatMap(ctx, proj, { features = L.countries50, landColor = '#2A3A63', skip = null, dim = 0, relief = true } = {}) {
   const path = d3.geoPath(proj, ctx);
   ctx.beginPath(); path(d3.geoGraticule10()); ctx.strokeStyle = 'rgba(140,175,255,0.07)'; ctx.lineWidth = 1; ctx.stroke();
   const fs_ = skip ? features.filter(x => !skip.includes(x)) : features;
@@ -153,20 +224,53 @@ function flatMap(ctx, proj, { features = L.countries50, landColor = '#2A3A63', s
   ctx.beginPath(); fs_.forEach(x => path(x));
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#34477a'); g.addColorStop(1, landColor);
   ctx.fillStyle = g; ctx.fill(); ctx.restore();
+  RELIEF.canvas = relief ? reliefCanvas(proj, 'map') : null;
+  if (relief) drawRelief(ctx, RELIEF.canvas);
   ctx.beginPath(); fs_.forEach(x => path(x)); ctx.strokeStyle = 'rgba(8,12,28,0.6)'; ctx.lineWidth = 1; ctx.stroke();
   if (dim > 0) { ctx.save(); ctx.globalAlpha = dim; ctx.fillStyle = '#060a18'; ctx.beginPath(); fs_.forEach(x => path(x)); ctx.fill(); ctx.restore(); }
   return path;
 }
 
-// lifted, glowing country (works on globe and map paths)
-function highlight(ctx, path, feat, { color = C.yellow, alpha = 1, glow = 34, lift = 5, stroke = 'rgba(255,255,255,0.85)' } = {}) {
+// a country raised out of the map like a 3D tile: drop shadow, side walls, lit top face with relief, glow
+function highlight(ctx, path, feat, { color = C.yellow, alpha = 1, glow = 34, lift = 5, depth = 12, stroke = 'rgba(255,255,255,0.85)', relief = true } = {}) {
   if (alpha <= 0) return;
-  ctx.save(); ctx.globalAlpha = alpha;
-  ctx.shadowColor = color; ctx.shadowBlur = glow; ctx.shadowOffsetY = 0;
-  ctx.translate(0, -lift * alpha);
-  ctx.beginPath(); path(feat); ctx.fillStyle = color; ctx.fill();
-  ctx.shadowBlur = 0; ctx.lineWidth = 2; ctx.strokeStyle = stroke; ctx.stroke();
+  const h = (lift + depth) * easeOut(clamp(alpha)), wall = mix(color, '#05070f', 0.5), b = path.bounds(feat);
+  ctx.save(); ctx.globalAlpha = clamp(alpha * 1.4);
+  // soft shadow on the ground
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 26 + h; ctx.shadowOffsetX = 4 + h * 0.3; ctx.shadowOffsetY = 8 + h * 0.6;
+  ctx.beginPath(); path(feat); ctx.fillStyle = wall; ctx.fill(); ctx.restore();
+  // side walls
+  ctx.fillStyle = wall;
+  for (let y = 1.5; y < h; y += 1.5) { ctx.save(); ctx.translate(0, -y); ctx.beginPath(); path(feat); ctx.fill(); ctx.restore(); }
+  // top face: glow, light from the upper left, relief, rim
+  ctx.translate(0, -h);
+  const g = ctx.createLinearGradient(b[0][0], b[0][1], b[1][0], b[1][1]);
+  g.addColorStop(0, mix(color, '#ffffff', 0.32)); g.addColorStop(0.55, color); g.addColorStop(1, mix(color, '#05070f', 0.12));
+  ctx.save(); ctx.shadowColor = color; ctx.shadowBlur = glow; ctx.beginPath(); path(feat); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+  if (relief && RELIEF.canvas) { ctx.save(); ctx.beginPath(); path(feat); ctx.clip(); drawRelief(ctx, RELIEF.canvas, { alpha: 0.55 }); ctx.restore(); }
+  ctx.beginPath(); path(feat); ctx.lineJoin = 'round'; ctx.lineWidth = 2; ctx.strokeStyle = stroke; ctx.stroke();
   ctx.restore();
+}
+
+// reveal burst: shockwave ring + sparkles flying out (t = frames since the reveal)
+const SPARKS = Array.from({ length: 26 }, (_, i) => ({ a: i / 26 * 6.283 + rnd() * 0.3, d: 170 + rnd() * 260, s: 7 + rnd() * 9, w: rnd() }));
+function burst(ctx, x, y, t, color = C.yellow, size = 1) {
+  if (t < 0 || t > 30) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(size, size); ctx.translate(-x, -y);
+  const p = easeOut(clamp(t / 22));
+  ctx.save();
+  ctx.globalAlpha = 0.9 * (1 - clamp(t / 20)); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 12 * (1 - p) + 1.5; ctx.shadowColor = color; ctx.shadowBlur = 30;
+  ctx.beginPath(); ctx.arc(x, y, 40 + p * 520, 0, 6.283); ctx.stroke();
+  ctx.globalAlpha = 0.6 * (1 - clamp(t / 16)); ctx.strokeStyle = color; ctx.lineWidth = 6 * (1 - p) + 1;
+  ctx.beginPath(); ctx.arc(x, y, 20 + p * 330, 0, 6.283); ctx.stroke();
+  SPARKS.forEach(s => {
+    const k = easeOut(clamp((t - s.w * 3) / 24)), r = s.s * (1 - k);
+    if (r <= 0.3) return;
+    const sx = x + Math.cos(s.a) * s.d * k, sy = y + Math.sin(s.a) * s.d * k;
+    ctx.globalAlpha = 1 - k * 0.6; ctx.fillStyle = s.w > 0.5 ? '#ffffff' : color; ctx.shadowColor = color; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.moveTo(sx, sy - r * 2); ctx.quadraticCurveTo(sx, sy, sx + r * 2, sy); ctx.quadraticCurveTo(sx, sy, sx, sy + r * 2); ctx.quadraticCurveTo(sx, sy, sx - r * 2, sy); ctx.quadraticCurveTo(sx, sy, sx, sy - r * 2); ctx.fill();
+  });
+  ctx.restore(); ctx.restore();
 }
 
 // outline that draws itself (t 0..1)
@@ -206,14 +310,21 @@ function fitFont(ctx, text, size, font, maxW) {
   while (ctx.measureText(text).width > maxW && s > 24) { s -= 2; ctx.font = `${s}px ${font}`; }
   return s;
 }
-function heroText(ctx, text, x, y, { size = 150, color = C.yellow, alpha = 1, pop = 1, font = 'IDBlack', glow = 30, maxW = 960 } = {}) {
+function heroText(ctx, text, x, y, { size = 150, color = C.yellow, alpha = 1, pop = 1, font = 'IDBlack', glow = 30, maxW = 960, sweep = null } = {}) {
   if (alpha <= 0) return;
   ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.scale(pop, pop);
-  fitFont(ctx, text, size, font, maxW);
+  const s = fitFont(ctx, text, size, font, maxW), tw = ctx.measureText(text).width;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.lineJoin = 'round'; ctx.lineWidth = size * 0.12; ctx.strokeStyle = '#05070f';
+  ctx.lineJoin = 'round'; ctx.lineWidth = s * 0.12; ctx.strokeStyle = '#05070f';
   ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 8; ctx.strokeText(text, 0, 0);
-  ctx.shadowColor = color; ctx.shadowBlur = glow; ctx.shadowOffsetY = 0; ctx.fillStyle = color; ctx.fillText(text, 0, 0);
+  const g = ctx.createLinearGradient(0, -s * 0.45, 0, s * 0.45);
+  g.addColorStop(0, mix(color, '#ffffff', 0.45)); g.addColorStop(0.5, color); g.addColorStop(1, mix(color, '#05070f', 0.15));
+  ctx.shadowColor = color; ctx.shadowBlur = glow; ctx.shadowOffsetY = 0; ctx.fillStyle = g; ctx.fillText(text, 0, 0);
+  if (sweep != null && sweep > 0 && sweep < 1) {   // a light band passing over the letters
+    const cx = lerp(-tw * 0.75, tw * 0.75, easeInOut(sweep)), sg = ctx.createLinearGradient(cx - s * 0.6, -s * 0.5, cx + s * 0.6, s * 0.5);
+    sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,255,255,0.85)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.shadowBlur = 0; ctx.fillStyle = sg; ctx.fillText(text, 0, 0);
+  }
   ctx.restore();
 }
 function label(ctx, text, x, y, { size = 38, color = '#fff', alpha = 1, bg = 'rgba(6,10,24,0.72)' } = {}) {
@@ -226,9 +337,9 @@ function label(ctx, text, x, y, { size = 38, color = '#fff', alpha = 1, bg = 'rg
 }
 
 // word-synced captions (2-3 words at a time, active word pops)
-function captions(ctx, f, tl, { y = 1290, size = 86, maxW = 880, accent = C.yellow, x = 520 } = {}) {
+function captions(ctx, f, tl, { y = 1290, size = 86, maxW = 880, accent = C.yellow, x = 520, skip = null } = {}) {
   const ch = tl.chunks.find(c => f >= c.s - 1 && f < c.end);
-  if (!ch) return;
+  if (!ch || (skip && skip(ch))) return;
   const age = f - (ch.s - 1), pop = 0.72 + 0.28 * easeOutBack(clamp(age / 5));
   ctx.save();
   let s = size; ctx.font = `${s}px IDBlack`;
@@ -296,4 +407,5 @@ function countText(f, s, e, from, to, fmt = 'int') {
 }
 
 module.exports = { loadTimeline, buildChunks, punch, drift, fly, space, oceanBg, vignette, grain, flash, streak, globe, flatMap,
-  highlight, drawOn, pulse, heroText, label, captions, titleCard, followChip, countText, fitFont };
+  highlight, drawOn, pulse, heroText, label, captions, titleCard, followChip, countText, fitFont,
+  mix, reliefCanvas, drawRelief, RELIEF, burst };
