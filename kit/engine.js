@@ -373,12 +373,13 @@ function makeReel(scriptFile, timelineFile) {
           X.highlight(ctx, path, featOf(h), { color: col(h.color), alpha: was ? 1 : fadeIn });
           if (h.outline) X.drawOn(ctx, pr, featOf(h), clamp((f - b.s) / 24), { color: '#fff', width: 3 });
         });
-        // latitude lines (parallels) that draw themselves: line:{lat, from, to, color, draw}
+        // lines that draw themselves: parallels line:{lat, from, to} (from/to = longitudes) or meridians line:{lon, from, to} (from/to = latitudes)
         (s.lines || []).forEach(l => {
           const n = Math.max(2, Math.ceil(Math.abs(l.to - l.from) * 2)), t = easeInOut(clamp((f - l.s + 2) / ((l.draw || 1.2) * 30)));
-          const pts = Array.from({ length: n + 1 }, (_, i) => [lerp(l.from, l.to, i / n), l.lat]);
+          const at = v => (l.lon != null ? [l.lon, v] : [v, l.lat]);
+          const pts = Array.from({ length: n + 1 }, (_, i) => at(lerp(l.from, l.to, i / n)));
           const k = t * n, full = Math.floor(k), part = pts.slice(0, full + 1);
-          if (full < n) part.push([lerp(pts[full][0], pts[full + 1][0], k - full), l.lat]);
+          if (full < n) part.push(at(lerp(l.from, l.to, k / n)));
           if (part.length < 2) return;
           const c = col(l.color || 'yellow');
           ctx.save(); ctx.strokeStyle = c; ctx.lineWidth = l.width || 5; ctx.lineCap = 'round'; ctx.shadowColor = c; ctx.shadowBlur = 18;

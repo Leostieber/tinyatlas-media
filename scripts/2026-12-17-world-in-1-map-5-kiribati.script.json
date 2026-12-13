@@ -1,0 +1,351 @@
+{
+ "name": "2026-12-17-world-in-1-map-5-kiribati",
+ "scene": "globe",
+ "chip": "WORLD IN 1 MAP",
+ "title": "One country,\n*four hemispheres*",
+ "cover_at": 10.6,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 100,
+  "key": 57
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Only one country sits in all four hemispheres.",
+   "emph": [
+    "four"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -178,
+      4
+     ],
+     "zoom": 1.05
+    },
+    "pulse": [
+     [
+      173.0,
+      1.4
+     ],
+     [
+      174.75,
+      -1.2
+     ],
+     [
+      -157.37,
+      1.85
+     ],
+     [
+      -171.67,
+      -2.81
+     ]
+    ]
+   },
+   "gap_after": 0.25
+  },
+  {
+   "id": "equator",
+   "say": "The equator splits north from south.",
+   "emph": [
+    "equator"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -178,
+      10
+     ],
+     "zoom": 1.05,
+     "move": {
+      "dur": 1.6
+     }
+    },
+    "line": {
+     "lat": 0,
+     "from": 95,
+     "to": 275,
+     "draw": 1.6,
+     "color": "yellow"
+    },
+    "labels": [
+     {
+      "text": "NORTH",
+      "at": [
+       -178,
+       26
+      ],
+      "color": "yellow",
+      "size": 42
+     },
+     {
+      "text": "SOUTH",
+      "at": [
+       -178,
+       -16
+      ],
+      "color": "yellow",
+      "size": 42
+     }
+    ]
+   },
+   "gap_after": 0.25
+  },
+  {
+   "id": "meridian",
+   "say": "This line splits east from west.",
+   "emph": [
+    "east"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -178,
+      6
+     ],
+     "zoom": 1.15,
+     "move": {
+      "dur": 1.4
+     }
+    },
+    "line": {
+     "lon": 180,
+     "from": -72,
+     "to": 72,
+     "draw": 1.4,
+     "color": "coral"
+    },
+    "labels": [
+     {
+      "text": "EAST",
+      "at": [
+       150,
+       30
+      ],
+      "color": "coral",
+      "size": 42
+     },
+     {
+      "text": "WEST",
+      "at": [
+       -150,
+       30
+      ],
+      "color": "coral",
+      "size": 42
+     }
+    ]
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "Right where they cross, you find Kiribati.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "kiribati"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -178,
+      -2
+     ],
+     "zoom": 2.1
+    },
+    "flash": true,
+    "highlight": [
+     {
+      "country": "Kiribati",
+      "color": "yellow"
+     }
+    ],
+    "pulse": [
+     [
+      173.0,
+      1.4
+     ],
+     [
+      174.75,
+      -1.2
+     ],
+     [
+      -157.37,
+      1.85
+     ],
+     [
+      -171.67,
+      -2.81
+     ]
+    ],
+    "big": {
+     "text": "KIRIBATI",
+     "y": 560
+    }
+   }
+  },
+  {
+   "id": "quad",
+   "say": "It has islands on every side.",
+   "emph": [
+    "every"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -178,
+      -1
+     ],
+     "zoom": 2.3
+    },
+    "labels": [
+     {
+      "text": "N · E",
+      "at": [
+       173.0,
+       1.4
+      ],
+      "dy": -55,
+      "color": "yellow",
+      "size": 40
+     },
+     {
+      "text": "S · E",
+      "at": [
+       174.75,
+       -1.2
+      ],
+      "dy": 60,
+      "color": "yellow",
+      "size": 40
+     },
+     {
+      "text": "N · W",
+      "at": [
+       -157.37,
+       1.85
+      ],
+      "dy": -55,
+      "color": "yellow",
+      "size": 40
+     },
+     {
+      "text": "S · W",
+      "at": [
+       -171.67,
+       -2.81
+      ],
+      "dy": 60,
+      "color": "yellow",
+      "size": 40
+     }
+    ],
+    "pulse": [
+     [
+      173.0,
+      1.4
+     ],
+     [
+      174.75,
+      -1.2
+     ],
+     [
+      -157.37,
+      1.85
+     ],
+     [
+      -171.67,
+      -2.81
+     ]
+    ]
+   },
+   "gap_after": 0.25
+  },
+  {
+   "id": "twist",
+   "say": "And it's the first land to see the New Year.",
+   "emph": [
+    "first"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -158,
+      1
+     ],
+     "zoom": 4.5,
+     "move": {
+      "dur": 1.2
+     }
+    },
+    "pulse": [
+     -157.37,
+     1.85
+    ],
+    "labels": [
+     {
+      "text": "KIRITIMATI · UTC+14",
+      "at": [
+       -157.37,
+       1.85
+      ],
+      "dy": -60,
+      "color": "white",
+      "size": 40
+     }
+    ],
+    "big": {
+     "text": "FIRST NEW YEAR",
+     "y": 560,
+     "size": 120,
+     "color": "coral"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Save this for New Year's Eve trivia.",
+   "emph": [
+    "save"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -178,
+      4
+     ],
+     "zoom": 1.05,
+     "move": {
+      "dur": 1.6
+     }
+    },
+    "follow": {
+     "line": "A new map every day"
+    },
+    "pulse": [
+     [
+      173.0,
+      1.4
+     ],
+     [
+      174.75,
+      -1.2
+     ],
+     [
+      -157.37,
+      1.85
+     ],
+     [
+      -171.67,
+      -2.81
+     ]
+    ]
+   }
+  }
+ ],
+ "pron": {
+  "Kiribati": "kˈɪɹɪbæs"
+ }
+}

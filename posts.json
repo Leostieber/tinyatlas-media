@@ -774,5 +774,70 @@
    "polish": 4,
    "cta": 5
   }
+ },
+ {
+  "date": "2026-12-16",
+  "slug": "map-lies-6-chile",
+  "format": "map-lies",
+  "series": 6,
+  "title": "Map Lies #6 – Chile is as long as Europe is tall",
+  "topic_keys": [
+   "chile",
+   "europe",
+   "length",
+   "true-size",
+   "mercator"
+  ],
+  "file": "media/2026-12-16-map-lies-6-chile.mp4",
+  "commit": "beef7cac270ed9440a1dc821ba554f22001e511e",
+  "buffer_post_id": "6b1e71d474fb133409461e54",
+  "dueAt": "2026-12-16T18:30:00+01:00",
+  "caption": "Chile is as long as Europe is tall. 🌎\n\nIt stretches about 4,270 km from north to south. Moved to Europe at true size, it would reach from the top of Norway past Crete. Yet on average it's less than 200 km wide.\n\nSend this to someone who still trusts maps 👇\nWant to actually know the world? Follow @tinyatlas.daily. Map Lies part 7 drops on Saturday.\n\n#maps #geography #chile #truesize #mercator",
+  "facts": [
+   {
+    "claim": "Chile is about 4,270 km long north to south (4,300 km in Guinness)",
+    "sources": [
+     "https://countrystudies.us/chile/36.htm (Library of Congress: 4,270 km long, averages 177 km wide)",
+     "https://www.guinnessworldrecords.com/world-records/90899-narrowest-country (4,300 km long, 175 km wide on average)",
+     "computed: extreme mainland points in world-atlas 50m 4,271 km"
+    ]
+   },
+   {
+    "claim": "As long as Europe is tall: North Cape (71.17°N 25.78°E) to Tarifa (36.01°N 5.61°W) is 4,314 km, within 1 % of Chile's length",
+    "sources": [
+     "computed: d3.geoDistance"
+    ]
+   },
+   {
+    "claim": "Moved at true size (centroid to 24.3°E 52.6°N), Chile runs from Norway's north coast (71.1°N) to 32.7°N, past Crete (south coast 34.9°N)",
+    "sources": [
+     "computed: engine mover on world-atlas 50m"
+    ]
+   },
+   {
+    "claim": "On average less than 200 km wide (177 km / 175 km)",
+    "sources": [
+     "https://countrystudies.us/chile/36.htm",
+     "https://www.guinnessworldrecords.com/world-records/90899-narrowest-country"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-16-map-lies-6-chile.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "scale-shock",
+  "duration": 15.5,
+  "qa": "PASS (all 12 checks)",
+  "note": "Voice speed 1.0 (instead of 1.05) to stay under 3.2 words/s.",
+  "self_review": {
+   "hook": 4,
+   "clarity": 5,
+   "pacing": 4,
+   "payoff": 5,
+   "polish": 4,
+   "cta": 4
+  }
  }
 ]
