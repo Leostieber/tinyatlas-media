@@ -661,5 +661,74 @@
    "polish": 4,
    "cta": 4
   }
+ },
+ {
+  "date": "2026-12-14",
+  "slug": "world-in-1-map-4-enclaves",
+  "format": "world-in-1-map",
+  "series": 4,
+  "title": "Only three countries are trapped inside another (San Marino, Vatican City, Lesotho)",
+  "topic_keys": [
+   "enclaves",
+   "san-marino",
+   "vatican",
+   "lesotho",
+   "south-africa",
+   "elevation"
+  ],
+  "file": "media/2026-12-14-world-in-1-map-4-enclaves.mp4",
+  "commit": "3bbb637f1841bb99c354ab29dba71d53240fe5fa",
+  "buffer_post_id": "6b1e6eab57640054286d2097",
+  "dueAt": "2026-12-14T18:30:00+01:00",
+  "caption": "Only three countries on Earth are completely surrounded by one other country. 🌍\n\nSan Marino and Vatican City sit inside Italy, and Lesotho sits inside South Africa. Lesotho's lowest point is 1,400 m above sea level: higher than Ben Nevis (1,345 m), the tallest mountain in the UK.\n\nSave this for your next trivia night 📌\nFollow @tinyatlas.daily: one map a day, and the world starts making sense.\n\n#maps #geography #lesotho #sanmarino #funfacts",
+  "facts": [
+   {
+    "claim": "Exactly three countries are completely surrounded by a single other country: San Marino and Vatican City (Italy), Lesotho (South Africa)",
+    "sources": [
+     "https://www.guinnessworldrecords.com/world-records/96111-largest-enclaved-country",
+     "https://www.worldatlas.com/enclaves/countries-that-are-enclaves.html",
+     "CIA World Factbook via github.com/factbook/factbook.json (enclave of South Africa / Italy)"
+    ]
+   },
+   {
+    "claim": "Vatican City is the smallest country on Earth",
+    "sources": [
+     "https://www.guinnessworldrecords.com/world-records/smallest-country",
+     "https://geographical.co.uk/news/where-are-the-top-five-smallest-countries-in-the-world"
+    ]
+   },
+   {
+    "claim": "Lesotho's lowest point is 1,400 m (junction of Orange and Makhaleng rivers), the highest low point of any country",
+    "sources": [
+     "CIA World Factbook via github.com/factbook/factbook.json (lowest point 1,400 m)",
+     "https://www.newworldencyclopedia.org/entry/Lesotho",
+     "https://www.worldatlas.com/af/ls/where-is-lesotho.html"
+    ]
+   },
+   {
+    "claim": "Ben Nevis, the UK's highest mountain, is 1,345 m",
+    "sources": [
+     "https://www.ordnancesurvey.co.uk/blog/britains-tallest-mountain-is-taller (1,344.527 m)",
+     "CIA World Factbook via github.com/factbook/factbook.json (1,345 m)"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-14-world-in-1-map-4-enclaves.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "only-one",
+  "duration": 21.0,
+  "qa": "PASS (all 12 checks)",
+  "notes": "Vatican area not stated on screen because sources disagree (0.44 vs 0.49 km²).",
+  "self_review": {
+   "hook": 4,
+   "clarity": 4,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 4
+  }
  }
 ]

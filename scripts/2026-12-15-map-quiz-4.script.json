@@ -1,0 +1,157 @@
+{
+ "name": "2026-12-15-map-quiz-4",
+ "scene": "globe",
+ "chip": "MAP QUIZ #4",
+ "title": "Europe edition:\n*3 shapes, 3 seconds*",
+ "cover_at": 1.0,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 112,
+  "key": 53
+ },
+ "beats": [
+  {
+   "id": "q1",
+   "say": "Name these three countries. Easy first.",
+   "emph": [
+    "three"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Greece",
+     "level": "EASY",
+     "color": "green"
+    },
+    "camera": {
+     "center": [
+      23,
+      30
+     ],
+     "zoom": 0.6
+    }
+   },
+   "gap_after": 0.45,
+   "countdown": {
+    "from": 3,
+    "every": 1.0
+   }
+  },
+  {
+   "id": "a1",
+   "say": "Greece! Too easy?",
+   "reveal": true,
+   "emph": [
+    "greece"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Greece",
+     "reveal": true,
+     "color": "green"
+    }
+   }
+  },
+  {
+   "id": "q2",
+   "say": "Medium now. Ready?",
+   "emph": [
+    "medium"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Switzerland",
+     "level": "MEDIUM",
+     "color": "yellow"
+    }
+   },
+   "gap_after": 0.45,
+   "countdown": {
+    "from": 3,
+    "every": 1.0
+   }
+  },
+  {
+   "id": "a2",
+   "say": "Switzerland! Right in the Alps.",
+   "reveal": true,
+   "emph": [
+    "switzerland"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Switzerland",
+     "reveal": true,
+     "color": "yellow"
+    }
+   }
+  },
+  {
+   "id": "q3",
+   "say": "Last one is hard.",
+   "emph": [
+    "hard"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Czechia",
+     "level": "HARD",
+     "color": "coral"
+    }
+   },
+   "gap_after": 0.45,
+   "countdown": {
+    "from": 3,
+    "every": 1.0
+   }
+  },
+  {
+   "id": "a3",
+   "say": "Czechia! Did you get it?",
+   "reveal": true,
+   "emph": [
+    "czechia"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Czechia",
+     "reveal": true,
+     "color": "coral"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Twelve down. How many did you get? Comment your score.",
+   "emph": [
+    "comment"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      17,
+      43
+     ],
+     "zoom": 3.0
+    },
+    "highlight": [
+     {
+      "country": "Greece",
+      "color": "green"
+     },
+     {
+      "country": "Switzerland",
+      "color": "yellow"
+     },
+     {
+      "country": "Czechia",
+      "color": "coral"
+     }
+    ],
+    "follow": {
+     "line": "A new map every day"
+    }
+   }
+  }
+ ]
+}
