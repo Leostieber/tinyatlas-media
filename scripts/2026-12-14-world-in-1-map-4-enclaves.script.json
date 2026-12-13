@@ -1,0 +1,331 @@
+{
+ "name": "2026-12-14-world-in-1-map-4-enclaves",
+ "scene": "globe",
+ "chip": "WORLD IN 1 MAP",
+ "title": "Countries *trapped*\ninside a country",
+ "cover_at": 10.2,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 108,
+  "key": 58
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Only three countries are trapped inside another.",
+   "emph": [
+    "three"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      16,
+      15
+     ],
+     "zoom": 0.74
+    },
+    "pulse": [
+     [
+      12.46,
+      43.94
+     ],
+     [
+      12.45,
+      41.9
+     ],
+     [
+      28.23,
+      -29.58
+     ]
+    ],
+    "highlight": [
+     {
+      "country": "Lesotho",
+      "color": "yellow"
+     },
+     {
+      "country": "San Marino",
+      "color": "yellow"
+     },
+     {
+      "country": "Vatican",
+      "color": "yellow"
+     }
+    ],
+    "labels": [
+     {
+      "text": "1 + 2",
+      "at": [
+       12.45,
+       42.9
+      ],
+      "dx": 0,
+      "dy": -62,
+      "color": "yellow",
+      "size": 40
+     },
+     {
+      "text": "3",
+      "at": [
+       28.23,
+       -29.58
+      ],
+      "dy": -60,
+      "color": "yellow",
+      "size": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "sanmarino",
+   "say": "Number one, San Marino, inside Italy.",
+   "emph": [
+    "marino"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      12.6,
+      43.2
+     ],
+     "zoom": 8,
+     "move": {
+      "dur": 1.3
+     }
+    },
+    "highlight": [
+     {
+      "country": "Italy",
+      "color": "#3A4A6E"
+     },
+     {
+      "country": "San Marino",
+      "color": "yellow"
+     }
+    ],
+    "pulse": [
+     12.46,
+     43.94
+    ],
+    "labels": [
+     {
+      "text": "SAN MARINO",
+      "at": [
+       12.46,
+       43.94
+      ],
+      "dy": -62,
+      "color": "yellow",
+      "size": 44
+     },
+     {
+      "text": "ITALY",
+      "at": [
+       13.6,
+       42.1
+      ],
+      "size": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "vatican",
+   "say": "Number two, Vatican City, the smallest country on Earth.",
+   "emph": [
+    "smallest"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      12.45,
+      41.9
+     ],
+     "zoom": 40,
+     "move": {
+      "dur": 1.1
+     }
+    },
+    "highlight": [
+     {
+      "country": "Italy",
+      "color": "#3A4A6E"
+     },
+     {
+      "country": "Vatican",
+      "color": "yellow"
+     }
+    ],
+    "pulse": [
+     12.45,
+     41.9
+    ],
+    "labels": [
+     {
+      "text": "VATICAN CITY",
+      "at": [
+       12.45,
+       41.9
+      ],
+      "dy": -62,
+      "color": "yellow",
+      "size": 44
+     },
+     {
+      "text": "ROME",
+      "at": [
+       12.5,
+       41.9
+      ],
+      "dy": 70,
+      "size": 38
+     }
+    ]
+   }
+  },
+  {
+   "id": "lesotho",
+   "say": "Number three, Lesotho, surrounded by South Africa.",
+   "emph": [
+    "lesotho"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      26.5,
+      -29.0
+     ],
+     "zoom": 5.5,
+     "move": {
+      "dur": 0.9
+     }
+    },
+    "highlight": [
+     {
+      "country": "South Africa",
+      "color": "#3A4A6E"
+     },
+     {
+      "country": "Lesotho",
+      "color": "yellow",
+      "outline": true
+     }
+    ],
+    "labels": [
+     {
+      "text": "LESOTHO",
+      "at": "Lesotho",
+      "dy": -70,
+      "color": "yellow",
+      "size": 48
+     },
+     {
+      "text": "SOUTH AFRICA",
+      "at": [
+       23.5,
+       -31.5
+      ],
+      "size": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "weird",
+   "say": "But here's the wild part. Its lowest point is fourteen hundred meters up.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "lowest"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      28.2,
+      -29.6
+     ],
+     "zoom": 9,
+     "move": {
+      "dur": 1.4
+     }
+    },
+    "highlight": [
+     {
+      "country": "South Africa",
+      "color": "#3A4A6E"
+     },
+     {
+      "country": "Lesotho",
+      "color": "yellow"
+     }
+    ],
+    "big": {
+     "text": "LOWEST POINT 1,400 M",
+     "y": 560,
+     "size": 96,
+     "color": "yellow"
+    }
+   }
+  },
+  {
+   "id": "twist",
+   "say": "Higher than Britain's tallest mountain.",
+   "emph": [
+    "higher"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      28.2,
+      -29.4
+     ],
+     "zoom": 7.2
+    },
+    "big": {
+     "text": "BEN NEVIS 1,345 M",
+     "y": 560,
+     "size": 96,
+     "color": "coral"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Save this for your next trivia night.",
+   "emph": [
+    "save"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      16,
+      15
+     ],
+     "zoom": 0.74,
+     "move": {
+      "dur": 1.6
+     }
+    },
+    "highlight": [
+     {
+      "country": "Lesotho",
+      "color": "yellow"
+     },
+     {
+      "country": "San Marino",
+      "color": "yellow"
+     },
+     {
+      "country": "Vatican",
+      "color": "yellow"
+     }
+    ],
+    "follow": {
+     "line": "A new map every day"
+    }
+   }
+  }
+ ]
+}
