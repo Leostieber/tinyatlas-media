@@ -1,0 +1,275 @@
+{
+ "name": "2026-12-16-map-lies-6-chile",
+ "scene": "map",
+ "chip": "MAP LIES #6",
+ "title": "Chile is *longer*\nthan you think",
+ "cover_at": 1.0,
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "music": {
+  "bpm": 104,
+  "key": 60
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Chile is as long as Europe is tall.",
+   "emph": [
+    "long"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -95,
+       -57
+      ],
+      [
+       -25,
+       -8
+      ]
+     ]
+    },
+    "highlight": [
+     {
+      "country": "Chile",
+      "color": "yellow"
+     }
+    ],
+    "labels": [
+     {
+      "text": "CHILE",
+      "at": [
+       -71,
+       -30
+      ],
+      "dy": 0,
+      "color": "white",
+      "size": 48
+     }
+    ]
+   },
+   "gap_after": 0.25
+  },
+  {
+   "id": "setup",
+   "say": "Down here, it looks short.",
+   "emph": [
+    "short"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -92,
+       -56
+      ],
+      [
+       -28,
+       -12
+      ]
+     ],
+     "move": {
+      "dur": 2.2
+     }
+    },
+    "labels": [
+     {
+      "text": "LOOKS SHORT",
+      "at": [
+       -71,
+       -30
+      ],
+      "color": "yellow",
+      "size": 44
+     }
+    ]
+   },
+   "gap_after": 0.25
+  },
+  {
+   "id": "move",
+   "say": "Now move it to Europe, at true size.",
+   "emph": [
+    "europe"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -85,
+       -50
+      ],
+      [
+       50,
+       70
+      ]
+     ],
+     "move": {
+      "dur": 1.4
+     }
+    },
+    "highlight": [],
+    "move": {
+     "country": "Chile",
+     "to": [
+      24.3,
+      52.6
+     ],
+     "dur": 2.6
+    },
+    "dim": 0.15
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "From the top of Norway, it reaches past Crete.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "crete"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -24,
+       30
+      ],
+      [
+       40,
+       72
+      ]
+     ]
+    },
+    "flash": true,
+    "pulse": [
+     [
+      25.8,
+      71.0
+     ],
+     [
+      24.9,
+      35.2
+     ]
+    ],
+    "labels": [
+     {
+      "text": "NORTH CAPE",
+      "at": [
+       13.5,
+       70.3
+      ],
+      "color": "white",
+      "size": 38
+     },
+     {
+      "text": "CRETE",
+      "at": [
+       24.9,
+       35.2
+      ],
+      "dy": 55,
+      "color": "white",
+      "size": 40
+     },
+     {
+      "text": "CHILE'S LENGTH",
+      "xy": [
+       330,
+       800
+      ],
+      "color": "white",
+      "size": 38
+     }
+    ],
+    "big": {
+     "text": "4,270 KM",
+     "x": 330,
+     "y": 700,
+     "size": 120,
+     "maxW": 470
+    }
+   }
+  },
+  {
+   "id": "twist",
+   "say": "Yet on average, it's under two hundred kilometers wide.",
+   "emph": [
+    "wide"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -14,
+       44
+      ],
+      [
+       40,
+       62
+      ]
+     ],
+     "move": {
+      "dur": 1.2
+     }
+    },
+    "big": {
+     "text": "<200 KM",
+     "x": 360,
+     "y": 700,
+     "size": 130,
+     "maxW": 500,
+     "color": "coral"
+    },
+    "labels": [
+     {
+      "text": "AVERAGE WIDTH",
+      "xy": [
+       360,
+       800
+      ],
+      "color": "coral",
+      "size": 38
+     }
+    ]
+   },
+   "gap_after": 0.25
+  },
+  {
+   "id": "cta",
+   "say": "Follow for map lies part seven.",
+   "emph": [
+    "follow"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -95,
+       -57
+      ],
+      [
+       -25,
+       -8
+      ]
+     ],
+     "move": {
+      "dur": 1.6
+     }
+    },
+    "move": {
+     "country": "Chile",
+     "to": [
+      -71.06,
+      -36.07
+     ],
+     "dur": 1.8
+    },
+    "follow": {
+     "line": "Map Lies #7 on Saturday"
+    }
+   }
+  }
+ ]
+}

@@ -730,5 +730,49 @@
    "polish": 4,
    "cta": 4
   }
+ },
+ {
+  "date": "2026-12-15",
+  "slug": "map-quiz-4-europe",
+  "format": "map-quiz",
+  "series": 4,
+  "title": "Map Quiz #4 – Europe edition (Greece, Switzerland, Czechia)",
+  "topic_keys": [
+   "shape-quiz",
+   "europe",
+   "greece",
+   "switzerland",
+   "czechia"
+  ],
+  "file": "media/2026-12-15-map-quiz-4.mp4",
+  "commit": "da883479d6aeec56f7653c35d82c8f3ebf1efc17",
+  "buffer_post_id": "6b1e7057bee0e9daaed2e0d4",
+  "dueAt": "2026-12-15T18:30:00+01:00",
+  "caption": "Europe edition: can you name all three? 🧠\n\nEasy, medium, hard. You get a three-second countdown each.\n\nEvery country we've found stays on the map. 12 down, 181 to go.\nDrop your score in the comments 👇 and tag the friend who'd get zero.\nFollow @tinyatlas.daily: a few seconds a day and you'll know the world better than your friends.\n\n#mapquiz #geography #quiz #europe #maps",
+  "facts": [
+   {
+    "claim": "12 of 193 UN member states found after this quiz",
+    "sources": [
+     "computed: engine quiz progress (scripts/*quiz*, kit/data/un_members.json)"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-15-map-quiz-4.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "challenge",
+  "duration": 23.2,
+  "qa": "PASS (all 12 checks)",
+  "note": "Loop: the first beat's camera (small globe over Greece) is where the loop ends; Greece's large silhouette on frame 0 made the default globe end 18.1 (WARN).",
+  "self_review": {
+   "hook": 4,
+   "clarity": 5,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 5
+  }
  }
 ]
