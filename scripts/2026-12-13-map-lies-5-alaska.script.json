@@ -1,0 +1,295 @@
+{
+ "name": "2026-12-13-map-lies-5-alaska",
+ "scene": "map",
+ "chip": "MAP LIES #5",
+ "title": "Alaska is *not*\nthis big",
+ "cover_at": 1.0,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 98,
+  "key": 54
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Your map makes Alaska look gigantic.",
+   "emph": [
+    "gigantic"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -172,
+       22
+      ],
+      [
+       -62,
+       71
+      ]
+     ]
+    },
+    "highlight": [
+     {
+      "country": "Alaska",
+      "color": "yellow"
+     },
+     {
+      "country": "Contiguous USA",
+      "color": "#3A4A6E"
+     }
+    ],
+    "labels": [
+     {
+      "text": "ALASKA",
+      "at": [
+       -152,
+       64
+      ],
+      "dy": 0,
+      "size": 48
+     }
+    ]
+   }
+  },
+  {
+   "id": "setup",
+   "say": "Up here, maps stretch everything.",
+   "emph": [
+    "stretch"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -168,
+       24
+      ],
+      [
+       -66,
+       70
+      ]
+     ],
+     "move": {
+      "dur": 2.4
+     }
+    },
+    "labels": [
+     {
+      "text": "LOOKS HUGE",
+      "at": [
+       -152,
+       64
+      ],
+      "color": "yellow",
+      "size": 44
+     },
+     {
+      "text": "STRETCHED",
+      "at": [
+       -120,
+       66
+      ],
+      "color": "coral",
+      "size": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "move",
+   "say": "So slide it down, at true size.",
+   "emph": [
+    "true"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -160,
+       20
+      ],
+      [
+       -66,
+       68
+      ]
+     ],
+     "move": {
+      "dur": 2.2
+     }
+    },
+    "highlight": [
+     {
+      "country": "Contiguous USA",
+      "color": "#3A4A6E"
+     }
+    ],
+    "move": {
+     "country": "Alaska",
+     "to": [
+      -97,
+      37.4
+     ],
+     "dur": 2.4
+    },
+    "dim": 0.15
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "It shrinks. The lower forty eight are about five times bigger.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "five"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -127,
+       22
+      ],
+      [
+       -66,
+       50
+      ]
+     ]
+    },
+    "flash": true,
+    "labels": [
+     {
+      "text": "ALASKA · TRUE SIZE",
+      "at": "@moved",
+      "dy": -10
+     }
+    ],
+    "big": {
+     "text": "5×",
+     "y": 560
+    }
+   }
+  },
+  {
+   "id": "twist",
+   "say": "But here's the weird part. Look how wide it still is.",
+   "emph": [
+    "wide"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -128,
+       23
+      ],
+      [
+       -74,
+       46
+      ]
+     ],
+     "move": {
+      "dur": 1.2
+     }
+    },
+    "line": {
+     "lat": 29.7,
+     "from": -120.4,
+     "to": -82.5,
+     "draw": 2.0,
+     "color": "coral"
+    }
+   }
+  },
+  {
+   "id": "span",
+   "say": "From the Pacific, all the way into Florida.",
+   "emph": [
+    "florida"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -131,
+       22
+      ],
+      [
+       -72,
+       45
+      ]
+     ]
+    },
+    "pulse": [
+     [
+      -120.44,
+      29.51
+     ],
+     [
+      -82.49,
+      29.96
+     ]
+    ],
+    "labels": [
+     {
+      "text": "PACIFIC",
+      "at": [
+       -120.44,
+       29.51
+      ],
+      "dy": 64,
+      "color": "coral",
+      "size": 46
+     },
+     {
+      "text": "FLORIDA",
+      "at": [
+       -82.49,
+       29.96
+      ],
+      "dy": 64,
+      "color": "coral",
+      "size": 46
+     }
+    ]
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Follow for map lies part six.",
+   "emph": [
+    "follow"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -170,
+       20
+      ],
+      [
+       -62,
+       70
+      ]
+     ],
+     "move": {
+      "dur": 1.6
+     }
+    },
+    "follow": {
+     "line": "Map Lies #6 on Wednesday"
+    },
+    "move": {
+     "country": "Alaska",
+     "to": [
+      -152.45,
+      64.01
+     ],
+     "dur": 1.8
+    },
+    "lines": []
+   }
+  }
+ ]
+}
