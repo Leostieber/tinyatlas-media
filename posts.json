@@ -894,5 +894,48 @@
    "polish": 4,
    "cta": 4
   }
+ },
+ {
+  "date": "2026-12-18",
+  "slug": "map-quiz-5-giants",
+  "format": "map-quiz",
+  "series": 5,
+  "title": "Map Quiz #5 – giant countries (Canada, Saudi Arabia, Kazakhstan)",
+  "topic_keys": [
+   "shape-quiz",
+   "canada",
+   "saudi-arabia",
+   "kazakhstan"
+  ],
+  "file": "media/2026-12-18-map-quiz-5.mp4",
+  "commit": "c1809fb797a3cd38bffa682620bced34849e46e5",
+  "buffer_post_id": "6b1e73a474fb133409467808",
+  "dueAt": "2026-12-18T18:30:00+01:00",
+  "caption": "Giant countries edition: can you name all three? 🌍\n\nEasy, medium, hard. You get a three-second countdown each.\n\nEvery country we've found stays on the map. 15 down, 178 to go.\nDrop your score in the comments 👇 and tag the friend who'd get zero.\nFollow @tinyatlas.daily and level up your geography, one map at a time.\n\n#mapquiz #geography #quiz #geographyquiz #maps",
+  "facts": [
+   {
+    "claim": "15 of 193 UN member states found after this quiz",
+    "sources": [
+     "computed: engine quiz progress"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-18-map-quiz-5.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "challenge",
+  "duration": 23.9,
+  "qa": "PASS (all 12 checks)",
+  "note": "First reel with the engine's quiz loop: the opening silhouette fades back in over the last ~0.5 s.",
+  "self_review": {
+   "hook": 4,
+   "clarity": 5,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 5
+  }
  }
 ]

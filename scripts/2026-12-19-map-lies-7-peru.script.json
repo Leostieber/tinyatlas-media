@@ -1,0 +1,353 @@
+{
+ "name": "2026-12-19-map-lies-7-peru",
+ "scene": "map",
+ "chip": "MAP LIES #7",
+ "title": "Peru beats\n*all three*",
+ "cover_at": 1.0,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 96,
+  "key": 56
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Peru is bigger than these three. Combined.",
+   "emph": [
+    "bigger"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       1,
+       53
+      ],
+      [
+       35,
+       72.5
+      ]
+     ]
+    },
+    "highlight": [
+     {
+      "country": "Mainland Norway",
+      "color": "coral"
+     },
+     {
+      "country": "Sweden",
+      "color": "coral"
+     },
+     {
+      "country": "Finland",
+      "color": "coral"
+     }
+    ],
+    "labels": [
+     {
+      "text": "NORWAY",
+      "at": [
+       8.5,
+       61
+      ],
+      "size": 40
+     },
+     {
+      "text": "SWEDEN",
+      "at": [
+       15,
+       59.3
+      ],
+      "size": 40
+     },
+     {
+      "text": "FINLAND",
+      "at": [
+       26.5,
+       65
+      ],
+      "size": 40
+     }
+    ]
+   },
+   "gap_after": 0.25
+  },
+  {
+   "id": "setup",
+   "say": "Up here, your map blows them up.",
+   "emph": [
+    "blows"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -1,
+       53
+      ],
+      [
+       37,
+       73.5
+      ]
+     ],
+     "move": {
+      "dur": 2.0
+     }
+    },
+    "labels": [
+     {
+      "text": "INFLATED",
+      "at": [
+       18,
+       66.5
+      ],
+      "color": "coral",
+      "size": 44
+     }
+    ]
+   },
+   "gap_after": 0.25
+  },
+  {
+   "id": "peru",
+   "say": "Near the equator, Peru looks tiny.",
+   "emph": [
+    "tiny"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -92,
+       -22
+      ],
+      [
+       -55,
+       4
+      ]
+     ],
+     "move": {
+      "dur": 0.8
+     }
+    },
+    "highlight": [
+     {
+      "country": "Peru",
+      "color": "yellow"
+     }
+    ],
+    "labels": [
+     {
+      "text": "PERU · LOOKS TINY",
+      "at": [
+       -75,
+       -9.5
+      ],
+      "color": "yellow",
+      "size": 42
+     }
+    ]
+   },
+   "gap_after": 0.25
+  },
+  {
+   "id": "move",
+   "say": "So drag it north, at true size.",
+   "emph": [
+    "true"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -95,
+       -25
+      ],
+      [
+       40,
+       72
+      ]
+     ],
+     "move": {
+      "dur": 1.4
+     }
+    },
+    "highlight": [
+     {
+      "country": "Mainland Norway",
+      "color": "coral"
+     },
+     {
+      "country": "Sweden",
+      "color": "coral"
+     },
+     {
+      "country": "Finland",
+      "color": "coral"
+     }
+    ],
+    "move": {
+     "country": "Peru",
+     "to": [
+      -18,
+      63
+     ],
+     "dur": 2.6
+    },
+    "dim": 0.15
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "Side by side, Peru is bigger than all three.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "bigger"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -38,
+       52
+      ],
+      [
+       34,
+       72
+      ]
+     ]
+    },
+    "flash": true,
+    "labels": [
+     {
+      "text": "PERU · 1.29M KM²",
+      "at": "@moved",
+      "color": "white",
+      "size": 38
+     },
+     {
+      "text": "ALL 3 · 1.11M KM²",
+      "at": [
+       19,
+       63.5
+      ],
+      "color": "white",
+      "size": 38
+     }
+    ],
+    "big": {
+     "text": "PERU WINS",
+     "y": 560
+    }
+   }
+  },
+  {
+   "id": "twist",
+   "say": "And it's only number three in South America.",
+   "emph": [
+    "three"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -85,
+       -56
+      ],
+      [
+       -33,
+       12
+      ]
+     ],
+     "move": {
+      "dur": 0.8
+     }
+    },
+    "highlight": [
+     {
+      "country": "Brazil",
+      "color": "#3A4A6E"
+     }
+    ],
+    "move": {
+     "country": "Peru",
+     "to": [
+      -74.42,
+      -9.11
+     ],
+     "dur": 1.0
+    },
+    "labels": [
+     {
+      "text": "#1 BRAZIL",
+      "at": [
+       -52,
+       -10
+      ],
+      "size": 42
+     },
+     {
+      "text": "#2 ARGENTINA",
+      "at": [
+       -65,
+       -35
+      ],
+      "size": 42
+     },
+     {
+      "text": "#3 PERU",
+      "at": [
+       -75,
+       -6
+      ],
+      "color": "yellow",
+      "size": 42
+     }
+    ]
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Follow for map lies part eight.",
+   "emph": [
+    "follow"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       1,
+       53
+      ],
+      [
+       35,
+       72.5
+      ]
+     ],
+     "move": {
+      "dur": 1.6
+     }
+    },
+    "highlight": [
+     {
+      "country": "Mainland Norway",
+      "color": "coral"
+     },
+     {
+      "country": "Sweden",
+      "color": "coral"
+     },
+     {
+      "country": "Finland",
+      "color": "coral"
+     }
+    ],
+    "follow": {
+     "line": "Map Lies #8 next week"
+    }
+   }
+  }
+ ]
+}

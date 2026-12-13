@@ -44,6 +44,7 @@ const PARTS = {
   'Contiguous USA': { of: 'United States of America', lon: [-126, -60], lat: [23, 50] },
   'Alaska': { of: 'United States of America', lon: [-180, -129], lat: [50, 72], also: { lon: [170, 180], lat: [50, 56] } },
   'Mainland Australia': { of: 'Australia', lon: [112, 154.5], lat: [-40, -10] },
+  'Mainland Norway': { of: 'Norway', lon: [4, 32], lat: [57, 72] },   // without Svalbard and Jan Mayen
 };
 function partOf(spec) {
   const src = L.byName(spec.of), polys = src.geometry.type === 'MultiPolygon' ? src.geometry.coordinates : [src.geometry.coordinates];
