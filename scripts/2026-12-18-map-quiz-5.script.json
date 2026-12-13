@@ -1,0 +1,150 @@
+{
+ "name": "2026-12-18-map-quiz-5",
+ "scene": "globe",
+ "chip": "MAP QUIZ #5",
+ "title": "Giant countries:\n*name all three*",
+ "cover_at": 1.0,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 116,
+  "key": 52
+ },
+ "beats": [
+  {
+   "id": "q1",
+   "say": "Name these three giants. Easy first.",
+   "emph": [
+    "giants"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Canada",
+     "level": "EASY",
+     "color": "green"
+    }
+   },
+   "gap_after": 0.45,
+   "countdown": {
+    "from": 3,
+    "every": 1.0
+   }
+  },
+  {
+   "id": "a1",
+   "say": "Canada! Warm-up done.",
+   "reveal": true,
+   "emph": [
+    "canada"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Canada",
+     "reveal": true,
+     "color": "green"
+    }
+   }
+  },
+  {
+   "id": "q2",
+   "say": "Medium now. Ready?",
+   "emph": [
+    "medium"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Saudi Arabia",
+     "level": "MEDIUM",
+     "color": "yellow"
+    }
+   },
+   "gap_after": 0.45,
+   "countdown": {
+    "from": 3,
+    "every": 1.0
+   }
+  },
+  {
+   "id": "a2",
+   "say": "Saudi Arabia! Nice one.",
+   "reveal": true,
+   "emph": [
+    "saudi"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Saudi Arabia",
+     "reveal": true,
+     "color": "yellow"
+    }
+   }
+  },
+  {
+   "id": "q3",
+   "say": "Now the hard one.",
+   "emph": [
+    "hard"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Kazakhstan",
+     "level": "HARD",
+     "color": "coral"
+    }
+   },
+   "gap_after": 0.45,
+   "countdown": {
+    "from": 3,
+    "every": 1.0
+   }
+  },
+  {
+   "id": "a3",
+   "say": "Kazakhstan! Did you get it?",
+   "reveal": true,
+   "emph": [
+    "kazakhstan"
+   ],
+   "show": {
+    "quiz": {
+     "country": "Kazakhstan",
+     "reveal": true,
+     "color": "coral"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Fifteen down. How many did you get? Comment your score.",
+   "emph": [
+    "comment"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      18,
+      46
+     ],
+     "zoom": 0.92
+    },
+    "highlight": [
+     {
+      "country": "Canada",
+      "color": "green"
+     },
+     {
+      "country": "Saudi Arabia",
+      "color": "yellow"
+     },
+     {
+      "country": "Kazakhstan",
+      "color": "coral"
+     }
+    ],
+    "follow": {
+     "line": "A new map every day"
+    }
+   }
+  }
+ ]
+}

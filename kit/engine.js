@@ -446,6 +446,11 @@ function makeReel(scriptFile, timelineFile) {
     if (s.counter) { const c = s.counter; const txt = X.countText(f, b.s, b.s + Math.max(12, Math.round((b.e - b.s) * 0.75)), c.from || 0, c.to, c.format) + (c.suffix || ''); X.heroText(ctx, txt, 540, c.y || 600, { size: c.size || 110, color: col(c.color), alpha: clamp((f - b.s) / 3) }); }
     if (s.quiz && s.quiz.reveal) X.heroText(ctx, (s.quiz.label || s.quiz.country).toUpperCase(), 540, 470, { size: 130, color: col(s.quiz.color || 'yellow'), pop: 0.5 + 0.5 * easeOutBack(clamp((f - b.s) / 8)), alpha: clamp((f - b.s) / 3) });
 
+    // quiz loop: the opening silhouette (frame 0 / cover) fades back in over space, so the last frame flows into the first
+    if (loop && loopT > 0 && !isCover && !s.quiz && states[0].quiz && !states[0].quiz.reveal && script.quiz_loop !== false) {
+      const a = clamp((loopT - 0.3) / 0.6);
+      if (a > 0) { const f0 = coverF || 0; ctx.save(); ctx.globalAlpha = a; X.space(ctx, f0, X.drift(f0, 30)); drawQuizSilhouette(ctx, f0, states[0]); ctx.restore(); }
+    }
     drawProgress(ctx, f, s, b, isCover ? 0 : 1 - clamp((loopT - 0.3) / 0.2));
     // legibility gradient at the top, title, captions, follow card
     const g = ctx.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, 'rgba(4,6,15,0.92)'); g.addColorStop(1, 'rgba(4,6,15,0)');

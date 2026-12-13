@@ -839,5 +839,60 @@
    "polish": 4,
    "cta": 4
   }
+ },
+ {
+  "date": "2026-12-17",
+  "slug": "world-in-1-map-5-kiribati",
+  "format": "world-in-1-map",
+  "series": 5,
+  "title": "Kiribati – the only country in all four hemispheres (and first to see the New Year)",
+  "topic_keys": [
+   "kiribati",
+   "hemispheres",
+   "equator",
+   "antimeridian",
+   "new-year",
+   "time-zones"
+  ],
+  "file": "media/2026-12-17-world-in-1-map-5-kiribati.mp4",
+  "commit": "9b5d6cff136021c48da4f5eb08ed056c268607ad",
+  "buffer_post_id": "6b1e72ce4e5641fbccb6036d",
+  "dueAt": "2026-12-17T18:30:00+01:00",
+  "caption": "Kiribati is the only country in all four hemispheres. 🌏\n\nThe equator and the 180° line cross right through its islands, so it has land in the north, south, east and west (not counting overseas territories). And its Line Islands run on UTC+14, so they are the first land on Earth to see the New Year.\n\nSave this for New Year's Eve trivia 📌\nFollow @tinyatlas.daily to sharpen your geography with a new map every day.\n\n#maps #geography #kiribati #newyear #funfacts",
+  "facts": [
+   {
+    "claim": "Kiribati is the only country in all four hemispheres (Snopes: true, unless overseas territories of France/UK/US are counted)",
+    "sources": [
+     "CIA World Factbook via github.com/factbook/factbook.json ('the only country in the world to fall into all four hemispheres')",
+     "https://www.worldatlas.com (Kiribati: 'the only country on earth that is situated on all four main hemispheres')",
+     "https://www.snopes.com/fact-check/kiribati-touch-all-4-hemispheres/",
+     "computed: Kiribati islands in world-atlas 50m in all four quadrants of equator × 180° meridian"
+    ]
+   },
+   {
+    "claim": "Kiribati's Line Islands (Kiritimati) are on UTC+14 and are the first land to greet the New Year",
+    "sources": [
+     "https://www.timeanddate.com/time/zone/kiribati/kiritimati (LINT, UTC+14)",
+     "https://www.nationalgeographic.com/culture/article/new-year-map-first-last-countries-international-date-line ('The first land masses to greet the new year are Kiritimati Island and ...')"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-17-world-in-1-map-5-kiribati.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "only-one",
+  "duration": 16.6,
+  "qa": "PASS (all 12 checks)",
+  "note": "Pronunciation override Kiribati → KIR-i-bas (pron). New engine feature: line {lon, from, to} draws a meridian.",
+  "self_review": {
+   "hook": 4,
+   "clarity": 4,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 4
+  }
  }
 ]
