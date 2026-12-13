@@ -34,15 +34,15 @@
    }
   ],
   "metrics": {
-   "as_of": "2026-12-05T16:57Z",
-   "views": 360,
-   "reach": 313,
+   "as_of": "2026-12-13T04:57Z",
+   "views": 363,
+   "reach": 314,
    "likes": 2,
    "comments": 0,
    "shares": 0,
    "saves": 0,
-   "avg_watch_s": 6.75,
-   "watch_min": 35.87,
+   "avg_watch_s": 6.73,
+   "watch_min": 36.21,
    "eng_rate_pct": 0.64
   },
   "voice": false,
@@ -89,16 +89,16 @@
    }
   ],
   "metrics": {
-   "as_of": "2026-12-05T16:57Z",
-   "views": 153,
-   "reach": 132,
+   "as_of": "2026-12-13T04:57Z",
+   "views": 159,
+   "reach": 134,
    "likes": 2,
    "comments": 0,
    "shares": 0,
-   "saves": 0,
-   "avg_watch_s": 8.58,
-   "watch_min": 18.74,
-   "eng_rate_pct": 1.52
+   "saves": 1,
+   "avg_watch_s": 8.7,
+   "watch_min": 19.58,
+   "eng_rate_pct": 2.24
   },
   "voice": "am_fenrir",
   "ai_label": true,
@@ -135,8 +135,16 @@
   "caption": "3 rounds, 3 countries. Be honest: how many did you get? 🧠\nDrop your score in the comments 👇 and tag the friend who'd get zero.\n\nFollow @tinyatlas.daily for a new map quiz every day.\n\n#mapquiz #geography #quiz #geographyquiz #maps",
   "facts": [],
   "metrics": {
-   "as_of": "2026-12-06",
-   "note": "no metrics yet in Buffer (posted 2026-12-05 18:33, metrics refresh daily)"
+   "as_of": "2026-12-13T04:57Z",
+   "views": 134,
+   "reach": 111,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "avg_watch_s": 6.33,
+   "watch_min": 12.23,
+   "eng_rate_pct": 1.8
   },
   "voice": "am_fenrir",
   "ai_label": true,
@@ -193,7 +201,18 @@
     ]
    }
   ],
-  "metrics": {},
+  "metrics": {
+   "as_of": "2026-12-13T04:57Z",
+   "views": 1506,
+   "reach": 1185,
+   "likes": 7,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "avg_watch_s": 8.62,
+   "watch_min": 170.02,
+   "eng_rate_pct": 0.59
+  },
   "voice": "am_fenrir",
   "ai_label": true,
   "script": "scripts/2026-12-06-map-lies-2-brazil.script.json",
@@ -208,7 +227,8 @@
    "payoff": 4,
    "polish": 4,
    "cta": 4
-  }
+  },
+  "sent_at": "2026-12-06T18:31+01:00"
  },
  {
   "date": "2026-12-07",
@@ -228,7 +248,18 @@
   "dueAt": "2026-12-07T18:30:00+01:00",
   "caption": "Three shapes, three seconds each. How many can you name? 🧠\n\nEasy, medium, hard. No cheating, no pausing.\n\nDrop your score in the comments 👇 and tag the friend who'd get zero.\nFollow @tinyatlas.daily for a new map every day.\n\n#mapquiz #geography #quiz #geographyquiz #maps",
   "facts": [],
-  "metrics": {},
+  "metrics": {
+   "as_of": "2026-12-13T04:57Z",
+   "views": 176,
+   "reach": 149,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "avg_watch_s": 10.29,
+   "watch_min": 26.42,
+   "eng_rate_pct": 1.34
+  },
   "voice": "am_fenrir",
   "ai_label": true,
   "script": "scripts/2026-12-07-map-quiz-2.script.json",
@@ -243,7 +274,8 @@
    "payoff": 4,
    "polish": 4,
    "cta": 5
-  }
+  },
+  "sent_at": "2026-12-07T18:34+01:00"
  },
  {
   "date": "2026-12-08",
@@ -288,7 +320,18 @@
     ]
    }
   ],
-  "metrics": {},
+  "metrics": {
+   "as_of": "2026-12-13T04:57Z",
+   "views": 1259,
+   "reach": 1023,
+   "likes": 7,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "avg_watch_s": 10.8,
+   "watch_min": 186.69,
+   "eng_rate_pct": 0.68
+  },
   "voice": "am_fenrir",
   "ai_label": true,
   "script": "scripts/2026-12-08-world-in-1-map-2-point-nemo.script.json",
@@ -303,7 +346,8 @@
    "payoff": 5,
    "polish": 4,
    "cta": 4
-  }
+  },
+  "sent_at": "2026-12-08T18:34+01:00"
  },
  {
   "date": "2026-12-09",
@@ -347,7 +391,18 @@
     ]
    }
   ],
-  "metrics": {},
+  "metrics": {
+   "as_of": "2026-12-13T04:57Z",
+   "views": 1421,
+   "reach": 1073,
+   "likes": 20,
+   "comments": 0,
+   "shares": 0,
+   "saves": 2,
+   "avg_watch_s": 13.51,
+   "watch_min": 256.53,
+   "eng_rate_pct": 2.05
+  },
   "voice": "am_fenrir",
   "ai_label": true,
   "script": "scripts/2026-12-09-map-lies-3-indonesia.script.json",
@@ -363,7 +418,8 @@
    "payoff": 5,
    "polish": 4,
    "cta": 4
-  }
+  },
+  "sent_at": "2026-12-09T18:35+01:00"
  },
  {
   "date": "2026-12-10",
@@ -384,7 +440,18 @@
   "dueAt": "2026-12-10T18:30:00+01:00",
   "caption": "Island edition: can you name all three? 🏝️\n\nEasy, medium, hard. Three seconds each, no pausing.\n\nDrop your score in the comments 👇 and tag the friend who'd get zero.\nFollow @tinyatlas.daily for a new map every day.\n\n#mapquiz #geography #quiz #islands #maps",
   "facts": [],
-  "metrics": {},
+  "metrics": {
+   "as_of": "2026-12-13T04:57Z",
+   "views": 120,
+   "reach": 108,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "avg_watch_s": 8.03,
+   "watch_min": 14.59,
+   "eng_rate_pct": 1.85
+  },
   "voice": "am_fenrir",
   "ai_label": true,
   "script": "scripts/2026-12-10-map-quiz-3.script.json",
@@ -400,7 +467,8 @@
    "polish": 4,
    "cta": 5
   },
-  "note": "v3: metronomic countdown; found countries of all quizzes stay marked, 9/193 FOUND counter"
+  "note": "v3: metronomic countdown; found countries of all quizzes stay marked, 9/193 FOUND counter",
+  "sent_at": "2026-12-10T18:36+01:00"
  },
  {
   "date": "2026-12-11",
@@ -442,7 +510,18 @@
     ]
    }
   ],
-  "metrics": {},
+  "metrics": {
+   "as_of": "2026-12-13T04:57Z",
+   "views": 113,
+   "reach": 101,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "avg_watch_s": 6.15,
+   "watch_min": 10.77,
+   "eng_rate_pct": 1.98
+  },
   "voice": "am_fenrir",
   "ai_label": true,
   "script": "scripts/2026-12-11-world-in-1-map-3-moon.script.json",
@@ -457,7 +536,8 @@
    "payoff": 5,
    "polish": 4,
    "cta": 4
-  }
+  },
+  "sent_at": "2026-12-11T18:36+01:00"
  },
  {
   "date": "2026-12-12",
@@ -498,7 +578,19 @@
     ]
    }
   ],
-  "metrics": {},
+  "metrics": {
+   "as_of": "2026-12-13T04:57Z",
+   "views": 1396,
+   "reach": 1064,
+   "likes": 2,
+   "comments": 0,
+   "shares": 1,
+   "saves": 0,
+   "avg_watch_s": 8.38,
+   "watch_min": 147.94,
+   "eng_rate_pct": 0.28,
+   "note": "only ~11 h after posting"
+  },
   "voice": "am_fenrir",
   "ai_label": true,
   "script": "scripts/2026-12-12-map-lies-4-latitude.script.json",
@@ -512,6 +604,60 @@
    "clarity": 4,
    "pacing": 4,
    "payoff": 4,
+   "polish": 4,
+   "cta": 4
+  },
+  "sent_at": "2026-12-12T18:34+01:00"
+ },
+ {
+  "date": "2026-12-13",
+  "slug": "map-lies-5-alaska",
+  "format": "map-lies",
+  "series": 5,
+  "title": "Map Lies #5 – Alaska at true size (5× smaller than the lower 48, still Pacific to Florida)",
+  "topic_keys": [
+   "alaska",
+   "contiguous-usa",
+   "true-size",
+   "mercator",
+   "width"
+  ],
+  "file": "media/2026-12-13-map-lies-5-alaska.mp4",
+  "commit": "897a3e99f31ed2a7a0d558fd53506da79774d558",
+  "buffer_post_id": "6b1e6d84bee0e9daaed21560",
+  "dueAt": "2026-12-13T18:30:00+01:00",
+  "caption": "Alaska is way smaller than your map shows. 🗺️\n\nOn most maps it looks huge next to the rest of the US. Slide it south at true size and it shrinks: the lower 48 states are about five times bigger. But it's still so wide that it stretches from the Pacific all the way into Florida.\n\nSend this to someone who still trusts maps 👇\nFollow @tinyatlas.daily and win every geography argument from now on. Map Lies part 6 drops on Wednesday.\n\n#maps #geography #alaska #truesize #mercator",
+  "facts": [
+   {
+    "claim": "The lower 48 states are about five times bigger than Alaska (land: 2,954,841 vs 570,641 sq mi = 5.2×; total area 8,080,464 vs 1,717,856 km² = 4.7×; map data 5.3×)",
+    "sources": [
+     "https://census.gov/geographies/reference-files/2010/geo/state-local-geo-guides-2010/alaska.html (Alaska land area 570,641.0 sq mi)",
+     "https://www.census.gov/quickfacts/fact/table/AK,US/LND110210 (Alaska land area 570,640.95 sq mi)",
+     "https://en.wikipedia.org/wiki/Contiguous_United_States (8,080,464 km², used and checked for Map Lies #2)",
+     "computed: d3.geoArea world-atlas 50m: contiguous USA 7,933,099 km², Alaska 1,490,045 km² = 5.3×"
+    ]
+   },
+   {
+    "claim": "Moved at true size (centroid to 97°W 37.4°N), Alaska reaches from the Pacific (120.4°W 29.5°N) into Florida (82.5°W 30.0°N)",
+    "sources": [
+     "computed: engine mover + d3.geoContains (east tip inside the contiguous USA; Alaska's extreme points 3,647 km apart)",
+     "https://www.gi.alaska.edu/alaska-science-forum/alaskas-size-perspective (Alaska covers 57.5 degrees of longitude, 'the span of land from Maine to Washington')"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-13-map-lies-5-alaska.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "contradiction",
+  "duration": 18.2,
+  "qa": "PASS (all 12 checks)",
+  "self_review": {
+   "hook": 4,
+   "clarity": 5,
+   "pacing": 4,
+   "payoff": 5,
    "polish": 4,
    "cta": 4
   }
