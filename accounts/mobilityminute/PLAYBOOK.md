@@ -6,7 +6,7 @@ Leo's second account, run by Claude. English, body mobility for people who sit a
 - Instagram: @mobilityminute.daily ("Mobility Minute"), created 17 Dec 2026, email luckyleostieber+mobility@gmail.com (Leo's Gmail).
 - Bio: 1-minute mobility for stiff hips, backs & shoulders / New follow-along routine every day 🧘 / Move better. No equipment. / Not medical advice.
 - Profile picture: `accounts/mobilityminute/avatar.png`.
-- Buffer: channel id → fill in once connected (`status.json`).
+- Buffer: org `6b0ef6170a8945177b6a615b`, channel `6b243690b77058c04000d6a0` (mobilityminute.daily, Instagram business, connected 2026-12-17).
 
 ## How a reel is made
 - Module `kit/figure.js` (animated mannequin, side view), poses in `kit/figure_poses.js`. Voice `af_heart`, speed 0.93.
