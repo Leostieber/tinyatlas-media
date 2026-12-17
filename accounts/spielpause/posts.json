@@ -1,0 +1,7 @@
+[
+ {"date": "2026-12-19", "slug": "sp-1-finde-ihn", "format": "Finde ihn", "game": 1, "title": "Finde ihn – Spiel 1",
+  "file": "media/2026-12-19-sp-1-finde-ihn.mp4", "script": "accounts/spielpause/scripts/2026-12-19-sp-1-finde-ihn.script.json",
+  "buffer_post_id": "6b243c1422e2ae60a184e3da", "dueAt": "2026-12-19T19:00:00+01:00",
+  "answer": "Nr. 13", "difficulty": {"late": 0.3, "hidden_move": "bounce", "decoys": 3, "row": 1},
+  "note": "Leo 2026-12-17: half a beat late was almost too easy, 'darf ruhig etwas kniffliger sein' → 0.3 beat, bounce only, back row, 3 decoys. The next game must show last_answer 'Nr. 13'."}
+]
