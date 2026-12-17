@@ -16,6 +16,10 @@ const name = script.name || path.basename(scriptFile).replace(/\.script\.json$|\
 const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
 const tlFile = path.join(OUT, name + '.timeline.json');
 if (!fs.existsSync(tlFile)) { console.error(`missing ${tlFile} – run: python3 narrate.py ${scriptArg} out/${name}`); process.exit(1); }
+if (script.brand) {   // another account: name, handle, accent colour, optional logo module (exports draw(ctx, x, y, r, t))
+  const { logo, ...b } = script.brand; Object.assign(L.BRAND, b);
+  if (logo) L.BRAND.logo = require(path.resolve(__dirname, logo)).draw;
+}
 const mod = script.module ? require(path.resolve(__dirname, script.module)) : require('./engine');
 const reel = mod.makeReel(scriptFile, tlFile);
 

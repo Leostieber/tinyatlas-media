@@ -19,7 +19,8 @@ const C = {
   ice: '#8FD8FF', white: '#FFFFFF', sub: '#AAB4CF',
 };
 
-const BRAND = { name: 'Tiny Atlas', handle: process.env.HANDLE || '@tinyatlas.daily' };
+// brand of the account being rendered; render.js overrides it from script.brand (name, handle, accent, logo module)
+const BRAND = { name: 'Tiny Atlas', handle: process.env.HANDLE || '@tinyatlas.daily', accent: '#FFC83D', logo: null };
 
 const world50 = require('world-atlas/countries-50m.json');
 const world110 = require('world-atlas/countries-110m.json');
@@ -124,6 +125,7 @@ function watermark(ctx, alpha = 0.75) {
 
 // Globe logo mark
 function logoMark(ctx, x, y, r, t = 0) {
+  if (BRAND.logo) return BRAND.logo(ctx, x, y, r, t);
   ctx.save();
   const proj = d3.geoOrthographic().scale(r).translate([x, y]).rotate([-15 + t * 40, -20]).clipAngle(90);
   const path = d3.geoPath(proj, ctx);

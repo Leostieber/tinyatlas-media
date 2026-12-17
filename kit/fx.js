@@ -369,13 +369,13 @@ function captions(ctx, f, tl, { y = 1290, size = 86, maxW = 880, accent = C.yell
 
 // cover title: big poster title on frame 0 that collapses into a header
 function titleCard(ctx, f, { title, chip, collapse = 26, persist = true }) {
-  if (chip) L.chip(ctx, chip, W / 2, 168, { size: 30 });
+  if (chip) L.chip(ctx, chip, W / 2, 168, { size: 30, bg: L.BRAND.accent });
   if (!title) return;
   const t = easeInOut(clamp((f - collapse) / 10));
   const big = { y: 330, size: 104 }, small = { y: 250, size: 44 };
   const alpha = persist ? 1 - 0.15 * t : 1 - t;
   if (alpha <= 0) return;
-  L.richText(ctx, title, W / 2, lerp(big.y, small.y, t), { size: lerp(big.size, small.size, t), alpha, maxW: lerp(960, 900, t) });
+  L.richText(ctx, title, W / 2, lerp(big.y, small.y, t), { size: lerp(big.size, small.size, t), alpha, maxW: lerp(960, 900, t), accent: L.BRAND.accent });
 }
 
 // small follow card for the CTA beat (replaces the old full-screen end card)
@@ -385,14 +385,14 @@ function followChip(ctx, f, s, { line = 'A new map every day', y = 1435 } = {}) 
   ctx.save(); ctx.globalAlpha = clamp((f - s) / 4);
   const w = 760, h = 128, x0 = W / 2 - w / 2;
   ctx.fillStyle = 'rgba(6,10,24,0.9)'; L.roundRect(ctx, x0, yy - h / 2, w, h, h / 2); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,200,61,0.6)'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.strokeStyle = mix(L.BRAND.accent, L.BRAND.accent, 0, 0.6); ctx.lineWidth = 3; ctx.stroke();
   L.logoMark(ctx, x0 + 68, yy, 44, f / 90);
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   ctx.font = '36px IDXBold'; ctx.fillStyle = '#fff'; ctx.fillText(L.BRAND.handle, x0 + 128, yy - 18);
   ctx.font = '28px IDSemi'; ctx.fillStyle = C.sub; ctx.fillText(line, x0 + 128, yy + 22);
   ctx.save(); ctx.translate(x0 + w - 130, yy); ctx.scale(pulseK, pulseK);
-  ctx.fillStyle = C.yellow; L.roundRect(ctx, -100, -38, 200, 76, 38); ctx.fill();
-  ctx.fillStyle = C.bg; ctx.font = '34px IDBlack'; ctx.textAlign = 'center'; ctx.fillText('FOLLOW', 0, 3);
+  ctx.fillStyle = L.BRAND.accent; L.roundRect(ctx, -100, -38, 200, 76, 38); ctx.fill();
+  ctx.fillStyle = C.bg; ctx.font = '34px IDBlack'; ctx.textAlign = 'center'; ctx.fillText(L.BRAND.follow || 'FOLLOW', 0, 3);
   ctx.restore();
   ctx.restore();
 }

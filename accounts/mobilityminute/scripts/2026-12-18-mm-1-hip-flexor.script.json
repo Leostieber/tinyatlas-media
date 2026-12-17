@@ -1,0 +1,177 @@
+{
+ "name": "2026-12-18-mm-1-hip-flexor",
+ "module": "figure.js",
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.93,
+ "music": {
+  "bpm": 88,
+  "key": 60
+ },
+ "chip": "HIPS · 1 MINUTE",
+ "title": "Sitting all day?\n*Do this*",
+ "cover_at": 0.9,
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Sitting all day? Your hips spend hours folded like this.",
+   "emph": "folded",
+   "show": {
+    "pose": "sit_slouch",
+    "props": {
+     "stool": true
+    },
+    "focus": {
+     "seg": "nearThigh",
+     "from": 0,
+     "to": 0.45,
+     "color": "coral"
+    },
+    "zoom": 1.12
+   }
+  },
+  {
+   "id": "fix",
+   "say": "Here's the fix. Kneel on one knee.",
+   "emph": "fix",
+   "show": {
+    "pose": "kneel_hf",
+    "props": {
+     "stool": false
+    },
+    "flash": true,
+    "zoom": 1.25
+   }
+  },
+  {
+   "id": "glute",
+   "say": "Squeeze the glute on the kneeling side.",
+   "emph": "glute",
+   "show": {
+    "pose": "kneel_hf_tuck",
+    "focus": {
+     "at": "glute",
+     "color": "mint"
+    },
+    "cue": {
+     "n": 1,
+     "text": "SQUEEZE GLUTE",
+     "at": "glute"
+    }
+   }
+  },
+  {
+   "id": "shift",
+   "say": "Now shift forward until the front of your hip stretches.",
+   "emph": "stretches",
+   "show": {
+    "pose": "kneel_hf_tuck",
+    "to": "kneel_hf_fwd",
+    "focus": {
+     "seg": "nearThigh",
+     "from": 0,
+     "to": 0.45,
+     "color": "coral"
+    },
+    "cue": {
+     "n": 2,
+     "text": "HIPS FORWARD",
+     "at": "hip"
+    },
+    "arrow": {
+     "from": [
+      -90,
+      300
+     ],
+     "to": [
+      90,
+      300
+     ],
+     "color": "mint"
+    }
+   }
+  },
+  {
+   "id": "reach",
+   "say": "Reach that arm up to go deeper.",
+   "emph": "deeper",
+   "show": {
+    "pose": "kneel_hf_fwd",
+    "to": "kneel_hf_reach",
+    "focus": {
+     "seg": "nearThigh",
+     "from": 0,
+     "to": 0.6,
+     "color": "coral"
+    },
+    "cue": {
+     "n": 3,
+     "text": "REACH UP",
+     "at": "hand"
+    },
+    "zoom": 1.15
+   }
+  },
+  {
+   "id": "hold",
+   "say": "Hold thirty seconds, then switch sides.",
+   "emph": "thirty",
+   "show": {
+    "pose": "kneel_hf_reach",
+    "hold": true,
+    "focus": {
+     "seg": "nearThigh",
+     "from": 0,
+     "to": 0.6,
+     "color": "coral"
+    },
+    "timer": {
+     "secs": 30,
+     "label": "EACH SIDE"
+    }
+   }
+  },
+  {
+   "id": "bad",
+   "say": "Don't arch your back.",
+   "emph": "arch",
+   "show": {
+    "pose": "kneel_hf_arch",
+    "verdict": "bad",
+    "focus": {
+     "seg": "torso",
+     "from": 0,
+     "to": 0.4,
+     "color": "red"
+    }
+   }
+  },
+  {
+   "id": "good",
+   "say": "Keep your ribs down.",
+   "emph": "ribs",
+   "show": {
+    "pose": "kneel_hf_reach",
+    "verdict": "good"
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Follow for tomorrow's minute.",
+   "emph": "tomorrow's",
+   "show": {
+    "pose": "kneel_hf_reach",
+    "hold": true,
+    "follow": {
+     "line": "A new routine every day"
+    }
+   }
+  }
+ ],
+ "notes": "Half-kneeling hip flexor stretch with posterior pelvic tilt / glute squeeze; static hold 30 s (ACSM: 10–30 s for most adults)."
+}

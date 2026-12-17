@@ -1,0 +1,99 @@
+{
+ "name": "2026-12-19-sp-1-takt-duell",
+ "module": "beatgame.js",
+ "brand": {
+  "name": "Spielpause",
+  "handle": "@spielpause",
+  "accent": "#FFD23D",
+  "logo": "brands/spielpause_logo.js",
+  "follow": "FOLGEN"
+ },
+ "chip": "TAKT-DUELL #1",
+ "title": "Wähl eine *Seite*!",
+ "cover_at": 3.4,
+ "bpm": 122,
+ "key": 45,
+ "hidden": {
+  "side": "right",
+  "row": 3,
+  "x": 790
+ },
+ "follow_line": "Jeden Tag ein neues Spiel",
+ "sections": [
+  {
+   "id": "pick",
+   "bars": 1,
+   "parts": [
+    "pad"
+   ],
+   "lit": "none",
+   "text": "Wähl eine *Seite*!",
+   "sub": "Links = Drums · Rechts = Bass"
+  },
+  {
+   "id": "left",
+   "bars": 1,
+   "parts": [
+    "drums"
+   ],
+   "lit": "left",
+   "text": "*Links:* nur bei Drums bewegen",
+   "accent": "left"
+  },
+  {
+   "id": "right",
+   "bars": 1,
+   "parts": [
+    "bass"
+   ],
+   "lit": "right",
+   "text": "*Rechts:* nur beim Bass",
+   "accent": "right"
+  },
+  {
+   "id": "switch",
+   "bars": 2,
+   "parts": [
+    "switch"
+   ],
+   "lit": "switch",
+   "text": "Jetzt *wechseln!*",
+   "sub": "Alle zwei Schläge"
+  },
+  {
+   "id": "freeze",
+   "bars": 1,
+   "parts": [
+    "riser"
+   ],
+   "lit": "none",
+   "text": "Keiner *bewegt* sich …",
+   "countdown": true
+  },
+  {
+   "id": "drop",
+   "bars": 2,
+   "parts": [
+    "drums",
+    "bass",
+    "lead",
+    "pad"
+   ],
+   "lit": "both",
+   "text": "ALLE *SPRINGEN!*",
+   "drop": true
+  },
+  {
+   "id": "reveal",
+   "bars": 2,
+   "parts": [
+    "pad",
+    "drums_soft"
+   ],
+   "lit": "both_soft",
+   "text": "Der Typ rechts hat *nie* aufgehört.",
+   "sub": "Hast du ihn gesehen? Schreib's in die Kommentare",
+   "reveal": "hidden"
+  }
+ ]
+}
