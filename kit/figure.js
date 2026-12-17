@@ -91,86 +91,199 @@ const poseOf = p => (typeof p === 'string' ? (POSES[p] || (() => { throw new Err
 
 // ---------------------------------------------------------------- drawing the figure
 const lighten = (c, t) => X.mix(c, '#ffffff', t);
-const towardLight = n => (n[0] * -0.6 + n[1] * -0.8 < 0 ? [-n[0], -n[1]] : n);
-// a tapered limb with rounded ends, shaded across its width (light from the upper left)
-function limb(ctx, a, b, w0, w1, pal) {
-  const d = norm(sub(b, a)), n = towardLight([-d[1], d[0]]);
-  const an = Math.atan2(n[1], n[0]), side = Math.sign(n[0] * d[1] - n[1] * d[0]) || 1;
+const LIGHT = [-0.6, -0.8];
+
+// ---------------------------------------------------------------- anatomical body
+// Every bone gets a local frame; the body outline and each muscle are drawn in that frame, so they follow any pose.
+// Muscles are always visible (subtle relief); the target muscle of a beat turns red, glows and shows strain marks.
+const SKIN = {
+  near: { base: '#E8ECF2', shade: '#A6B1C1', hi: '#FFFFFF', muscle: '#DCE2EA', edge: 'rgba(96,110,134,0.55)', fiber: 'rgba(140,152,174,0.38)' },
+  far: { base: '#8A96AA', shade: '#5C677C', hi: '#AEB9CA', muscle: '#818DA2', edge: 'rgba(38,48,66,0.5)', fiber: 'rgba(55,65,85,0.28)' },
+};
+function frame(a, b, sgn = 1) {
+  const L = len(sub(b, a)), u = norm(sub(b, a)), fr = [sgn * u[1], -sgn * u[0]];
+  return { L, u, f: fr, at: (t, d) => [a[0] + u[0] * t * L + fr[0] * d, a[1] + u[1] * t * L + fr[1] * d] };
+}
+function curveFrame(pts, sgn = 1) {
+  const n = pts.length - 1, cum = [0];
+  for (let i = 0; i < n; i++) cum.push(cum[i] + len(sub(pts[i + 1], pts[i])));
+  const L = cum[n];
+  const loc = t => { const s = clamp(t) * L; let i = 0; while (i < n - 1 && cum[i + 1] < s) i++; return [i, (s - cum[i]) / Math.max(1e-6, cum[i + 1] - cum[i])]; };
+  return {
+    L,
+    u: norm(sub(pts[n], pts[0])),
+    f: (() => { const u = norm(sub(pts[n], pts[0])); return [sgn * u[1], -sgn * u[0]]; })(),
+    at: (t, d) => { const [i, k] = loc(t), p = lerpP(pts[i], pts[i + 1], k), u = norm(sub(pts[i + 1], pts[i])); return [p[0] + sgn * u[1] * d, p[1] - sgn * u[0] * d]; },
+  };
+}
+const PROF = {   // [t along the bone, front half-width, back half-width] in px
+  thigh: [[0, 33, 40], [0.15, 37, 40], [0.5, 34, 31], [0.85, 26, 25], [1, 22, 23]],
+  shin: [[0, 23, 24], [0.2, 21, 35], [0.42, 18, 30], [0.72, 14, 17], [1, 11, 12]],
+  upper: [[0, 26, 25], [0.22, 25, 22], [0.55, 21, 20], [0.9, 16, 16], [1, 14, 15]],
+  fore: [[0, 16, 17], [0.25, 18, 18], [0.7, 13, 12], [1, 11, 10]],
+  torso: [[0, 44, 60], [0.12, 44, 55], [0.3, 39, 40], [0.5, 45, 42], [0.7, 57, 47], [0.86, 52, 52], [1, 28, 34]],
+  neck: [[0, 20, 22], [1, 18, 19]],
+};
+const profAt = (P, t) => {
+  for (let i = 0; i < P.length - 1; i++) if (t <= P[i + 1][0]) { const k = (t - P[i][0]) / (P[i + 1][0] - P[i][0]); return [lerp(P[i][1], P[i + 1][1], k), lerp(P[i][2], P[i + 1][2], k)]; }
+  const l = P[P.length - 1]; return [l[1], l[2]];
+};
+function outlinePath(ctx, fr, P, n = 18) {
   ctx.beginPath();
-  ctx.moveTo(a[0] + n[0] * w0 / 2, a[1] + n[1] * w0 / 2);
-  ctx.lineTo(b[0] + n[0] * w1 / 2, b[1] + n[1] * w1 / 2);
-  ctx.arc(b[0], b[1], w1 / 2, an, an + Math.PI, side < 0);
-  ctx.lineTo(a[0] - n[0] * w0 / 2, a[1] - n[1] * w0 / 2);
-  ctx.arc(a[0], a[1], w0 / 2, an + Math.PI, an + 2 * Math.PI, side < 0);
+  for (let i = 0; i <= n; i++) { const t = i / n, w = profAt(P, t), p = fr.at(t, w[0]); if (i) ctx.lineTo(...p); else ctx.moveTo(...p); }
+  const cap = (t, dirU) => {   // half-round end around the bone end
+    const w = profAt(P, t), r = (w[0] + w[1]) / 2, c = fr.at(t, (w[0] - w[1]) / 2), u = fr.u, fv = fr.f;
+    for (let k = 1; k < 10; k++) { const th = Math.PI * k / 10, s = dirU * Math.sin(th), co = Math.cos(th) * (dirU > 0 ? 1 : -1);
+      ctx.lineTo(c[0] + (fv[0] * co + u[0] * s * 0.75) * r, c[1] + (fv[1] * co + u[1] * s * 0.75) * r); }
+  };
+  cap(1, 1);
+  for (let i = n; i >= 0; i--) { const t = i / n, w = profAt(P, t); ctx.lineTo(...fr.at(t, -w[1])); }
+  cap(0, -1);
   ctx.closePath();
-  const m = lerpP(a, b, 0.5), wm = Math.max(w0, w1) / 2;
-  const g = ctx.createLinearGradient(m[0] - n[0] * wm, m[1] - n[1] * wm, m[0] + n[0] * wm, m[1] + n[1] * wm);
-  g.addColorStop(0, pal.shade); g.addColorStop(0.5, pal.base); g.addColorStop(0.82, lighten(pal.base, 0.35)); g.addColorStop(1, pal.base);
-  ctx.fillStyle = g; ctx.fill();
+}
+function shadeFill(ctx, fr, w, pal) {   // gradient across the limb, lit side toward the upper left
+  const m = fr.at(0.5, 0), lit = fr.f[0] * LIGHT[0] + fr.f[1] * LIGHT[1] > 0 ? 1 : -1;
+  const p0 = [m[0] - fr.f[0] * w * lit, m[1] - fr.f[1] * w * lit], p1 = [m[0] + fr.f[0] * w * lit, m[1] + fr.f[1] * w * lit];
+  const g = ctx.createLinearGradient(p0[0], p0[1], p1[0], p1[1]);
+  g.addColorStop(0, pal.shade); g.addColorStop(0.45, pal.base); g.addColorStop(0.8, lighten(pal.base, 0.3)); g.addColorStop(1, pal.base);
+  return g;
+}
+function jointCap(ctx, p, r, pal) {
+  const g = ctx.createRadialGradient(p[0] - r * 0.3, p[1] - r * 0.35, r * 0.1, p[0], p[1], r);
+  g.addColorStop(0, lighten(pal.base, 0.25)); g.addColorStop(1, pal.shade);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.283); ctx.fill();
+}
+// muscles per bone: side +1 front / -1 back, t0..t1 along the bone, inner = how deep toward the bone (fraction of width)
+const MUSC = {
+  thigh: [{ id: 'quad', side: 1, t0: 0.06, t1: 0.94, inner: 0.0 }, { id: 'hamstring', side: -1, t0: 0.1, t1: 0.9, inner: 0.0 }, { id: 'hipFlexor', side: 1, t0: 0.0, t1: 0.36, inner: 0.3, only: true }],
+  shin: [{ id: 'calf', side: -1, t0: 0.04, t1: 0.64, inner: 0.0 }, { id: 'shinFront', side: 1, t0: 0.08, t1: 0.74, inner: 0.15 }],
+  torso: [{ id: 'glute', side: -1, t0: 0.0, t1: 0.26, inner: 0.05 }, { id: 'lowerBack', side: -1, t0: 0.24, t1: 0.54, inner: 0.35 }, { id: 'lats', side: -1, t0: 0.5, t1: 0.86, inner: 0.15 },
+    { id: 'abs', side: 1, t0: 0.2, t1: 0.62, inner: 0.3 }, { id: 'chest', side: 1, t0: 0.64, t1: 0.93, inner: 0.1 }, { id: 'hipFlexor', side: 1, t0: 0.0, t1: 0.24, inner: 0.45, only: true }],
+  upper: [{ id: 'deltoid', side: 1, t0: 0.0, t1: 0.36, inner: -0.9 }, { id: 'biceps', side: 1, t0: 0.34, t1: 0.9, inner: 0.0 }, { id: 'triceps', side: -1, t0: 0.28, t1: 0.9, inner: 0.0 }],
+  fore: [{ id: 'forearm', side: 1, t0: 0.04, t1: 0.64, inner: -0.5 }],
+};
+function musclePath(ctx, fr, P, m, n = 12) {
+  const pts = (k) => { const arr = []; for (let i = 0; i <= n; i++) { const t = lerp(m.t0, m.t1, i / n), w = profAt(P, t), ws = m.side > 0 ? w[0] : w[1], wo = m.side > 0 ? w[1] : w[0];
+    const dout = m.side * (ws - 3), din = m.inner >= 0 ? m.side * ws * m.inner : -m.side * wo * -m.inner, mid = (dout + din) / 2;
+    const bb = Math.pow(Math.sin(Math.PI * i / n), 0.55), d = k === 'out' ? mid + (dout - mid) * bb : mid + (din - mid) * bb * 0.9;
+    arr.push(fr.at(t, d)); } return arr; };
+  const o = pts('out'), inn = pts('in').reverse();
+  ctx.beginPath(); ctx.moveTo(...o[0]); o.forEach(p => ctx.lineTo(...p)); inn.forEach(p => ctx.lineTo(...p)); ctx.closePath();
+  return { o, inn: inn.reverse() };
+}
+const RED = { fill0: '#FF5A4E', fill1: '#D3122A', edge: '#7A0A14', fiber: 'rgba(255,190,180,0.55)' };
+function drawMuscle(ctx, fr, P, m, pal, target, f) {
+  const geo = musclePath(ctx, fr, P, m);
+  if (target) {
+    const c = fr.at((m.t0 + m.t1) / 2, 0), g = ctx.createRadialGradient(c[0], c[1], 4, c[0], c[1], 70);
+    g.addColorStop(0, RED.fill0); g.addColorStop(1, RED.fill1); ctx.fillStyle = g; ctx.fill();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.35 + 0.25 * Math.sin(f / 4); ctx.shadowColor = '#FF2A2A'; ctx.shadowBlur = 36; ctx.fillStyle = '#FF3030'; ctx.fill();
+    const rg = ctx.createRadialGradient(c[0], c[1], 10, c[0], c[1], 120); rg.addColorStop(0, 'rgba(255,40,40,0.45)'); rg.addColorStop(1, 'rgba(255,40,40,0)');
+    ctx.globalAlpha = 0.6 + 0.4 * Math.sin(f / 4); ctx.shadowBlur = 0; ctx.fillStyle = rg; ctx.fillRect(c[0] - 120, c[1] - 120, 240, 240); ctx.restore();
+    musclePath(ctx, fr, P, m);
+    ctx.strokeStyle = RED.edge; ctx.lineWidth = 2; ctx.stroke();
+  } else {
+    const c = fr.at((m.t0 + m.t1) / 2, 0), lit = fr.f[0] * LIGHT[0] + fr.f[1] * LIGHT[1] > 0 ? m.side : -m.side;
+    const g = ctx.createLinearGradient(c[0] - fr.f[0] * 30 * lit, c[1] - fr.f[1] * 30 * lit, c[0] + fr.f[0] * 30 * lit, c[1] + fr.f[1] * 30 * lit);
+    g.addColorStop(0, X.mix(pal.muscle, pal.shade, 0.35)); g.addColorStop(1, lighten(pal.muscle, 0.25));
+    ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = pal.edge; ctx.lineWidth = 1.2; ctx.stroke();
+  }
+  // fibres
+  ctx.strokeStyle = target ? RED.fiber : pal.fiber; ctx.lineWidth = target ? 1.8 : 1;
+  (target ? [0.3, 0.55, 0.8] : [0.5]).forEach(k => { ctx.beginPath(); geo.o.forEach((p, i) => { const q = geo.inn[i], x = lerp(q[0], p[0], k), y = lerp(q[1], p[1], k); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }); ctx.stroke(); });
+  return geo;
+}
+function strainMarks(ctx, fr, P, m, f) {     // little red zigzags pulsing outward from a stretched muscle
+  const t = (m.t0 + m.t1) / 2, w = profAt(P, t), ws = m.side > 0 ? w[0] : w[1];
+  ctx.save(); ctx.strokeStyle = '#FF3B3B'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.shadowColor = '#FF3B3B'; ctx.shadowBlur = 16;
+  [-0.32, 0, 0.32].forEach((dt, j) => {
+    const ph = ((f / 22) + j * 0.33) % 1, a = 1 - ph, base = fr.at(t + dt * (m.t1 - m.t0), m.side * (ws + 14 + ph * 26));
+    const n = [fr.f[0] * m.side, fr.f[1] * m.side], u = fr.u;
+    ctx.globalAlpha = a; ctx.beginPath();
+    for (let i = 0; i <= 5; i++) { const s = i * 9, z = (i % 2 ? 8 : -8); ctx.lineTo(base[0] + n[0] * s + u[0] * z, base[1] + n[1] * s + u[1] * z); }
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+function headFrame(sk) {
+  const up = norm(sub(sk.head, sk.neck)); let fw = [-up[1], up[0]]; if (fw[0] < 0) fw = [up[1], -up[0]];
+  const dn = [-up[0], -up[1]], c = sk.head, K = 0.86;
+  return { up, c, P: (x, y) => [c[0] + (fw[0] * x + dn[0] * y) * K, c[1] + (fw[1] * x + dn[1] * y) * K] };
+}
+function headPath(ctx, sk) {
+  const { P } = headFrame(sk), q = (cx, cy, x, y) => { const a = P(cx, cy), b = P(x, y); ctx.quadraticCurveTo(a[0], a[1], b[0], b[1]); };
+  ctx.beginPath(); ctx.moveTo(...P(-6, -52));
+  q(-54, -50, -50, -6); q(-48, 26, -24, 42); ctx.lineTo(...P(14, 56)); q(38, 60, 44, 44); ctx.lineTo(...P(46, 35)); ctx.lineTo(...P(43, 29));
+  ctx.lineTo(...P(47, 22)); ctx.lineTo(...P(47, 14)); ctx.lineTo(...P(58, 8)); ctx.lineTo(...P(46, -8)); q(47, -22, 40, -32); q(26, -56, -6, -52); ctx.closePath();
+}
+function headFill(ctx, sk, pal) { const c = sk.head, g = ctx.createRadialGradient(c[0] - 14, c[1] - 18, 6, c[0], c[1], 58); g.addColorStop(0, lighten(pal.base, 0.6)); g.addColorStop(0.6, pal.base); g.addColorStop(1, pal.shade); return g; }
+function headDetails(ctx, sk, pal) {
+  const { up, P } = headFrame(sk);
+  const e = P(-8, 4); ctx.fillStyle = X.mix(pal.shade, pal.base, 0.3); ctx.beginPath(); ctx.ellipse(e[0], e[1], 8, 12, Math.atan2(up[1], up[0]) + Math.PI / 2, 0, 6.283); ctx.fill();
+  ctx.strokeStyle = pal.edge; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...P(28, -12)); ctx.lineTo(...P(42, -11)); ctx.stroke();
+}
+function footPath(ctx, g) {
+  const u = norm(sub(g.toe, g.ankle)), n = [-u[1], u[0]], a = g.ankle, P = (x, y) => [a[0] + u[0] * x + n[0] * y, a[1] + u[1] * x + n[1] * y];
+  const pts = [[-18, 2], [-16, 20], [6, 24], [56, 22], [70, 14], [62, 4], [22, -10], [2, -15], [-14, -10]];
+  ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(...P(...p)) : ctx.moveTo(...P(...p)))); ctx.closePath();
+}
+function handPath(ctx, a) {
+  const u = norm(sub(a.wrist, a.elbow)), n = [-u[1], u[0]], c = add(a.wrist, u, 16), ang = Math.atan2(u[1], u[0]);
+  ctx.beginPath(); ctx.ellipse(c[0], c[1], 24, 14, ang, 0, 6.283);
+  const th = add(add(a.wrist, u, 6), n, 12); ctx.moveTo(th[0] + 11, th[1]); ctx.ellipse(th[0], th[1], 11, 6, ang + 0.6, 0, 6.283);
+}
+// target spec: {muscle:'hipFlexor', side:'near'|'far'} (side only for limbs), or a list of them
+function isTarget(fc, id, side) {
+  if (!fc) return false;
+  const list = Array.isArray(fc) ? fc : [fc];
+  return list.some(x => x.muscle === id && (!x.side || !side || x.side === side));
+}
+function drawFigure(ctx, sk, fc = null, f = 0, opts = {}) {
+  const marks = [];
+  // each group: a stroke pass (outline of the union), a fill pass, then muscles – so joints blend without seams
+  const group = (items) => {
+    items.forEach(it => { it.path(); ctx.strokeStyle = it.pal.edge; ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.stroke(); });
+    items.forEach(it => { it.path(); ctx.fillStyle = it.fill(); ctx.fill(); });
+    if (!opts.plain) items.forEach(it => it.muscles && it.muscles());
+  };
+  const boneItem = (a, b, P, pal, kind, side, sgn = 1) => {
+    const fr = frame(a, b, sgn), w = profAt(P, 0.5);
+    return { pal, path: () => outlinePath(ctx, fr, P), fill: () => shadeFill(ctx, fr, Math.max(w[0], w[1]), pal),
+      muscles: () => (MUSC[kind] || []).forEach(m => { const tg = isTarget(fc, m.id, side); if (m.only && !tg) return; drawMuscle(ctx, fr, P, m, pal, tg, f); if (tg) marks.push([fr, P, m]); }) };
+  };
+  const shapeItem = (pal, pathFn, fillFn) => ({ pal, path: pathFn, fill: fillFn });
+  const legItems = side => { const g = sk.legs[side], pal = SKIN[side];
+    return [boneItem(g.knee, g.ankle, PROF.shin, pal, 'shin', side), shapeItem(pal, () => footPath(ctx, g), () => pal.base), boneItem(g.hip, g.knee, PROF.thigh, pal, 'thigh', side)]; };
+  const armItems = side => { const a = sk.arms[side], pal = SKIN[side];
+    return [boneItem(a.elbow, a.wrist, PROF.fore, pal, 'fore', side), shapeItem(pal, () => handPath(ctx, a), () => pal.base), boneItem(a.shoulder, a.elbow, PROF.upper, pal, 'upper', side)]; };
+  group(armItems('far'));
+  group(legItems('far'));
+  // torso along the spine curve (front = belly/chest side), pelvis mass, neck, head
+  const tp = torsoPath(sk, 20), tf = curveFrame(tp, -1), pal = SKIN.near;
+  const hn = norm(sub(sk.head, sk.neck)), nf = frame(add(sk.neck, hn, -6), add(sk.neck, hn, 36), 1);
+  group([
+    shapeItem(pal, () => outlinePath(ctx, nf, PROF.neck), () => pal.base),
+    { pal, path: () => outlinePath(ctx, tf, PROF.torso, 24), fill: () => shadeFill(ctx, tf, 56, pal),
+      muscles: () => MUSC.torso.forEach(m => { const tg = isTarget(fc, m.id, null); if (m.only && !tg) return; drawMuscle(ctx, tf, PROF.torso, m, pal, tg, f); if (tg) marks.push([tf, PROF.torso, m]); }) },
+    shapeItem(pal, () => headPath(ctx, sk), () => headFill(ctx, sk, pal)),
+  ]);
+  if (!opts.plain) headDetails(ctx, sk, pal);
+  group([shapeItem(pal, () => { ctx.beginPath(); const c = add(sk.hip, sk.back, 6); ctx.ellipse(c[0], c[1], 40, 44, 0, 0, 6.283); }, () => pal.base), ...legItems('near')]);
+  group(armItems('near'));
+  if (!opts.plain) marks.forEach(([fr, P, m]) => strainMarks(ctx, fr, P, m, f));
 }
 function torsoPath(sk, n = 14) { const pts = []; for (let i = 0; i <= n; i++) { const t = i / n; pts.push([(1 - t) * (1 - t) * sk.hip[0] + 2 * (1 - t) * t * sk.ctrl[0] + t * t * sk.neck[0], (1 - t) * (1 - t) * sk.hip[1] + 2 * (1 - t) * t * sk.ctrl[1] + t * t * sk.neck[1]]); } return pts; }
-// torso as one shaped body: pelvis → waist → chest → shoulders, following the spine curve
-const TORSO_W = t => (t < 0.35 ? lerp(108, 94, t / 0.35) : t < 0.8 ? lerp(94, 124, (t - 0.35) / 0.45) : lerp(124, 96, (t - 0.8) / 0.2));
-function torso(ctx, sk, pal) {
-  const n = 18, pts = torsoPath(sk, n), L1 = [], R1 = [];
-  pts.forEach((p, i) => {
-    const q = pts[Math.min(n, i + 1)], r = pts[Math.max(0, i - 1)], d = norm(sub(q, r)), nn = [-d[1], d[0]], w = TORSO_W(i / n) / 2;
-    L1.push(add(p, nn, w)); R1.push(add(p, nn, -w));
-  });
-  ctx.beginPath(); ctx.moveTo(...L1[0]); L1.forEach(p => ctx.lineTo(...p));
-  const top = pts[n], dt = norm(sub(pts[n], pts[n - 1])), at = Math.atan2(dt[1], dt[0]);
-  ctx.arc(top[0], top[1], TORSO_W(1) / 2, at - Math.PI / 2, at + Math.PI / 2, false);
-  for (let i = n; i >= 0; i--) ctx.lineTo(...R1[i]);
-  const bot = pts[0], db = norm(sub(pts[0], pts[1])), ab = Math.atan2(db[1], db[0]);
-  ctx.arc(bot[0], bot[1], TORSO_W(0) / 2, ab - Math.PI / 2, ab + Math.PI / 2, false);
-  ctx.closePath();
-  const m = pts[Math.round(n * 0.6)], dd = norm(sub(pts[n], pts[0])), nl = towardLight([-dd[1], dd[0]]);
-  const g = ctx.createLinearGradient(m[0] - nl[0] * 64, m[1] - nl[1] * 64, m[0] + nl[0] * 64, m[1] + nl[1] * 64);
-  g.addColorStop(0, pal.shade); g.addColorStop(0.5, pal.base); g.addColorStop(0.85, lighten(pal.base, 0.4)); g.addColorStop(1, pal.base);
-  ctx.fillStyle = g; ctx.fill();
-}
-function drawFigure(ctx, sk) {
-  const parts = (side, pal) => {
-    const g = sk.legs[side], a = sk.arms[side];
-    return {
-      leg: () => { limb(ctx, g.hip, g.knee, 70, 50, pal); limb(ctx, g.knee, g.ankle, 50, 34, pal); limb(ctx, g.heel, g.toe, 32, 24, pal); },
-      arm: () => { limb(ctx, a.shoulder, a.elbow, 44, 34, pal); limb(ctx, a.elbow, a.wrist, 34, 26, pal);
-        const hg = ctx.createRadialGradient(a.wrist[0] - 5, a.wrist[1] - 5, 2, a.wrist[0], a.wrist[1], 20); hg.addColorStop(0, lighten(pal.base, 0.3)); hg.addColorStop(1, pal.shade);
-        ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(a.wrist[0], a.wrist[1], 19, 0, 6.283); ctx.fill(); },
-    };
-  };
-  const far = parts('far', FAR), near = parts('near', NEAR);
-  far.arm(); far.leg();
-  torso(ctx, sk, NEAR);
-  limb(ctx, sk.neck, add(sk.neck, norm(sub(sk.head, sk.neck)), 30), 40, 36, NEAR);
-  const hg = ctx.createRadialGradient(sk.head[0] - 16, sk.head[1] - 18, 6, sk.head[0], sk.head[1], SEG.head + 2);
-  hg.addColorStop(0, '#FFFFFF'); hg.addColorStop(0.65, NEAR.base); hg.addColorStop(1, NEAR.shade);
-  ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(sk.head[0], sk.head[1], SEG.head + 2, 0, 6.283); ctx.fill();
-  // nose bump shows which way the figure faces
-  const hd = norm(sub(sk.head, sk.neck)), fwd = [-hd[1], hd[0]][0] > 0 ? [-hd[1], hd[0]] : [hd[1], -hd[0]];
-  ctx.fillStyle = NEAR.base; ctx.beginPath(); ctx.arc(sk.head[0] + fwd[0] * 42, sk.head[1] + fwd[1] * 42 + 4, 10, 0, 6.283); ctx.fill();
-  near.leg(); near.arm();
-}
 
-// glowing target area
-function focusPts(sk, fc) {
-  const segs = {
-    nearThigh: [sk.legs.near.hip, sk.legs.near.knee], farThigh: [sk.legs.far.hip, sk.legs.far.knee],
-    nearShin: [sk.legs.near.knee, sk.legs.near.ankle], farShin: [sk.legs.far.knee, sk.legs.far.ankle],
-    nearUpper: [sk.arms.near.shoulder, sk.arms.near.elbow], farUpper: [sk.arms.far.shoulder, sk.arms.far.elbow],
-  };
-  if (fc.seg === 'torso') { const tp = torsoPath(sk, 20), i0 = Math.round((fc.from || 0) * 20), i1 = Math.round((fc.to == null ? 1 : fc.to) * 20); return tp.slice(i0, i1 + 1).map(p => add(p, sk.back, 34)); }
-  if (segs[fc.seg]) { const [a, b] = segs[fc.seg]; return [lerpP(a, b, fc.from || 0), lerpP(a, b, fc.to == null ? 1 : fc.to)]; }
-  const c = jointAt(sk, fc.at);
-  return [c, c];
-}
+// cue anchors
 function jointAt(sk, at) {
+  const back = sk.back;
   switch (at) {
-    case 'glute': return add(add(sk.hip, sk.back, 52), [0, 10]);
+    case 'glute': return add(add(sk.hip, back, 52), [0, 10]);
     case 'hip': return sk.hip;
-    case 'lowerBack': return add(lerpP(sk.hip, sk.neck, 0.25), sk.back, 50);
-    case 'upperBack': return add(lerpP(sk.hip, sk.neck, 0.8), sk.back, 50);
-    case 'chest': return add(lerpP(sk.hip, sk.neck, 0.75), sk.back, -50);
+    case 'hipFront': return add(sk.hip, back, -40);
+    case 'lowerBack': return add(lerpP(sk.hip, sk.neck, 0.3), back, 46);
+    case 'upperBack': return add(lerpP(sk.hip, sk.neck, 0.8), back, 50);
+    case 'chest': return add(lerpP(sk.hip, sk.neck, 0.78), back, -52);
     case 'knee': return sk.legs.near.knee;
     case 'frontKnee': return sk.legs.far.knee;
     case 'ankle': return sk.legs.near.ankle;
@@ -179,15 +292,6 @@ function jointAt(sk, at) {
     case 'head': return sk.head;
     default: return Array.isArray(at) ? P(at) : sk.hip;
   }
-}
-function drawFocus(ctx, sk, fc, f, a) {
-  const c = col(fc.color), pts = focusPts(sk, fc), pulse = 0.75 + 0.25 * Math.sin(f / 5);
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a * pulse;
-  ctx.strokeStyle = c; ctx.fillStyle = c; ctx.shadowColor = c; ctx.shadowBlur = 40; ctx.lineCap = 'round';
-  if (len(sub(pts[0], pts[pts.length - 1])) < 2) { ctx.beginPath(); ctx.arc(pts[0][0], pts[0][1], 46, 0, 6.283); ctx.fill(); }
-  else { ctx.lineWidth = 58; ctx.beginPath(); ctx.moveTo(...pts[0]); pts.slice(1).forEach(p => ctx.lineTo(...p)); ctx.stroke();
-    ctx.lineWidth = 26; ctx.strokeStyle = X.mix(c, '#ffffff', 0.5); ctx.stroke(); }
-  ctx.restore();
 }
 
 // ---------------------------------------------------------------- scene pieces
@@ -346,13 +450,10 @@ function makeReel(scriptFile, timelineFile) {
     floorAndMat(ctx, sk);
     stool(ctx, stoolA);
     ctx.save(); ctx.beginPath(); ctx.rect(0, FLOOR + 4, W, 400); ctx.clip();
-    ctx.translate(0, 2 * FLOOR + 8); ctx.scale(1, -1); ctx.globalAlpha = 0.13; drawFigure(ctx, sk); ctx.restore();
+    ctx.translate(0, 2 * FLOOR + 8); ctx.scale(1, -1); ctx.globalAlpha = 0.13; drawFigure(ctx, sk, null, f, { plain: true }); ctx.restore();
     const rf = ctx.createLinearGradient(0, FLOOR, 0, FLOOR + 230); rf.addColorStop(0, 'rgba(8,24,30,0)'); rf.addColorStop(1, 'rgba(8,24,30,1)');
     ctx.fillStyle = rf; ctx.fillRect(0, FLOOR + 4, W, 230); ctx.fillStyle = 'rgb(8,24,30)'; ctx.fillRect(0, FLOOR + 233, W, 1200);
-    if (s.focus && !isCover) drawFocus(ctx, sk, s.focus, f, clamp((f - b.s) / 6));
-    drawFigure(ctx, sk);
-    if (s.focus) drawFocus(ctx, sk, { ...s.focus }, f, 0.55 * clamp((f - b.s) / 6) * (isCover ? 0 : 1));
-    if (isCover && states[0].focus) drawFocus(ctx, sk, states[0].focus, f, 0.8);
+    drawFigure(ctx, sk, isCover ? states[0].focus : s.focus, f);
     if (s.arrow && !isCover) arrow(ctx, s.arrow, f, b.s);
     ctx.restore();
     // screen-space overlays that point at the (zoomed) body

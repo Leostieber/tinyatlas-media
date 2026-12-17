@@ -3,7 +3,7 @@
  "module": "figure.js",
  "brand": {
   "name": "Mobility Minute",
-  "handle": "@mobilityminute",
+  "handle": "@mobilityminute.daily",
   "accent": "#5CFFD2",
   "logo": "brands/mobility_logo.js"
  },
@@ -27,12 +27,10 @@
      "stool": true
     },
     "focus": {
-     "seg": "nearThigh",
-     "from": 0,
-     "to": 0.45,
-     "color": "coral"
+     "muscle": "hipFlexor",
+     "side": "near"
     },
-    "zoom": 1.12
+    "zoom": 1.22
    }
   },
   {
@@ -45,7 +43,7 @@
      "stool": false
     },
     "flash": true,
-    "zoom": 1.25
+    "zoom": 1.42
    }
   },
   {
@@ -55,14 +53,14 @@
    "show": {
     "pose": "kneel_hf_tuck",
     "focus": {
-     "at": "glute",
-     "color": "mint"
+     "muscle": "glute"
     },
     "cue": {
      "n": 1,
      "text": "SQUEEZE GLUTE",
      "at": "glute"
-    }
+    },
+    "zoom": 1.42
    }
   },
   {
@@ -73,10 +71,8 @@
     "pose": "kneel_hf_tuck",
     "to": "kneel_hf_fwd",
     "focus": {
-     "seg": "nearThigh",
-     "from": 0,
-     "to": 0.45,
-     "color": "coral"
+     "muscle": "hipFlexor",
+     "side": "near"
     },
     "cue": {
      "n": 2,
@@ -93,7 +89,8 @@
       300
      ],
      "color": "mint"
-    }
+    },
+    "zoom": 1.42
    }
   },
   {
@@ -104,10 +101,8 @@
     "pose": "kneel_hf_fwd",
     "to": "kneel_hf_reach",
     "focus": {
-     "seg": "nearThigh",
-     "from": 0,
-     "to": 0.6,
-     "color": "coral"
+     "muscle": "hipFlexor",
+     "side": "near"
     },
     "cue": {
      "n": 3,
@@ -125,15 +120,14 @@
     "pose": "kneel_hf_reach",
     "hold": true,
     "focus": {
-     "seg": "nearThigh",
-     "from": 0,
-     "to": 0.6,
-     "color": "coral"
+     "muscle": "hipFlexor",
+     "side": "near"
     },
     "timer": {
      "secs": 30,
      "label": "EACH SIDE"
-    }
+    },
+    "zoom": 1.15
    }
   },
   {
@@ -144,11 +138,9 @@
     "pose": "kneel_hf_arch",
     "verdict": "bad",
     "focus": {
-     "seg": "torso",
-     "from": 0,
-     "to": 0.4,
-     "color": "red"
-    }
+     "muscle": "lowerBack"
+    },
+    "zoom": 1.15
    }
   },
   {
@@ -157,7 +149,12 @@
    "emph": "ribs",
    "show": {
     "pose": "kneel_hf_reach",
-    "verdict": "good"
+    "verdict": "good",
+    "focus": {
+     "muscle": "hipFlexor",
+     "side": "near"
+    },
+    "zoom": 1.15
    }
   },
   {
@@ -169,7 +166,12 @@
     "hold": true,
     "follow": {
      "line": "A new routine every day"
-    }
+    },
+    "focus": {
+     "muscle": "hipFlexor",
+     "side": "near"
+    },
+    "zoom": 1.15
    }
   }
  ],
