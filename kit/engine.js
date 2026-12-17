@@ -110,7 +110,7 @@ function buildStates(script, tl) {
   tl.beats.forEach((b, i) => {
     const sh = b.show || {};
     const s = { ...prev, beat: b, labels: sh.labels || [], pulse: sh.pulse || null, big: sh.big || null, counter: sh.counter || null,
-      quiz: sh.quiz || null, flash: !!sh.flash, whip: !!(sh.camera && sh.camera.whip), place: sh.place || null };
+      quiz: sh.quiz || null, split: sh.split || null, flash: !!sh.flash, whip: !!(sh.camera && sh.camera.whip), place: sh.place || null };
     s.prevCam = prev.cam;
     if (sh.camera) s.cam = camOf(scene, sh.camera);
     if (sh.quiz && sh.quiz.reveal) s.cam = countryCam(country(sh.quiz.country));
@@ -343,7 +343,7 @@ function makeReel(scriptFile, timelineFile) {
     if (k < 0) return;
     const w = cds[k], n = DIG[String(w.raw || w.w).toLowerCase().replace(/[^a-z]/g, '')] || cds.length - k;
     const age = f - (w.s - 2), end = cds[k + 1] ? cds[k + 1].s - 2 : b.next, span = Math.max(8, end - (w.s - 2));
-    const c = col(s.quiz.color), y = 1300, R = 122;
+    const c = col((s.quiz && s.quiz.color) || (s.split && s.split.cd_color) || 'yellow'), y = s.split ? 1270 : 1300, R = 122;
     ctx.save(); ctx.globalAlpha = clamp(age / 3);
     ctx.fillStyle = 'rgba(6,10,24,0.55)'; ctx.beginPath(); ctx.arc(540, y, R, 0, 6.283); ctx.fill();
     ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.beginPath(); ctx.arc(540, y, R, 0, 6.283); ctx.stroke();
@@ -354,9 +354,81 @@ function makeReel(scriptFile, timelineFile) {
     if (age < 12) X.burst(ctx, 540, y, age * 1.5, c, 0.38);
   }
 
+  // ---- split screen "pick a side": show.split = { left:{country, color, label}, right:{...}, lit:'left'|'right'|'both'|'none',
+  //      win:'left'|'right', vanish:'Country' (hidden detail: gone from the map during the countdown's middle numbers) }
+  // Both halves use ONE Mercator scale, so the sizes look the way a normal map shows them (the trap), until the reveal.
+  const splitScales = new Map();
+  function splitScale(sp) {
+    const key = sp.left.country + '|' + sp.right.country;
+    if (!splitScales.has(key)) {
+      let sc = Infinity;
+      [sp.left, sp.right].forEach(d => {
+        const feat = country(d.country), p = d3.geoMercator().scale(1).center(d3.geoCentroid(feat)).translate([0, 0]);
+        const bb = d3.geoPath(p).bounds(feat);
+        sc = Math.min(sc, 420 / (bb[1][0] - bb[0][0]), 560 / (bb[1][1] - bb[0][1]));
+      });
+      splitScales.set(key, sc);
+    }
+    return splitScales.get(key);
+  }
+  const sideOn = (sp, side) => (sp ? (sp.win ? (sp.win === side ? 1 : 0) : (sp.lit === 'both' || sp.lit === side ? 1 : 0)) : 1);
+  function drawSplit(ctx, f, s) {
+    const sp = s.split, b = s.beat, si = states.indexOf(s), prevSp = si > 0 ? states[si - 1].split : null;
+    const S = splitScale(sp), age = f - b.s, prog = clamp(age / Math.max(1, b.next - b.s)), tt = easeOut(clamp((age + 2) / 6));
+    const cds = b.words.filter(w => w.cd);
+    const vanishNow = sp.vanish && cds.length >= 2 && f >= cds[1].s - 1 && f < cds[cds.length - 1].e + 4;
+    ['left', 'right'].forEach((side, i) => {
+      const d = sp[side], feat = country(d.country), x0 = i * 540, cx = x0 + 270, c = col(d.color);
+      const was = sideOn(prevSp, side), now = sideOn(sp, side), on = lerp(was, now, tt);
+      const k = X.punch(f, starts, 0.025, 12) * (1 + 0.05 * easeOut(prog)), [dx, dy] = X.drift(f + i * 40, 8);
+      const proj = d3.geoMercator().scale(S * k).center(d3.geoCentroid(feat)).translate([cx + dx, 880 + dy]);
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, 540, H); ctx.clip();
+      const skip = vanishNow ? [country(sp.vanish)] : null;
+      const path = X.flatMap(ctx, proj, { skip });
+      const isWin = sp.win === side;
+      X.highlight(ctx, path, feat, { color: c, glow: 30 + 30 * on, depth: 12 + (isWin ? 22 * easeOutBack(clamp(age / 14)) : 0) });
+      // stage lights: beams from below sweep over the lit side
+      if (on > 0.02) {
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        for (let j = 0; j < 3; j++) {
+          const a = -Math.PI / 2 + Math.sin(f / 22 + j * 2.1 + i) * 0.45, bx = cx + (j - 1) * 150, by = H + 40, len = 1500;
+          const g = ctx.createLinearGradient(bx, by, bx + Math.cos(a) * len, by + Math.sin(a) * len);
+          g.addColorStop(0, X.mix(c, c, 0, 0.20 * on)); g.addColorStop(1, X.mix(c, c, 0, 0));
+          ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(a - 0.09) * len, by + Math.sin(a - 0.09) * len); ctx.lineTo(bx + Math.cos(a + 0.09) * len, by + Math.sin(a + 0.09) * len); ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+      }
+      // the unlit side goes dark; a side that switches on flashes once
+      if (on < 1) { ctx.fillStyle = `rgba(3,5,14,${0.66 * (1 - on)})`; ctx.fillRect(x0, 0, 540, H); }
+      if (now > was) { ctx.fillStyle = `rgba(255,255,255,${0.22 * (1 - clamp(age / 7))})`; ctx.fillRect(x0, 0, 540, H); }
+      // glowing frame on the lit side
+      if (on > 0.02) {
+        ctx.save(); ctx.globalAlpha = on; ctx.strokeStyle = c; ctx.lineWidth = 8; ctx.shadowColor = c; ctx.shadowBlur = 30;
+        L.roundRect(ctx, x0 + 14, 470, 512, 790, 28); ctx.stroke(); ctx.restore();
+      }
+      ctx.restore();
+      const pop = now > was ? 1 + 0.25 * (1 - easeOut(clamp(age / 8))) : 1;
+      X.heroText(ctx, (d.label || d.country).toUpperCase(), cx, 1185, { size: 66, maxW: 460, color: c, alpha: 0.4 + 0.6 * on, pop });
+      if (isWin) L.chip(ctx, 'BIGGER', cx, 545, { bg: c, size: 36, alpha: clamp(age / 6) });
+    });
+    // divider with a VS badge
+    ctx.save(); const g = ctx.createLinearGradient(0, 470, 0, 1260);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.85)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(538, 470, 4, 790);
+    if (!sp.win) {
+      ctx.fillStyle = '#0A0F22'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.shadowColor = 'rgba(255,255,255,0.6)'; ctx.shadowBlur = 20;
+      ctx.beginPath(); ctx.arc(540, 880, 54, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0; X.fitFont(ctx, 'VS', 46, 'IDBlack', 200); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('VS', 540, 883);
+    }
+    ctx.restore();
+    if (cds.length) drawCountdown(ctx, f, s, cds);
+  }
+
   // where a reveal happens on screen (for the burst)
   function revealPoint(s, proj) {
     if (s.quiz && s.quiz.reveal) { const p = proj(d3.geoCentroid(country(s.quiz.country))); if (p) return p; }
+    if (s.split && s.split.win) return [s.split.win === 'left' ? 270 : 810, 880];
     if (s.big) return [s.big.x || 540, s.big.y || 640];
     if (s.counter) return [540, s.counter.y || 600];
     if (s.highlight && s.highlight.length) { const p = proj(d3.geoCentroid(featOf(s.highlight[s.highlight.length - 1]))); if (p) return p; }
@@ -379,6 +451,8 @@ function makeReel(scriptFile, timelineFile) {
 
     if (s.quiz && !s.quiz.reveal) {
       drawQuizSilhouette(ctx, f, s);
+    } else if (s.split) {
+      drawSplit(ctx, f, s);
     } else {
       const layers = (path, pr) => {
         if (s.circle) {

@@ -26,7 +26,7 @@ for i, b in enumerate(tl['beats']):
     if b.get('gap_before'):
         allowed[b['words'][0]['start']] = b['gap_before'] + 0.15
     quiz = (b.get('show') or {}).get('quiz') or {}
-    if quiz and not quiz.get('reveal') and i + 1 < len(tl['beats']):   # thinking time before a quiz answer
+    if ((quiz and not quiz.get('reveal')) or any(w.get('cd') for w in b['words'])) and i + 1 < len(tl['beats']):   # thinking time before an answer (quiz or countdown)
         nb = tl['beats'][i + 1]
         allowed[nb['words'][0]['start']] = b.get('gap_after', 0.1) + nb.get('gap_before', 0) + 0.15
 worst = (0, '', '')

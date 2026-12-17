@@ -1,0 +1,210 @@
+{
+ "name": "2026-12-22-pick-a-side-1-iceland-cuba",
+ "scene": "map",
+ "chip": "PICK A SIDE #1",
+ "title": "Which one\nis *bigger*?",
+ "cover_at": 1.1,
+ "music": {
+  "bpm": 112,
+  "key": 57
+ },
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Pick a side. Which one is bigger?",
+   "emph": "bigger",
+   "show": {
+    "split": {
+     "left": {
+      "country": "Iceland",
+      "color": "ice"
+     },
+     "right": {
+      "country": "Cuba",
+      "color": "coral"
+     },
+     "lit": "both"
+    }
+   }
+  },
+  {
+   "id": "left",
+   "say": "Left side, Iceland.",
+   "emph": "Iceland",
+   "show": {
+    "split": {
+     "left": {
+      "country": "Iceland",
+      "color": "ice"
+     },
+     "right": {
+      "country": "Cuba",
+      "color": "coral"
+     },
+     "lit": "left"
+    }
+   }
+  },
+  {
+   "id": "right",
+   "say": "Right side, Cuba.",
+   "emph": "Cuba",
+   "show": {
+    "split": {
+     "left": {
+      "country": "Iceland",
+      "color": "ice"
+     },
+     "right": {
+      "country": "Cuba",
+      "color": "coral"
+     },
+     "lit": "right"
+    }
+   }
+  },
+  {
+   "id": "stay",
+   "say": "Stay on your side.",
+   "emph": "side",
+   "countdown": {
+    "from": 3,
+    "every": 1.0
+   },
+   "gap_after": 0.45,
+   "show": {
+    "split": {
+     "left": {
+      "country": "Iceland",
+      "color": "ice"
+     },
+     "right": {
+      "country": "Cuba",
+      "color": "coral"
+     },
+     "lit": "both",
+     "vanish": "Jamaica"
+    }
+   }
+  },
+  {
+   "id": "win",
+   "say": "Cuba wins.",
+   "emph": "Cuba",
+   "reveal": true,
+   "show": {
+    "split": {
+     "left": {
+      "country": "Iceland",
+      "color": "ice"
+     },
+     "right": {
+      "country": "Cuba",
+      "color": "coral"
+     },
+     "win": "right"
+    }
+   }
+  },
+  {
+   "id": "move",
+   "say": "Slide Iceland down at true size, and watch it shrink.",
+   "emph": "shrink",
+   "show": {
+    "flash": true,
+    "camera": {
+     "bbox": [
+      [
+       -93,
+       13
+      ],
+      [
+       -62,
+       33
+      ]
+     ]
+    },
+    "highlight": [
+     {
+      "country": "Cuba",
+      "color": "coral"
+     }
+    ],
+    "move": {
+     "country": "Iceland",
+     "to": [
+      -77.5,
+      27.6
+     ],
+     "dur": 1.8
+    },
+    "labels": [
+     {
+      "text": "CUBA",
+      "at": "Cuba",
+      "dy": 70,
+      "color": "coral",
+      "size": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "twist",
+   "say": "Cuba is actually about seven percent bigger.",
+   "emph": "seven",
+   "show": {
+    "big": {
+     "text": "+7%",
+     "y": 430,
+     "size": 160,
+     "color": "coral"
+    },
+    "labels": [
+     {
+      "text": "CUBA ≈ 110,000 KM²",
+      "at": "Cuba",
+      "dy": 70,
+      "color": "coral",
+      "size": 36
+     },
+     {
+      "text": "ICELAND ≈ 103,000 KM²",
+      "at": "@moved",
+      "dy": -70,
+      "color": "ice",
+      "size": 36
+     }
+    ]
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Did you catch which island vanished during the countdown? Comment it.",
+   "emph": "vanished",
+   "show": {
+    "split": {
+     "left": {
+      "country": "Iceland",
+      "color": "ice"
+     },
+     "right": {
+      "country": "Cuba",
+      "color": "coral"
+     },
+     "lit": "both"
+    },
+    "follow": {
+     "line": "A new map every day"
+    }
+   }
+  }
+ ],
+ "facts": [
+  "Iceland total area about 103,000 km2 (CIA World Factbook; Statistics Iceland)",
+  "Cuba 109,884 km2 official / 110,860 km2 total (ONEI; CIA World Factbook)",
+  "Natural Earth 50m: Iceland 101,161 km2, Cuba 109,285 km2 (d3.geoArea)"
+ ]
+}
