@@ -6,7 +6,8 @@ music reels. No voice (Kokoro has no German): the music is the clock, the text c
 ## Account
 - Instagram: @spielpause.mitmachen (@spielpause was taken), email luckyleostieber+spielpause@gmail.com (Leo's Gmail).
 - Bio: Mitmach-Spiele für zwischendurch 🎮 / Halt den Takt, finde den Fehler, blinzel nicht. / Jeden Tag ein neues Spiel – wie viele schaffst du?
-- Profile picture: `accounts/spielpause/avatar.png`. Buffer channel id → `status.json` once connected.
+- Profile picture: `accounts/spielpause/avatar.png`. Creator account (Digital Creator).
+- Buffer: org `6b0ef6170a8945177b6a615b`, channel `6b243914b77058c04000f4ed` (spielpause.mitmachen, connected 2026-12-17). This is the 3rd of 3 free Buffer channels.
 
 ## How a reel is made
 - Module `kit/beatgame.js` + music `kit/beatmusic.py`; build with `kit/beatmake.sh SCRIPT stills|all` (QA prints PASS/FAIL).

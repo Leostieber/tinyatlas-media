@@ -1,0 +1,7 @@
+[
+ {"date": "2026-12-18", "slug": "mm-1-hip-flexor", "format": "Desk fix", "title": "Sitting all day? Do this (kneeling hip flexor stretch)",
+  "file": "media/2026-12-18-mm-1-hip-flexor.mp4", "script": "accounts/mobilityminute/scripts/2026-12-18-mm-1-hip-flexor.script.json",
+  "buffer_post_id": "6b243a1422e2ae60a183fad5", "dueAt": "2026-12-18T17:30:00+01:00",
+  "muscles": ["hipFlexor"], "poses": ["sit_slouch", "kneel_hf", "kneel_hf_fwd", "kneel_hf_reach", "kneel_hf_arch"],
+  "note": "First reel. Anatomical figure v2 approved by Leo on 2026-12-17. jsDelivr URL was rejected by Buffer, raw.githubusercontent URL worked."}
+]
