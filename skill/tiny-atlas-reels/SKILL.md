@@ -122,6 +122,7 @@ Beat keys: `id`, `say`, `emph`, `gap_before`, `gap_after`, `reveal`, `sfx` (e.g.
 | `place` | `[{country, to:[lon,lat], color}]` true-size copy popped in somewhere else (this beat only), e.g. "+1 Germany" |
 | `line` | `{lat, from, to, draw, color}` a latitude line that draws itself (from/to = longitudes); `{lon, from, to}` draws a meridian (from/to = latitudes); persists, `lines: []` clears |
 | `moon` | `{space:[x,y]}` Moon floating at true scale next to the globe, then `{at:[lon,lat], dur}` drops it onto the surface (cap of 1,737 km) |
+| `split` | split screen "pick a side": `{left:{country,color,label}, right:{...}, lit:'left'\|'right'\|'both', win:'left'\|'right', vanish:'Country'}`. Both halves share one Mercator scale (the trap); `vanish` hides that country during the countdown's middle numbers (hidden detail to ask about at the end) |
 | `orbit` | `{alt_km:400, tilt, label}` satellite ring at true altitude with a moving station; `null` clears |
 
 Also: `labels[].xy` = fixed screen position, `labels[].size`; `big.x`/`big.maxW`; `quiz.label` (display name, e.g. "UK");
@@ -169,6 +170,10 @@ Templates: `kit/templates/{circle,map,quiz}.script.json`.
   193 UN member states (`kit/data/un_members.json`; Tuvalu still needs its own shape). So pick only unfound countries, until
   all 193 are done. A quiz that is dropped and never posted gets its script renamed to `*.dropped.json`. Frame the recap
   camera so that most found countries are visible, and the outro may say the progress in words ("Twelve down.").
+- **Pick a side** (scene map, test since 22 Dec): two places that a Mercator map gets badly wrong (e.g. Iceland looks 4× Cuba,
+  Cuba is bigger). Beats: "Pick a side. Which one is bigger?" (`split` lit both) → "Left side, X." → "Right side, Y." → "Stay on
+  your side." + countdown with `vanish` → "Y wins." (`win`, `reveal`) → true-size `move` on the map → the number → CTA back on
+  the split: "Did you catch which island vanished during the countdown? Comment it." Caption asks for the side and the answer.
 - **World in 1 Map** (scene globe): one striking fact with a circle, regions, a counter and a twist at the end.
 - **Wildcard:** the best format of the last two weeks, with a new topic.
 

@@ -155,4 +155,7 @@ Never write `#` followed by a number in a caption ("Map Lies #2" turns `#2` into
 - 2026-12-13: Leo asked for much better animations ("richtig gut"). New look in the engine: relief on all land, 3D tiles
   for highlights (with `depth`), reveal bursts, light sweeps on hero text, countdown digits. The six reels of 14–19 Dec were
   re-rendered with it. Watch whether average watch time and likes move against the week before.
+- 2026-12-17: Leo liked an interactive music reel (pick a side, hidden detail, 282 comments). Test: "Pick a side #1" (Iceland vs
+  Cuba) on Tue 22 Dec replaces one Map Quiz. The weekly task now skips days that already have a scheduled reel. Compare
+  comments and shares against the Map Lies average; if it wins, make it a weekly slot.
 

@@ -1004,5 +1004,22 @@
    "polish": 4,
    "cta": 4
   }
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "pick-a-side-1-iceland-cuba",
+  "format": "Pick a side",
+  "title": "Pick a side #1: Iceland vs Cuba",
+  "file": "media/2026-12-22-pick-a-side-1-iceland-cuba.mp4",
+  "script": "scripts/2026-12-22-pick-a-side-1-iceland-cuba.script.json",
+  "buffer_post_id": "6b242d53adff9e63dda38045",
+  "dueAt": "2026-12-22T18:30:00+01:00",
+  "hook": "challenge (pick a side) + hidden detail (Jamaica vanishes during the countdown)",
+  "facts": [
+   "Iceland ~103,000 km2 (CIA World Factbook; Statistics Iceland/Wikipedia)",
+   "Cuba 109,884 km2 official, 110,860 km2 total (ONEI; CIA World Factbook)",
+   "Natural Earth 50m check: Iceland 101,161 km2, Cuba 109,285 km2"
+  ],
+  "note": "Test format from Leo's DJ reel idea: participation + hidden detail to drive comments and rewatches. Replaces one Map Quiz that week."
  }
 ]
