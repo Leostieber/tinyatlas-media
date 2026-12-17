@@ -1,7 +1,8 @@
 // Spielpause: beat-game reels. No voice; the generated music is the clock (beatmusic.py writes the timeline).
 // A stage with an LED wall at the top, a crowd split into two colours below. A side lights up and moves with
-// "its" instrument (left = drums, right = bass). Text cues tell viewers what to do. One hidden person never stops
-// moving; the last section points at them (the rewatch hook).
+// "its" instrument (left = drums, right = bass). Text cues tell viewers what to do. The groove runs from frame 0.
+// Rewatch hook: one person in the crowd dances exactly like everyone else, only half a beat late (every dancer has a
+// little timing jitter and idle nodding, so the late one only shows if you really look); the last section points at them.
 //
 // Script: name, module: "beatgame.js", brand{…}, chip, title, cover_at, bpm, key,
 //   sections: [{id, bars, parts, lit, text, sub, accent, countdown, drop, reveal: "hidden"}]
@@ -23,7 +24,8 @@ function makeCrowd(hidden) {
     for (let x = off; x < W + 60; x += dx) {
       const px = x + (r() - 0.5) * 18 * s;
       if (Math.abs(px - 540) < 18 * s) continue;       // a thin aisle in the middle
-      people.push({ x: px, y: y + (r() - 0.5) * 10 * s, s, side: px < 540 ? 'left' : 'right', phase: r() * 0.12, hat: r() < 0.18 ? 'cap' : r() < 0.3 ? 'bun' : null, w: 0.9 + r() * 0.25, armL: r() < 0.5 });
+      people.push({ x: px, y: y + (r() - 0.5) * 10 * s, s, side: px < 540 ? 'left' : 'right', phase: r() * 0.12, hat: r() < 0.18 ? 'cap' : r() < 0.3 ? 'bun' : null, w: 0.9 + r() * 0.25, armL: r() < 0.5,
+        jit: (r() - 0.5) * 0.05, amp: 0.8 + r() * 0.35, br: r() * 6.28 });
     }
   }
   // the one who never stops
@@ -134,13 +136,13 @@ function makeReel(scriptFile, timelineFile) {
     // ---- crowd (back rows first)
     crowd.forEach(p => {
       const sd = p.side, c = COL[sd];
-      let l = sd === 'left' ? litL : litR, e = sd === 'left' ? dEnv : bEnv;
-      let up = clamp(l * 1.2), bounce = e * 22 * p.s * l;
-      if (p.hidden && !isCover) {   // never stops: dances on every beat, lit or not (dim when the side is dark)
-        const be = 0.5 + 0.5 * Math.cos((t % beat) / beat * 2 * Math.PI);
-        l = Math.max(l, reveal ? 1 : 0.3); up = 1; bounce = 20 * p.s * be;
-      }
-      if (reveal && !p.hidden) { l *= 0.35; up *= 0.35; bounce *= 0.35; }
+      // everybody has their own tiny timing and size of move; the hidden one is half a beat late, nothing else
+      const tp = t - p.jit - (p.hidden && !isCover ? beat / 2 : 0);
+      let l = sd === 'left' ? litL : litR, e = env(sd === 'left' ? ev.drum : ev.bass, tp, sd === 'left' ? 9 : 11), ke = env(ev.kick, tp, 7);
+      let up = clamp(l * 1.2), bounce = e * 22 * p.s * l * p.amp;
+      bounce += ke * 5 * p.s * (1 - l) + Math.sin(t * 2.1 + p.br) * 1.2 * p.s;   // unlit people still nod a little; breathing
+      if (reveal && !p.hidden) { l *= 0.3; up *= 0.3; bounce *= 0.3; }
+      if (reveal && p.hidden && !isCover) { l = 1; up = 1; bounce = e * 22 * p.s * p.amp; }
       drawPerson(ctx, p, c, l, up, bounce);
     });
     ctx.restore();

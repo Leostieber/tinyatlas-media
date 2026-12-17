@@ -3,20 +3,20 @@
  "module": "beatgame.js",
  "brand": {
   "name": "Spielpause",
-  "handle": "@spielpause",
+  "handle": "@spielpause.mitmachen",
   "accent": "#FFD23D",
   "logo": "brands/spielpause_logo.js",
   "follow": "FOLGEN"
  },
  "chip": "TAKT-DUELL #1",
  "title": "Wähl eine *Seite*!",
- "cover_at": 3.4,
+ "cover_at": 12.4,
  "bpm": 122,
  "key": 45,
  "hidden": {
-  "side": "right",
+  "side": "left",
   "row": 3,
-  "x": 790
+  "x": 330
  },
  "follow_line": "Jeden Tag ein neues Spiel",
  "sections": [
@@ -24,9 +24,11 @@
    "id": "pick",
    "bars": 1,
    "parts": [
+    "drums_soft",
+    "bass_soft",
     "pad"
    ],
-   "lit": "none",
+   "lit": "both_soft",
    "text": "Wähl eine *Seite*!",
    "sub": "Links = Drums · Rechts = Bass"
   },
@@ -34,17 +36,21 @@
    "id": "left",
    "bars": 1,
    "parts": [
-    "drums"
+    "drums",
+    "bass_soft",
+    "pad"
    ],
    "lit": "left",
-   "text": "*Links:* nur bei Drums bewegen",
+   "text": "*Links:* nur bei den Drums",
    "accent": "left"
   },
   {
    "id": "right",
    "bars": 1,
    "parts": [
-    "bass"
+    "drums_soft",
+    "bass",
+    "pad"
    ],
    "lit": "right",
    "text": "*Rechts:* nur beim Bass",
@@ -54,7 +60,8 @@
    "id": "switch",
    "bars": 2,
    "parts": [
-    "switch"
+    "switch",
+    "pad"
    ],
    "lit": "switch",
    "text": "Jetzt *wechseln!*",
@@ -64,7 +71,9 @@
    "id": "freeze",
    "bars": 1,
    "parts": [
-    "riser"
+    "hats",
+    "riser",
+    "pad"
    ],
    "lit": "none",
    "text": "Keiner *bewegt* sich …",
@@ -87,12 +96,13 @@
    "id": "reveal",
    "bars": 2,
    "parts": [
-    "pad",
-    "drums_soft"
+    "drums_soft",
+    "bass_soft",
+    "pad"
    ],
    "lit": "both_soft",
-   "text": "Der Typ rechts hat *nie* aufgehört.",
-   "sub": "Hast du ihn gesehen? Schreib's in die Kommentare",
+   "text": "Einer war *immer* zu spät.",
+   "sub": "Gesehen? Schreib die Sekunde in die Kommentare",
    "reveal": "hidden"
   }
  ]

@@ -3,7 +3,8 @@ usage: python3 beatmusic.py SCRIPT.json OUT_PREFIX     → OUT_PREFIX.music.wav 
 
 Script: {"bpm": 122, "key": 45, "sections": [{"id", "bars", "parts": [...], "lit": "none|left|right|switch|both", "text", "sub",
          "countdown": true, "reveal": "hidden"}]}
-parts: pad, drums, drums_soft, bass, switch (2 beats drums / 2 beats bass), lead, riser
+parts: pad, drums, drums_soft, hats (hats only), bass, bass_soft, switch (2 beats drums / 2 beats bass), lead, riser
+The groove should run from the first frame: every section keeps some drums/bass/hats going.
 Everything is generated here (no third-party audio).
 """
 import sys, json
@@ -69,8 +70,11 @@ def build(sc):
                 side = None
                 if 'switch' in parts: side = 'left' if (q // 2) % 2 == 0 else 'right'
                 drums_on = 'drums' in parts or 'drums_soft' in parts or side == 'left'
-                bass_on = 'bass' in parts or side == 'right'
-                soft = 'drums_soft' in parts and 'drums' not in parts
+                bass_on = 'bass' in parts or 'bass_soft' in parts or side == 'right'
+                soft = 'drums_soft' in parts and 'drums' not in parts and side != 'left'
+                bsoft = 'bass_soft' in parts and 'bass' not in parts and side != 'right'
+                if 'hats' in parts and not drums_on:
+                    add(mus, hat() * 0.8, tq + beat / 2); add(mus, hat() * 0.5, tq + beat / 4 * 3); add(mus, hat() * 0.35, tq)
                 if drums_on:
                     add(mus, kick() * (0.55 if soft else 1), tq); ev['kick'].append(tq); ev['drum'].append(tq)
                     if q in (1, 3): add(mus, snare() * (0.5 if soft else 1), tq); ev['drum'].append(tq)
@@ -79,7 +83,7 @@ def build(sc):
                     for e in range(2):        # rolling 8ths: root on the beat, octave on the offbeat
                         te = tq + e * beat / 2
                         m = key - 12 + root + (12 if e == 1 else 0)
-                        add(mus, rbass(m, beat * 0.45), te); ev['bass'].append(te)
+                        add(mus, rbass(m, beat * 0.45) * (0.5 if bsoft else 1), te); ev['bass'].append(te)
                 if 'lead' in parts and q in (0, 2):
                     add(mus, stab(chord + [chord[0] + 12], beat * 0.9), tq)
                 if side: lit.append([tq, tq + beat, side])

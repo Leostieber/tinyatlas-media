@@ -383,13 +383,16 @@ function followChip(ctx, f, s, { line = 'A new map every day', y = 1435 } = {}) 
   if (f < s) return;
   const t = easeOutBack(clamp((f - s) / 9)), yy = y + (1 - t) * 180, pulseK = 1 + 0.04 * Math.sin((f - s) / 3.5);
   ctx.save(); ctx.globalAlpha = clamp((f - s) / 4);
-  const w = 760, h = 128, x0 = W / 2 - w / 2;
+  const w = 800, h = 128, x0 = W / 2 - w / 2;
   ctx.fillStyle = 'rgba(6,10,24,0.9)'; L.roundRect(ctx, x0, yy - h / 2, w, h, h / 2); ctx.fill();
   ctx.strokeStyle = mix(L.BRAND.accent, L.BRAND.accent, 0, 0.6); ctx.lineWidth = 3; ctx.stroke();
   L.logoMark(ctx, x0 + 68, yy, 44, f / 90);
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-  ctx.font = '36px IDXBold'; ctx.fillStyle = '#fff'; ctx.fillText(L.BRAND.handle, x0 + 128, yy - 18);
-  ctx.font = '28px IDSemi'; ctx.fillStyle = C.sub; ctx.fillText(line, x0 + 128, yy + 22);
+  const room = w - 128 - 250;   // text must end before the button
+  ctx.font = '36px IDXBold'; const hs = Math.min(36, Math.floor(36 * room / ctx.measureText(L.BRAND.handle).width));
+  ctx.font = hs + 'px IDXBold'; ctx.fillStyle = '#fff'; ctx.fillText(L.BRAND.handle, x0 + 128, yy - 18);
+  ctx.font = '28px IDSemi'; const ls = Math.min(28, Math.floor(28 * room / ctx.measureText(line).width));
+  ctx.font = ls + 'px IDSemi'; ctx.fillStyle = C.sub; ctx.fillText(line, x0 + 128, yy + 22);
   ctx.save(); ctx.translate(x0 + w - 130, yy); ctx.scale(pulseK, pulseK);
   ctx.fillStyle = L.BRAND.accent; L.roundRect(ctx, -100, -38, 200, 76, 38); ctx.fill();
   ctx.fillStyle = C.bg; ctx.font = '34px IDBlack'; ctx.textAlign = 'center'; ctx.fillText(L.BRAND.follow || 'FOLLOW', 0, 3);
