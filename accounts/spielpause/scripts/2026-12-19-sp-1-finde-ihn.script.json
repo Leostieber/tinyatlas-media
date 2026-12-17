@@ -1,19 +1,74 @@
 {
  "name": "2026-12-19-sp-1-finde-ihn",
  "module": "findgame.js",
- "brand": {"name": "Spielpause", "handle": "@spielpause.mitmachen", "accent": "#FFD23D", "logo": "brands/spielpause_logo.js", "follow": "FOLGEN"},
+ "brand": {
+  "name": "Spielpause",
+  "handle": "@spielpause.mitmachen",
+  "accent": "#FFD23D",
+  "logo": "brands/spielpause_logo.js",
+  "follow": "FOLGEN"
+ },
  "chip": "FINDE IHN #1",
  "title": "Einer tanzt *falsch*!",
  "cover_at": 2.3,
  "bpm": 128,
  "key": 45,
  "seed": 7,
- "hidden_n": 22,
+ "hidden_n": 13,
  "follow_line": "Jeden Tag ein neues Spiel",
  "sections": [
-  {"id": "task", "bars": 1, "parts": ["drums", "bass", "pad"], "text": "Einer ist immer einen *halben Schlag* zu spät.", "sub": "Findest du seine Nummer?"},
-  {"id": "search", "bars": 5, "parts": ["drums", "bass", "pad"], "timer": true, "text": "*Wer* ist zu spät?", "sub": "Merk dir die Nummer"},
-  {"id": "search2", "bars": 3, "parts": ["drums", "bass", "pad", "lead"], "timer": true, "tick_last": 3, "text": "*Wer* ist zu spät?", "sub": "Merk dir die Nummer"},
-  {"id": "end", "bars": 2, "parts": ["drums", "bass_soft", "pad"], "final": true, "drop": true, "text": "Zeit um!", "sub": "Welche Nummer? Schreib sie in die Kommentare"}
- ]
+  {
+   "id": "task",
+   "bars": 1,
+   "parts": [
+    "drums",
+    "bass",
+    "pad"
+   ],
+   "text": "Einer ist immer ein *kleines bisschen* zu spät.",
+   "sub": "Findest du seine Nummer?"
+  },
+  {
+   "id": "search",
+   "bars": 5,
+   "parts": [
+    "drums",
+    "bass",
+    "pad"
+   ],
+   "timer": true,
+   "text": "*Wer* ist zu spät?",
+   "sub": "Merk dir die Nummer"
+  },
+  {
+   "id": "search2",
+   "bars": 3,
+   "parts": [
+    "drums",
+    "bass",
+    "pad",
+    "lead"
+   ],
+   "timer": true,
+   "tick_last": 3,
+   "text": "*Wer* ist zu spät?",
+   "sub": "Merk dir die Nummer"
+  },
+  {
+   "id": "end",
+   "bars": 2,
+   "parts": [
+    "drums",
+    "bass_soft",
+    "pad"
+   ],
+   "final": true,
+   "drop": true,
+   "text": "Zeit um!",
+   "sub": "Welche Nummer? Schreib sie in die Kommentare"
+  }
+ ],
+ "late": 0.3,
+ "hidden_move": "bounce",
+ "decoys": 3
 }

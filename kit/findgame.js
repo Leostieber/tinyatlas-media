@@ -4,6 +4,7 @@
 // they are asked to comment the number; the answer comes in the next game (script.last_answer shows yesterday's).
 //
 // Script: name, module: "findgame.js", brand{…}, chip, title, cover_at, bpm, key, hidden_n, seed, last_answer,
+//   late (fraction of a beat, default 0.5; 0.3 = tricky), hidden_move ("bounce" = least visible), decoys (on-time swayers),
 //   sections: [{id, bars, parts, text, sub, timer: true, tick_last, final: true, drop}]
 const fs = require('fs');
 const L = require('./lib');
@@ -14,7 +15,7 @@ const PAL = ['#FF8A3D', '#3DD6FF', '#FFD23D', '#FF5DA2', '#7CFF6B'];
 function rnd(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
 
 // rows from the back (small) to the front (big); numbers run left→right, back→front
-function makeCrowd(seed, hiddenN) {
+function makeCrowd(seed, hiddenN, opt = {}) {
   const r = rnd(seed), people = [];
   for (let row = 0; row < 5; row++) {
     const s = 0.8 + row * 0.12, y = 900 + row * 118, dx = 150 * s, n = Math.floor((W + 20) / dx), off = (W - (n - 1) * dx) / 2 + (row % 2 ? dx * 0.18 : -dx * 0.18);
@@ -22,25 +23,28 @@ function makeCrowd(seed, hiddenN) {
       const x = off + i * dx + (r() - 0.5) * 16 * s;
       const mv = r();
       people.push({ x, y: y + (r() - 0.5) * 8 * s, s, row, col: PAL[Math.floor(r() * PAL.length)], w: 0.9 + r() * 0.22,
-        move: mv < 0.45 ? 'arms' : mv < 0.75 ? 'pump' : 'bounce', hat: r() < 0.16 ? 'cap' : r() < 0.28 ? 'bun' : null,
+        move: mv < 0.42 ? 'arms' : mv < 0.7 ? 'pump' : 'bounce', hat: r() < 0.16 ? 'cap' : r() < 0.28 ? 'bun' : null,
         jit: (r() - 0.5) * 0.04, amp: 0.85 + r() * 0.3, br: r() * 6.28, tilt: (r() - 0.5) * 0.2 });
     }
   }
   people.forEach((p, i) => { p.n = i + 1; });
-  const h = people.find(p => p.n === hiddenN); if (h) { h.hidden = true; }
+  const h = people.find(p => p.n === hiddenN); if (h) { h.hidden = true; if (opt.hiddenMove) h.move = opt.hiddenMove; }
+  // decoys: on time, but with a different-looking move (side sway) – they draw the eye away from the real one
+  const pool = people.filter(p => !p.hidden && p.row > 0 && p.row < 4); const r2 = rnd(seed * 3 + 1);
+  for (let k = 0; k < (opt.decoys || 0) && pool.length; k++) { const i = Math.floor(r2() * pool.length); pool[i].move = 'sway'; pool.splice(i, 1); }
   return people;
 }
 
-function drawPerson(ctx, p, e, f) {
-  const s = p.s, bounce = e * 24 * s * p.amp, y = p.y - bounce, x = p.x, bw = 60 * s * p.w, hr = 30 * s, c = p.col;
+function drawPerson(ctx, p, e, f, sw = 0) {
+  const s = p.s, bounce = e * 24 * s * p.amp, y = p.y - bounce, x = p.x + (p.move === 'sway' ? sw * 16 * s : 0), bw = 60 * s * p.w, hr = 30 * s, c = p.col;
   const stroke = X.mix(c, c, 0, 0.78 + 0.22 * e);   // keep the glow pulse subtle: the motion is the clue, not the light
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   // arms behind the body
-  const up = p.move === 'arms' ? 0.55 + 0.45 * e : p.move === 'pump' ? e : 0;
+  const up = p.move === 'arms' ? 0.55 + 0.45 * e : p.move === 'pump' ? e : p.move === 'sway' ? 0.7 : 0;
   [-1, 1].forEach(sd => {
     const sx = x + sd * bw * 0.6, sy = y + 18 * s;
     let ex, ey;
-    if (up > 0.04) { const a = sd * (0.25 + 0.35 * up) + p.tilt; ex = sx + Math.sin(a) * 88 * s; ey = sy - Math.cos(a) * 88 * s * up - 8 * s * (1 - up); }
+    if (up > 0.04) { const a = sd * (0.25 + 0.35 * up) + p.tilt + (p.move === 'sway' ? sw * 0.35 : 0); ex = sx + Math.sin(a) * 88 * s; ey = sy - Math.cos(a) * 88 * s * up - 8 * s * (1 - up); }
     else { ex = sx + sd * 14 * s; ey = sy + 70 * s; }
     if (up <= 0.04) return;
     ctx.lineWidth = 16 * s; ctx.strokeStyle = '#120E22'; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
@@ -69,7 +73,8 @@ function makeReel(scriptFile, timelineFile) {
   tl.beats = tl.sections.map((s, i) => ({ ...s, id: s.id || 's' + i, s: Math.round(s.start * fps), e: Math.round(s.end * fps) }));
   tl.beats.forEach((b, i) => { b.next = i + 1 < tl.beats.length ? tl.beats[i + 1].s : tl.frames; });
   const accent = L.BRAND.accent, beat = 60 / tl.bpm, ev = tl.events;
-  const crowd = makeCrowd(script.seed || 7, script.hidden_n);
+  const crowd = makeCrowd(script.seed || 7, script.hidden_n, { hiddenMove: script.hidden_move, decoys: script.decoys || 0 });
+  const late = script.late != null ? script.late : 0.5;     // how far behind the beat the hidden one is (fraction of a beat)
   const timerSecs = tl.beats.filter(b => b.timer), t0 = timerSecs.length ? timerSecs[0].start : 0, t1 = timerSecs.length ? timerSecs[timerSecs.length - 1].end : 0;
   const sectionAt = f => { let cur = tl.beats[0]; tl.beats.forEach(b => { if (f >= b.s) cur = b; }); return cur; };
   const env = (list, t, k = 9) => { let v = 0; for (let i = list.length - 1; i >= 0; i--) { const d = t - list[i]; if (d < 0) continue; if (d > 0.7) break; v = Math.max(v, Math.exp(-d * k)); } return v; };
@@ -119,9 +124,9 @@ function makeReel(scriptFile, timelineFile) {
     const zoom = 1 + 0.012 * kE;
     ctx.save(); ctx.translate(540, 1150); ctx.scale(zoom, zoom); ctx.translate(-540, -1150);
     crowd.forEach(p => {
-      const tp = t - p.jit - (p.hidden ? beat / 2 : 0);
+      const tp = t - p.jit - (p.hidden ? beat * late : 0);
       const e = env(ev.kick, tp, 8.5) + Math.sin(t * 2.1 + p.br) * 0.02;
-      drawPerson(ctx, p, clamp(e), f);
+      drawPerson(ctx, p, clamp(e), f, Math.sin(Math.PI * tp / beat));
     });
     ctx.restore();
     // "Zeit um!" flash
