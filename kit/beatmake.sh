@@ -11,8 +11,8 @@ if [ "$mode" = stills ]; then node render.js "$script" stills; exit 0; fi
 node render.js "$script" render
 cd "$OUT"
 ffmpeg -y -loglevel error -i "${name}_main.mp4" -i "$name.music.wav" -filter_complex \
- "[1:a]aresample=48000,aformat=channel_layouts=stereo,acompressor=threshold=-16dB:ratio=2.5:attack=5:release=120,loudnorm=I=-14:TP=-2:LRA=9,aresample=192000,alimiter=limit=0.72:attack=2:release=40:level=false,aresample=48000[a]" \
- -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart "$name.part.mp4"
+ "[1:a]aresample=48000,aformat=channel_layouts=stereo,lowpass=f=15000,acompressor=threshold=-16dB:ratio=2.5:attack=5:release=120,loudnorm=I=-14:TP=-2:LRA=9,aresample=192000,alimiter=limit=0.63:attack=2:release=40:level=false,aresample=48000[a]" \
+ -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k -ar 48000 -shortest -movflags +faststart "$name.part.mp4"
 mv "$name.part.mp4" "$name.mp4"
 python3 - "$name.mp4" <<'PY'
 import subprocess, sys, json, re

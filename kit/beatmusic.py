@@ -89,6 +89,9 @@ def build(sc):
                 if side: lit.append([tq, tq + beat, side])
             if 'drop' in s and b == 0: add(mus, crash(), tb); add(mus, impact() * 0.6, tb)
             if 'riser' in parts: add(mus, riser(bar) * 1.2, tb)
+        if s.get('tick_last'):      # ticks on the last n beats of the section (end of a timer)
+            for q in range(int(s['tick_last'])):
+                tq = t0 + s['bars'] * bar - (int(s['tick_last']) - q) * beat; add(mus, tick() * 1.6, tq); ev['tick'].append(tq)
         if s.get('countdown'):
             for q in range(3):
                 tq = t0 + q * beat; add(mus, tick() * 1.6, tq); ev['tick'].append(tq)
