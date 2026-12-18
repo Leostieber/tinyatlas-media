@@ -90,7 +90,9 @@ Hook line with one emoji → 2–4 short lines with the numbers (each with its a
 (#newyearsresolution #newyearnewme #habittracker #resolutions #2027goals). No "#1"-style numbers (write "Day 1").
 
 ## Posting
-Buffer `create_post`: video by raw.githubusercontent.com URL of the pushed file, metadata
+Buffer `create_post` with `assets: [{"video": {"id": null, "url": RAW_URL}}]` – the raw.githubusercontent.com URL of the
+pushed file at its commit SHA (`upload_asset` is not permitted on this Buffer connection), `schedulingType` automatic,
+`mode` customScheduled, metadata
 `{instagram:{type:"reel",shouldShareToFeed:true,isAiGenerated:false}}`, `dueAt` with +01:00. Check with `get_post`.
 Log every post in `accounts/newme/posts.json`.
 
