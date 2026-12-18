@@ -5,9 +5,9 @@ Replaces Spielpause (German games) as of 2026-12-18: same Instagram account and 
 Goal: a strong start now, a big push around New Year's Eve, as many App Store downloads as possible from January 1.
 
 ## Account
-- Instagram: **@newmeapp** (formerly @spielpause.mitmachen; Leo renames it himself in the app – check `status.json`
-  `rename_confirmed`). Email luckyleostieber+spielpause@gmail.com. Display name "New Me".
-- Bio: `New year, new me – for real this time. / Pick your resolutions, tick them off once a day, see what you gain. / iPhone app · launching January 1 👇`
+- Instagram: **@thenewme.app** (formerly @spielpause.mitmachen; @newmeapp was taken). Renamed 2026-12-18.
+  Email luckyleostieber+spielpause@gmail.com. Display name "New Me | Resolution Tracker".
+- Bio: `New year, new me – for real this time. / Pick your resolutions, tick them off daily, see what you gain. / iPhone app · launching January 1 👇` (set)
   (from launch: last line `Free on the App Store 👇` + link).
 - Profile picture: `accounts/newme/avatar.png` (logo: black disc, four-colour progress ring, white tick).
 - Buffer: org `6b0ef6170a8945177b6a615b`, channel `6b243914b77058c04000f4ed` (Buffer may still show the old name).
@@ -47,7 +47,7 @@ Goal: a strong start now, a big push around New Year's Eve, as many App Store do
 ## How a reel is made
 - Module `kit/promo.js` (scenes `stat`, `phone`, `words`, `pick`, `end` – see its header) + music `kit/beatmusic.py`.
   Build with `kit/beatmake.sh SCRIPT stills|all`; QA must print PASS. Scripts in `accounts/newme/scripts/`.
-- Brand block: `{"name":"New Me","handle":"@newmeapp","accent":"#FF6A3D","logo":"brands/newme_logo.js","follow":"FOLLOW"}`
+- Brand block: `{"name":"New Me","handle":"@thenewme.app","accent":"#FF6A3D","logo":"brands/newme_logo.js","follow":"FOLLOW"}`
   (use the handle from `status.json`).
 - Every reel: hook in the first second (a big number counting, or a question), music from frame 0, 13–24 s,
   one idea per reel, real app screens, ends on the `end` scene (logo, line, pill, follow chip). Text in sentence case,
@@ -86,7 +86,7 @@ something you already do · never miss twice.
 ## Caption pattern (English)
 Hook line with one emoji → 2–4 short lines with the numbers (each with its assumption) → "New Me counts it for you. One tick a day."
 → status line (before launch: "Launching January 1." / after: "Free on the App Store – link in bio.") → comment prompt
-("Which one are you starting with?") → "Follow @newmeapp so you're ready on January 1." → ≤5 hashtags
+("Which one are you starting with?") → "Follow @thenewme.app so you're ready on January 1." → ≤5 hashtags
 (#newyearsresolution #newyearnewme #habittracker #resolutions #2027goals). No "#1"-style numbers (write "Day 1").
 
 ## Posting

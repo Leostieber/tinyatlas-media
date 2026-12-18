@@ -1,7 +1,7 @@
 {
   "name": "2026-12-19-nm-1-year-in-numbers",
   "module": "promo.js",
-  "brand": {"name": "New Me", "handle": "@newmeapp", "accent": "#FF6A3D", "logo": "brands/newme_logo.js", "follow": "FOLLOW"},
+  "brand": {"name": "New Me", "handle": "@thenewme.app", "accent": "#FF6A3D", "logo": "brands/newme_logo.js", "follow": "FOLLOW"},
   "chip": "Your 2027, in numbers",
   "screen_dir": "../screens",
   "cover_at": 3.2,
