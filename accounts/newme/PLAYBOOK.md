@@ -114,3 +114,12 @@ Log every post in `accounts/newme/posts.json`.
 4. Push media, schedule, `get_post`, log in `posts.json`, push.
 5. Short German summary for Leo (≤ 8 lines): what comes when, best reel of last week with numbers, anything Leo must do
    (rename, App Store link, bio link).
+
+## Format B – glow3d (3D gravity grid), added 2026-12-18
+Leo liked a 3D reel style (glowing figure in a dark violet grid world, big word-by-word captions, cuts on every line).
+Own version: `kit/glow3d/` (three.js in headless Chromium). Reference script: `scripts/2026-12-20-nm-2-heavier.script.json`
+("Your phone weighs about two hundred grams…" – phone bends the grid, a tiny habit cube grows heavier, the figure rolls to it).
+- Build: narrate with `kit/make.sh SCRIPT voice`, then `python3 glow3d/render3d.py SCRIPT stills` (look at `out/NAME_sheet.jpg`),
+  then `python3 glow3d/render3d.py SCRIPT render && ./finish.sh NAME SCRIPT && python3 qa.py NAME` (≈7 min render).
+- Shots live in `glow3d/scene.js` (`camera()` per beat id, `figureState()`, wells): a new story means new shots there.
+- Same rules: same voice, sad rock, "It's free", no app/brand until the reveal beat, own story (never copy the reference's script or music).

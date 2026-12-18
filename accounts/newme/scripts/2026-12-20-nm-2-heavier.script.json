@@ -1,0 +1,129 @@
+{
+  "brand": {
+    "name": "New Me",
+    "handle": "@thenewme.app",
+    "accent": "#FF6A3D",
+    "logo": "brands/newme_logo.js",
+    "follow": "FOLLOW"
+  },
+  "screen_dir": "../screens",
+  "voice": "am_fenrir*0.6+am_michael*0.4",
+  "speed": 1.1,
+  "voice_fx": {
+    "drive": 0.3
+  },
+  "flow": true,
+  "lead_in": 0.05,
+  "gap": 0.08,
+  "tail": 1.3,
+  "music": {
+    "style": "rock",
+    "mood": "sad",
+    "bpm": 128,
+    "key": 40
+  },
+  "name": "2026-12-20-nm-2-heavier",
+  "module": "glow3d",
+  "format": "glow3d – 3D glowing figure on a gravity grid (inspired by Leo's reference, own story)",
+  "beats": [
+    {
+      "id": "hook",
+      "shot": "hook",
+      "accent": [
+        "two",
+        "hundred",
+        "grams"
+      ],
+      "say": "Your phone weighs about two hundred grams.",
+      "sfx": [
+        "impact@0.0",
+        "whoosh@0.35"
+      ]
+    },
+    {
+      "id": "pull",
+      "shot": "pull",
+      "accent": [
+        "whole",
+        "day"
+      ],
+      "say": "So why does your whole day roll toward it?",
+      "sfx": [
+        "whoosh@-0.1"
+      ]
+    },
+    {
+      "id": "years",
+      "shot": "years",
+      "accent": [
+        "this",
+        "year"
+      ],
+      "say": "Every year you say: this year, I'll change.",
+      "sfx": [
+        "whip@-0.06",
+        "whoosh@0.9",
+        "whoosh@1.7"
+      ]
+    },
+    {
+      "id": "wins",
+      "shot": "wins",
+      "accent": [
+        "always",
+        "wins"
+      ],
+      "say": "But the heaviest thing in your life always wins.",
+      "sfx": [
+        "whoosh@-0.1"
+      ]
+    },
+    {
+      "id": "reveal",
+      "shot": "reveal",
+      "reveal": true,
+      "gap_before": 0.45,
+      "accent": [
+        "heavier"
+      ],
+      "say": "So make something heavier."
+    },
+    {
+      "id": "grow",
+      "shot": "grow",
+      "accent": [
+        "one",
+        "tick",
+        "heavier"
+      ],
+      "say": "One tiny habit. One tick a day. Every day, it gets heavier.",
+      "sfx": [
+        "pop@0.05"
+      ]
+    },
+    {
+      "id": "roll",
+      "shot": "roll",
+      "accent": [
+        "rolling",
+        "toward"
+      ],
+      "say": "Until your days start rolling toward it.",
+      "sfx": [
+        "whoosh@-0.1"
+      ]
+    },
+    {
+      "id": "cta",
+      "shot": "cta",
+      "accent": [
+        "free"
+      ],
+      "say": "New Me. It's free. Follow, and start with us.",
+      "sfx": [
+        "whip@-0.06",
+        "pop@0.9"
+      ]
+    }
+  ]
+}
