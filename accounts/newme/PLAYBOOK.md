@@ -45,6 +45,15 @@ Goal: a strong start now, a big push around New Year's Eve, as many App Store do
 | Stretch | 10 min a day | ~61 hours |
 
 ## How a reel is made
+**Read `accounts/newme/CREATIVE_BRIEF.md` first and follow it for every reel** (Leo, 2026-12-18: the ads must be far more
+gripping, emotional and simple, use proven marketing techniques and triggers, voiced, and sell the known problem).
+Standard since 2026-12-18: **voiced reels** (voice `af_bella`, speed 1.0) built with `kit/make.sh SCRIPT voice|stills|all`
+(setup once: `cd kit && npm i && ./setup_voice.sh`). Script format: `beats` with `say` + scene fields (see `kit/promo.js`
+header and `accounts/newme/scripts/2026-12-19-nm-1-new-me-same-me.script.json`). Mark the turn beat `reveal: true` – the
+music stays filtered until then and drops in there. `cover: "split"` gives the Jan 1 / Jan 14 poster as cover frame.
+Voiced reels are posted with `isAiGenerated: true`.
+The older music-only mode (`sections`, `kit/beatmake.sh`) is only for pure game reels.
+
 - Module `kit/promo.js` (scenes `stat`, `phone`, `words`, `pick`, `end` – see its header) + music `kit/beatmusic.py`.
   Build with `kit/beatmake.sh SCRIPT stills|all`; QA must print PASS. Scripts in `accounts/newme/scripts/`.
 - Brand block: `{"name":"New Me","handle":"@thenewme.app","accent":"#FF6A3D","logo":"brands/newme_logo.js","follow":"FOLLOW"}`
@@ -93,7 +102,7 @@ Hook line with one emoji → 2–4 short lines with the numbers (each with its a
 Buffer `create_post` with `assets: [{"video": {"id": null, "url": RAW_URL}}]` – the raw.githubusercontent.com URL of the
 pushed file at its commit SHA (`upload_asset` is not permitted on this Buffer connection), `schedulingType` automatic,
 `mode` customScheduled, metadata
-`{instagram:{type:"reel",shouldShareToFeed:true,isAiGenerated:false}}`, `dueAt` with +01:00. Check with `get_post`.
+`{instagram:{type:"reel",shouldShareToFeed:true,isAiGenerated:true}}` (voiced; `false` only for music-only reels), `dueAt` with +01:00. Check with `get_post`.
 Log every post in `accounts/newme/posts.json`.
 
 ## Weekly routine (scheduled task "New Me Wochenpaket", Sundays)

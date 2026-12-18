@@ -1,0 +1,26 @@
+{
+  "name": "2026-12-19-nm-1-new-me-same-me",
+  "module": "promo.js",
+  "brand": {"name": "New Me", "handle": "@thenewme.app", "accent": "#FF6A3D", "logo": "brands/newme_logo.js", "follow": "FOLLOW"},
+  "screen_dir": "../screens",
+  "cover": "split",
+  "voice": "af_bella",
+  "speed": 1.0,
+  "lead_in": 0.05,
+  "gap": 0.12,
+  "tail": 1.4,
+  "music": {"bpm": 104, "key": 57},
+  "beats": [
+    {"id": "jan1", "say": "January first. New me.", "scene": "date", "mood": "bright", "date": "January 1", "text": "New me.", "flash": false},
+    {"id": "jan14", "say": "January fourteenth. Same me.", "scene": "date", "mood": "grey", "date": "January 14", "text": "Same me.", "gap_before": 0.2, "flash": false},
+    {"id": "familiar", "say": "Sound familiar?", "scene": "words", "bg": "#0B0B0D", "text": "Sound familiar?", "size": 140,
+     "sub": "Mid-January is when most people\ngive up on their fitness resolutions.", "source": "Strava data · “Quitter's Day”", "gap_before": 0.15, "flash": false},
+    {"id": "turn", "say": "This year, you keep going.", "scene": "turn", "text": "This year,\nyou *keep going.*", "reveal": true, "gap_before": 0.7},
+    {"id": "app", "say": "New Me. One tick a day.", "scene": "phone", "text": "*New Me.*\nOne tick a day.", "screens": ["today-2", "today-3", "today-4", "today-5", "today-6"]},
+    {"id": "adds", "say": "And every tick adds up.", "scene": "phone", "text": "Every tick\n*adds up.*", "screens": ["detail-nicotine", "detail-read", "detail-steps", "progress"]},
+    {"id": "money", "say": "Quit nicotine, and keep almost three thousand euros next year.", "scene": "stat", "bg": "#FF6A3D",
+     "label": "Quit nicotine on January 1", "prefix": "€", "value": 2920, "sub": "saved in 2027 (at €8 a day)"},
+    {"id": "cta", "say": "It starts January first. Follow, so you don't miss it.", "scene": "end", "final": true,
+     "text": "New Me", "sub": "Your resolutions. One tick a day.", "pill": "Starts January 1", "follow": "Be ready for January 1"}
+  ]
+}
