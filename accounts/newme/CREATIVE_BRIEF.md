@@ -19,8 +19,9 @@ January hype. Watches muted half the time (so every spoken line is also on scree
 - **Themes to push:** start new habits · use less social media / less scrolling · "trick your brain into liking your
   new year habits" (tiny habits, one tick a day, a streak you won't want to break). Smoking/nicotine only rarely, never as the lead.
 - **Sound:** male voice, fluent, a bit raspy but friendly – blend `am_fenrir*0.6+am_michael*0.4`, speed 1.1,
-  `"flow": true` (one continuous take), `"voice_fx": {"drive": 0.3}`. Music: motivating rock
-  (`"music": {"style": "rock", "bpm": 128}`) – palm-muted build under the story, full band on the reveal.
+  `"flow": true` (one continuous take), `"voice_fx": {"drive": 0.3}`. Music: melancholic rock
+  (`"music": {"style": "rock", "mood": "sad", "bpm": 128}`, Leo 2026-12-18: "etwas trauriger") – clean minor
+  arpeggios + heartbeat kick under the story, half-time rock ballad (Em–C–G–D) from the reveal.
 - Reference reel: `scripts/2026-12-19-nm-1-trick-your-brain.script.json`.
 
 ## The emotional arc (PAS + future pacing) – every reel follows it
@@ -48,7 +49,7 @@ January hype. Watches muted half the time (so every spoken line is also on scree
 ## Craft rules
 - One line per screen, max 6 words big, spoken and shown at the same time (kinetic: words appear as they are spoken).
 - Voice: male blend `am_fenrir*0.6+am_michael*0.4`, speed 1.1, flow on, drive 0.3; short sentences; first word at 0 s.
-- Music: rock – muted chugs under the story, full band + crash on the reveal.
+- Music: sad rock (`mood: "sad"`) – clean minor arpeggios under the story, half-time band + crash on the reveal.
 - Colour: night blue / grey for the problem, app white + habit colours for the solution.
 - Always real app screens. End on the logo card with the follow chip.
 - Captions: the hook line, 2–3 short lines, the CTA, the comment prompt, ≤5 hashtags.

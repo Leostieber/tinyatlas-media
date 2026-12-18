@@ -167,6 +167,60 @@ def _rbass(m, d):
     return np.tanh(lp(x, 650) * 1.6) * env_ad(len(t), 0.004, d * 0.8) * 0.42
 
 ROCK_PROG = [0, -5, -3, -7]          # I – V – vi – IV as power chords (E5 B5 C#5 A5 with key 40)
+SAD_PROG = [(0, 3), (-4, 4), (3, 4), (-2, 4)]   # i – VI – III – VII in minor: Em C G D with key 40 (root, third)
+
+def _clean(m, d, v=1.0):
+    """A soft clean-guitar / piano note: a few harmonics that die away at different speeds."""
+    t = t_(d); f = note(m); x = np.zeros_like(t)
+    for h, a, dec in ((1, 1.0, 1.6), (2, 0.45, 0.9), (3, 0.22, 0.5), (4, 0.12, 0.3), (5, 0.06, 0.2)):
+        x += a * np.sin(2 * np.pi * f * h * t * (1 + 0.0008 * h)) * np.exp(-t / dec)
+    x = x * np.minimum(t / 0.004, 1) * np.clip((d - t) / 0.05, 0, 1)
+    return lp(x, 3200) * 0.16 * v
+
+def _sad_pad(ms, d):
+    t = t_(d); x = np.zeros_like(t)
+    for m in ms:
+        for det in (-0.06, 0.06):
+            x += np.sin(2 * np.pi * note(m + det) * t) + 0.25 * np.sin(4 * np.pi * note(m + det) * t)
+    a = np.minimum(t / 0.6, 1) * np.clip((d - t) / 0.5, 0, 1)
+    return lp(x / (2 * len(ms)), 1100) * a * 0.12
+
+def sad_rock(dur, bpm=128, key=40, part='full', drop_at=None):
+    """Melancholic version. part='build': clean minor arpeggios over a soft pad, a heartbeat kick, a swell into the drop.
+    part='full': half-time rock ballad – ringing power chords, snare on 3, the arpeggio on top, crash every two bars."""
+    beat = 60 / bpm; bar = 4 * beat; e8 = beat / 2
+    buf = np.zeros(int(dur * SR) + SR)
+    nbars = int(np.ceil(dur / bar)) + 1
+    for b in range(nbars):
+        t0 = b * bar; off, third = SAD_PROG[b % 4]; r = key + off
+        tri = [r + 24, r + 24 + third, r + 31]                 # the chord as a triad, an octave and a half up
+        arp = [tri[0], tri[1], tri[2], tri[1] + 12, tri[2], tri[1], tri[0] + 12, tri[2]]
+        for s in range(8):
+            ts = t0 + s * e8
+            add(buf, _clean(arp[s], beat * 2.2, 0.9 if part == 'build' else 0.75), ts)
+        if part == 'build':
+            add(buf, _sad_pad([r + 12, r + 12 + third, r + 19], bar + 0.4), t0)
+            add(buf, _rbass(r - 12, bar * 0.95) * 0.45, t0)
+            add(buf, _rkick() * 0.35, t0); add(buf, _rkick() * 0.22, t0 + beat * 0.5)   # heartbeat
+        else:
+            add(buf, _gtr(r, beat * 1.95, acc=1.0) * 0.85, t0)              # power chord, let it ring
+            add(buf, _gtr(r, beat * 1.95, acc=0.9) * 0.7, t0 + 2 * beat)
+            add(buf, _sad_pad([r + 12, r + 12 + third, r + 19], bar + 0.4) * 1.2, t0)
+            for s in range(8):
+                ts = t0 + s * e8
+                add(buf, _rbass(r - 12, e8 * 0.95) * (1.0 if s % 2 == 0 else 0.7), ts)
+                add(buf, hat() * 0.8, ts)
+                if s in (0, 5): add(buf, _rkick(), ts)
+                if s == 4: add(buf, _rsnare(), ts)
+            if b % 2 == 0: add(buf, _crash() * 0.9, t0)
+    if part == 'build' and drop_at:        # a swelling snare roll in the bar before the drop
+        k = 0; ts = drop_at - bar / 2
+        while ts < drop_at - 0.01:
+            if ts >= 0: add(buf, _rsnare(0.15 + 0.85 * (k / 8)) * 0.6, ts)
+            ts += beat / 4; k += 1
+    if part == 'full':
+        add(buf, _crash() * 1.2, 0.0)
+    return buf[:int(dur * SR)]
 
 def rock(dur, bpm=128, key=40, part='full', drop_at=None):
     """part='build': palm-muted chugs, kick on the quarters, a snare roll into the drop. part='full': the whole band."""
@@ -250,12 +304,13 @@ def main_timeline(args):
     drop = m.get('drop_at', reveals[0] if reveals else None)
     shift = ((bar - (drop % bar)) % bar) if drop else 0.0
     rocky = m.get('style') == 'rock'
-    full = rock(dur + bar + 1, bpm, key, 'full') if rocky else music(dur + bar + 1, bpm, key, drums=True)
+    rk = sad_rock if m.get('mood') == 'sad' else rock
+    full = rk(dur + bar + 1, bpm, key, 'full') if rocky else music(dur + bar + 1, bpm, key, drums=True)
     if drop:
         if rocky:   # the full band starts exactly on the drop (its first bar starts there)
             pre = int((drop + shift) * SR)
             full = np.concatenate([np.zeros(pre), full])[:len(full)]
-            build = rock(dur + bar + 1, bpm, key, 'build', drop_at=drop + shift)
+            build = rk(dur + bar + 1, bpm, key, 'build', drop_at=drop + shift)
         else:
             build = lp(music(dur + bar + 1, bpm, key, drums=False), 900)
         i0 = int((drop + shift) * SR); x = int(0.04 * SR)
