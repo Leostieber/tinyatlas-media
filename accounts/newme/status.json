@@ -1,0 +1,9 @@
+{
+  "app": "New Me",
+  "instagram_handle": "@newmeapp",
+  "rename_confirmed": false,
+  "app_store_url": null,
+  "testflight_url": null,
+  "launch_date": "2027-01-01",
+  "note": "2026-12-18: Spielpause account repurposed for New Me. Leo renames the Instagram account to @newmeapp himself and registers for the Apple Developer Program. Set rename_confirmed and app_store_url when known."
+}
