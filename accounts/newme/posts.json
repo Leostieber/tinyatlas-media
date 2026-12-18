@@ -1,19 +1,15 @@
 [
  {
   "date": "2026-12-19",
-  "slug": "nm-1-year-in-numbers",
-  "format": "Year in numbers (4-habit mix)",
-  "title": "What one resolution is worth in 2027",
-  "file": "media/2026-12-19-nm-1-year-in-numbers.mp4",
-  "script": "accounts/newme/scripts/2026-12-19-nm-1-year-in-numbers.script.json",
-  "buffer_post_id": "6b253d583a6a73f3108e0924",
+  "slug": "nm-1-new-me-same-me",
+  "format": "Hook: Jan 1 new me / Jan 14 same me (voiced, PAS)",
+  "title": "January 1st: new me. January 14th: same me.",
+  "file": "media/2026-12-19-nm-1-new-me-same-me.mp4",
+  "script": "accounts/newme/scripts/2026-12-19-nm-1-new-me-same-me.script.json",
+  "buffer_post_id": "6b2540f9faa313b240f2054b",
   "dueAt": "2026-12-19T19:00:00+01:00",
-  "habits": [
-   "nicotine",
-   "read",
-   "steps",
-   "screen"
-  ],
-  "note": "First New Me post. Replaced the German Spielpause game (deleted, Leo 2026-12-18). Hook: €2,920 counting up. Re-rendered with handle @thenewme.app (commit 57d68c6)."
+  "voice": "af_bella",
+  "hook": 1,
+  "note": "Leo 2026-12-18: ads must be far more emotional, simple, voiced, with triggers and the known problem → CREATIVE_BRIEF.md. Replaced the earlier 'year in numbers' teaser (never posted; its script stays as a format example)."
  }
 ]
