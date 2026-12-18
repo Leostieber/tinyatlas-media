@@ -1,4 +1,4 @@
-// New Me promo reels (@newmeapp): music-driven, no voice, same look as the app (white, black, one colour per habit).
+// New Me promo reels (@thenewme.app): music-driven, no voice, same look as the app (white, black, one colour per habit).
 //
 // Script: name, module: "promo.js", brand{…}, chip, cover_at, bpm, key, screen_dir, sections: [...]
 // Section scenes (every section also takes bars, parts, drop for beatmusic.py):
