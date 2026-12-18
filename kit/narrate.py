@@ -13,6 +13,10 @@ script.json
   "gap": 0.10,                                  # pause between beats (default)
   "tail": 0.9,                                  # seconds of picture after the last word
   "pron": {"Yunnan": "jˌuːnˈæn"},               # optional IPA overrides for words the model stresses wrongly
+  "flow": true,                                 # speak consecutive beats in ONE take (natural prosody, no restarts);
+                                                #   a beat with gap_before or "break": true starts a new take
+  "voice_fx": {"drive": 0.3},                   # optional: gentle saturation = a slightly raspy, warmer voice
+                                                # voice may be a blend: "am_fenrir*0.65+am_michael*0.35"
   "beats": [
     {"id": "hook",   "say": "Greenland is lying to you.", "emph": ["lying"]},
     {"id": "reveal", "say": "Africa is fourteen times bigger.", "gap_before": 0.35, "emph": ["fourteen"]},
@@ -124,6 +128,18 @@ def align(ow, pw, k):
     return res, True
 
 
+def resolve_voice(k, voice):
+    """'am_fenrir*0.65+am_michael*0.35' → blended style vector; a plain name stays a name."""
+    if '+' not in voice and '*' not in voice:
+        return voice
+    style = None
+    for part in voice.split('+'):
+        name, _, w = part.partition('*')
+        v = k.get_voice_style(name.strip()) * float(w or 1)
+        style = v if style is None else style + v
+    return style
+
+
 def synth_beat(k, text, voice, speed, pron):
     if pron:
         ph = k.tokenizer.phonemize(text, 'en-us')
@@ -151,14 +167,22 @@ def tail_end(audio, t_end, peak):
 def main():
     script = json.load(open(sys.argv[1])); prefix = sys.argv[2]
     k = load_model()
-    voice = script.get('voice', 'am_fenrir'); speed = float(script.get('speed', 1.05))
+    voice_name = script.get('voice', 'am_fenrir'); voice = resolve_voice(k, voice_name); speed = float(script.get('speed', 1.05))
     lead_in = float(script.get('lead_in', 0.06)); gap = float(script.get('gap', 0.10)); tail = float(script.get('tail', 0.9))
     max_inner_gap = float(script.get('max_inner_gap', 0.24))
     pron = script.get('pron', {})
     pieces, beats_out, t = [], [], lead_in
     mismatches = []
+    flow = bool(script.get('flow'))
+    takes = []                                  # consecutive beats spoken in one take (flow) – or one beat per take
     for b in script['beats']:
-        text = b['say'].strip()
+        if not takes or not flow or b.get('gap_before') or b.get('break') or b.get('countdown') or takes[-1][-1].get('countdown'):
+            takes.append([b])
+        else:
+            takes[-1].append(b)
+    for take in takes:
+        b = take[0]
+        text = ' '.join(x['say'].strip() for x in take)
         audio, spoken = synth_beat(k, text, voice, float(b.get('speed', speed)), pron)
         pw = phon_words(spoken)
         if not pw:
@@ -206,13 +230,19 @@ def main():
         t += float(b.get('gap_before', 0.0))
         start = t
         pieces.append((start, seg))
-        emph = {norm(e) for e in b.get('emph', [])}
-        wl = [{'w': caption_form(wd[0]), 'raw': wd[0], 'start': round(start + wd[1], 3), 'end': round(start + wd[2], 3),
-               'emph': norm(wd[0]) in emph, **({'cd': True} if len(wd) > 3 else {})} for wd in words]
-        speech_end = start + words[-1][2]
-        bo = {kk: vv for kk, vv in b.items() if kk not in ('say',)}
-        bo.update({'say': text, 'start': round(wl[0]['start'], 3), 'end': round(speech_end, 3), 'words': wl})
-        beats_out.append(bo)
+        k0 = 0
+        for bb in take:                         # split the take's words back onto its beats
+            n = len(ortho_words(bb['say'])) if len(take) > 1 else len(words)
+            mine = words[k0:k0 + n] if len(take) > 1 else words
+            k0 += n
+            emph = {norm(e) for e in bb.get('emph', [])}
+            wl = [{'w': caption_form(wd[0]), 'raw': wd[0], 'start': round(start + wd[1], 3), 'end': round(start + wd[2], 3),
+                   'emph': norm(wd[0]) in emph, **({'cd': True} if len(wd) > 3 else {})} for wd in mine]
+            speech_end = start + mine[-1][2]
+            bo = {kk: vv for kk, vv in bb.items() if kk not in ('say',)}
+            bo.update({'say': bb['say'].strip(), 'start': round(wl[0]['start'], 3), 'end': round(speech_end, 3), 'words': wl})
+            beats_out.append(bo)
+        b = take[-1]
         t = speech_end + float(b.get('gap_after', gap))
     duration = beats_out[-1]['end'] + tail
     track = np.zeros(int((duration + 0.5) * SR), dtype=np.float32)
@@ -220,12 +250,17 @@ def main():
         a = int(st * SR); track[a:a + len(seg)] += seg[:max(0, len(track) - a)]
     track = track[:int(duration * SR)]
     pk = float(np.max(np.abs(track))) or 1.0
-    track = track / pk * 0.9
+    track = track / pk
+    fx = script.get('voice_fx') or {}
+    if fx.get('drive'):                         # soft saturation: adds grit/harmonics without audible clipping
+        d = float(fx['drive']); g = 3.0
+        track = (1 - d) * track + d * np.tanh(track * g) / np.tanh(g)
+    track = track / (float(np.max(np.abs(track))) or 1.0) * 0.9
     sf.write(prefix + '.voice.wav', track, SR, subtype='PCM_16')
     allw = [w for b in beats_out for w in b['words']]
     gaps = [(allw[i + 1]['start'] - allw[i]['end'], allw[i]['raw'], allw[i + 1]['raw'], allw[i + 1]['start']) for i in range(len(allw) - 1)]
     fps = 30
-    tl = {'fps': fps, 'duration': round(duration, 3), 'frames': int(np.ceil(duration * fps)), 'voice': voice,
+    tl = {'fps': fps, 'duration': round(duration, 3), 'frames': int(np.ceil(duration * fps)), 'voice': voice_name,
           'speed': speed, 'beats': beats_out,
           'stats': {'words': len(allw), 'speech_seconds': round(beats_out[-1]['end'] - beats_out[0]['start'], 2),
                     'words_per_second': round(len(allw) / max(0.1, beats_out[-1]['end'] - beats_out[0]['start']), 2),

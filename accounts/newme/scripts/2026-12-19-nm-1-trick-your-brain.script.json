@@ -1,0 +1,135 @@
+{
+  "name": "2026-12-19-nm-1-trick-your-brain",
+  "module": "promo.js",
+  "brand": {
+    "name": "New Me",
+    "handle": "@thenewme.app",
+    "accent": "#FF6A3D",
+    "logo": "brands/newme_logo.js",
+    "follow": "FOLLOW"
+  },
+  "screen_dir": "../screens",
+  "voice": "am_fenrir*0.6+am_michael*0.4",
+  "speed": 1.1,
+  "voice_fx": {
+    "drive": 0.3
+  },
+  "flow": true,
+  "lead_in": 0.05,
+  "gap": 0.08,
+  "tail": 1.3,
+  "music": {
+    "style": "rock",
+    "bpm": 128,
+    "key": 40
+  },
+  "beats": [
+    {
+      "id": "promise",
+      "say": "Every December, you promise: less scrolling, more sleep, new habits.",
+      "scene": "story",
+      "set": "night",
+      "text": "Every December\nyou promise:\nless scrolling,\nmore sleep, new habits.",
+      "notes": [
+        "less scrolling",
+        "more sleep",
+        "new habits"
+      ],
+      "flash": false
+    },
+    {
+      "id": "same",
+      "say": "Two weeks later? Same bed. Same phone. Same you.",
+      "scene": "story",
+      "set": "night_grey",
+      "text": "Two weeks later?\nSame bed.\nSame phone.\n*Same you.*",
+      "flash": false
+    },
+    {
+      "id": "goals",
+      "say": "It's not you. Big goals just feel like punishment.",
+      "scene": "story",
+      "set": "goals",
+      "text": "It's not you.\nBig goals feel like *punishment.*",
+      "blocks": [
+        "GYM AT 6 AM",
+        "READ 50 BOOKS",
+        "NO PHONE. EVER.",
+        "RUN EVERY DAY"
+      ]
+    },
+    {
+      "id": "trick",
+      "say": "So trick your brain. Make habits tiny. One tick a day.",
+      "scene": "story",
+      "set": "tiny",
+      "reveal": true,
+      "gap_before": 0.4,
+      "text": "So *trick your brain.*\nMake habits tiny.\nOne tick a day.",
+      "blocks": [
+        "GYM AT 6 AM",
+        "READ 50 BOOKS",
+        "NO PHONE. EVER.",
+        "RUN EVERY DAY"
+      ]
+    },
+    {
+      "id": "streak",
+      "say": "Watch the streak grow. You won't want to break it.",
+      "scene": "phone",
+      "text": "Watch the *streak* grow.",
+      "screens": [
+        "today-3",
+        "today-4",
+        "today-5",
+        "today-6",
+        "detail-stretch-2",
+        "progress"
+      ],
+      "per": 1
+    },
+    {
+      "id": "montage",
+      "say": "Less social media. More reading. Actually sleeping.",
+      "scene": "story",
+      "set": "montage",
+      "text": "",
+      "vignettes": [
+        {
+          "cue": "less",
+          "pose": "stretch",
+          "bg": "#E9EEF5",
+          "hoodie": "#8B5CF6",
+          "pill": "Less screen time",
+          "color": "#64748B"
+        },
+        {
+          "cue": "more",
+          "pose": "read",
+          "bg": "#EEF0FF",
+          "pill": "Read 10 pages",
+          "color": "#6366F1"
+        },
+        {
+          "cue": "actually",
+          "pose": "sleep",
+          "bg": "#1E2250",
+          "pill": "In bed by 11",
+          "color": "#4F46E5"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "say": "New Me. It's free. Start January first.",
+      "scene": "end",
+      "final": true,
+      "text": "New Me",
+      "sub": "Your resolutions. One tick a day.",
+      "badge": "FREE",
+      "pill": "Free · starts January 1",
+      "follow": "Start January 1 with us"
+    }
+  ],
+  "cover_at": 7.17
+}

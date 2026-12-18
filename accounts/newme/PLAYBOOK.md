@@ -47,9 +47,11 @@ Goal: a strong start now, a big push around New Year's Eve, as many App Store do
 ## How a reel is made
 **Read `accounts/newme/CREATIVE_BRIEF.md` first and follow it for every reel** (Leo, 2026-12-18: the ads must be far more
 gripping, emotional and simple, use proven marketing techniques and triggers, voiced, and sell the known problem).
-Standard since 2026-12-18: **voiced reels** (voice `af_bella`, speed 1.0) built with `kit/make.sh SCRIPT voice|stills|all`
+Standard since 2026-12-18: **voiced story reels** (male voice blend `am_fenrir*0.6+am_michael*0.4`, speed 1.1,
+`flow: true`, `voice_fx.drive 0.3`, rock music, illustrated person in `scene: "story"` for the first half, app from the
+reveal on, "It's free" in every reel – see CREATIVE_BRIEF "Leo's direction") built with `kit/make.sh SCRIPT voice|stills|all`
 (setup once: `cd kit && npm i && ./setup_voice.sh`). Script format: `beats` with `say` + scene fields (see `kit/promo.js`
-header and `accounts/newme/scripts/2026-12-19-nm-1-new-me-same-me.script.json`). Mark the turn beat `reveal: true` – the
+header and `accounts/newme/scripts/2026-12-19-nm-1-trick-your-brain.script.json`). Mark the turn beat `reveal: true` – the
 music stays filtered until then and drops in there. `cover: "split"` gives the Jan 1 / Jan 14 poster as cover frame.
 Voiced reels are posted with `isAiGenerated: true`.
 The older music-only mode (`sections`, `kit/beatmake.sh`) is only for pure game reels.

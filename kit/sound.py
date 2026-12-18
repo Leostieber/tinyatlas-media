@@ -132,6 +132,71 @@ def music(dur, bpm=100, key=57, drums=True):
             if q in (1, 3): add(buf, clap(), tq)
     return buf[:int(dur * SR)]
 
+# ---------- rock (New Me): distorted power chords, bass, live-feel drums – all synthesised here ----------
+def _gtr(m, d, mute=False, acc=1.0):
+    """One power chord (root, fifth, octave) through a distortion stage and a guitar-cabinet filter."""
+    t = t_(d); x = np.zeros_like(t)
+    for iv in (0, 7, 12):
+        for dt in (-0.07, 0.07):
+            f = note(m + iv + dt)
+            x += 2 * ((t * f + rng.random()) % 1) - 1
+    env = env_ad(len(t), 0.004, 0.09 if mute else d * 0.9)
+    if not mute:
+        env = np.maximum(env, np.exp(-t / (d * 1.4)) * 0.85) * np.clip((d - t) / 0.03, 0, 1)
+    x = np.tanh(x * env * 6.5 * acc) * 0.6
+    x = hp(x, 95); x = lp(x, 1500 if mute else 4800, order=4)
+    x = x + bp(x, 1400, 2600) * 0.6
+    return x * (0.75 if mute else 1.0)
+def _rkick():
+    t = t_(0.4); f = 48 + 120 * np.exp(-t * 38)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(len(t), 0.001, 0.2)
+    click = hp(rng.standard_normal(len(t)), 2500) * env_ad(len(t), 0.0005, 0.006) * 0.6
+    return np.tanh((body + click) * 1.5) * 0.95
+def _rsnare(v=1.0):
+    n = rng.standard_normal(int(0.45 * SR)); t = np.arange(len(n)) / SR
+    tone = np.sin(2 * np.pi * 185 * t) * env_ad(len(n), 0.001, 0.07) * 0.6
+    noise = bp(n, 1500, 7500) * env_ad(len(n), 0.001, 0.16)
+    room = lp(rng.standard_normal(len(n)), 4000) * np.exp(-t / 0.22) * 0.12
+    return np.tanh((tone + noise * 0.9 + room) * 1.4) * 0.7 * v
+def _crash():
+    n = rng.standard_normal(int(2.2 * SR))
+    return hp(n, 4500) * env_ad(len(n), 0.002, 0.9) * 0.32
+def _rbass(m, d):
+    t = t_(d); f = note(m)
+    x = (2 * ((t * f) % 1) - 1) * 0.7 + np.sin(2 * np.pi * f * t)
+    return np.tanh(lp(x, 650) * 1.6) * env_ad(len(t), 0.004, d * 0.8) * 0.42
+
+ROCK_PROG = [0, -5, -3, -7]          # I – V – vi – IV as power chords (E5 B5 C#5 A5 with key 40)
+
+def rock(dur, bpm=128, key=40, part='full', drop_at=None):
+    """part='build': palm-muted chugs, kick on the quarters, a snare roll into the drop. part='full': the whole band."""
+    beat = 60 / bpm; bar = 4 * beat; e8 = beat / 2
+    buf = np.zeros(int(dur * SR) + SR)
+    nbars = int(np.ceil(dur / bar)) + 1
+    for b in range(nbars):
+        t0 = b * bar; r = key + ROCK_PROG[b % 4]
+        for s in range(8):
+            ts = t0 + s * e8
+            if part == 'build':
+                add(buf, _gtr(r, e8 * 0.95, mute=True, acc=0.8 + 0.2 * (s % 2 == 0)) * 0.55, ts)
+                if s % 2 == 0: add(buf, _rkick() * 0.55, ts)
+                add(buf, hat() * 0.5, ts)
+            else:
+                add(buf, _gtr(r, e8 * 0.98, mute=(s % 4 != 0), acc=1.15 if s % 4 == 0 else 0.95) * (1.0 if s % 4 == 0 else 0.7), ts)
+                add(buf, _rbass(r - 12, e8 * 0.95), ts)
+                add(buf, hat(open_=(s == 7)) * 1.1, ts)
+                if s in (0, 3, 4): add(buf, _rkick(), ts)
+                if s in (2, 6): add(buf, _rsnare(), ts)
+        if part == 'full' and b % 4 == 0: add(buf, _crash(), t0)
+    if part == 'build' and drop_at:        # 16th-note snare roll, getting louder, in the bar before the drop
+        k = 0; ts = drop_at - bar
+        while ts < drop_at - 0.01:
+            if ts >= 0: add(buf, _rsnare(0.25 + 0.75 * (k / 16)) * 0.8, ts)
+            ts += beat / 4; k += 1
+    if part == 'full':
+        add(buf, _crash() * 1.3, 0.0)
+    return buf[:int(dur * SR)]
+
 def auto_events(tl):
     """Sound design derived from the narration timeline (beat starts, camera moves, reveals, quizzes)."""
     ev = []; beats = tl['beats']
@@ -184,9 +249,15 @@ def main_timeline(args):
     reveals = [b['start'] for b in tl['beats'] if b.get('reveal') or ((b.get('show') or {}).get('quiz') or {}).get('reveal')]
     drop = m.get('drop_at', reveals[0] if reveals else None)
     shift = ((bar - (drop % bar)) % bar) if drop else 0.0
-    full = music(dur + bar + 1, bpm, key, drums=True)
+    rocky = m.get('style') == 'rock'
+    full = rock(dur + bar + 1, bpm, key, 'full') if rocky else music(dur + bar + 1, bpm, key, drums=True)
     if drop:
-        build = lp(music(dur + bar + 1, bpm, key, drums=False), 900)
+        if rocky:   # the full band starts exactly on the drop (its first bar starts there)
+            pre = int((drop + shift) * SR)
+            full = np.concatenate([np.zeros(pre), full])[:len(full)]
+            build = rock(dur + bar + 1, bpm, key, 'build', drop_at=drop + shift)
+        else:
+            build = lp(music(dur + bar + 1, bpm, key, drums=False), 900)
         i0 = int((drop + shift) * SR); x = int(0.04 * SR)
         env = np.zeros(len(full)); env[i0:] = 1.0; env[i0 - x:i0] = np.linspace(0, 1, x)
         full = build * (1 - env) + full * env

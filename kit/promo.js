@@ -17,13 +17,16 @@
 //   {scene:"date",  date, text, mood:"bright"|"grey"}                    the hook: "January 1 – New me." (confetti) / grey version
 //   {scene:"turn",  text}                                                 the turn: white, the logo ring draws itself, big line
 //   words also takes source (small line at the bottom, e.g. "Strava data")
+//   {scene:"story", set:"night"|"night_grey"|"goals"|"tiny"|"montage", notes, blocks, vignettes}   illustrated person story.
+//     Beats before the reveal beat look like a normal creator story: creator-style captions, no handle, no logo.
 // Text: \n for lines, *word* = accent colour. No emoji in video text (the font has none).
 const fs = require('fs');
 const path = require('path');
 const { Image } = require('@napi-rs/canvas');
 const L = require('./lib');
 const X = require('./fx');
-const { W, H, clamp, easeOut, easeOutBack } = L;
+const PS = require('./person');
+const { W, H, clamp, easeOut, easeOutBack, easeInOut } = L;
 
 const INK = '#0B0B0D', SUB = '#86868B';
 const img = file => { const im = new Image(); im.src = fs.readFileSync(file); return im; };
@@ -86,14 +89,25 @@ function phone(ctx, im, cx, top, w, { tilt = 0, alpha = 1, shadow = true, dark =
 
 const fmtNum = (v, d = 0) => (d ? v.toFixed(d) : Math.round(v).toString()).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
-// Words of a scene line appear as they are spoken: the line's tokens map onto the LAST spoken words of the beat.
+// Match the shown tokens to the spoken words in order (by spelling); unmatched tokens take the previous word's time.
+function alignTokens(tokens, words) {
+  const nz = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const out = []; let j = 0, last = null;
+  tokens.forEach(tok => {
+    let k = j; while (k < words.length && nz(words[k].raw || words[k].w) !== nz(tok)) k++;
+    if (k < words.length) { last = words[k]; j = k + 1; }
+    out.push(last || words[0] || null);
+  });
+  return out;
+}
+// Words of a scene line appear as they are spoken (aligned by spelling to the beat's words).
 function kinetic(ctx, text, words, f, x, y, { size = 96, font = 'IDBlack', color = '#fff', accent = '#FF6A3D', lineH = 1.08, maxW = 960, all = false } = {}) {
   const rows = text.split('\n').map(r => r.split(' ').filter(Boolean));
   const plain = rows.map(r => r.map(w => w.replace(/\*/g, '')).join(' '));
   let s = size; plain.forEach(r => { s = Math.min(s, fitFont(ctx, r, size, font, maxW)); });
   ctx.save(); ctx.font = `${s}px ${font}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-  const space = ctx.measureText(' ').width, n = rows.reduce((a, r) => a + r.length, 0);
-  const ws = words || [], off = Math.max(0, ws.length - n);
+  const space = ctx.measureText(' ').width;
+  const ws = words || [], al = alignTokens(rows.flat().map(w => w.replace(/\*/g, '')), ws);
   let k = 0, acc = false;
   rows.forEach((r, ri) => {
     const toks = r.map(w => {
@@ -105,7 +119,7 @@ function kinetic(ctx, text, words, f, x, y, { size = 96, font = 'IDBlack', color
     const widths = toks.map(o => ctx.measureText(o.raw).width), total = widths.reduce((a, b) => a + b, 0) + space * (toks.length - 1);
     let cx = x - total / 2; const cy = y + (ri - (rows.length - 1) / 2) * s * lineH;
     toks.forEach((o, i) => {
-      const w = ws[off + k]; k++;
+      const w = al[k]; k++;
       const age = all || !w ? 99 : f - (w.s - 1);
       if (age >= 0) {
         const a = clamp(age / 3), pop = 0.8 + 0.2 * easeOutBack(clamp(age / 6));
@@ -138,6 +152,9 @@ function makeReel(scriptFile, timelineFile) {
   if (voice) {                         // narrate.py timeline: beats with words (frames), script keys copied onto each beat
     tl = X.loadTimeline(timelineFile);
     tl.bpm = (script.music && script.music.bpm) || 100;
+    // visuals always come from the current script (the timeline only owns timing and words)
+    const byId = Object.fromEntries((script.beats || []).map(b => [b.id, b]));
+    tl.beats.forEach(b => { const sb = byId[b.id]; if (sb) for (const [k, v] of Object.entries(sb)) if (!['say', 'start', 'end', 'words', 's', 'e', 'next', 'i'].includes(k)) b[k] = v; });
   } else {
     tl = raw;
     const secs = script.sections;
@@ -161,8 +178,10 @@ function makeReel(scriptFile, timelineFile) {
   const sectionAt = f => { let cur = tl.beats[0]; tl.beats.forEach(b => { if (f >= b.s) cur = b; }); return cur; };
   const coverF = script.cover_at != null ? Math.round(script.cover_at * fps) : 0;
   const handle = L.BRAND.handle;
+  let curBeat = null;
 
   function handleMark(ctx, dark) {
+    if (curBeat && voice && tl.beats.indexOf(curBeat) < Math.max(0, tl.beats.findIndex(b => b.reveal))) return;   // story half: no branding
     ctx.save(); ctx.font = '30px IDBold'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = dark ? 'rgba(255,255,255,0.75)' : SUB; ctx.fillText(handle, W / 2, 110); ctx.restore();
   }
@@ -271,6 +290,8 @@ function makeReel(scriptFile, timelineFile) {
     if (r > 1) L.logoMark(ctx, W / 2, 560, r, t);
     lines(ctx, b.text || 'New Me', W / 2, 820, { size: 150, color: INK, alpha: clamp((age - 4) / 6) });
     if (b.sub) lines(ctx, b.sub, W / 2, 950, { size: 50, font: 'IDSemi', color: SUB, alpha: clamp((age - 8) / 6) });
+    if (b.badge) { const kb = easeOutBack(clamp((age - 8) / 8)); if (kb > 0) { ctx.save(); ctx.translate(W / 2 + 300, 470); ctx.rotate(0.18); ctx.scale(kb, kb);
+      PS.circle(ctx, 0, 0, 92, '#FF6A3D'); ctx.fillStyle = '#fff'; ctx.font = '50px IDBlack'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(b.badge, 0, 4); ctx.restore(); } }
     if (b.pill) pill(ctx, b.pill, W / 2, 1100, { size: 44, font: 'IDXBold', bg: INK, fg: '#fff', h: 96, padX: 44, alpha: clamp((age - 12) / 6) });
     X.followChip(ctx, f, b.s + 20, { line: b.follow || 'Launching January 1', y: 1400 });
   }
@@ -288,12 +309,152 @@ function makeReel(scriptFile, timelineFile) {
     handleMark(ctx, true);
   }
 
-  const SCENES = { stat, phone: phoneScene, words, pick: pickScene, end, date: dateScene, turn };
+
+  // ------------------------------------------------------------ illustrated story (person)
+  const revealIdx = Math.max(0, tl.beats.findIndex(b => b.reveal));
+  const isStoryHalf = b => voice && revealIdx > 0 && tl.beats.indexOf(b) < revealIdx;
+  const nrm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const wordAt = (b, w0) => { const w = (b.words || []).find(x => nrm(x.raw) === nrm(w0)); return w ? w.s : b.s; };
+
+  // creator-style caption: white heavy text with a dark outline, spoken words pop in
+  function creatorCaption(ctx, b, f, text, y = 330) {
+    ctx.save();
+    const rows = text.split('\n'); let s = 96; rows.forEach(r => { s = Math.min(s, fitFont(ctx, r.replace(/\*/g, ''), 96, 'IDBlack', 960)); });
+    ctx.font = `${s}px IDBlack`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+    const ws = b.words || [], toks = rows.map(r => r.split(' ')), al = alignTokens(toks.flat().map(w => w.replace(/\*/g, '')), ws);
+    let k = 0;
+    toks.forEach((r, ri) => {
+      const plain = r.map(w => w.replace(/\*/g, '')), widths = plain.map(w => ctx.measureText(w).width), sp = ctx.measureText(' ').width;
+      let cx = W / 2 - (widths.reduce((a, c) => a + c, 0) + sp * (r.length - 1)) / 2; const cy = y + (ri - (rows.length - 1) / 2) * s * 1.12;
+      r.forEach((w, i) => {
+        const wd = al[k]; k++;
+        const age = wd ? f - (wd.s - 1) : 99;
+        if (age >= 0) {
+          const pop = 0.85 + 0.15 * easeOutBack(clamp(age / 5));
+          ctx.save(); ctx.translate(cx + widths[i] / 2, cy); ctx.scale(pop, pop); ctx.globalAlpha = clamp(age / 2);
+          ctx.lineWidth = s * 0.2; ctx.strokeStyle = '#0A0A0C'; ctx.strokeText(plain[i], 0, 0);
+          ctx.fillStyle = w.includes('*') ? '#FFC53D' : '#FFFFFF'; ctx.fillText(plain[i], 0, 0); ctx.restore();
+        }
+        cx += widths[i] + sp;
+      });
+    });
+    ctx.restore();
+  }
+
+  function stickyNotes(ctx, b, f, notes, crumpled) {
+    if (crumpled) {   // the same notes, now crumpled on the floor
+      [[260, 1690], [470, 1760], [700, 1700]].forEach(([x, y], i) => {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(i * 0.7);
+        ctx.fillStyle = ['#8E8A6A', '#7F7B60', '#8A8670'][i]; ctx.beginPath();
+        for (let a = 0; a < 6.283; a += 0.7) { const r = 34 + ((a * 13 + i * 7) % 11); ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r * 0.8); }
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      });
+      return;
+    }
+    notes.forEach((note, i) => {
+      const at = wordAt(b, note.split(' ')[0]), age = f - at; if (age < 0) return;
+      const k = easeOutBack(clamp(age / 8)), x = 560 + i * 150, y = 560 + (i % 2) * 120, rot = [-0.08, 0.06, -0.03][i % 3];
+      ctx.save(); ctx.translate(x + 70, y + 60); ctx.rotate(rot); ctx.scale(k, k);
+      ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(-66, -52, 140, 120);
+      ctx.fillStyle = ['#FFE27A', '#FFB4A8', '#B8F0D2'][i % 3]; ctx.fillRect(-70, -60, 140, 120);
+      ctx.fillStyle = '#3A3020'; ctx.font = '26px IDXBold'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      note.split(' ').forEach((w, j, arr) => ctx.fillText(w, 0, (j - (arr.length - 1) / 2) * 30));
+      ctx.restore();
+    });
+  }
+
+  const GOAL_COL = ['#7D8597', '#6C7486', '#8B92A3', '#5F6676'];
+  function goalBlocks(ctx, blocks, age, shrink = 0, t = 0, bpm = 128) {
+    const beat = t * bpm / 60, ph = beat % 1, on = Math.floor(beat) % blocks.length;
+    blocks.forEach((label, i) => {
+      const bw = 560 - i * 40, bh = 140, x = 540 + (i % 2 ? 18 : -18), y = 800 - i * 140 + Math.sin(age / 6 + i) * 6;
+      const k = 1 - shrink;                         // shrink → tiny colourful cubes that hop on the beat, one tick each
+      const hop = shrink >= 1 && i === on ? -Math.sin(ph * Math.PI) * 70 : 0;
+      const tx = 690 + i * 95, ty = 1640 + hop;
+      const cx = x + (tx - x) * shrink, cy = y + (ty - y) * shrink, sw = bw * k + 60 * shrink, sh = bh * k + 60 * shrink;
+      ctx.save(); ctx.translate(cx, cy);
+      ctx.fillStyle = shrink > 0 ? X.mix(GOAL_COL[i], CONF_COL[i], shrink) : GOAL_COL[i];
+      L.roundRect(ctx, -sw / 2, -sh / 2, sw, sh, 18 * k + 10 * shrink); ctx.fill();
+      if (k > 0.5 && shrink < 0.5) { ctx.globalAlpha = (k - 0.5) * 2; ctx.fillStyle = '#FFFFFF'; ctx.font = `${Math.round(46 * k)}px IDBlack`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 2); }
+      if (shrink >= 1) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(-4, 13); ctx.lineTo(17, -12); ctx.stroke(); }
+      ctx.restore();
+    });
+  }
+
+  function habitPill(ctx, label, color, age) {
+    const k = easeOutBack(clamp(age / 8)); if (k <= 0) return;
+    ctx.save(); ctx.translate(W / 2, 640); ctx.scale(k, k);
+    ctx.font = '46px IDXBold'; const w = ctx.measureText(label).width + 150;
+    ctx.fillStyle = '#FFFFFF'; ctx.shadowColor = 'rgba(0,0,0,0.15)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+    L.roundRect(ctx, -w / 2, -48, w, 96, 48); ctx.fill(); ctx.shadowColor = 'transparent';
+    PS.circle(ctx, -w / 2 + 52, 0, 28, color);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(-w / 2 + 40, 0); ctx.lineTo(-w / 2 + 49, 10); ctx.lineTo(-w / 2 + 65, -10); ctx.stroke();
+    ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(label, -w / 2 + 98, 2);
+    ctx.restore();
+  }
+
+  function storyScene(ctx, b, f, t, age, kE) {
+    const set = b.set, storyHalf = isStoryHalf(b);
+    if (set === 'night' || set === 'night_grey') {
+      const grey = set === 'night_grey' ? 1 : 0, len = Math.max(1, (b.e || b.s + 90) - b.s);
+      const z = 1 + 0.07 * easeInOut(clamp(age / len));                 // slow push-in, like a phone camera creeping closer
+      ctx.save(); ctx.translate(540, 1300); ctx.scale(z, z); ctx.translate(-540, -1300);
+      PS.bedroom(ctx, { grey, clock: b.clock || (grey ? '01:37' : '23:58'), date: b.date || (grey ? 'Jan 14' : 'Dec 31'), t });
+      stickyNotes(ctx, b, f, b.notes || [], grey);
+      PS.drawPerson(ctx, grey ? 'slouch_phone' : 'sit_phone', { x: 520, y: 1660, s: 1.55, hoodie: '#7C8AA8', mood: grey ? 'tired' : 'down', night: 0.45, t, lit: true });
+      PS.blanket(ctx, { grey });
+      // the screen light changes as he scrolls: a new post every ~0.4 s
+      const step = Math.floor(f / 11), rnd = n => { const s = Math.sin(n * 91.7 + 3.1) * 43758.5; return s - Math.floor(s); };
+      const hue = ['#7AA7FF', '#FFB07A', '#B58CFF', '#7AFFD0', '#FF7AA2'][Math.floor(rnd(step) * 5)];
+      const g = ctx.createRadialGradient(520, 1330, 40, 520, 1330, 520); g.addColorStop(0, hue); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = 0.16 + 0.14 * rnd(step + 7); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = g; ctx.fillRect(0, 700, W, 1200);
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+      ctx.restore();
+      if (grey) { ctx.fillStyle = 'rgba(20,20,24,0.25)'; ctx.fillRect(0, 0, W, H); }
+    } else if (set === 'goals') {
+      ctx.fillStyle = '#E7E5E1'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#D6D3CD'; ctx.fillRect(0, 1560, W, H - 1560);
+      goalBlocks(ctx, b.blocks || [], age);
+      PS.drawPerson(ctx, 'hold_up', { x: 540, y: 1390, s: 1.15, hoodie: '#7C8AA8', mood: 'strained', t });
+    } else if (set === 'tiny') {
+      const k = easeInOut(clamp(age / 16));
+      ctx.fillStyle = X.mix('#E7E5E1', '#FFFFFF', k); ctx.fillRect(0, 0, W, H);
+      goalBlocks(ctx, b.blocks || [], age, k, t, tl.bpm);
+      const late = b.words && b.words.length ? f >= wordAt(b, 'one') : age > 40;
+      const ph = (t * tl.bpm / 60) % 1, jump = k >= 1 ? -Math.abs(Math.sin(ph * Math.PI)) * 26 : 0;   // bounces to the beat
+      PS.drawPerson(ctx, late ? 'phone_show' : 'cheer', { x: 430, y: 1330 + jump, s: 1.2, hoodie: k > 0.5 ? '#FF6A3D' : '#7C8AA8', mood: 'happy', t, lit: 'tick' });
+    } else if (set === 'montage') {
+      const vs = b.vignettes || [];
+      let i = 0; vs.forEach((v, j) => { if (f >= wordAt(b, v.cue)) i = j; });
+      const v = vs[i], vAge = f - wordAt(b, v.cue);
+      ctx.fillStyle = v.bg; ctx.fillRect(0, 0, W, H);
+      if (v.pose === 'sleep') {
+        ctx.fillStyle = X.mix(v.bg, '#000000', 0.25); L.roundRect(ctx, 140, 1300, 800, 160, 40); ctx.fill();
+        PS.drawPerson(ctx, 'sleep', { x: 600, y: 1330, s: 1.25, hoodie: '#4F46E5', t });
+        PS.circle(ctx, 860, 860, 60, '#FFF1C2'); PS.circle(ctx, 836, 846, 58, v.bg);
+      } else if (v.pose === 'read') {
+        ctx.fillStyle = X.mix(v.bg, '#000000', 0.18); L.roundRect(ctx, 250, 1000, 580, 620, 90); ctx.fill();   // armchair back
+        PS.drawPerson(ctx, 'read', { x: 540, y: 1420, s: 1.25, hoodie: '#FF6A3D', mood: 'calm', t });
+        ctx.fillStyle = X.mix(v.bg, '#000000', 0.28); L.roundRect(ctx, 190, 1380, 150, 300, 60); ctx.fill(); L.roundRect(ctx, 740, 1380, 150, 300, 60); ctx.fill();
+      } else {
+        PS.drawPerson(ctx, v.pose || 'stretch', { x: 600, y: 1350, s: 1.2, hoodie: v.hoodie || '#8B5CF6', mood: 'happy', t });
+        // the phone, face down on a little table
+        ctx.fillStyle = X.mix(v.bg, '#000000', 0.25); L.roundRect(ctx, 120, 1450, 260, 30, 12); ctx.fill(); ctx.fillRect(235, 1480, 30, 200);
+        ctx.fillStyle = '#111'; L.roundRect(ctx, 175, 1426, 150, 26, 8); ctx.fill();
+      }
+      habitPill(ctx, v.pill, v.color, vAge);
+    }
+    if (storyHalf) creatorCaption(ctx, b, f, b.text, set === 'goals' ? 205 : 330);
+    else say(ctx, b, f, b.text, W / 2, 300, { size: 84, color: INK, accent: b.accent || '#FF6A3D' });
+  }
+
+  const SCENES = { stat, phone: phoneScene, words, pick: pickScene, end, date: dateScene, turn, story: storyScene };
 
   function draw(ctx, f0) {
     if (f0 <= 2 && script.cover === 'split') { splitCover(ctx); X.grain(ctx, 0, 0.03); return; }   // held 0.1 s: it is also Instagram's cover frame
     const isCover = f0 === 0 && coverF > 0, f = isCover ? coverF : f0, t = T(f);
-    const b = sectionAt(f), age = f - b.s, kE = kick(t);
+    const b = sectionAt(f), age = f - b.s, kE = kick(t); curBeat = b;
     (SCENES[b.scene] || words)(ctx, b, f, t, age, isCover ? 0 : kE);
     if (age < 3 && b.s > 0 && !isCover && (b.flash ?? true)) X.flash(ctx, 0.3 * (1 - age / 3));
     X.grain(ctx, f, 0.03);

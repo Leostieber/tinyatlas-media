@@ -10,16 +10,29 @@
 18–35, has made resolutions before and quietly dropped them. Not lazy – busy, tired, and let down by the all-or-nothing
 January hype. Watches muted half the time (so every spoken line is also on screen), decides in 1 second whether to stay.
 
+## Leo's direction (2026-12-18) – overrides everything below where they differ
+- **First half must not look like an ad.** It looks like a relatable story/creator clip: an illustrated person
+  (`scene: "story"`, `kit/person.js`) in their bedroom, scrolling at night, caught under heavy goals. White creator
+  captions with a dark outline, no logo, no handle, no app colours until the reveal beat (`reveal: true`), roughly halfway.
+- **Second half = the app**, with the same person turned happy (orange hoodie), real app screens, then the end card.
+- **Say it's free.** Every reel says "It's free" in the voice and shows the `FREE` badge on the end card.
+- **Themes to push:** start new habits · use less social media / less scrolling · "trick your brain into liking your
+  new year habits" (tiny habits, one tick a day, a streak you won't want to break). Smoking/nicotine only rarely, never as the lead.
+- **Sound:** male voice, fluent, a bit raspy but friendly – blend `am_fenrir*0.6+am_michael*0.4`, speed 1.1,
+  `"flow": true` (one continuous take), `"voice_fx": {"drive": 0.3}`. Music: motivating rock
+  (`"music": {"style": "rock", "bpm": 128}`) – palm-muted build under the story, full band on the reveal.
+- Reference reel: `scripts/2026-12-19-nm-1-trick-your-brain.script.json`.
+
 ## The emotional arc (PAS + future pacing) – every reel follows it
-1. **Hook – pattern interrupt + recognition (0–2 s).** A line they have lived: "January 1st: new me. January 14th: same me."
-   / "You've made this resolution before." / a big number counting up. Never start with the logo or the app.
+1. **Hook – pattern interrupt + recognition (0–2 s).** A scene they have lived: the person in bed at 23:58 on Dec 31,
+   phone lit, promising "less scrolling, more sleep". Never start with the logo or the app.
 2. **Agitate – the real problem, honestly (2–5 s).** The motivation of January 1st fades. Strava's data has a name for the
    day most fitness resolutions drop off: "Quitter's Day", in mid-January. Show it, don't shame it ("Sound familiar?").
-3. **Turn – hope (5–7 s).** "This year, you keep going." The music drops in exactly here (beat with `reveal: true`).
+3. **Turn – hope (around the middle).** "So trick your brain." The rock band drops in exactly here (beat with `reveal: true`).
 4. **Solution – simple mechanism (7–12 s).** New Me: one tick a day, one reminder at night, real app screens ticking.
-5. **Proof – what it adds up to (12–16 s).** A concrete, honest number (€2,920 for an €8-a-day habit) or a research fact:
-   tracking your progress helps you reach your goals (meta-analysis of 138 studies, Harkin et al., 2016).
-6. **Future pacing + CTA (last 3 s).** "Imagine December 31st." / "Starts January 1st. Follow so you don't miss it."
+5. **Proof – what it adds up to.** The streak growing on real screens, the habits coming true (less screen time, reading,
+   sleep), or a research fact: tracking your progress helps you reach your goals (meta-analysis of 138 studies, Harkin et al., 2016).
+6. **Future pacing + CTA (last 3 s).** "New Me. It's free. Start January first." + follow chip.
 
 ## Triggers we use (and how)
 - **Recognition / identity** – "same me" → "new me". Speak in second person, present tense.
@@ -34,9 +47,9 @@ January hype. Watches muted half the time (so every spoken line is also on scree
 
 ## Craft rules
 - One line per screen, max 6 words big, spoken and shown at the same time (kinetic: words appear as they are spoken).
-- Voice: `af_bella`, warm and close, speed 1.0; short sentences; no filler; first word at 0 s.
-- Music: filtered and quiet under the pain, full drop at the turn, cuts on the beat after it.
-- Colour: black and grey for the problem, app white + habit colours for the solution.
+- Voice: male blend `am_fenrir*0.6+am_michael*0.4`, speed 1.1, flow on, drive 0.3; short sentences; first word at 0 s.
+- Music: rock – muted chugs under the story, full band + crash on the reveal.
+- Colour: night blue / grey for the problem, app white + habit colours for the solution.
 - Always real app screens. End on the logo card with the follow chip.
 - Captions: the hook line, 2–3 short lines, the CTA, the comment prompt, ≤5 hashtags.
 
@@ -49,7 +62,10 @@ beyond the WHO quit-smoking timeline, other brands, music or characters, "downlo
 1. "January first: new me. January fourteenth: same me."
 2. "You've made this resolution before. Haven't you?"
 3. "Your resolution doesn't die on January first. It dies in week two."
-4. "Two thousand nine hundred euros. That's what quitting nicotine is worth in 2027."
+4. "Every December, you promise: less scrolling, more sleep, new habits."
 5. "Stop making resolutions. Start keeping one."
 6. "Imagine it's December 31st, 2027. And you actually did it."
 7. "One tick a day. That's the whole trick."
+8. "Your brain hates big goals. So trick it."
+9. "How I'll finally use my phone less in 2027."
+10. "Big goals feel like punishment. Tiny ones feel like a game."

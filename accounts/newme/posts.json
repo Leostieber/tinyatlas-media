@@ -1,15 +1,16 @@
 [
  {
   "date": "2026-12-19",
-  "slug": "nm-1-new-me-same-me",
-  "format": "Hook: Jan 1 new me / Jan 14 same me (voiced, PAS)",
-  "title": "January 1st: new me. January 14th: same me.",
-  "file": "media/2026-12-19-nm-1-new-me-same-me.mp4",
-  "script": "accounts/newme/scripts/2026-12-19-nm-1-new-me-same-me.script.json",
-  "buffer_post_id": "6b2540f9faa313b240f2054b",
+  "slug": "nm-1-trick-your-brain",
+  "format": "Story (illustrated person, organic first half) → reveal at the middle → app + FREE (voiced, rock)",
+  "title": "Every December, you promise… So trick your brain.",
+  "file": "media/2026-12-19-nm-1-trick-your-brain.mp4",
+  "script": "accounts/newme/scripts/2026-12-19-nm-1-trick-your-brain.script.json",
+  "buffer_post_id": null,
   "dueAt": "2026-12-19T19:00:00+01:00",
-  "voice": "af_bella",
-  "hook": 1,
-  "note": "Leo 2026-12-18: ads must be far more emotional, simple, voiced, with triggers and the known problem → CREATIVE_BRIEF.md. Replaced the earlier 'year in numbers' teaser (never posted; its script stays as a format example)."
+  "voice": "am_fenrir*0.6+am_michael*0.4",
+  "music": "rock",
+  "hook": 4,
+  "note": "Leo 2026-12-18: better rock music, male fluent raspy voice, a person in the animation, no ad look until the middle, promote free, less smoking; push new habits / less social media / trick your brain. Replaced nm-1-new-me-same-me (af_bella, never posted)."
  }
 ]
