@@ -155,6 +155,15 @@ Never write `#` followed by a number in a caption ("Map Lies #2" turns `#2` into
 - 2026-12-13: Leo asked for much better animations ("richtig gut"). New look in the engine: relief on all land, 3D tiles
   for highlights (with `depth`), reveal bursts, light sweeps on hero text, countdown digits. The six reels of 14–19 Dec were
   re-rendered with it. Watch whether average watch time and likes move against the week before.
+- 2026-12-20, third week (metrics as of 19 Dec 21:59 UTC): Map Lies stay on top: #5 Alaska 1,356 views, #6 Chile 1,345 (11 likes),
+  #7 Peru 1,469 views / 1,202 reach only ~4.5 h after posting. Kiribati (World in 1 Map) 1,201 views with 24.0 s average watch time on a
+  16.6 s reel (rewatches) and 382 watch minutes, the most of any reel so far. Map Quiz #5 (giants) 590 views: the first quiz above 500
+  (the threshold of the proposed quiz cap), so the theme was repeated in Map Quiz #6. Enclaves 191 views, Quiz #4 176. Reach is bimodal:
+  a reel either gets pushed (~1,000–1,500) or stays at ~100–200. Comments still almost zero, shares 0–1 per reel.
+- 2026-12-20, craft: new engine features: `"Antipode of X"` as a highlight (mirror image straight through the Earth), `quiz.shape` (silhouette
+  without far-off islands, e.g. "Australia and Tasmania"), part "Mainland New Zealand". The opening quiz silhouette is no longer faded in
+  after the cover frame (it flickered and failed the loop check). For a true-size move over a very long distance, pre-move the country
+  during a split-screen beat (not drawn) so the visible slide is short and readable (Map Lies #10).
 - 2026-12-17: Leo liked an interactive music reel (pick a side, hidden detail, 282 comments). Test: "Pick a side #1" (Iceland vs
   Cuba) on Tue 22 Dec replaces one Map Quiz. The weekly task now skips days that already have a scheduled reel. Compare
   comments and shares against the Map Lies average; if it wins, make it a weekly slot.

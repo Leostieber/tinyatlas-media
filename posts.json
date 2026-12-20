@@ -1417,5 +1417,71 @@
    "cta": 5
   },
   "note": "New engine feature: highlight 'Antipode of X' draws the mirror image of a country on the opposite side of the globe (rings reversed, no relief)."
+ },
+ {
+  "date": "2026-12-26",
+  "slug": "map-lies-10-new-zealand",
+  "format": "map-lies",
+  "series": 10,
+  "wildcard": true,
+  "title": "Map Lies #10 – New Zealand is bigger than the UK (and has fewer people than London)",
+  "topic_keys": [
+   "new-zealand",
+   "united-kingdom",
+   "london",
+   "population",
+   "true-size",
+   "mercator"
+  ],
+  "file": "media/2026-12-26-map-lies-10-new-zealand.mp4",
+  "commit": "9cef43db5cc847099ed8f0f86768cbac711b0faf",
+  "buffer_post_id": "6b27af3ecdca2b4c2a78f177",
+  "dueAt": "2026-12-26T18:30:00+01:00",
+  "caption": "New Zealand is bigger than the UK. 🌏\n\nOn most maps the UK looks bigger, because the map stretches everything far from the equator. At true size, New Zealand covers about 268,000 km², the UK about 244,000 km². And all of New Zealand has about 5.3 million people, fewer than London (about 9 million).\n\nSend this to someone who still trusts maps 👇\nFollow @tinyatlas.daily to sharpen your geography with a new map every day. Map Lies part 11 drops next week.\n\n#maps #geography #newzealand #uk #truesize",
+  "facts": [
+   {
+    "claim": "New Zealand (~268,000 km²) is bigger than the UK (~244,000 km²), about 10%",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Geography_of_New_Zealand (268,680 km²)",
+     "https://en.wikipedia.org/wiki/Area_of_the_United_Kingdom (244,376 km², ONS)",
+     "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area (NZ 268,838; UK 244,376)",
+     "https://www.worldometers.info/geography/largest-countries-in-the-world/ (NZ 268,838; UK 243,610)",
+     "https://brilliantmaps.com/size-comparison/new-zealand-vs-united-kingdom/ ('1.1 times (10%) larger')",
+     "computed: d3.geoArea world-atlas 50m: NZ main islands 265,460 vs UK 239,616"
+    ]
+   },
+   {
+    "claim": "On a Mercator map the UK looks bigger (projected area ~1.46× New Zealand's)",
+    "sources": [
+     "computed: d3.geoMercator path areas of world-atlas 50m shapes"
+    ]
+   },
+   {
+    "claim": "New Zealand has about 5.3 million people, fewer than London (~8.8–9.1 million)",
+    "sources": [
+     "https://www.scoop.co.nz/stories/AK2511/S00410.htm (Stats NZ: 5,334,200 at 30 Sep 2025)",
+     "https://stats.govt.nz/news/new-zealands-population-likely-to-reach-6-million-before-2040 ('5.3 million currently')",
+     "https://trustforlondon.org.uk/data/topics/population ('in 2024 ... 9.1 million', ONS)",
+     "https://citypopulation.de/en/uk/london/E12000007__london/ (Census 2021: 8,799,728)"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-26-map-lies-10-new-zealand.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "contradiction",
+  "duration": 13.6,
+  "qa": "PASS (all 12 checks)",
+  "self_review": {
+   "hook": 5,
+   "clarity": 4,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 4
+  },
+  "note": "Wildcard: Map Lies were the best format of the last two weeks (all Map Lies since #2 at 1,345–1,512 views). Uses the split-screen trap (one Mercator scale) for the hook, then a true-size move from the equator north next to Britain. NZ shown as main islands (part 'Mainland New Zealand')."
  }
 ]

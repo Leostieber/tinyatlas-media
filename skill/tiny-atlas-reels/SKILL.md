@@ -126,7 +126,10 @@ Beat keys: `id`, `say`, `emph`, `gap_before`, `gap_after`, `reveal`, `sfx` (e.g.
 | `orbit` | `{alt_km:400, tilt, label}` satellite ring at true altitude with a moving station; `null` clears |
 
 Also: `labels[].xy` = fixed screen position, `labels[].size`; `big.x`/`big.maxW`; `quiz.label` (display name, e.g. "UK");
-`pulse` takes one point or a list. Country parts: "Contiguous USA", "Alaska", "Mainland Australia", "Mainland Norway" (no Svalbard).
+`pulse` takes one point or a list. Country parts: "Contiguous USA", "Alaska", "Mainland Australia", "Mainland Norway" (no Svalbard),
+"Mainland New Zealand" (main islands), "Australia and Tasmania". `"Antipode of X"` (any country or part) highlights the mirror image of X
+straight through the Earth (drawn without relief). `quiz.shape` draws the silhouette from a part (e.g. without far-off islands) while
+`quiz.country` stays the UN member that counts as found.
 A `whip` streaks everything drawn under it, labels included: on a beat with labels use a fast `move:{dur:0.8}` instead.
 Quiz reels loop by themselves: over the last ~0.5 s the opening silhouette fades back in over space (`quiz_loop: false` turns it off).
 Map scene: a `bbox` is fitted between header and captions (y 420–1210), so captions never cover the subject.
