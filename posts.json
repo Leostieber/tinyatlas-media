@@ -1237,5 +1237,76 @@
    "polish": 4,
    "cta": 4
   }
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "map-lies-9-algeria",
+  "format": "map-lies",
+  "series": 9,
+  "title": "Map Lies #9 – Algeria at true size covers London, Paris and Rome; bigger than France, Spain, Germany, Italy and the UK combined",
+  "topic_keys": [
+   "algeria",
+   "africa",
+   "western-europe",
+   "france",
+   "spain",
+   "germany",
+   "italy",
+   "united-kingdom",
+   "true-size",
+   "mercator"
+  ],
+  "file": "media/2026-12-23-map-lies-9-algeria.mp4",
+  "commit": "3fad9235ffb109c6010965823f71180f929647fb",
+  "buffer_post_id": "6b27aaaacdca2b4c2a77910b",
+  "dueAt": "2026-12-23T18:30:00+01:00",
+  "caption": "Africa's biggest country is way bigger than your map shows. 🌍\n\nAlgeria covers about 2.38 million km². Dragged north at true size, it would cover London, Paris and Rome. It's bigger than mainland France, Spain, Germany, Italy and the UK combined (about 1.96 million km²).\n\nSend this to someone who still trusts maps 👇\nFollow @tinyatlas.daily: a few seconds a day and you'll know the world better than your friends. Map Lies part 10 drops on Saturday.\n\n#maps #geography #algeria #truesize #mercator",
+  "facts": [
+   {
+    "claim": "Algeria is the largest country in Africa, 2,381,741 km²",
+    "sources": [
+     "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area (2,381,741; footnote 'Largest country in Africa')",
+     "https://www.worldometers.info/geography/largest-countries-in-the-world/ (2,381,740; highest-ranked African country)",
+     "https://en.wikipedia.org/wiki/Algeria (infobox 2,381,741)"
+    ]
+   },
+   {
+    "claim": "Algeria is bigger than metropolitan France + Spain + Germany + Italy + UK combined (~1.96M km²; margin ~21%)",
+    "sources": [
+     "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area (551,500 + 505,370 + 357,581 + 302,068 + 244,376 = 1,960,895)",
+     "https://www.worldometers.info/geography/largest-countries-in-the-world/ (551,500 + 505,370 + 357,022 + 301,340 + 243,610 = 1,958,842)",
+     "computed: d3.geoArea world-atlas 50m Algeria 2,322,788 vs the five (European parts) 1,940,825"
+    ]
+   },
+   {
+    "claim": "Moved at true size with its centroid to 2°E 46.5°N, Algeria covers London, Paris and Rome (also Amsterdam)",
+    "sources": [
+     "computed: engine mover + d3.geoContains on world-atlas 50m"
+    ]
+   },
+   {
+    "claim": "Side by side at the same latitude (centroid 25°W 47°N) Algeria's Mercator area is ~1.2× that of the five, matching the true ratio",
+    "sources": [
+     "computed: d3.geoMercator path areas"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-23-map-lies-9-algeria.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "contradiction",
+  "duration": 15.1,
+  "qa": "PASS (all 12 checks)",
+  "self_review": {
+   "hook": 4,
+   "clarity": 4,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 4
+  },
+  "note": "Spain in world-atlas 50m has no African polygons (no Ceuta/Melilla) and there is no Gibraltar feature, so all five outlines are undisputed in the data."
  }
 ]

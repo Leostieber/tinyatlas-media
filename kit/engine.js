@@ -45,6 +45,7 @@ const PARTS = {
   'Alaska': { of: 'United States of America', lon: [-180, -129], lat: [50, 72], also: { lon: [170, 180], lat: [50, 56] } },
   'Mainland Australia': { of: 'Australia', lon: [112, 154.5], lat: [-40, -10] },
   'Mainland Norway': { of: 'Norway', lon: [4, 32], lat: [57, 72] },   // without Svalbard and Jan Mayen
+  'Australia and Tasmania': { of: 'Australia', lon: [112, 155], lat: [-44, -9] },   // without Macquarie Island (quiz silhouette)
 };
 function partOf(spec) {
   const src = L.byName(spec.of), polys = src.geometry.type === 'MultiPolygon' ? src.geometry.coordinates : [src.geometry.coordinates];
@@ -314,10 +315,11 @@ function makeReel(scriptFile, timelineFile) {
   function stateIndex(f) { let i = 0; tl.beats.forEach((b, j) => { if (f >= b.s - 2) i = j; }); return i; }
 
   function drawQuizSilhouette(ctx, f, s) {
-    const q = s.quiz, feat = country(q.country), b = s.beat;
+    const q = s.quiz, feat = country(q.shape || q.country), b = s.beat;   // shape: optional part for the silhouette (e.g. without far-off islands)
     const proj = d3.geoMercator().fitExtent([[150, 470], [930, 1180]], feat);
     const p = d3.geoPath(proj, ctx);
-    const age = f - b.s, prog = clamp(age / Math.max(1, b.next - b.s));
+    // the opening silhouette is already on the cover (frame 0): show it settled from the first frame, no fade or pop (no flicker on the loop)
+    const age = states.indexOf(s) === 0 ? Math.max(f - b.s, 8) : f - b.s, prog = clamp((f - b.s) / Math.max(1, b.next - b.s));
     const k = (0.85 + 0.15 * easeOutBack(clamp(age / 8))) * (1 + 0.1 * prog), sway = Math.sin(f / 14) * 0.03;   // keeps moving while viewers think
     X.RELIEF.canvas = X.reliefCanvas(proj, 'map');
     ctx.save(); ctx.translate(540, 825); ctx.scale(k, k); ctx.rotate(sway); ctx.translate(-540, -825);
