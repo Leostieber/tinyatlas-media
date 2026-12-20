@@ -1,0 +1,177 @@
+{
+ "name": "2026-12-22-mm-4-doorway-chest",
+ "module": "figure.js",
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute.daily",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.93,
+ "music": {
+  "bpm": 96,
+  "key": 55
+ },
+ "chip": "CHEST · 1 MINUTE",
+ "title": "Rounded shoulders?\n*Do this*",
+ "cover_at": 0.9,
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Shoulders rounding forward at your desk?",
+   "emph": "forward",
+   "show": {
+    "pose": "sit_slouch",
+    "props": {
+     "stool": true
+    },
+    "focus": {
+     "muscle": "chest"
+    },
+    "zoom": 1.22
+   }
+  },
+  {
+   "id": "door",
+   "say": "Find a doorway. Forearm on the frame.",
+   "emph": "doorway",
+   "show": {
+    "pose": "door_setup",
+    "props": {
+     "stool": false,
+     "door": {
+      "x": -172
+     }
+    },
+    "flash": true,
+    "zoom": 1.0
+   }
+  },
+  {
+   "id": "elbow",
+   "say": "Elbow at shoulder height.",
+   "emph": "shoulder",
+   "show": {
+    "pose": "door_setup",
+    "cue": {
+     "n": 1,
+     "text": "SHOULDER HEIGHT",
+     "at": "elbow",
+     "side": "right",
+     "x": 805,
+     "y": 720
+    },
+    "zoom": 1.04
+   }
+  },
+  {
+   "id": "step",
+   "say": "Step through until your chest stretches.",
+   "emph": "chest",
+   "show": {
+    "pose": "door_setup",
+    "to": "door_step",
+    "focus": {
+     "muscle": "chest"
+    },
+    "cue": {
+     "n": 2,
+     "text": "STEP THROUGH",
+     "at": "frontKnee",
+     "side": "right"
+    },
+    "arrow": {
+     "from": [
+      -40,
+      420
+     ],
+     "to": [
+      90,
+      420
+     ],
+     "color": "mint"
+    },
+    "zoom": 1.04
+   }
+  },
+  {
+   "id": "tall",
+   "say": "Stand tall and keep that shoulder down.",
+   "emph": "tall",
+   "show": {
+    "pose": "door_step",
+    "hold": true,
+    "focus": {
+     "muscle": "chest"
+    },
+    "cue": {
+     "n": 3,
+     "text": "SHOULDER DOWN",
+     "at": "shoulder",
+     "side": "right",
+     "x": 815,
+     "y": 780
+    },
+    "zoom": 1.04
+   }
+  },
+  {
+   "id": "hold",
+   "say": "Hold thirty seconds, then switch arms.",
+   "emph": "thirty",
+   "show": {
+    "pose": "door_step",
+    "hold": true,
+    "focus": {
+     "muscle": "chest"
+    },
+    "timer": {
+     "secs": 30,
+     "label": "EACH ARM"
+    },
+    "zoom": 1.0
+   }
+  },
+  {
+   "id": "bad",
+   "say": "Don't let your head and shoulders slump.",
+   "emph": "slump",
+   "show": {
+    "pose": "door_step_head",
+    "verdict": "bad",
+    "zoom": 1.0
+   }
+  },
+  {
+   "id": "good",
+   "say": "Chin back, chest proud.",
+   "emph": "proud",
+   "show": {
+    "pose": "door_step",
+    "verdict": "good",
+    "focus": {
+     "muscle": "chest"
+    },
+    "zoom": 1.0
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Follow for more desk fixes.",
+   "emph": "desk",
+   "show": {
+    "pose": "door_step",
+    "hold": true,
+    "focus": {
+     "muscle": "chest"
+    },
+    "follow": {
+     "line": "A new routine every day"
+    },
+    "zoom": 1.0
+   }
+  }
+ ],
+ "notes": "Doorway pectoral stretch, forearm on frame with elbow ~90° at shoulder height, step through, 30 s per side (common physio/ACSM static stretch). Mistake: head/shoulders slumping forward."
+}

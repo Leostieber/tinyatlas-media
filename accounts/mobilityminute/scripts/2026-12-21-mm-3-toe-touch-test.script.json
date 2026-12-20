@@ -1,0 +1,164 @@
+{
+ "name": "2026-12-21-mm-3-toe-touch-test",
+ "module": "figure.js",
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute.daily",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.93,
+ "music": {
+  "bpm": 92,
+  "key": 62
+ },
+ "chip": "HAMSTRINGS · SELF-TEST",
+ "title": "Can you touch\n*your toes?*",
+ "cover_at": 2.0,
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Can you touch your toes with straight legs?",
+   "emph": "toes",
+   "show": {
+    "pose": "fold_half",
+    "to": "fold_straight",
+    "focus": {
+     "muscle": "hamstring",
+     "side": "near"
+    },
+    "zoom": 1.25
+   }
+  },
+  {
+   "id": "stuck",
+   "say": "Stuck at your knees? Let's loosen those hamstrings.",
+   "emph": "hamstrings",
+   "show": {
+    "pose": "fold_straight",
+    "focus": {
+     "muscle": "hamstring",
+     "side": "near"
+    },
+    "zoom": 1.4,
+    "to": "fold_half"
+   }
+  },
+  {
+   "id": "chair",
+   "say": "Sit on the edge of a chair.",
+   "emph": "edge",
+   "show": {
+    "pose": "seat_ham",
+    "props": {
+     "stool": true
+    },
+    "flash": true,
+    "zoom": 1.3
+   }
+  },
+  {
+   "id": "heel",
+   "say": "One leg straight, heel down, toes up.",
+   "emph": "toes",
+   "show": {
+    "pose": "seat_ham",
+    "cue": {
+     "n": 1,
+     "text": "TOES UP",
+     "at": "ankle"
+    },
+    "zoom": 1.35
+   }
+  },
+  {
+   "id": "hinge",
+   "say": "Keep your back flat and hinge forward.",
+   "emph": "flat",
+   "show": {
+    "pose": "seat_ham",
+    "to": "seat_ham_hinge",
+    "focus": {
+     "muscle": "hamstring",
+     "side": "near"
+    },
+    "cue": {
+     "n": 2,
+     "text": "FLAT BACK",
+     "at": "upperBack",
+     "side": "left"
+    },
+    "zoom": 1.35
+   }
+  },
+  {
+   "id": "hold",
+   "say": "Hold thirty seconds, then switch legs.",
+   "emph": "thirty",
+   "show": {
+    "pose": "seat_ham_hinge",
+    "hold": true,
+    "focus": {
+     "muscle": "hamstring",
+     "side": "near"
+    },
+    "timer": {
+     "secs": 30,
+     "label": "EACH LEG",
+     "x": 270,
+     "y": 540
+    },
+    "zoom": 1.25
+   }
+  },
+  {
+   "id": "bad",
+   "say": "Don't round your back to reach further.",
+   "emph": "round",
+   "show": {
+    "pose": "seat_ham_round",
+    "verdict": "bad",
+    "focus": {
+     "muscle": "lowerBack"
+    },
+    "zoom": 1.25
+   }
+  },
+  {
+   "id": "retest",
+   "say": "Then try the toe touch again.",
+   "emph": "again",
+   "show": {
+    "pose": "fold_half",
+    "to": "fold_straight",
+    "props": {
+     "stool": false
+    },
+    "focus": {
+     "muscle": "hamstring",
+     "side": "near"
+    },
+    "zoom": 1.25
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Comment how close you got.",
+   "emph": "Comment",
+   "show": {
+    "pose": "fold_straight",
+    "hold": true,
+    "focus": {
+     "muscle": "hamstring",
+     "side": "near"
+    },
+    "follow": {
+     "line": "A new routine every day"
+    },
+    "zoom": 1.25
+   }
+  }
+ ],
+ "notes": "Self-test: standing toe touch (sit-and-reach style). Drill: seated hamstring stretch on the edge of a chair, neutral spine hip hinge, 30 s per leg (ACSM 10–30 s; within 20–60 s rule). Mistake: rounding the back."
+}

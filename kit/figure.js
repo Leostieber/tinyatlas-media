@@ -7,11 +7,11 @@
 //   to: 'name', reps: n                       move from pose to `to` once (no reps) or n times there and back
 //   hold: true                                breathing hold (tiny chest/head motion)
 //   focus: {seg:'nearThigh', from, to, color} | {at:'glute'|'hip'|…, color}   glowing target area
-//   cue: {n, text, at, side, dy}              numbered cue pill with a leader line to a joint (side 'left'|'right' forces the pill's side)
+//   cue: {n, text, at, side, dy, x, y}        numbered cue pill with a leader line to a joint (side 'left'|'right' forces the pill's side; x/y = fixed pill centre)
 //   verdict: 'good' | 'bad'                   big check / cross badge
 //   timer: {secs, label, x, y}                ring that counts the hold down (sped up); default centre (840, 570)
 //   arrow: {from:[dx,h], to:[dx,h], color}    curved motion arrow (dx from centre, h above the floor)
-//   props: {stool:true}                       simple props
+//   props: {stool, door:{x}, wall:{x}, desk:{x0,x1,h}}   simple props (persist until a beat sets props again)
 //   big: {text, y, size, color}               hero text
 //   follow: {line}                            follow card from this beat on
 //   flash: true
@@ -288,6 +288,8 @@ function jointAt(sk, at) {
     case 'frontKnee': return sk.legs.far.knee;
     case 'ankle': return sk.legs.near.ankle;
     case 'hand': return sk.arms.near.wrist;
+    case 'elbow': return sk.arms.near.elbow;
+    case 'frontAnkle': return sk.legs.far.ankle;
     case 'shoulder': return sk.shoulder;
     case 'head': return sk.head;
     default: return Array.isArray(at) ? P(at) : sk.hip;
@@ -330,10 +332,34 @@ function stool(ctx, a) {
   ctx.fillRect(x0 + 18, top + 30, 18, 175); ctx.fillRect(x0 + 154, top + 30, 18, 175);
   ctx.restore();
 }
+// door frame post (x = centre dx), wall (x = face dx, wall extends to the left), desk (x0..x1 dx, h = top height)
+function propsExtra(ctx, pr, a) {
+  if (!pr) return;
+  ctx.save();
+  if (pr.door && a.door > 0) {
+    ctx.globalAlpha = a.door; const x = CX + pr.door.x;
+    const g = ctx.createLinearGradient(x - 22, 0, x + 22, 0); g.addColorStop(0, '#1E434B'); g.addColorStop(0.5, '#2E5C66'); g.addColorStop(1, '#1E434B');
+    ctx.fillStyle = g; L.roundRect(ctx, x - 22, FLOOR - 1000, 44, 1000, 6); ctx.fill();
+    ctx.strokeStyle = 'rgba(92,255,210,0.35)'; ctx.lineWidth = 3; ctx.stroke();
+  }
+  if (pr.wall && a.wall > 0) {
+    ctx.globalAlpha = a.wall; const x = CX + pr.wall.x;
+    const g = ctx.createLinearGradient(x - 120, 0, x, 0); g.addColorStop(0, 'rgba(30,67,75,0)'); g.addColorStop(1, '#25505A');
+    ctx.fillStyle = g; ctx.fillRect(x - 120, FLOOR - 1100, 120, 1100);
+    ctx.fillStyle = 'rgba(92,255,210,0.45)'; ctx.fillRect(x - 3, FLOOR - 1100, 4, 1100);
+  }
+  if (pr.desk && a.desk > 0) {
+    ctx.globalAlpha = a.desk; const d = pr.desk, x0 = CX + d.x0, x1 = CX + d.x1, top = FLOOR - d.h;
+    ctx.fillStyle = '#29505A'; ctx.strokeStyle = 'rgba(92,255,210,0.35)'; ctx.lineWidth = 3;
+    L.roundRect(ctx, x0, top, x1 - x0, 26, 8); ctx.fill(); ctx.stroke();
+    ctx.fillRect(x1 - 40, top + 26, 18, d.h - 26);
+  }
+  ctx.restore();
+}
 function cuePill(ctx, sk, cue, f, s0, accent, T = p => p) {
   const t = easeOutBack(clamp((f - s0) / 9)), a = clamp((f - s0) / 5);
   if (a <= 0) return;
-  const j = T(jointAt(sk, cue.at)), right = cue.side ? cue.side === 'right' : j[0] < 540, px = right ? 770 : 310, py = clamp(j[1] - 170 + (cue.dy || 0), 470, 1000);
+  const j = T(jointAt(sk, cue.at)), right = cue.side ? cue.side === 'right' : j[0] < 540, px = cue.x || (right ? 770 : 310), py = cue.y || clamp(j[1] - 170 + (cue.dy || 0), 470, 1000);
   ctx.save(); ctx.globalAlpha = a;
   ctx.strokeStyle = accent; ctx.lineWidth = 4; ctx.setLineDash([2, 10]); ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(px + (right ? -150 : 150) * 0.6, py + 20); ctx.lineTo(j[0], j[1]); ctx.stroke(); ctx.setLineDash([]);
@@ -449,6 +475,14 @@ function makeReel(scriptFile, timelineFile) {
     if (loopT > 0 && states[0].props && states[0].props.stool) stoolA = Math.max(stoolA, loopT);
     floorAndMat(ctx, sk);
     stool(ctx, stoolA);
+    const pa = {}, prSpec = {};
+    ['door', 'wall', 'desk'].forEach(key => {
+      const on = s.props && s.props[key] ? 1 : 0, was = si > 0 && states[si - 1].props && states[si - 1].props[key] ? 1 : 0;
+      pa[key] = lerp(was, on, clamp((f - b.s + 2) / 8));
+      if (loopT > 0) pa[key] = states[0].props && states[0].props[key] ? Math.max(pa[key], loopT) : pa[key] * (1 - loopT);
+      prSpec[key] = (s.props && s.props[key]) || (si > 0 && states[si - 1].props && states[si - 1].props[key]) || (states[0].props && states[0].props[key]);
+    });
+    propsExtra(ctx, prSpec, pa);
     ctx.save(); ctx.beginPath(); ctx.rect(0, FLOOR + 4, W, 400); ctx.clip();
     ctx.translate(0, 2 * FLOOR + 8); ctx.scale(1, -1); ctx.globalAlpha = 0.13; drawFigure(ctx, sk, null, f, { plain: true }); ctx.restore();
     const rf = ctx.createLinearGradient(0, FLOOR, 0, FLOOR + 230); rf.addColorStop(0, 'rgba(8,24,30,0)'); rf.addColorStop(1, 'rgba(8,24,30,1)');
