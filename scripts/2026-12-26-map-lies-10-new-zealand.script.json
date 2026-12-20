@@ -1,0 +1,220 @@
+{
+ "name": "2026-12-26-map-lies-10-new-zealand",
+ "scene": "map",
+ "chip": "MAP LIES #10",
+ "title": "New Zealand\n*beats* the UK",
+ "cover_at": 1.2,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 98,
+  "key": 61
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "New Zealand is bigger than the UK.",
+   "emph": [
+    "bigger"
+   ],
+   "show": {
+    "split": {
+     "left": {
+      "country": "United Kingdom",
+      "color": "coral",
+      "label": "UK"
+     },
+     "right": {
+      "country": "Mainland New Zealand",
+      "color": "yellow",
+      "label": "NEW ZEALAND"
+     },
+     "lit": "both"
+    }
+   }
+  },
+  {
+   "id": "looks",
+   "say": "On your map, the UK looks bigger.",
+   "emph": [
+    "looks"
+   ],
+   "show": {
+    "split": {
+     "left": {
+      "country": "United Kingdom",
+      "color": "coral",
+      "label": "UK"
+     },
+     "right": {
+      "country": "Mainland New Zealand",
+      "color": "yellow",
+      "label": "NEW ZEALAND"
+     },
+     "lit": "left"
+    },
+    "move": {
+     "country": "Mainland New Zealand",
+     "to": [
+      -12,
+      2
+     ],
+     "dur": 0.1
+    }
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "move",
+   "say": "So drag New Zealand north, at true size.",
+   "emph": [
+    "true"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -45,
+       -8
+      ],
+      [
+       25,
+       63
+      ]
+     ]
+    },
+    "highlight": [
+     {
+      "country": "United Kingdom",
+      "color": "coral"
+     }
+    ],
+    "move": {
+     "country": "Mainland New Zealand",
+     "to": [
+      -19,
+      54
+     ],
+     "dur": 2.4
+    }
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "Side by side, New Zealand is bigger.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "bigger"
+   ],
+   "show": {
+    "flash": true,
+    "camera": {
+     "bbox": [
+      [
+       -33,
+       46
+      ],
+      [
+       7,
+       63
+      ]
+     ],
+     "move": {
+      "dur": 0.9
+     }
+    },
+    "labels": [
+     {
+      "text": "NZ · 268,000 KM²",
+      "at": "@moved",
+      "size": 36
+     },
+     {
+      "text": "UK · 244,000 KM²",
+      "at": [
+       -2.5,
+       53.5
+      ],
+      "size": 36
+     }
+    ],
+    "big": {
+     "text": "NZ WINS",
+     "y": 470,
+     "size": 150
+    }
+   }
+  },
+  {
+   "id": "twist",
+   "say": "With fewer people than London.",
+   "emph": [
+    "London"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -31,
+       47
+      ],
+      [
+       5,
+       62
+      ]
+     ],
+     "move": {
+      "dur": 1.4
+     }
+    },
+    "pulse": [
+     -0.13,
+     51.5
+    ],
+    "labels": [
+     {
+      "text": "LONDON ≈ 9M PEOPLE",
+      "at": [
+       -0.13,
+       51.5
+      ],
+      "dy": 50,
+      "color": "coral",
+      "size": 34
+     },
+     {
+      "text": "ALL OF NZ ≈ 5.3M",
+      "at": "@moved",
+      "size": 36
+     }
+    ]
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Follow for map lies part eleven.",
+   "emph": [
+    "follow"
+   ],
+   "show": {
+    "split": {
+     "left": {
+      "country": "United Kingdom",
+      "color": "coral",
+      "label": "UK"
+     },
+     "right": {
+      "country": "Mainland New Zealand",
+      "color": "yellow",
+      "label": "NEW ZEALAND"
+     },
+     "lit": "both"
+    },
+    "follow": {
+     "line": "Map Lies #11 next week"
+    }
+   }
+  }
+ ]
+}

@@ -1352,5 +1352,70 @@
    "cta": 5
   },
   "note": "Theme 'giants' repeated because Map Quiz #5 (giants) was the best quiz so far (590 views). Australia silhouette without Macquarie Island (quiz.shape 'Australia and Tasmania'). Engine fix: the opening silhouette no longer fades in after the cover frame, so the loop check passes (before: flicker + WARN)."
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "world-in-1-map-7-antipodes",
+  "format": "world-in-1-map",
+  "series": 7,
+  "title": "Dig through Earth from the US: not China, the Indian Ocean (Spain → New Zealand works)",
+  "topic_keys": [
+   "antipodes",
+   "contiguous-usa",
+   "indian-ocean",
+   "spain",
+   "new-zealand",
+   "dig-to-china"
+  ],
+  "file": "media/2026-12-25-world-in-1-map-7-antipodes.mp4",
+  "commit": "ec7443cad9dd011ec819a6324540797bbf314142",
+  "buffer_post_id": "6b27ad03425e7504c4995e89",
+  "dueAt": "2026-12-25T18:30:00+01:00",
+  "caption": "Dig straight through the Earth from the US and you won't reach China. 🌏\n\nThe other side of the contiguous US is almost all Indian Ocean, southwest of Australia. Dig from Spain instead, and you pop out in New Zealand. Overall, only about 15% of land has land on the opposite side.\n\nSend this to someone who still digs to China 👇\nFollow @tinyatlas.daily and win every geography argument from now on.\n\n#maps #geography #antipodes #newzealand #funfacts",
+  "facts": [
+   {
+    "claim": "The antipode of the contiguous US is (almost entirely) the Indian Ocean southwest of Australia, not China (exceptions: tiny Amsterdam/St Paul islands opposite eastern Colorado, a sliver of Kerguelen opposite northern Montana)",
+    "sources": [
+     "https://wtamu.edu/~cbaird/sq/2012/12/19/if-i-were-able-to-dig-a-hole-from-the-us-through-the-center-of-the-earth-what-part-of-china-would-i-end-up-in/ ('You would end up in the Indian ocean southwest of Australia')",
+     "https://www.discovermagazine.com/if-you-could-dig-a-hole-through-the-earth-heres-where-youd-pop-out-1065",
+     "https://brilliantmaps.com/antipodes/",
+     "computed: 471 sample points in the contiguous USA (world-atlas 110m), none antipodal to land"
+    ]
+   },
+   {
+    "claim": "Spain's antipode lies in New Zealand",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Antipodes ('parts of Spain, Portugal, France and Morocco are antipodal to New Zealand')",
+     "https://www.discovermagazine.com/if-you-could-dig-a-hole-through-the-earth-heres-where-youd-pop-out-1065 ('Spain to New Zealand')",
+     "https://brilliantmaps.com/antipodes/",
+     "computed: antipode of Spain overlaps New Zealand in world-atlas 50m"
+    ]
+   },
+   {
+    "claim": "Over 80% of land sits opposite ocean (about 15% of land is antipodal to land)",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Antipodes ('Approximately 15% of land territory is antipodal to other land')",
+     "https://brilliantmaps.com/antipodes/",
+     "computed: 30,000-point sample, world-atlas 110m: 13.1% of land antipodal to land"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-25-world-in-1-map-7-antipodes.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "open loop (dig to China)",
+  "duration": 17.7,
+  "qa": "PASS (all 12 checks)",
+  "self_review": {
+   "hook": 5,
+   "clarity": 4,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 5
+  },
+  "note": "New engine feature: highlight 'Antipode of X' draws the mirror image of a country on the opposite side of the globe (rings reversed, no relief)."
  }
 ]

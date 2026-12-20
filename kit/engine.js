@@ -45,6 +45,7 @@ const PARTS = {
   'Alaska': { of: 'United States of America', lon: [-180, -129], lat: [50, 72], also: { lon: [170, 180], lat: [50, 56] } },
   'Mainland Australia': { of: 'Australia', lon: [112, 154.5], lat: [-40, -10] },
   'Mainland Norway': { of: 'Norway', lon: [4, 32], lat: [57, 72] },   // without Svalbard and Jan Mayen
+  'Mainland New Zealand': { of: 'New Zealand', lon: [165, 179], lat: [-48, -34] },   // North, South and Stewart Island (no Chathams, subantarctic islands, Tokelau)
   'Australia and Tasmania': { of: 'Australia', lon: [112, 155], lat: [-44, -9] },   // without Macquarie Island (quiz silhouette)
 };
 function partOf(spec) {
