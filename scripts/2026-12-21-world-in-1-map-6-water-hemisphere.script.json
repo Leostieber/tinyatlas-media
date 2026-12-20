@@ -1,0 +1,225 @@
+{
+ "name": "2026-12-21-world-in-1-map-6-water-hemisphere",
+ "scene": "globe",
+ "chip": "WORLD IN 1 MAP",
+ "title": "Half of Earth is\n*almost all water*",
+ "cover_at": 1.4,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 100,
+  "key": 54
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "This half of Earth is almost all water.",
+   "emph": [
+    "water"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      178.5,
+      -47.2
+     ],
+     "zoom": 1.08
+    },
+    "pulse": [
+     [
+      172.5,
+      -41.5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ocean",
+   "say": "Almost ninety percent of it is ocean.",
+   "emph": [
+    "ninety"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -178,
+      -40
+     ],
+     "zoom": 1.14,
+     "move": {
+      "dur": 1.8
+     }
+    },
+    "counter": {
+     "from": 0,
+     "to": 89,
+     "format": "int",
+     "suffix": "% OCEAN",
+     "y": 430,
+     "size": 120,
+     "color": "ice"
+    }
+   }
+  },
+  {
+   "id": "australia",
+   "say": "Even Australia looks tiny from here.",
+   "emph": [
+    "tiny"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      160,
+      -36
+     ],
+     "zoom": 1.2,
+     "move": {
+      "dur": 1.4
+     }
+    },
+    "highlight": [
+     {
+      "country": "Mainland Australia",
+      "color": "yellow"
+     },
+     {
+      "country": "New Zealand",
+      "color": "yellow"
+     }
+    ],
+    "labels": [
+     {
+      "text": "AUSTRALIA",
+      "at": [
+       134,
+       -25
+      ],
+      "size": 40
+     },
+     {
+      "text": "NEW ZEALAND",
+      "at": [
+       172,
+       -44
+      ],
+      "dy": 60,
+      "size": 34
+     }
+    ]
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "spin",
+   "say": "Now spin to the exact opposite side.",
+   "emph": [
+    "opposite"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -1.55,
+      47.22
+     ],
+     "zoom": 1.08,
+     "whip": true
+    },
+    "highlight": []
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "This side holds about eighty percent of all land.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "eighty"
+   ],
+   "show": {
+    "flash": true,
+    "camera": {
+     "center": [
+      -1.55,
+      45
+     ],
+     "zoom": 1.14,
+     "move": {
+      "dur": 1.6
+     }
+    },
+    "counter": {
+     "from": 0,
+     "to": 80,
+     "format": "int",
+     "suffix": "% OF ALL LAND",
+     "y": 430,
+     "size": 110,
+     "color": "yellow"
+    }
+   }
+  },
+  {
+   "id": "centre",
+   "say": "Its centre? Near Nantes, in France.",
+   "emph": [
+    "Nantes"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -1.55,
+      47.0
+     ],
+     "zoom": 3.4,
+     "move": {
+      "dur": 1.2
+     }
+    },
+    "highlight": [
+     {
+      "country": "France",
+      "color": "yellow"
+     }
+    ],
+    "pulse": [
+     -1.55,
+     47.22
+    ],
+    "labels": [
+     {
+      "text": "NANTES",
+      "at": [
+       -1.55,
+       47.22
+      ],
+      "dy": -48,
+      "size": 42
+     }
+    ]
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Save this for your next trivia night.",
+   "emph": [
+    "save"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -1.55,
+      47.22
+     ],
+     "zoom": 1.4,
+     "move": {
+      "dur": 1.4
+     }
+    },
+    "follow": {
+     "line": "A new map every day"
+    }
+   }
+  }
+ ]
+}
