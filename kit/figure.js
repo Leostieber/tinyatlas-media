@@ -7,9 +7,9 @@
 //   to: 'name', reps: n                       move from pose to `to` once (no reps) or n times there and back
 //   hold: true                                breathing hold (tiny chest/head motion)
 //   focus: {seg:'nearThigh', from, to, color} | {at:'glute'|'hip'|…, color}   glowing target area
-//   cue: {n, text, at}                        numbered cue pill with a leader line to a joint
+//   cue: {n, text, at, side, dy}              numbered cue pill with a leader line to a joint (side 'left'|'right' forces the pill's side)
 //   verdict: 'good' | 'bad'                   big check / cross badge
-//   timer: {secs, label}                      ring that counts the hold down (sped up)
+//   timer: {secs, label, x, y}                ring that counts the hold down (sped up); default centre (840, 570)
 //   arrow: {from:[dx,h], to:[dx,h], color}    curved motion arrow (dx from centre, h above the floor)
 //   props: {stool:true}                       simple props
 //   big: {text, y, size, color}               hero text
@@ -333,7 +333,7 @@ function stool(ctx, a) {
 function cuePill(ctx, sk, cue, f, s0, accent, T = p => p) {
   const t = easeOutBack(clamp((f - s0) / 9)), a = clamp((f - s0) / 5);
   if (a <= 0) return;
-  const j = T(jointAt(sk, cue.at)), right = j[0] < 540, px = right ? 770 : 310, py = clamp(j[1] - 170, 470, 1000);
+  const j = T(jointAt(sk, cue.at)), right = cue.side ? cue.side === 'right' : j[0] < 540, px = right ? 770 : 310, py = clamp(j[1] - 170 + (cue.dy || 0), 470, 1000);
   ctx.save(); ctx.globalAlpha = a;
   ctx.strokeStyle = accent; ctx.lineWidth = 4; ctx.setLineDash([2, 10]); ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(px + (right ? -150 : 150) * 0.6, py + 20); ctx.lineTo(j[0], j[1]); ctx.stroke(); ctx.setLineDash([]);
@@ -358,7 +358,7 @@ function verdictBadge(ctx, kind, f, s0) {
 }
 function timerRing(ctx, tm, f, b, accent) {
   const t = clamp((f - b.s) / Math.max(8, b.next - b.s - 4)), a = clamp((f - b.s) / 5); if (a <= 0) return;
-  const x = 840, y = 570, R = 92, left = Math.ceil((1 - t) * tm.secs);
+  const x = tm.x || 840, y = tm.y || 570, R = 92, left = Math.ceil((1 - t) * tm.secs);
   ctx.save(); ctx.globalAlpha = a;
   ctx.fillStyle = 'rgba(6,16,22,0.8)'; ctx.beginPath(); ctx.arc(x, y, R + 18, 0, 6.283); ctx.fill();
   ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.283); ctx.stroke();
@@ -479,4 +479,4 @@ function makeReel(scriptFile, timelineFile) {
   return { script, tl, frames: tl.frames, draw, states };
 }
 
-module.exports = { makeReel, solve, POSES };
+module.exports = { makeReel, solve, POSES, drawFigure, background, floorAndMat, stool };

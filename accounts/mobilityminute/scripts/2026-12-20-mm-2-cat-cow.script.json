@@ -1,0 +1,153 @@
+{
+ "name": "2026-12-20-mm-2-cat-cow",
+ "module": "figure.js",
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute.daily",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.93,
+ "music": {
+  "bpm": 84,
+  "key": 57
+ },
+ "chip": "SPINE · 1 MINUTE",
+ "title": "Stiff back?\n*Try this*",
+ "cover_at": 0.9,
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Stiff back from sitting? Your spine needs to move.",
+   "emph": "move",
+   "show": {
+    "pose": "sit_slouch",
+    "props": {
+     "stool": true
+    },
+    "focus": {
+     "muscle": "lowerBack"
+    },
+    "zoom": 1.22
+   }
+  },
+  {
+   "id": "setup",
+   "say": "Get on all fours, hands under your shoulders.",
+   "emph": "fours",
+   "show": {
+    "pose": "quad",
+    "props": {
+     "stool": false
+    },
+    "flash": true,
+    "zoom": 1.38
+   }
+  },
+  {
+   "id": "cat",
+   "say": "Breathe out and round your back up high.",
+   "emph": "round",
+   "show": {
+    "pose": "quad",
+    "to": "cat",
+    "focus": {
+     "muscle": "lowerBack"
+    },
+    "cue": {
+     "n": 1,
+     "text": "ROUND UP",
+     "at": "upperBack"
+    },
+    "zoom": 1.42
+   }
+  },
+  {
+   "id": "cow",
+   "say": "Breathe in, drop your belly and lift your chest.",
+   "emph": "drop",
+   "show": {
+    "pose": "cat",
+    "to": "cow",
+    "focus": {
+     "muscle": "abs"
+    },
+    "cue": {
+     "n": 2,
+     "text": "CHEST UP",
+     "at": "chest"
+    },
+    "zoom": 1.42
+   }
+  },
+  {
+   "id": "flow",
+   "say": "Flow between the two, slowly, for thirty seconds.",
+   "emph": "slowly",
+   "show": {
+    "pose": "cow",
+    "to": "cat",
+    "reps": 2,
+    "focus": {
+     "muscle": "lowerBack"
+    },
+    "timer": {
+     "secs": 30,
+     "label": "SLOW ROUNDS",
+     "x": 800,
+     "y": 500
+    },
+    "zoom": 1.2
+   }
+  },
+  {
+   "id": "bad",
+   "say": "Don't just nod your head.",
+   "emph": "nod",
+   "show": {
+    "pose": "quad_nod_up",
+    "to": "quad_nod_down",
+    "reps": 2,
+    "verdict": "bad",
+    "zoom": 1.3
+   }
+  },
+  {
+   "id": "good",
+   "say": "Move your whole spine, tailbone to head.",
+   "emph": "whole",
+   "show": {
+    "pose": "cow",
+    "to": "cat",
+    "reps": 1,
+    "verdict": "good",
+    "focus": {
+     "muscle": "lowerBack"
+    },
+    "cue": {
+     "n": 3,
+     "text": "WHOLE SPINE",
+     "at": "lowerBack",
+     "side": "left"
+    },
+    "zoom": 1.3
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Follow for a new minute every day.",
+   "emph": "every",
+   "show": {
+    "pose": "cat",
+    "to": "cow",
+    "reps": 1,
+    "follow": {
+     "line": "A new routine every day"
+    },
+    "zoom": 1.2
+   }
+  }
+ ],
+ "notes": "Cat-cow (quadruped spinal flexion/extension), slow controlled rounds for 30 s, breathing cues; standard low-risk mobility drill."
+}

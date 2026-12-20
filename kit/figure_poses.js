@@ -28,12 +28,14 @@ P.kneel_hf_reach = { ...P.kneel_hf_fwd, torso: -6, head: -6,
 P.kneel_hf_arch = { ...P.kneel_hf_fwd, torso: -15, curve: -0.6, head: -10,
   arms: { near: { shoulder: 168, elbow: 6 }, far: { shoulder: 6, elbow: 16 } } };
 
-// ---- hands and knees (cat-cow): near arm/leg in front
-P.quad = { pelvis: [-130, 205], torso: 90, curve: 0, head: 10,
-  legs: { near: { knee: [-120, 24], shin: -90, foot: -6 }, far: { knee: [-135, 24], shin: -90, foot: -6 } },
-  arms: { near: { hand: [95, 20], bend: 'back' }, far: { hand: [80, 20], bend: 'back' } } };
-P.cat = { ...P.quad, pelvis: [-130, 212], torso: 86, curve: 0.7, head: 45 };
-P.cow = { ...P.quad, pelvis: [-130, 200], torso: 94, curve: -0.55, head: -35 };
+// ---- hands and knees (cat-cow): knees under hips, hands under shoulders (arms nearly straight), tops of feet on the floor
+const qLegs = { near: { knee: [-48, 24], shin: -90, foot: -86 }, far: { knee: [-60, 24], shin: -90, foot: -86 } };
+const qArms = { near: { hand: [142, 20], bend: 'back' }, far: { hand: [128, 20], bend: 'back' } };
+P.quad = { pelvis: [-50, 203], torso: 68, curve: 0, head: 8, legs: qLegs, arms: qArms };
+P.cat = { pelvis: [-50, 206], torso: 70, curve: 0.8, head: 52, legs: qLegs, arms: qArms };
+P.cow = { pelvis: [-50, 201], torso: 65, curve: -0.6, head: -30, legs: qLegs, arms: qArms };
+P.quad_nod_down = { ...P.quad, head: 55 };   // mistake: only the head moves, the spine stays flat
+P.quad_nod_up = { ...P.quad, head: -40 };
 
 // ---- standing toe-touch / hip hinge
 P.hinge = { pelvis: [-40, 345], torso: 70, curve: 0.08, head: -20,
