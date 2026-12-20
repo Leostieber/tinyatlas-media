@@ -1,0 +1,262 @@
+{
+ "name": "2026-12-25-world-in-1-map-7-antipodes",
+ "scene": "globe",
+ "chip": "WORLD IN 1 MAP",
+ "title": "Dig through Earth:\n*where do you land?*",
+ "cover_at": 1.3,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 104,
+  "key": 60
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Dig straight through Earth from the US.",
+   "emph": [
+    "through"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -98,
+      38
+     ],
+     "zoom": 1.55
+    },
+    "highlight": [
+     {
+      "country": "Contiguous USA",
+      "color": "yellow"
+     }
+    ],
+    "pulse": [
+     -98,
+     39
+    ]
+   }
+  },
+  {
+   "id": "ocean",
+   "say": "Forget China. It's almost all Indian Ocean.",
+   "emph": [
+    "ocean"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      82,
+      -36
+     ],
+     "zoom": 1.35,
+     "move": {
+      "dur": 0.8
+     }
+    },
+    "highlight": [
+     {
+      "country": "Antipode of Contiguous USA",
+      "color": "ice"
+     }
+    ],
+    "labels": [
+     {
+      "text": "THE US, FLIPPED",
+      "at": [
+       81,
+       -39
+      ],
+      "size": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "water",
+   "say": "Nothing but water, southwest of Australia.",
+   "emph": [
+    "water"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      102,
+      -33
+     ],
+     "zoom": 1.2,
+     "move": {
+      "dur": 1.6
+     }
+    },
+    "labels": [
+     {
+      "text": "AUSTRALIA",
+      "at": [
+       134,
+       -25
+      ],
+      "size": 40
+     },
+     {
+      "text": "INDIAN OCEAN",
+      "at": [
+       75,
+       -22
+      ],
+      "color": "ice",
+      "size": 40
+     }
+    ]
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "spain",
+   "say": "But dig from Spain instead.",
+   "emph": [
+    "Spain"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -3.7,
+      40.2
+     ],
+     "zoom": 2.4,
+     "whip": true
+    },
+    "highlight": [
+     {
+      "country": "Spain",
+      "color": "yellow"
+     }
+    ],
+    "pulse": [
+     -3.7,
+     40.4
+    ]
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "You pop out in New Zealand.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "New Zealand"
+   ],
+   "show": {
+    "flash": true,
+    "camera": {
+     "center": [
+      175,
+      -40.5
+     ],
+     "zoom": 4.2,
+     "move": {
+      "dur": 0.8
+     }
+    },
+    "highlight": [
+     {
+      "country": "New Zealand",
+      "color": "yellow"
+     },
+     {
+      "country": "Antipode of Spain",
+      "color": "ice"
+     }
+    ],
+    "labels": [
+     {
+      "text": "SPAIN, FLIPPED",
+      "at": [
+       176.3,
+       -40.2
+      ],
+      "dy": -95,
+      "color": "ice",
+      "size": 40
+     },
+     {
+      "text": "NEW ZEALAND",
+      "at": [
+       168.5,
+       -45.5
+      ],
+      "dy": 40,
+      "size": 38
+     }
+    ]
+   }
+  },
+  {
+   "id": "twist",
+   "say": "But over eighty percent of land sits opposite ocean.",
+   "emph": [
+    "eighty"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      120,
+      -32
+     ],
+     "zoom": 1.0,
+     "move": {
+      "dur": 1.3
+     }
+    },
+    "highlight": [
+     {
+      "country": "New Zealand",
+      "color": "yellow"
+     },
+     {
+      "country": "Antipode of Spain",
+      "color": "ice"
+     },
+     {
+      "country": "Antipode of Contiguous USA",
+      "color": "ice"
+     }
+    ],
+    "big": {
+     "text": "80%+",
+     "y": 470,
+     "size": 170,
+     "color": "ice"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Send this to someone who still digs to China.",
+   "emph": [
+    "China"
+   ],
+   "show": {
+    "camera": {
+     "center": [
+      -98,
+      38
+     ],
+     "zoom": 1.4,
+     "move": {
+      "dur": 1.5
+     }
+    },
+    "highlight": [
+     {
+      "country": "Contiguous USA",
+      "color": "yellow"
+     }
+    ],
+    "follow": {
+     "line": "A new map every day"
+    }
+   }
+  }
+ ]
+}

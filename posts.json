@@ -1308,5 +1308,49 @@
    "cta": 4
   },
   "note": "Spain in world-atlas 50m has no African polygons (no Ceuta/Melilla) and there is no Gibraltar feature, so all five outlines are undisputed in the data."
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "map-quiz-6-giants-2",
+  "format": "map-quiz",
+  "series": 6,
+  "title": "Map Quiz #6 – giant countries part two (Australia, Brazil, Mongolia)",
+  "topic_keys": [
+   "shape-quiz",
+   "australia",
+   "brazil",
+   "mongolia",
+   "giants"
+  ],
+  "file": "media/2026-12-24-map-quiz-6.mp4",
+  "commit": "4d6f4f90a4a73a18782a4a270fa35d2e34e0e01b",
+  "buffer_post_id": "6b27abf9ba690c34a1393c99",
+  "dueAt": "2026-12-24T18:30:00+01:00",
+  "caption": "Giant countries, part two: can you name all three? 🌍\n\nEasy, medium, hard. You get a three-second countdown each.\n\nEvery country we've found stays on the map. 18 down, 175 to go.\nDrop your score in the comments 👇 and tag the friend who'd get zero.\nWant to actually know the world? Follow @tinyatlas.daily.\n\n#mapquiz #geography #quiz #geographyquiz #maps",
+  "facts": [
+   {
+    "claim": "18 of 193 UN member states found after this quiz",
+    "sources": [
+     "computed: engine quiz progress (scripts/*quiz*, kit/data/un_members.json)"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-24-map-quiz-6.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "challenge",
+  "duration": 23.7,
+  "qa": "PASS (all 12 checks)",
+  "self_review": {
+   "hook": 4,
+   "clarity": 5,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 5
+  },
+  "note": "Theme 'giants' repeated because Map Quiz #5 (giants) was the best quiz so far (590 views). Australia silhouette without Macquarie Island (quiz.shape 'Australia and Tasmania'). Engine fix: the opening silhouette no longer fades in after the cover frame, so the loop check passes (before: flicker + WARN)."
  }
 ]

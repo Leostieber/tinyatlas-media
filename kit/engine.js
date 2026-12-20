@@ -62,6 +62,7 @@ const country = name => {
   if (Array.isArray(name)) f = { type: 'FeatureCollection', features: name.map(n => country(n)) };
   else if (REGIONS[name]) f = { type: 'FeatureCollection', features: L.countries50.filter(c => REGIONS[name].includes(c.id) || (name === 'Africa' && c.properties.name === 'Somaliland') || (name === 'Europe' && c.properties.name === 'Kosovo')) };
   else if (PARTS[name]) f = partOf({ ...PARTS[name], name });
+  else if (/^Antipode of /.test(name)) f = antipode(country(name.slice(12)), name);   // the place straight through the Earth (mirror image)
   else f = L.byName(name);
   if (!f) {
     const near = L.countries50.map(c => c.properties.name).filter(n => n.toLowerCase().includes(String(name).toLowerCase().slice(0, 4)));
@@ -70,6 +71,15 @@ const country = name => {
   return (cache[key] = f);
 };
 
+// antipode of a feature: every point goes to (lon ± 180, -lat). The antipodal map flips orientation, so rings are reversed
+// (else d3 would fill the rest of the sphere).
+function antipode(src, name) {
+  const pt = ([lon, lat]) => [lon > 0 ? lon - 180 : lon + 180, -lat];
+  const geom = g => g.type === 'Polygon' ? { type: 'Polygon', coordinates: g.coordinates.map(r => r.map(pt).reverse()) }
+    : g.type === 'MultiPolygon' ? { type: 'MultiPolygon', coordinates: g.coordinates.map(p => p.map(r => r.map(pt).reverse())) } : g;
+  if (src.type === 'FeatureCollection') return { type: 'FeatureCollection', features: src.features.map(x => antipode(x, name)) };
+  return { type: 'Feature', id: src.id, properties: { name }, geometry: geom(src.geometry) };
+}
 // ---------------------------------------------------------------- true-size move (from reel1)
 const toVec = ([lon, lat]) => { const l = lon * Math.PI / 180, p = lat * Math.PI / 180; return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)]; };
 const toLL = ([x, y, z]) => [Math.atan2(y, x) * 180 / Math.PI, Math.asin(clamp(z, -1, 1)) * 180 / Math.PI];
@@ -476,13 +486,13 @@ function makeReel(scriptFile, timelineFile) {
         // highlights: fade new in, old out
         const fadeIn = clamp((f - b.s + 2) / 8);
         const prevOnly = (s.prevHighlight || []).filter(h => !s.highlight.some(n => n.country === h.country));
-        prevOnly.forEach(h => X.highlight(ctx, path, featOf(h), { color: col(h.color), alpha: 1 - fadeIn }));
+        prevOnly.forEach(h => X.highlight(ctx, path, featOf(h), { color: col(h.color), alpha: 1 - fadeIn, relief: !/^Antipode of /.test(h.country) }));
         s.highlight.forEach(h => {
           const pw = (s.prevHighlight || []).find(p => p.country === h.country), was = !!pw;
           // depth: how far the tile rises (px). A change of depth between beats grows smoothly (e.g. a high plateau)
           const d1 = h.depth != null ? h.depth : 12, d0 = pw && pw.depth != null ? pw.depth : 12;
           const depth = was ? lerp(d0, d1, easeOutBack(clamp((f - b.s) / 16))) : d1;
-          X.highlight(ctx, path, featOf(h), { color: col(h.color), alpha: was ? 1 : fadeIn, depth });
+          X.highlight(ctx, path, featOf(h), { color: col(h.color), alpha: was ? 1 : fadeIn, depth, relief: !/^Antipode of /.test(h.country) });
           if (h.outline) X.drawOn(ctx, pr, featOf(h), clamp((f - b.s) / 24), { color: '#fff', width: 3 });
         });
         // lines that draw themselves: parallels line:{lat, from, to} (from/to = longitudes) or meridians line:{lon, from, to} (from/to = latitudes)
