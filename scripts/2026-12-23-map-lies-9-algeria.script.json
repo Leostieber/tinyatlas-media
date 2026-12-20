@@ -1,0 +1,300 @@
+{
+ "name": "2026-12-23-map-lies-9-algeria",
+ "scene": "map",
+ "chip": "MAP LIES #9",
+ "title": "Africa's biggest\ncountry is *huge*",
+ "cover_at": 6.85,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 112,
+  "key": 55
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Your map is hiding Africa's biggest country.",
+   "emph": [
+    "biggest"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -14,
+       16
+      ],
+      [
+       24,
+       60
+      ]
+     ]
+    },
+    "highlight": [
+     {
+      "country": "Algeria",
+      "color": "yellow"
+     }
+    ],
+    "labels": [
+     {
+      "text": "ALGERIA",
+      "at": "Algeria",
+      "size": 44
+     }
+    ]
+   }
+  },
+  {
+   "id": "normal",
+   "say": "Next to Europe, it looks pretty normal.",
+   "emph": [
+    "normal"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -17,
+       18
+      ],
+      [
+       27,
+       62
+      ]
+     ],
+     "move": {
+      "dur": 1.8
+     }
+    },
+    "labels": [
+     {
+      "text": "ALGERIA",
+      "at": "Algeria",
+      "size": 44
+     },
+     {
+      "text": "STRETCHED",
+      "at": [
+       9,
+       54
+      ],
+      "color": "coral",
+      "size": 44
+     }
+    ]
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "move",
+   "say": "Now drag it north, at true size.",
+   "emph": [
+    "true"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -16,
+       33
+      ],
+      [
+       22,
+       59
+      ]
+     ],
+     "move": {
+      "dur": 1.6
+     }
+    },
+    "move": {
+     "country": "Algeria",
+     "to": [
+      2,
+      46.5
+     ],
+     "dur": 2.4
+    },
+    "highlight": [],
+    "dim": 0.15
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "London, Paris and Rome all fit under it.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "Rome"
+   ],
+   "show": {
+    "flash": true,
+    "pulse": [
+     [
+      -0.13,
+      51.5
+     ],
+     [
+      2.35,
+      48.86
+     ],
+     [
+      12.5,
+      41.9
+     ]
+    ],
+    "labels": [
+     {
+      "text": "LONDON",
+      "at": [
+       -0.13,
+       51.5
+      ],
+      "dy": -40,
+      "size": 36
+     },
+     {
+      "text": "PARIS",
+      "at": [
+       2.35,
+       48.86
+      ],
+      "dy": -40,
+      "size": 36
+     },
+     {
+      "text": "ROME",
+      "at": [
+       12.5,
+       41.9
+      ],
+      "dy": -40,
+      "size": 36
+     }
+    ],
+    "big": {
+     "text": "TRUE SIZE",
+     "y": 480,
+     "size": 120
+    }
+   }
+  },
+  {
+   "id": "twist",
+   "say": "It's bigger than these five countries. Combined.",
+   "emph": [
+    "five"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -44,
+       34
+      ],
+      [
+       22,
+       60
+      ]
+     ],
+     "move": {
+      "dur": 1.2
+     }
+    },
+    "move": {
+     "country": "Algeria",
+     "to": [
+      -25,
+      47
+     ],
+     "dur": 1.4
+    },
+    "highlight": [
+     {
+      "country": "France",
+      "color": "coral"
+     },
+     {
+      "country": "Spain",
+      "color": "coral"
+     },
+     {
+      "country": "Germany",
+      "color": "coral"
+     },
+     {
+      "country": "Italy",
+      "color": "coral"
+     },
+     {
+      "country": "United Kingdom",
+      "color": "coral"
+     }
+    ],
+    "labels": [
+     {
+      "text": "ALGERIA · 2.38M KM²",
+      "at": "@moved",
+      "size": 38
+     },
+     {
+      "text": "ALL 5 · 1.96M KM²",
+      "at": [
+       4,
+       46.5
+      ],
+      "size": 38
+     }
+    ],
+    "big": {
+     "text": "ALGERIA WINS",
+     "y": 480,
+     "size": 120
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Follow for map lies part ten.",
+   "emph": [
+    "follow"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -14,
+       16
+      ],
+      [
+       24,
+       60
+      ]
+     ],
+     "move": {
+      "dur": 1.4
+     }
+    },
+    "move": {
+     "country": "Algeria",
+     "to": [
+      2.63,
+      28.06
+     ],
+     "dur": 1.4
+    },
+    "highlight": [
+     {
+      "country": "Algeria",
+      "color": "yellow"
+     }
+    ],
+    "dim": 0,
+    "follow": {
+     "line": "Map Lies #10 on Saturday"
+    }
+   }
+  }
+ ]
+}

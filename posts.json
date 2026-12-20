@@ -1171,5 +1171,71 @@
    "cta": 4
   },
   "note": "New mechanic for Map Lies: meridian lines (like Map Lies #4 with latitude). South America not highlighted as a region (disputed outlines: Guyana/Venezuela, Argentina); only Peru highlighted."
+ },
+ {
+  "date": "2026-12-21",
+  "slug": "world-in-1-map-6-water-hemisphere",
+  "format": "world-in-1-map",
+  "series": 6,
+  "title": "Half of Earth is almost all water (water hemisphere vs land hemisphere)",
+  "topic_keys": [
+   "water-hemisphere",
+   "land-hemisphere",
+   "ocean",
+   "nantes",
+   "france",
+   "australia",
+   "new-zealand"
+  ],
+  "file": "media/2026-12-21-world-in-1-map-6-water-hemisphere.mp4",
+  "commit": "804a1072265b36f7408844dcd63afd7e114d002e",
+  "buffer_post_id": "6b27a7dd544619e160fb98d2",
+  "dueAt": "2026-12-21T18:30:00+01:00",
+  "caption": "Half of Earth is almost all water. 🌊\n\nCentre the globe near New Zealand and you get the \"water hemisphere\": about 89% ocean. Spin to the exact opposite side and the \"land hemisphere\", centred near Nantes in France, holds about 80% of all the land on Earth.\n\nSave this for your next trivia night 📌\nFollow @tinyatlas.daily and level up your geography, one map at a time.\n\n#maps #geography #ocean #earth #funfacts",
+  "facts": [
+   {
+    "claim": "The water hemisphere (centre 47°13′S 178°28′E, near the Bounty Islands) is about 89% water",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Land_and_water_hemispheres ('approximately 89 percent water')",
+     "computed: 30,000-point sample on world-atlas 110m land, hemisphere centred 47.22°S 178.47°E: 10.9% land, 89.1% water"
+    ]
+   },
+   {
+    "claim": "The opposite (land) hemisphere holds about 80% of all land",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Land_and_water_hemispheres ('80.1 percent')",
+     "computed: 40,000-point sample on world-atlas 110m: hemisphere centred on Nantes holds 81.3% of land"
+    ]
+   },
+   {
+    "claim": "Its centre is near Nantes, France",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Land_and_water_hemispheres (1945: 47°13′N 1°32′W in Nantes; 1913: Île Dumet near Piriac-sur-Mer)",
+     "computed: grid search for the land-maximising centre; Nantes-centred share (81.3%) equals the maximum found; optimum region is flat (38.5–50°N, 6.5°W–3.5°E)"
+    ]
+   },
+   {
+    "claim": "Australia lies entirely within the water hemisphere",
+    "sources": [
+     "computed: d3.geoDistance from the centre: Perth 49°, Sydney 24° (< 90°)"
+    ]
+   }
+  ],
+  "metrics": {},
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "script": "scripts/2026-12-21-world-in-1-map-6-water-hemisphere.script.json",
+  "pipeline": "voice-first v1",
+  "hook_type": "impossible-sounding",
+  "duration": 17.0,
+  "qa": "PASS (all 12 checks)",
+  "self_review": {
+   "hook": 4,
+   "clarity": 4,
+   "pacing": 4,
+   "payoff": 4,
+   "polish": 4,
+   "cta": 4
+  }
  }
 ]
