@@ -1,0 +1,314 @@
+{
+ "name": "2026-12-20-map-lies-8-longitude",
+ "scene": "map",
+ "chip": "MAP LIES #8",
+ "title": "South America\nis way *east*",
+ "cover_at": 2.8,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "music": {
+  "bpm": 108,
+  "key": 59
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Draw a line straight down from Detroit.",
+   "emph": [
+    "Detroit"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -104,
+       -56
+      ],
+      [
+       -38,
+       62
+      ]
+     ]
+    },
+    "line": {
+     "lon": -83.05,
+     "from": 42.33,
+     "to": -56,
+     "draw": 2.6,
+     "color": "yellow"
+    },
+    "pulse": [
+     -83.05,
+     42.33
+    ],
+    "labels": [
+     {
+      "text": "DETROIT",
+      "at": [
+       -83.05,
+       42.33
+      ],
+      "dy": -46,
+      "size": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "miss",
+   "say": "It misses South America. Completely.",
+   "emph": [
+    "misses"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -104,
+       -56
+      ],
+      [
+       -38,
+       56
+      ]
+     ],
+     "move": {
+      "dur": 1.6
+     }
+    },
+    "labels": [
+     {
+      "text": "SOUTH AMERICA",
+      "at": [
+       -60,
+       -14
+      ],
+      "size": 44
+     },
+     {
+      "text": "MISSED",
+      "at": [
+       -92,
+       -24
+      ],
+      "color": "coral",
+      "size": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "mainland",
+   "say": "The whole mainland sits to the east.",
+   "emph": [
+    "east"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -96,
+       -20
+      ],
+      [
+       -62,
+       10
+      ]
+     ],
+     "move": {
+      "dur": 1.0
+     }
+    },
+    "highlight": [
+     {
+      "country": "Peru",
+      "color": "yellow"
+     }
+    ],
+    "pulse": [
+     -81.33,
+     -4.68
+    ],
+    "labels": [
+     {
+      "text": "DETROIT LINE · 83°W",
+      "at": [
+       -83.05,
+       6.5
+      ],
+      "color": "yellow",
+      "size": 34
+     },
+     {
+      "text": "PERU'S TIP · 81°W",
+      "at": [
+       -73.5,
+       -2.2
+      ],
+      "size": 34
+     }
+    ]
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "miami",
+   "say": "Now try Miami. Lima, Peru is further east.",
+   "emph": [
+    "Lima"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -98,
+       -16
+      ],
+      [
+       -62,
+       30
+      ]
+     ],
+     "move": {
+      "dur": 0.9
+     }
+    },
+    "line": {
+     "lon": -80.19,
+     "from": 25.76,
+     "to": -16,
+     "draw": 1.6,
+     "color": "coral"
+    },
+    "pulse": [
+     [
+      -80.19,
+      25.76
+     ],
+     [
+      -77.04,
+      -12.05
+     ]
+    ],
+    "labels": [
+     {
+      "text": "MIAMI · 80.2°W",
+      "at": [
+       -71.5,
+       25.76
+      ],
+      "color": "coral",
+      "size": 34
+     },
+     {
+      "text": "LIMA · 77.0°W",
+      "at": [
+       -69.5,
+       -12.05
+      ],
+      "color": "coral",
+      "size": 34
+     }
+    ]
+   }
+  },
+  {
+   "id": "reveal",
+   "say": "And Santiago, Chile? It's east of New York.",
+   "gap_before": 0.35,
+   "reveal": true,
+   "emph": [
+    "New York"
+   ],
+   "show": {
+    "flash": true,
+    "camera": {
+     "bbox": [
+      [
+       -100,
+       -40
+      ],
+      [
+       -48,
+       44
+      ]
+     ],
+     "move": {
+      "dur": 0.9
+     }
+    },
+    "line": {
+     "lon": -74.01,
+     "from": 40.71,
+     "to": -36,
+     "draw": 1.4,
+     "color": "ice"
+    },
+    "pulse": [
+     [
+      -74.01,
+      40.71
+     ],
+     [
+      -70.65,
+      -33.46
+     ]
+    ],
+    "labels": [
+     {
+      "text": "NEW YORK · 74.0°W",
+      "at": [
+       -55,
+       40.71
+      ],
+      "color": "ice",
+      "size": 34
+     },
+     {
+      "text": "SANTIAGO · 70.6°W",
+      "at": [
+       -53.5,
+       -33.46
+      ],
+      "color": "ice",
+      "size": 34
+     }
+    ],
+    "big": {
+     "text": "FURTHER EAST",
+     "y": 720,
+     "size": 120
+    },
+    "highlight": []
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Follow for map lies part nine.",
+   "emph": [
+    "follow"
+   ],
+   "show": {
+    "camera": {
+     "bbox": [
+      [
+       -104,
+       -56
+      ],
+      [
+       -38,
+       62
+      ]
+     ],
+     "move": {
+      "dur": 1.4
+     }
+    },
+    "highlight": [],
+    "follow": {
+     "line": "Map Lies #9 on Wednesday"
+    }
+   }
+  }
+ ]
+}
