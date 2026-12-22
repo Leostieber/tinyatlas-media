@@ -1,0 +1,363 @@
+{
+ "name": "planet-quiz-7-from-space",
+ "narration": 2,
+ "voice": "am_fenrir",
+ "scene3d": "planet",
+ "accent": "#FFC83D",
+ "chip": "MAP QUIZ #7",
+ "title": "Which country\n*from space?*",
+ "title_y": 300,
+ "music": {
+  "bpm": 100,
+  "key": 53,
+  "mood": "playful",
+  "drop": "a1"
+ },
+ "view": [
+  173,
+  -41
+ ],
+ "turn": 0,
+ "caption_box": "rgba(6,14,32,.74)",
+ "quiz_countries": [
+  "New Zealand",
+  "Norway",
+  "Papua New Guinea"
+ ],
+ "countries": [
+  {
+   "id": "c1",
+   "names": [
+    "New Zealand"
+   ],
+   "color": "#3DDC97",
+   "lon": [
+    165,
+    179
+   ],
+   "lat": [
+    -48,
+    -34
+   ]
+  },
+  {
+   "id": "c2",
+   "names": [
+    "Norway"
+   ],
+   "color": "#FFC83D",
+   "lon": [
+    4,
+    32
+   ],
+   "lat": [
+    57,
+    72
+   ]
+  },
+  {
+   "id": "c3",
+   "names": [
+    "Papua New Guinea"
+   ],
+   "color": "#FF6B5D"
+  },
+  {
+   "id": "found",
+   "names": [
+    "Italy",
+    "Madagascar",
+    "Austria",
+    "Mexico",
+    "Vietnam",
+    "Hungary",
+    "United Kingdom",
+    "Iceland",
+    "Sri Lanka",
+    "Greece",
+    "Switzerland",
+    "Czechia",
+    "Canada",
+    "Saudi Arabia",
+    "Kazakhstan",
+    "Australia",
+    "Brazil",
+    "Mongolia"
+   ],
+   "color": "#35D0BA"
+  }
+ ],
+ "shots": {
+  "q1": {
+   "at": [
+    172.6,
+    -41.2
+   ],
+   "km": 2700,
+   "dy": -60
+  },
+  "q1b": {
+   "at": [
+    172.6,
+    -41.2
+   ],
+   "km": 2350,
+   "tilt": 14,
+   "dy": -60
+  },
+  "q2": {
+   "at": [
+    15.5,
+    64.6
+   ],
+   "km": 2700,
+   "dy": -60
+  },
+  "q2b": {
+   "at": [
+    15.5,
+    64.6
+   ],
+   "km": 2350,
+   "tilt": 14,
+   "dy": -60
+  },
+  "q3": {
+   "at": [
+    146.6,
+    -6.4
+   ],
+   "km": 2700,
+   "dy": -60
+  },
+  "q3b": {
+   "at": [
+    146.6,
+    -6.4
+   ],
+   "km": 2350,
+   "tilt": 14,
+   "dy": -60
+  },
+  "all": {
+   "focus": [
+    0,
+    0,
+    0
+   ],
+   "dist": 5.4,
+   "az": -1.5,
+   "el": 0.25,
+   "dy": -40
+  }
+ },
+ "start": {
+  "shot": "q1",
+  "clouds": 0,
+  "night": 0,
+  "c1": 0,
+  "c2": 0,
+  "c3": 0,
+  "found": 0,
+  "sun": -10,
+  "sunel": 0.5
+ },
+ "beats": [
+  {
+   "id": "q1",
+   "say": "Can you name this country from space?",
+   "emph": [
+    "space"
+   ],
+   "countdown": {
+    "from": 3
+   }
+  },
+  {
+   "id": "a1",
+   "say": "{r1}New Zealand. That was easy.",
+   "emph": [
+    "New Zealand"
+   ],
+   "pause_after": 0.5
+  },
+  {
+   "id": "q2",
+   "say": "What about {i2}this one?",
+   "countdown": {
+    "from": 3
+   }
+  },
+  {
+   "id": "a2",
+   "say": "{r2}Norway. Nice.",
+   "emph": [
+    "Norway"
+   ],
+   "pause_after": 0.5
+  },
+  {
+   "id": "q3",
+   "say": "Now the {i3}hard one.",
+   "emph": [
+    "hard"
+   ],
+   "countdown": {
+    "from": 3
+   }
+  },
+  {
+   "id": "a3",
+   "say": "{r3}Papua New Guinea.",
+   "emph": [
+    "Papua New Guinea"
+   ],
+   "pause_after": 0.6
+  },
+  {
+   "id": "cta",
+   "say": "How many did you get? Comment your {score}score.",
+   "emph": [
+    "score"
+   ]
+  }
+ ],
+ "keys": [
+  {
+   "at": "q1",
+   "dur": 5.0,
+   "ease": "soft",
+   "set": {
+    "shot": "q1b"
+   },
+   "sound": false
+  },
+  {
+   "at": "r1-0.05",
+   "dur": 0.35,
+   "set": {
+    "c1": 1
+   }
+  },
+  {
+   "hit": "i2+0.3",
+   "dur": 1.35,
+   "set": {
+    "shot": "q2"
+   }
+  },
+  {
+   "at": "i2+0.35",
+   "dur": 4.0,
+   "ease": "soft",
+   "set": {
+    "shot": "q2b"
+   },
+   "sound": false
+  },
+  {
+   "at": "r2-0.05",
+   "dur": 0.35,
+   "set": {
+    "c2": 1
+   }
+  },
+  {
+   "hit": "i3+0.4",
+   "dur": 1.35,
+   "set": {
+    "shot": "q3"
+   }
+  },
+  {
+   "at": "i3+0.45",
+   "dur": 4.0,
+   "ease": "soft",
+   "set": {
+    "shot": "q3b"
+   },
+   "sound": false
+  },
+  {
+   "at": "r3-0.05",
+   "dur": 0.35,
+   "set": {
+    "c3": 1
+   }
+  },
+  {
+   "at": "cta-0.2",
+   "dur": 1.6,
+   "set": {
+    "shot": "all",
+    "found": 1,
+    "clouds": 0.35
+   }
+  }
+ ],
+ "marks": [
+  {
+   "at": "r1",
+   "until": "q2",
+   "type": "big",
+   "text": "NEW ZEALAND",
+   "y": 330,
+   "size": 150,
+   "color": "#3DDC97"
+  },
+  {
+   "at": "r2",
+   "until": "q3",
+   "type": "big",
+   "text": "NORWAY",
+   "y": 330,
+   "size": 170,
+   "color": "#FFC83D"
+  },
+  {
+   "at": "r3",
+   "until": "cta-0.1",
+   "type": "big",
+   "text": "PAPUA NEW GUINEA",
+   "y": 330,
+   "size": 130,
+   "color": "#FF8A7D"
+  },
+  {
+   "at": "cta+0.7",
+   "type": "big",
+   "from": 18,
+   "to": 21,
+   "dur": 0.8,
+   "suffix": " / 193",
+   "sub": "COUNTRIES FOUND",
+   "y": 300,
+   "size": 130,
+   "color": "#35D0BA"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "r1",
+   "fx": "chime"
+  },
+  {
+   "at": "r2",
+   "fx": "chime"
+  },
+  {
+   "at": "r3",
+   "fx": "chime"
+  }
+ ],
+ "follow": {
+  "at": "score-0.6",
+  "line": "A new round every week"
+ },
+ "sun_follows": true,
+ "exposure": 1.25,
+ "pron": {
+  "Papua": "pˈæpuːə"
+ },
+ "_note": "Draft for Map Quiz #7: rename (date), re-check quiz_found.py, then build. Satellite texture is sharp enough from about 2,300 km visible height upwards: pick countries that fill at least that."
+}

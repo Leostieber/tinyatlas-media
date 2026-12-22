@@ -1,0 +1,430 @@
+{
+ "name": "planet-map-lies-11-antarctica",
+ "narration": 2,
+ "voice": "am_fenrir",
+ "scene3d": "planet",
+ "accent": "#FFC83D",
+ "chip": "MAP LIES #11",
+ "title": "This is *not*\nAntarctica",
+ "title_y": 420,
+ "music": {
+  "bpm": 96,
+  "key": 52,
+  "mood": "wonder",
+  "drop": "there"
+ },
+ "view": [
+  10,
+  -30
+ ],
+ "turn": 0,
+ "countries": [
+  {
+   "id": "ant",
+   "names": [
+    "Antarctica"
+   ],
+   "color": "#7FE3FF",
+   "to": [
+    19,
+    3
+   ],
+   "turn": 40
+  },
+  {
+   "id": "dots",
+   "dots": [
+    [
+     -32,
+     0
+    ],
+    [
+     -32,
+     -22
+    ],
+    [
+     -32,
+     -44
+    ],
+    [
+     -32,
+     -63
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     -22
+    ],
+    [
+     10,
+     -44
+    ],
+    [
+     10,
+     -63
+    ],
+    [
+     52,
+     0
+    ],
+    [
+     52,
+     -22
+    ],
+    [
+     52,
+     -44
+    ],
+    [
+     52,
+     -63
+    ]
+   ],
+   "km": 900,
+   "color": "#FFC83D"
+  }
+ ],
+ "shots": {
+  "wall": {
+   "focus": [
+    0,
+    -0.86,
+    1
+   ],
+   "dist": 6.6,
+   "az": 0,
+   "el": 0
+  },
+  "globe": {
+   "focus": [
+    0,
+    -0.05,
+    0
+   ],
+   "dist": 5.5,
+   "az": 0.0,
+   "el": -0.25
+  },
+  "south": {
+   "focus": [
+    0,
+    0,
+    0
+   ],
+   "dist": 5.0,
+   "az": 0.25,
+   "el": -1.12,
+   "dy": -90
+  },
+  "africa": {
+   "focus": [
+    0,
+    0.02,
+    0
+   ],
+   "dist": 5.5,
+   "az": 0.13,
+   "el": 0.06,
+   "dy": -110
+  },
+  "africa_b": {
+   "focus": [
+    0.05,
+    0.02,
+    0.1
+   ],
+   "dist": 4.9,
+   "az": 0.2,
+   "el": 0.05,
+   "dy": -110
+  },
+  "west": {
+   "focus": [
+    -1.9,
+    -0.98,
+    1
+   ],
+   "dist": 6.0,
+   "az": 0,
+   "el": 0
+  },
+  "tall": {
+   "focus": [
+    0,
+    -0.36,
+    1
+   ],
+   "dist": 7.7,
+   "az": 0,
+   "el": 0
+  }
+ },
+ "start": {
+  "shot": "west",
+  "flat": 1,
+  "clouds": 0,
+  "night": 0,
+  "ant": 1,
+  "mv_ant": 0,
+  "sun": 20,
+  "sunel": 0.42,
+  "dots": 0
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "On your map, Antarctica looks {endless}endless.",
+   "emph": [
+    "endless"
+   ]
+  },
+  {
+   "id": "why",
+   "say": "But flat maps {stretch}stretch everything near the poles.",
+   "emph": [
+    "stretch"
+   ]
+  },
+  {
+   "id": "rollb",
+   "say": "So let's {roll}roll it back into a globe.",
+   "emph": [
+    "globe"
+   ],
+   "pause_after": 0.6
+  },
+  {
+   "id": "real",
+   "say": "{there}There it is. The real one.",
+   "emph": [
+    "real"
+   ]
+  },
+  {
+   "id": "slideb",
+   "say": "Now {slide}slide it over Africa.",
+   "emph": [
+    "Africa"
+   ],
+   "pause_after": 0.6
+  },
+  {
+   "id": "half",
+   "say": "It covers {less}less than half.",
+   "emph": [
+    "less than half"
+   ],
+   "pause_after": 0.6
+  },
+  {
+   "id": "cta",
+   "say": "Follow for map lies part twelve.",
+   "emph": [
+    "Follow"
+   ]
+  }
+ ],
+ "keys": [
+  {
+   "at": "start",
+   "dur": 3.3,
+   "ease": "inOut",
+   "set": {
+    "shot": "wall"
+   },
+   "sound": false
+  },
+  {
+   "at": "endless",
+   "dur": 0.25,
+   "set": {
+    "ant": 1.35
+   },
+   "sound": false
+  },
+  {
+   "at": "endless+0.3",
+   "dur": 0.6,
+   "set": {
+    "ant": 1
+   },
+   "sound": false
+  },
+  {
+   "at": "why-0.1",
+   "dur": 1.5,
+   "set": {
+    "shot": "tall"
+   }
+  },
+  {
+   "at": "stretch-0.15",
+   "dur": 0.5,
+   "set": {
+    "dots": 1
+   },
+   "sound": false
+  },
+  {
+   "at": "stretch+0.6",
+   "dur": 0.35,
+   "set": {
+    "dots": 1.5
+   },
+   "sound": false
+  },
+  {
+   "at": "stretch+1.0",
+   "dur": 0.5,
+   "set": {
+    "dots": 1
+   },
+   "sound": false
+  },
+  {
+   "at": "roll-0.1",
+   "dur": 2.5,
+   "ease": "inOut",
+   "set": {
+    "flat": 0,
+    "shot": "globe"
+   }
+  },
+  {
+   "hit": "there+0.45",
+   "dur": 1.5,
+   "set": {
+    "shot": "south",
+    "sunel": -0.75
+   }
+  },
+  {
+   "at": "there-0.1",
+   "dur": 0.7,
+   "set": {
+    "dots": 0
+   },
+   "sound": false
+  },
+  {
+   "at": "roll+1.4",
+   "dur": 1.0,
+   "set": {
+    "clouds": 0.35
+   },
+   "sound": false
+  },
+  {
+   "at": "there+0.4",
+   "dur": 2.4,
+   "ease": "soft",
+   "set": {
+    "spin": 16
+   },
+   "sound": false
+  },
+  {
+   "at": "slide",
+   "dur": 1.9,
+   "ease": "inOut",
+   "set": {
+    "mv_ant": 1,
+    "shot": "africa",
+    "clouds": 0,
+    "sunel": 0.35,
+    "spin": 0
+   }
+  },
+  {
+   "at": "half-0.1",
+   "dur": 3.0,
+   "ease": "soft",
+   "set": {
+    "shot": "africa_b"
+   },
+   "sound": false
+  },
+  {
+   "at": "cta",
+   "dur": 1.4,
+   "set": {
+    "shot": "africa"
+   }
+  }
+ ],
+ "marks": [
+  {
+   "at": "stretch",
+   "until": "rollb-0.1",
+   "type": "big",
+   "text": "SAME SIZE",
+   "sub": "every circle, 900 km wide",
+   "y": 300,
+   "size": 120,
+   "color": "#FFC83D"
+  },
+  {
+   "at": "less",
+   "until": "cta",
+   "type": "big",
+   "text": "47%",
+   "sub": "of Africa, ice shelves included",
+   "y": 330,
+   "size": 190,
+   "color": "#7FE3FF"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "stretch-0.1",
+   "fx": "pop"
+  },
+  {
+   "at": "stretch+0.05",
+   "fx": "pop"
+  },
+  {
+   "at": "stretch+0.2",
+   "fx": "pop"
+  },
+  {
+   "at": "roll",
+   "fx": "swell"
+  },
+  {
+   "at": "roll+1.2",
+   "fx": "whoosh"
+  },
+  {
+   "at": "slide+0.2",
+   "fx": "swell"
+  },
+  {
+   "at": "less",
+   "fx": "chime",
+   "gain": 0.8
+  },
+  {
+   "at": "less",
+   "fx": "boom",
+   "gain": 0.6
+  },
+  {
+   "at": "end-0.9",
+   "fx": "whoosh"
+  }
+ ],
+ "follow": {
+  "at": "cta",
+  "line": "Map Lies #12 is next"
+ },
+ "caption_box": "rgba(6,14,32,.74)",
+ "facts": [
+  "Antarctica 14.2 M km2: NASA SVS; AntarcticGlaciers.org (14 M)",
+  "Africa 30.37 M km2: Wikipedia; Scientific American table (30.4)",
+  "14.2 / 30.37 = 46.8 %; moved as a rigid turn of the sphere, so size is exact"
+ ]
+}

@@ -42,6 +42,7 @@ The very first run (Sunday 2026-12-06) must include **Map Lies #2** – Map Lies
 9. **Schedule** each reel in Buffer (see Buffer post) for its day at 18:30.
    After creating, call `get_post` and check there is no `error`. If Buffer rejects a video, retry once with the
    raw URL `https://raw.githubusercontent.com/Leostieber/tinyatlas-media/<SHA>/media/<file>.mp4`; if it still fails, skip it and report.
+   jsDelivr only serves files up to 20 MB: for a bigger reel use the raw URL straight away.
 10. **Log** every reel in `posts.json` (schema below), commit + push.
 11. **Report** to Leo in German: the 7 titles with dates, last week's best reel (with numbers), anything that failed.
 

@@ -1,0 +1,176 @@
+{
+ "note": "Finished reels, checked on 2026-12-22. Schedule these first (day = suggestion, 18:30 Europe/Vienna, only if that day is still free), log them in posts.json, then remove them here.",
+ "reels": [
+  {
+   "day": "2026-12-27",
+   "slug": "earth-3d-1-water-ball",
+   "format": "earth-3d",
+   "series": 1,
+   "title": "Earth, but 3D – all the water on Earth as one ball",
+   "topic_keys": [
+    "water",
+    "usgs",
+    "oceans",
+    "fresh-water",
+    "lakes",
+    "rivers"
+   ],
+   "hook_type": "what-if",
+   "caption": "All the water on Earth fits into one ball. 💧\n\nEvery ocean, glacier and cloud together would make a sphere about 1,385 km wide. All the liquid fresh water? About 273 km. And every lake and river on the planet: just 56 km across.\n\nSave this for your next trivia night 📌\nWant to actually know the world? Follow @tinyatlas.daily.\n\n#earth #water #geography #science #funfacts",
+   "facts": [
+    {
+     "claim": "A sphere of all water on, in and above Earth is about 860 miles (1,385 km) wide",
+     "sources": [
+      "https://www.usgs.gov/media/files/all-water-earth-a-sphere-placed-over-a-dry-globe",
+      "https://earthsky.org/earth/if-you-made-a-sphere-of-all-earths-water-how-big-would-it-be/",
+      "https://www.universetoday.com/articles/earth-has-less-water-than-you-think"
+     ]
+    },
+    {
+     "claim": "Liquid fresh water: 272.8 km; fresh water in lakes and rivers: 56.2 km",
+     "sources": [
+      "https://www.usgs.gov/media/files/all-water-earth-a-sphere-placed-over-a-dry-globe",
+      "computed from the USGS volumes: 10,633,450 km³ → 272.8 km; 93,113 km³ → 56.2 km"
+     ]
+    },
+    {
+     "claim": "Most of the water people use every day comes from rivers and lakes",
+     "sources": [
+      "https://www.usgs.gov/media/files/all-water-earth-a-sphere-placed-over-a-dry-globe"
+     ]
+    }
+   ],
+   "file": "media/2026-12-27-earth-3d-1-water-ball.mp4",
+   "script": "scripts/2026-12-27-earth-3d-1-water-ball.script.json",
+   "duration": 25.2,
+   "voice": "am_fenrir",
+   "ai_label": true,
+   "qa": "PASS (qa3)"
+  },
+  {
+   "day": "2026-12-28",
+   "slug": "100-people-1-continents",
+   "format": "100-people",
+   "series": 1,
+   "title": "If Earth had 100 people – where would they live?",
+   "topic_keys": [
+    "100-people",
+    "population",
+    "continents",
+    "asia",
+    "africa",
+    "oceania"
+   ],
+   "hook_type": "what-if",
+   "caption": "If Earth had only 100 people, 59 of them would live in Asia. 🌏\n\n19 in Africa, 9 in Europe, 8 in Latin America and the Caribbean, 5 in the US and Canada. And Oceania? About half a person. (UN figures for 2025, rounded.)\n\nWhich group are you in? Tell me below 👇\nFollow @tinyatlas.daily: a few seconds a day and you'll know the world better than your friends.\n\n#population #geography #world #continents #funfacts",
+   "facts": [
+    {
+     "claim": "Shares of the world population 2025: Asia 58.7, Africa 18.8, Europe 9.0, Latin America and Caribbean 8.1, US and Canada 4.7, Oceania 0.6 %",
+     "sources": [
+      "https://statisticstimes.com/demographics/continents-by-population.php (UN WPP 2024)",
+      "https://ined.fr/en/everything_about_population/data/world-projections/projections-by-continent (UN WPP 2022: 58.9 / 18.5 / 9.1 / 8.2 / 4.7 / 0.6)",
+      "https://worldometers.info/world-population/population-by-region/ (2026: Asia 58.6, Africa 19.1, Europe 9.0, Oceania 0.57)"
+     ]
+    }
+   ],
+   "file": "media/2026-12-28-100-people-1-continents.mp4",
+   "script": "scripts/2026-12-28-100-people-1-continents.script.json",
+   "duration": 21.9,
+   "voice": "am_fenrir",
+   "ai_label": true,
+   "qa": "PASS (qa3)"
+  },
+  {
+   "day": "2026-12-29",
+   "slug": "map-lies-11-antarctica",
+   "format": "map-lies",
+   "series": 11,
+   "title": "Map Lies #11 – Antarctica covers less than half of Africa",
+   "topic_keys": [
+    "antarctica",
+    "africa",
+    "mercator",
+    "globe",
+    "true-size"
+   ],
+   "hook_type": "contradiction",
+   "caption": "That endless white strip at the bottom of your map? Not the real Antarctica. 🧊\n\nFlat maps stretch everything near the poles. Rolled back into a globe, Antarctica covers about 14.2 million km², roughly 47% of Africa.\n\nSend this to someone who still trusts maps 👇\nFollow @tinyatlas.daily and win every geography argument from now on. Map Lies part 12 is next.\n\n#maps #geography #antarctica #africa #mercator",
+   "facts": [
+    {
+     "claim": "Antarctica covers about 14.2 million km²",
+     "sources": [
+      "https://science.nasa.gov/svs/compare-the-size-of-antarctica-to-the-continental-united-states/",
+      "https://www.antarcticglaciers.org/antarctica-2/introductory-antarctic-resources/introduction-to-antarctica/ (14 million)"
+     ]
+    },
+    {
+     "claim": "Africa covers about 30.4 million km², so Antarctica is about 47 % of it",
+     "sources": [
+      "https://en.wikipedia.org/wiki/Africa (30,370,000 km²)",
+      "https://www.scientificamerican.com/blog/observations/africa-is-way-bigger-than-you-think/ (30.4)",
+      "computed: 14.2 / 30.37 = 46.8 %"
+     ]
+    }
+   ],
+   "file": "media/2026-12-29-map-lies-11-antarctica.mp4",
+   "script": "scripts/2026-12-29-map-lies-11-antarctica.script.json",
+   "duration": 20.2,
+   "voice": "am_fenrir",
+   "ai_label": true,
+   "qa": "PASS (qa3)"
+  },
+  {
+   "day": "2026-12-30",
+   "slug": "to-scale-1-ocean-depth",
+   "format": "to-scale",
+   "series": 1,
+   "title": "To scale – how deep is the ocean?",
+   "topic_keys": [
+    "ocean-depth",
+    "challenger-deep",
+    "burj-khalifa",
+    "everest",
+    "sunlight-zone"
+   ],
+   "hook_type": "you-have-no-idea",
+   "caption": "Hang Mount Everest from the surface of the ocean, and it still wouldn't touch the bottom. 🌊\n\nSunlight fades at about 200 m. The tallest building on Earth would reach down 828 m. The average ocean is about 3,700 m deep, and the deepest point lies at 10,935 m: two kilometers below Everest's upside-down peak.\n\nSend this to someone who loves the sea 👇\nFollow @tinyatlas.daily: one look a day, and the world starts making sense.\n\n#ocean #everest #geography #science #funfacts",
+   "facts": [
+    {
+     "claim": "Challenger Deep 10,935 m, average ocean depth 3,682 m",
+     "sources": [
+      "https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/",
+      "https://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean",
+      "https://www.sciencefocus.com/planet-earth/how-deep-is-the-ocean"
+     ]
+    },
+    {
+     "claim": "Rarely any significant light beyond 200 m",
+     "sources": [
+      "https://oceanservice.noaa.gov/facts/light_travel.html",
+      "https://www.whoi.edu/ocean-learning-hub/ocean-topics/how-the-ocean-works/ocean-zones/sunlit-zone/"
+     ]
+    },
+    {
+     "claim": "Burj Khalifa, 828 m, tallest building (as of autumn 2026)",
+     "sources": [
+      "https://www.guinnessworldrecords.com/records/icons/burj-khalifa-the-tallest-building-in-the-world",
+      "https://www.ingenieur.de/technik/fachbereiche/architektur/828-meter-reichen-noch-fuer-platz-1-das-sind-die-hoechsten-gebaeude-der-welt/"
+     ]
+    },
+    {
+     "claim": "Everest 8,849 m; 10,935 − 8,849 = 2,086 m; 3,682 / 828 = 4.4",
+     "sources": [
+      "https://www.sciencefocus.com/planet-earth/how-deep-is-the-ocean",
+      "computed"
+     ]
+    }
+   ],
+   "file": "media/2026-12-30-to-scale-1-ocean-depth.mp4",
+   "script": "scripts/2026-12-30-to-scale-1-ocean-depth.script.json",
+   "duration": 26.4,
+   "voice": "am_fenrir",
+   "ai_label": true,
+   "qa": "PASS (qa3)"
+  }
+ ]
+}

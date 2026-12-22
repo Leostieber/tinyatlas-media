@@ -1,0 +1,568 @@
+{
+ "name": "crowd-100-people",
+ "narration": 2,
+ "voice": "am_fenrir",
+ "scene3d": "crowd",
+ "accent": "#FFE14D",
+ "chip": "THE WORLD AS 100 PEOPLE",
+ "title": "If Earth had\n*100 people*",
+ "title_y": 300,
+ "music": {
+  "bpm": 104,
+  "key": 55,
+  "mood": "playful",
+  "drop": "asia"
+ },
+ "groups": [
+  {
+   "id": "asia",
+   "n": 59,
+   "name": "ASIA",
+   "color": "#FFD23F",
+   "pos": [
+    0.35,
+    -3.2
+   ]
+  },
+  {
+   "id": "africa",
+   "n": 19,
+   "name": "AFRICA",
+   "color": "#1D2B53",
+   "pos": [
+    -1.65,
+    1.35
+   ]
+  },
+  {
+   "id": "europe",
+   "n": 9,
+   "name": "EUROPE",
+   "color": "#19C7C1",
+   "pos": [
+    1.75,
+    1.0
+   ]
+  },
+  {
+   "id": "latin",
+   "n": 8,
+   "name": "LATIN AMERICA",
+   "color": "#8E2F9C",
+   "pos": [
+    1.75,
+    4.0
+   ]
+  },
+  {
+   "id": "north",
+   "n": 5,
+   "name": "US + CANADA",
+   "color": "#FFFFFF",
+   "pos": [
+    -1.45,
+    4.6
+   ]
+  }
+ ],
+ "half": {
+  "id": "half",
+  "color": "#2BD16B",
+  "pos": [
+   0.12,
+   3.35
+  ],
+  "part": 0.5
+ },
+ "shots": {
+  "crowd": {
+   "focus": [
+    0,
+    0.35,
+    1.2
+   ],
+   "dist": 13.2,
+   "az": -0.1,
+   "el": 0.42,
+   "dy": 90
+  },
+  "close": {
+   "focus": [
+    0,
+    0.4,
+    1.4
+   ],
+   "dist": 10.6,
+   "az": 0.18,
+   "el": 0.34,
+   "dy": 90
+  },
+  "asia": {
+   "focus": [
+    0.35,
+    0.3,
+    -2.9
+   ],
+   "dist": 11.4,
+   "az": 0.1,
+   "el": 0.52,
+   "dy": 150
+  },
+  "africa": {
+   "focus": [
+    -1.45,
+    0.3,
+    1.5
+   ],
+   "dist": 8.2,
+   "az": -0.16,
+   "el": 0.48,
+   "dy": 130
+  },
+  "europe": {
+   "focus": [
+    1.35,
+    0.3,
+    2.3
+   ],
+   "dist": 10.6,
+   "az": 0.14,
+   "el": 0.6,
+   "dy": 60
+  },
+  "north": {
+   "focus": [
+    -1.2,
+    0.3,
+    4.6
+   ],
+   "dist": 6.6,
+   "az": -0.1,
+   "el": 0.46,
+   "dy": 140
+  },
+  "half": {
+   "focus": [
+    0.12,
+    0.3,
+    3.35
+   ],
+   "dist": 3.8,
+   "az": 0.22,
+   "el": 0.3,
+   "dy": 90
+  },
+  "all": {
+   "focus": [
+    0.05,
+    0.2,
+    1.2
+   ],
+   "dist": 23.0,
+   "az": 0.0,
+   "el": 0.66,
+   "dy": -70
+  }
+ },
+ "start": {
+  "shot": "crowd",
+  "asia": 0,
+  "africa": 0,
+  "europe": 0,
+  "latin": 0,
+  "north": 0,
+  "half": 0,
+  "cheer": 0.0
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Imagine Earth had only {hundred}one hundred people.",
+   "emph": [
+    "one hundred"
+   ]
+  },
+  {
+   "id": "b1",
+   "say": "{asia}Fifty nine would live in Asia.",
+   "emph": [
+    "Asia"
+   ]
+  },
+  {
+   "id": "b2",
+   "say": "{africa}Nineteen in Africa.",
+   "emph": [
+    "Africa"
+   ]
+  },
+  {
+   "id": "b3",
+   "say": "{europe}Nine in Europe, {latin}eight in Latin America.",
+   "emph": [
+    "Europe",
+    "Latin America"
+   ]
+  },
+  {
+   "id": "b4",
+   "say": "Just {north}five in the US and Canada.",
+   "emph": [
+    "five"
+   ]
+  },
+  {
+   "id": "b5",
+   "say": "And Oceania?",
+   "pause_after": 0.55
+  },
+  {
+   "id": "b6",
+   "say": "{halfp}Half a person.",
+   "emph": [
+    "Half"
+   ],
+   "pause_after": 0.6
+  },
+  {
+   "id": "ask",
+   "say": "Which {grp}group are you in?",
+   "emph": [
+    "you"
+   ]
+  },
+  {
+   "id": "cta",
+   "say": "Tell me in the comments.",
+   "emph": [
+    "comments"
+   ]
+  }
+ ],
+ "keys": [
+  {
+   "at": "hook",
+   "dur": 3.0,
+   "ease": "soft",
+   "set": {
+    "shot": "close"
+   },
+   "sound": false
+  },
+  {
+   "at": "hundred",
+   "dur": 0.4,
+   "set": {
+    "cheer": 1
+   }
+  },
+  {
+   "at": "hook.end",
+   "dur": 0.4,
+   "set": {
+    "cheer": 0
+   }
+  },
+  {
+   "at": "asia-0.35",
+   "dur": 1.7,
+   "ease": "linear",
+   "set": {
+    "asia": 1
+   }
+  },
+  {
+   "hit": "asia+0.75",
+   "dur": 1.2,
+   "set": {
+    "shot": "asia"
+   }
+  },
+  {
+   "at": "africa-0.35",
+   "dur": 1.4,
+   "ease": "linear",
+   "set": {
+    "africa": 1
+   }
+  },
+  {
+   "hit": "africa+0.6",
+   "dur": 1.1,
+   "set": {
+    "shot": "africa"
+   }
+  },
+  {
+   "at": "europe-0.35",
+   "dur": 1.2,
+   "ease": "linear",
+   "set": {
+    "europe": 1
+   }
+  },
+  {
+   "hit": "europe+0.5",
+   "dur": 1.0,
+   "set": {
+    "shot": "europe"
+   }
+  },
+  {
+   "at": "latin-0.35",
+   "dur": 1.2,
+   "ease": "linear",
+   "set": {
+    "latin": 1
+   }
+  },
+  {
+   "at": "north-0.55",
+   "dur": 1.2,
+   "ease": "linear",
+   "set": {
+    "north": 1
+   }
+  },
+  {
+   "hit": "north+0.3",
+   "dur": 1.0,
+   "set": {
+    "shot": "north"
+   }
+  },
+  {
+   "hit": "b5.end+0.2",
+   "dur": 1.1,
+   "set": {
+    "shot": "half"
+   }
+  },
+  {
+   "at": "halfp-0.28",
+   "dur": 0.95,
+   "ease": "linear",
+   "set": {
+    "half": 1
+   }
+  },
+  {
+   "hit": "grp+0.4",
+   "dur": 1.5,
+   "set": {
+    "shot": "all"
+   }
+  },
+  {
+   "at": "ask.end",
+   "dur": 0.4,
+   "set": {
+    "cheer": 1
+   }
+  }
+ ],
+ "marks": [
+  {
+   "at": "asia",
+   "until": "africa-0.3",
+   "type": "count",
+   "on": "asia",
+   "n": 59,
+   "text": "ASIA",
+   "bg": "#FFD23F",
+   "ink": "#3A1E00",
+   "sound": false
+  },
+  {
+   "at": "grp+0.25",
+   "until": "end-0.8",
+   "type": "count",
+   "on": "asia",
+   "n": 59,
+   "text": "ASIA",
+   "bg": "#FFD23F",
+   "ink": "#3A1E00",
+   "scale": 0.42,
+   "sound": false
+  },
+  {
+   "at": "africa",
+   "until": "europe-0.3",
+   "type": "count",
+   "on": "africa",
+   "n": 19,
+   "text": "AFRICA",
+   "bg": "#1D2B53",
+   "sound": false
+  },
+  {
+   "at": "grp+0.32",
+   "until": "end-0.8",
+   "type": "count",
+   "on": "africa",
+   "n": 19,
+   "text": "AFRICA",
+   "bg": "#1D2B53",
+   "scale": 0.42,
+   "sound": false
+  },
+  {
+   "at": "europe",
+   "until": "north-0.4",
+   "type": "count",
+   "on": "europe",
+   "n": 9,
+   "text": "EUROPE",
+   "bg": "#19C7C1",
+   "sound": false,
+   "scale": 0.8
+  },
+  {
+   "at": "grp+0.39",
+   "until": "end-0.8",
+   "type": "count",
+   "on": "europe",
+   "n": 9,
+   "text": "EUROPE",
+   "bg": "#19C7C1",
+   "scale": 0.42,
+   "sound": false
+  },
+  {
+   "at": "latin",
+   "until": "north-0.4",
+   "type": "count",
+   "on": "latin",
+   "n": 8,
+   "text": "LATIN AMERICA",
+   "bg": "#8E2F9C",
+   "sound": false,
+   "scale": 0.8
+  },
+  {
+   "at": "grp+0.46",
+   "until": "end-0.8",
+   "type": "count",
+   "on": "latin",
+   "n": 8,
+   "text": "LATIN AMERICA",
+   "bg": "#8E2F9C",
+   "scale": 0.42,
+   "sound": false
+  },
+  {
+   "at": "north",
+   "until": "b5-0.1",
+   "type": "count",
+   "on": "north",
+   "n": 5,
+   "text": "US + CANADA",
+   "bg": "#FFFFFF",
+   "ink": "#3A1E00",
+   "sound": false
+  },
+  {
+   "at": "grp+0.53",
+   "until": "end-0.8",
+   "type": "count",
+   "on": "north",
+   "n": 5,
+   "text": "US + CANADA",
+   "bg": "#FFFFFF",
+   "ink": "#3A1E00",
+   "scale": 0.42,
+   "sound": false
+  },
+  {
+   "at": "halfp+0.15",
+   "until": "ask-0.1",
+   "type": "count",
+   "on": "half",
+   "n": "½",
+   "text": "OCEANIA",
+   "bg": "#2BD16B",
+   "sound": false,
+   "dy": 110,
+   "dx": 0
+  },
+  {
+   "at": "grp+0.60",
+   "until": "end-0.8",
+   "type": "count",
+   "on": "half",
+   "n": "½",
+   "text": "OCEANIA",
+   "bg": "#2BD16B",
+   "scale": 0.42,
+   "sound": false
+  }
+ ],
+ "sfx": [
+  {
+   "at": "asia",
+   "fx": "step"
+  },
+  {
+   "at": "asia+0.2",
+   "fx": "step",
+   "pan": -0.4
+  },
+  {
+   "at": "asia+0.4",
+   "fx": "step",
+   "pan": 0.4
+  },
+  {
+   "at": "asia+0.6",
+   "fx": "step"
+  },
+  {
+   "at": "africa+0.2",
+   "fx": "step",
+   "pan": -0.4
+  },
+  {
+   "at": "africa+0.4",
+   "fx": "step",
+   "pan": -0.3
+  },
+  {
+   "at": "europe+0.2",
+   "fx": "step",
+   "pan": 0.4
+  },
+  {
+   "at": "latin+0.2",
+   "fx": "step",
+   "pan": 0.4
+  },
+  {
+   "at": "north+0.1",
+   "fx": "step",
+   "pan": -0.4
+  },
+  {
+   "at": "halfp+0.24",
+   "fx": "step",
+   "gain": 1.6
+  },
+  {
+   "at": "halfp+0.3",
+   "fx": "chime",
+   "gain": 0.8
+  },
+  {
+   "at": "ask.end",
+   "fx": "pop"
+  }
+ ],
+ "follow": {
+  "at": "cta",
+  "line": "The world in 20 seconds"
+ },
+ "facts": [
+  "UN WPP 2024 via StatisticsTimes (2025): Asia 4,835 M, Africa 1,550 M, Europe 744 M, Latin America + Caribbean 668 M, US + Canada 388 M, Oceania 47 M of 8,232 M = 58.7 / 18.8 / 9.0 / 8.1 / 4.7 / 0.6 %",
+  "INED (UN WPP 2022, 2025): 58.9 / 18.5 / 9.1 / 8.2 / 4.7 / 0.6 %"
+ ],
+ "caption_box": "rgba(58,14,4,.86)"
+}

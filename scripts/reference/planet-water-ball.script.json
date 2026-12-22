@@ -1,0 +1,394 @@
+{
+ "name": "planet-water-ball",
+ "narration": 2,
+ "voice": "am_fenrir",
+ "scene3d": "planet",
+ "accent": "#6FD3FF",
+ "chip": "EARTH, BUT 3D",
+ "title": "All the water\n*on Earth*",
+ "music": {
+  "bpm": 88,
+  "key": 50,
+  "mood": "wonder",
+  "drop": "here"
+ },
+ "view": [
+  -55,
+  12
+ ],
+ "start": {
+  "shot": "earth",
+  "drain": 0,
+  "gather": 0,
+  "clouds": 0.85,
+  "size1": 0,
+  "size2": 0,
+  "size3": 0
+ },
+ "balls": [
+  {
+   "id": "ball1",
+   "km": 1385,
+   "pos": [
+    0.1,
+    0.5,
+    1.22
+   ]
+  },
+  {
+   "id": "ball2",
+   "km": 272.8,
+   "pos": [
+    0.265,
+    0.455,
+    1.3
+   ],
+   "color": "#22b6d6"
+  },
+  {
+   "id": "ball3",
+   "km": 56.2,
+   "pos": [
+    0.3035,
+    0.4495,
+    1.317
+   ],
+   "color": "#4ad9d0"
+  }
+ ],
+ "shots": {
+  "earth": {
+   "focus": [
+    0,
+    0,
+    0
+   ],
+   "dist": 5.2,
+   "az": 0,
+   "el": 0.1,
+   "dy": 40
+  },
+  "dry": {
+   "focus": [
+    0,
+    0.12,
+    0
+   ],
+   "dist": 4.7,
+   "az": 0.1,
+   "el": 0.14,
+   "dy": 30
+  },
+  "ball": {
+   "focus": [
+    0.1,
+    0.44,
+    1.22
+   ],
+   "dist": 1.25,
+   "az": 0.2,
+   "el": 0.16
+  },
+  "fresh": {
+   "focus": [
+    0.225,
+    0.47,
+    1.28
+   ],
+   "dist": 0.42,
+   "az": 0.32,
+   "el": 0.1
+  },
+  "dot": {
+   "focus": [
+    0.297,
+    0.4525,
+    1.315
+   ],
+   "dist": 0.085,
+   "az": 0.42,
+   "el": 0.1
+  },
+  "ball_b": {
+   "focus": [
+    0.1,
+    0.5,
+    1.2
+   ],
+   "dist": 1.75,
+   "az": -0.95,
+   "el": 0.03
+  },
+  "fresh_b": {
+   "focus": [
+    0.235,
+    0.468,
+    1.285
+   ],
+   "dist": 0.36,
+   "az": 0.18,
+   "el": 0.14
+  },
+  "line": {
+   "focus": [
+    0.2,
+    0.46,
+    1.26
+   ],
+   "dist": 0.95,
+   "az": 0.3,
+   "el": 0.2
+  },
+  "ball_c": {
+   "focus": [
+    0.13,
+    0.47,
+    1.23
+   ],
+   "dist": 1.0,
+   "az": 0.05,
+   "el": 0.12
+  }
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "What if all the water on Earth was {roll}one ball?",
+   "emph": [
+    "one ball"
+   ]
+  },
+  {
+   "id": "drain",
+   "say": "Every {ocean}ocean, every {ice}glacier, every {cloud}cloud."
+  },
+  {
+   "id": "ball",
+   "say": "{here}This is it.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "wide",
+   "say": "Only fourteen hundred {km}kilometers wide.",
+   "emph": [
+    "fourteen hundred"
+   ]
+  },
+  {
+   "id": "fresh",
+   "say": "The {fresh}fresh water that isn't frozen? Just {this}this.",
+   "emph": [
+    "Just this"
+   ]
+  },
+  {
+   "id": "lakes",
+   "say": "And every lake and river on the planet?"
+  },
+  {
+   "id": "dot",
+   "say": "{dot}That tiny drop.",
+   "emph": [
+    "tiny drop"
+   ],
+   "pause_after": 0.6
+  },
+  {
+   "id": "use",
+   "say": "Most water we use each day comes from there."
+  },
+  {
+   "id": "cta",
+   "say": "Follow for more of your planet.",
+   "emph": [
+    "Follow"
+   ]
+  }
+ ],
+ "keys": [
+  {
+   "at": "roll-0.5",
+   "dur": 3.4,
+   "ease": "soft",
+   "set": {
+    "gather": 1
+   }
+  },
+  {
+   "at": "ocean",
+   "dur": 2.4,
+   "ease": "soft",
+   "set": {
+    "drain": 1,
+    "shot": "dry"
+   }
+  },
+  {
+   "at": "ice",
+   "dur": 0.9,
+   "set": {
+    "ice": 1
+   }
+  },
+  {
+   "at": "cloud",
+   "dur": 0.7,
+   "set": {
+    "clouds": 0
+   }
+  },
+  {
+   "at": "roll+1.6",
+   "dur": 2.3,
+   "ease": "soft",
+   "set": {
+    "size1": 1
+   }
+  },
+  {
+   "hit": "here+0.25",
+   "dur": 1.1,
+   "set": {
+    "shot": "ball"
+   }
+  },
+  {
+   "hit": "this",
+   "dur": 0.55,
+   "ease": "back",
+   "set": {
+    "size2": 1
+   }
+  },
+  {
+   "hit": "this",
+   "dur": 1.5,
+   "set": {
+    "shot": "fresh"
+   }
+  },
+  {
+   "at": "lakes+0.4",
+   "dur": 0.6,
+   "set": {
+    "size3": 1
+   }
+  },
+  {
+   "hit": "dot+0.15",
+   "dur": 1.5,
+   "set": {
+    "shot": "dot"
+   }
+  },
+  {
+   "at": "this+0.1",
+   "dur": 2.0,
+   "ease": "soft",
+   "set": {
+    "shot": "fresh_b"
+   }
+  },
+  {
+   "at": "use+0.1",
+   "dur": 2.4,
+   "set": {
+    "shot": "line"
+   }
+  },
+  {
+   "at": "cta",
+   "dur": 1.6,
+   "set": {
+    "shot": "dry"
+   }
+  },
+  {
+   "at": "wide-0.2",
+   "dur": 2.3,
+   "ease": "inOut",
+   "set": {
+    "shot": "ball_b"
+   }
+  },
+  {
+   "at": "fresh-0.2",
+   "dur": 1.6,
+   "ease": "inOut",
+   "set": {
+    "shot": "ball_c"
+   }
+  }
+ ],
+ "marks": [
+  {
+   "at": "km-0.6",
+   "until": "fresh-0.1",
+   "type": "measure",
+   "on": "ball1",
+   "text": "1,385 km"
+  },
+  {
+   "at": "this",
+   "until": "lakes+0.3",
+   "type": "measure",
+   "on": "ball2",
+   "text": "273 km"
+  },
+  {
+   "at": "dot+0.1",
+   "until": "use+0.2",
+   "type": "measure",
+   "on": "ball3",
+   "text": "56 km"
+  }
+ ],
+ "follow": {
+  "at": "cta",
+  "line": "The world in 20 seconds"
+ },
+ "facts": [
+  "USGS + EarthSky: sphere of all water 1,385 km; USGS: liquid fresh water 272.8 km, lakes and rivers 56.2 km"
+ ],
+ "sfx": [
+  {
+   "at": "roll-0.3",
+   "fx": "swell",
+   "gain": 0.8
+  },
+  {
+   "at": "ocean",
+   "fx": "drain",
+   "gain": 0.9
+  },
+  {
+   "at": "roll+1.8",
+   "fx": "bubble",
+   "gain": 0.7
+  },
+  {
+   "at": "this-0.1",
+   "fx": "drip"
+  },
+  {
+   "at": "lakes+0.6",
+   "fx": "drip",
+   "gain": 0.6
+  },
+  {
+   "at": "dot+0.1",
+   "fx": "drip",
+   "gain": 1.1
+  },
+  {
+   "at": "dot+0.15",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "end-0.8",
+   "fx": "swell",
+   "gain": 0.5
+  }
+ ]
+}
