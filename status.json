@@ -3,6 +3,7 @@
  "note": "Set to true only after Leo confirms that the Instagram account is renamed to @tinyatlas.daily. While false, the weekly run builds and uploads the reels but saves them in Buffer as drafts (saveToDraft: true) and tells Leo in the summary to rename the account and reply 'fertig'.",
  "renamed_on": "2026-12-03",
  "voice": "am_fenrir",
- "voice_note": "Leo chose am_fenrir (voice C) on 2026-12-03. Narration must be continuous (voice-first pipeline, see skill). am_michael was rejected as too robotic; long pauses came from fitting voice into fixed animation phases.",
- "voice_speed": 1.05
+ "voice_note": "Leo chose am_fenrir (voice C) on 2026-12-03. Narration must be continuous (voice-first pipeline, see skill). am_michael was rejected as too robotic; long pauses came from fitting voice into fixed animation phases. Since 2026-12-22: calmer narration v2 (Leo: too fast, wrong pauses).",
+ "voice_speed": 0.86,
+ "narration": 2
 }

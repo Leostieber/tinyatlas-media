@@ -33,8 +33,9 @@ The very first run (Sunday 2026-12-06) must include **Map Lies #2** – Map Lies
 3. **Review performance**: `list_posts` for the channel, status `sent`, last 14 days, `includeMetrics: true`.
    Record views/reach, likes, comments, shares, saves into `posts.json` (field `metrics`). Note which format
    did best. From week 3 on, shift the format mix toward what gets the most reach + shares + saves.
-4. **Check Buffer** (`list_posts` status `scheduled`): never exceed 10 scheduled posts. Skip days already filled.
-5. **Plan 7 reels** (see Formats). New topics only – nothing that repeats a topic or country set in `posts.json`.
+4. **Check Buffer** (`list_posts` with a `dueAt` range and no status filter; the filter `scheduled` came back empty on 20 Dec although a
+   post was scheduled): never exceed 10 scheduled posts. Skip days already filled.
+5. **Plan the week** (see Formats): first `ready.json`, then new reels for the free days. New topics only – nothing that repeats a topic or country set in `posts.json`.
 6. **Fact-check** every on-screen claim (see Facts). Drop any topic that can't be verified cleanly.
 7. **Build** each reel with the kit (see Rendering). Draw stills first and **look at them** before the full render.
 8. **Upload**: copy each final mp4 to `media/YYYY-MM-DD-<slug>.mp4`, commit, push to `main`, take the commit SHA.
@@ -46,34 +47,33 @@ The very first run (Sunday 2026-12-06) must include **Map Lies #2** – Map Lies
 
 If something breaks (render error, Buffer error, unverifiable fact), skip that reel rather than posting something wrong.
 
-## Formats (rotate; default mix per week)
+## Formats (new mix since Sunday 27 Dec 2026, Leo's request of 22 Dec)
 
-All reels: 9:16, 1080×1920, 30 fps, **15–25 s** including a 3.2 s end card. English. Hook readable in the first second.
+9:16, 1080×1920, 30 fps, 18–28 s (quiz up to 36 s), English, calm narration v2, 3D stage. Details in the skill.
 
-| Format | Per week | Chip | What it is |
-|---|---|---|---|
-| **Map Lies #N** | 2 | `MAP LIES #N` | A common map misconception, revealed with a transformation (true-size move, projection morph, overlay at the same scale). End card: "Follow for *Map Lies #N+1*". Continue numbering from `posts.json`. |
-| **Map Quiz** | 2 | `MAP QUIZ` | 3 rounds EASY / MEDIUM / HARD with a 3 s countdown and a reveal (shape quiz, "which is bigger?", "which country is this capital in?" …). Outro: "How many did you get? Drop your score in the comments." End card: "Follow for a *map quiz* every day". |
-| **World in 1 Map** | 2 | `WORLD IN 1 MAP` | One surprising fact shown on one map/globe (population, extremes, distances, "countries that …"). Build to a twist at the end. |
-| **Wildcard** | 1 | – | Repeat the best-performing format of the last 2 weeks with a new topic. |
+| Per week | Format | Scene |
+|---|---|---|
+| 2 | **Map Lies #N** – the wall map rolls up into the globe (best reach, keep numbering from `posts.json`) | planet |
+| 1 | **Earth, but 3D** | planet |
+| 1 | **To scale** (how deep, how high) | dive |
+| 1 | **100 people** | crowd |
+| 1 | **Quiz from space** | planet |
+| 1 | **Wildcard**: best format of the last two weeks with a new topic, or the first reel of a new scene | any |
 
-**How a reel is made (since 2026-12-03): the voice-first pipeline in the skill `tiny-atlas-reels`.**
-Its full text is in `skill/tiny-atlas-reels/SKILL.md` – read it before building anything. In short: script in beats →
-`kit/make.sh SCRIPT voice` (Fenrir narration, no dead air) → `show` directives → `make.sh SCRIPT stills` (review the sheet) →
-`make.sh SCRIPT all` (render + mix + `qa.py`, every check must pass). Voice = `status.json` → `voice` (`am_fenrir`, Leo's choice);
-with a voice set `isAiGenerated: true` in Buffer (Instagram requires the AI label for realistic generated audio).
+Order: never the same scene two days in a row, the bright stage or the ocean between two space reels. A special reel Leo has asked for
+(e.g. "Pick a side") replaces the quiz of that week.
 
-Retention and follow drivers to use every time:
-- **Hook**: a bold claim or question on frame 0. Frame 0 is the Instagram cover – it must show the hook and the map, no fade-in.
-- **Open loop**: something the viewer waits for (countdown, "watch what happens at the equator", twist at the end).
-- **Series**: numbered series + end card that names the next part. Only promise a part that is in this batch or the next.
-- **End card** (`L.endCard`): logo, CTA line, pulsing FOLLOW button, handle. Always.
-- **Watermark** handle at the top (`L.watermark`) so re-shares lead back.
+**`ready.json` first:** it lists finished, checked reels with caption and sources that only need a date. Schedule these first, then build
+the missing days. Remove an entry once it is scheduled.
 
-Idea backlog (each must still be fact-checked before use): Russia vs Africa at the equator; Australia's
-east–west width vs the Moon's diameter; Alaska moved next to the contiguous USA; how many UKs fit into Texas;
-quiz: which is bigger (pairs); countries the equator crosses; countries with only one land neighbour;
-the most remote capital; Europe placed over the USA at the same scale; island shape quiz.
+Topic ideas (fact-check before use):
+- Earth, but 3D: every planet between Earth and the Moon; all the air as a ball; the night side and its lights; the real shape of the
+  sea floor when the water is gone; the Moon at its true distance.
+- To scale: Mauna Kea from foot to top next to Everest; the deepest hole ever drilled; how thin the air is that we live in; Lake Baikal;
+  how high planes, balloons and the space station fly.
+- 100 people: city and countryside; young and old; who lives by the sea; which half of the planet; first languages.
+- Map Lies: Canada shrinking on the globe; Scandinavia laid over Madagascar; how many countries fit into Africa side by side; Svalbard and
+  Sri Lanka; why flight routes look curved on a flat map.
 
 ## Facts
 
@@ -93,15 +93,13 @@ In the map data Crimea belongs to Russia, so Ukraine's (and Russia's) outline co
 
 ## Rendering (kit/)
 
-Use the voice-first pipeline described in `skill/tiny-atlas-reels/SKILL.md`:
-- `kit/narrate.py` – beat script → continuous Fenrir voice + word-timed `out/NAME.timeline.json`
-- `kit/engine.js` + `kit/fx.js` – globe/map engine driven by `show` directives (lit globe, shadowed map, glow highlights,
-  word-synced captions, cover poster, follow card, loop, grain); custom modules for special ideas
-- `kit/render.js` – stills + contact sheet for review, or the silent picture
-- `kit/finish.sh` + `kit/sound.py` – music with a drop on the reveal, automatic sound design, voice ducking, -14 LUFS
-- `kit/qa.py` – quality gate (dead air, frozen picture, cover, length, loudness)
-- `kit/make.sh SCRIPT voice|stills|all` – all of the above in one command; templates in `kit/templates/`
-- Legacy (first three reels, no voice): `kit/examples/reel*.js`, `kit/assemble.sh`, `kit/voice.py` – don't use for new reels.
+`kit/make.sh SCRIPT voice | stills | frame:3.2,7.5 | all` does everything for scripts with `"narration": 2`:
+- `narrate2.py` – one calm take, pauses at punctuation, word cues → `out/NAME.timeline.json`
+- `world3d/` – 3D stage (three.js in headless Chromium, two workers, 5–12 min per reel): `stage.js` + scenes `planet.js`, `dive.js`, `crowd.js`
+- `sound3.py`, `finish3.sh` – calm music by mood, effects on the picture, voice in front, -14 LUFS
+- `listen.py`, `qa3.py` – speech recogniser and quality gate; `out/NAME_film.jpg` = film strip of the finished reel
+- Reference scripts: `scripts/reference/`. Imagery in `kit/data/planet/` is NASA (public domain), clouds are generated.
+- Old pipeline without `"narration": 2` (`narrate.py`, `engine.js`, `finish.sh`, `qa.py`): other accounts still use it, don't change it.
 
 ## Buffer post
 
@@ -134,6 +132,11 @@ Never write `#` followed by a number in a caption ("Map Lies #2" turns `#2` into
 
 ## Learnings (update every weekly run)
 
+- 2026-12-22, Leo: narration sometimes too fast, pauses in the wrong places, sound not matching the picture; animation boring, always only
+  maps. Rebuilt from scratch (skill version 3). Measured on the reels of 20–26 Dec: full stops 0.10 s, pace 2.3–4.2 words/s within one reel,
+  clipped first consonants, stray noises after every countdown number. All fixed in narrate2.py and checked by a speech recogniser.
+  From 27 Dec compare the new formats with the old Map Lies average (about 1,400 views, 8.8 s average watch time): watch time and
+  comments are the numbers to beat. South America / Detroit (Map Lies #8) reached 1,432 views in a day, the water hemisphere 300.
 - 2026-12-10, first 7 reels: Map Lies and World in 1 Map reach about 1,000–1,500 views each; Map Quizzes only about 130–180.
   Best so far: Map Lies #3 Indonesia (1,413 views, 13.5 s average watch time of 17.4 s).
   Proposed to Leo on 2026-12-10, not active until the weekly task prompt says so: at most 1 quiz per week until a quiz
