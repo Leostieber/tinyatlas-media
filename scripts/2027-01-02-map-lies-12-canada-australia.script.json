@@ -118,6 +118,16 @@
    "km": 7600,
    "tilt": 6,
    "dy": -80
+  },
+  "north_wall_b": {
+   "focus": [
+    -0.05,
+    0.4,
+    1
+   ],
+   "dist": 6.6,
+   "az": 0,
+   "el": 0
   }
  },
  "start": {
@@ -241,6 +251,15 @@
    "set": {
     "shot": "north_wall"
    }
+  },
+  {
+   "at": "swells+0.3",
+   "dur": 2.9,
+   "ease": "soft",
+   "set": {
+    "shot": "north_wall_b"
+   },
+   "sound": false
   },
   {
    "at": "globe-0.4",

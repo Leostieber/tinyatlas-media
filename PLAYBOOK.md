@@ -133,6 +133,23 @@ Never write `#` followed by a number in a caption ("Map Lies #2" turns `#2` into
 
 ## Learnings (update every weekly run)
 
+- 2026-12-27, fourth week (metrics as of 26 Dec 17:18 UTC): Map Lies stay on top: #8 South America east of Detroit 1,433 views / 1,131 reach
+  (best of the week), #9 Algeria 1,346 views with 10 likes, #7 Peru now 1,486. World in 1 Map stays bimodal: antipodes 1,347, water
+  hemisphere 417. Map Quiz #6 416. **Pick a side #1 (Iceland vs Cuba) flopped: 207 views, 0 likes, 0 comments** – the participation idea
+  did not bring comments, so it does not become a weekly slot. Comments are still almost zero on every format.
+- 2026-12-27, run: the weekly task prompt still lists the old mix (2 Map Lies, 2 Map Quiz, 2 World in 1 Map, 1 Wildcard). This run used
+  the 3D mix of this playbook (Leo's request of 22 Dec): Earth 3D, To scale and 100 people stand in for World in 1 Map, Quiz from space for
+  Map Quiz. Week: water ball, 100 people, Map Lies #11, ocean depth (all from ready.json), Map Quiz #7 from space, To scale #2 Mauna Kea,
+  Map Lies #12 Canada vs Australia. First week of the new formats: compare their views, watch time and comments next Sunday.
+- 2026-12-27, kit: the speech recogniser archive now ships `encoder.int8.weights` separately; setup_voice.sh copies it and warns if the
+  recogniser does not load (without it qa3 stopped silently after six checks). qa3's caption check now counts the spoken countdown
+  numbers as the word before (quiz answers failed with +1.9 s). dive.js: `snow` (snow line), `murk` + `murk_<id>` (the part of a
+  mountain below sea level stays see-through until the camera dives), and the unlit headlight cone is hidden: with the sub hidden and
+  `subx` far from -0.08 it produced invalid pixels that the bloom smeared into a black frame. stage.js: `shade` on `big` marks (dark
+  spot behind a number on a bright picture, e.g. Arctic ice). finish3.sh: limiter 0.79 instead of 0.83 (AAC overshoot gave -0.3 dBFS).
+- 2026-12-27: jsDelivr is not reachable from the sandbox shell (proxy 403), but Buffer fetches the video fine; check
+  that the `create_post` result shows the right `durationMs` and no `error`.
+
 - 2026-12-22, Leo: narration sometimes too fast, pauses in the wrong places, sound not matching the picture; animation boring, always only
   maps. Rebuilt from scratch (skill version 3). Measured on the reels of 20–26 Dec: full stops 0.10 s, pace 2.3–4.2 words/s within one reel,
   clipped first consonants, stray noises after every countdown number. All fixed in narrate2.py and checked by a speech recogniser.

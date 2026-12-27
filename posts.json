@@ -1778,5 +1778,119 @@
    "polish": 5
   },
   "metrics": {}
+ },
+ {
+  "date": "2026-12-31",
+  "slug": "map-quiz-7-from-space",
+  "format": "quiz-from-space",
+  "series": 7,
+  "title": "Map Quiz #7 – from space (New Zealand, Norway, Papua New Guinea)",
+  "topic_keys": [
+   "shape-quiz",
+   "from-space",
+   "new-zealand",
+   "norway",
+   "papua-new-guinea"
+  ],
+  "quiz_countries": [
+   "New Zealand",
+   "Norway",
+   "Papua New Guinea"
+  ],
+  "hook_type": "challenge",
+  "file": "media/2026-12-31-map-quiz-7-from-space.mp4",
+  "script": "scripts/2026-12-31-map-quiz-7-from-space.script.json",
+  "scene": "planet",
+  "pipeline": "3D v3 (narration 2)",
+  "commit": "1b02cae17e43d07e16055765e00b82e4b4beafc6",
+  "buffer_post_id": "6b30e95a7b4f623d925fe569",
+  "dueAt": "2026-12-31T18:30:00+01:00",
+  "caption": "Can you name all three countries from space? 🛰️\n\nEasy, medium, hard. A three-second countdown each, no pausing.\n\nEvery country we've found stays on the globe. 21 down, 172 to go.\nDrop your score in the comments 👇\nFollow @tinyatlas.daily and level up your geography, one map at a time.\n\n#mapquiz #geography #quiz #space #maps",
+  "facts": [
+   {
+    "claim": "21 of 193 UN member states found after this quiz (18 before + New Zealand, Norway, Papua New Guinea)",
+    "sources": [
+     "computed: kit/quiz_found.py + kit/data/un_members.json"
+    ]
+   }
+  ],
+  "duration": 29.3,
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "qa": "PASS (qa3, all 17 checks)",
+  "self_review": {
+   "hook": 4,
+   "clarity": 5,
+   "voice": 4,
+   "sync": 4,
+   "payoff": 4,
+   "polish": 4
+  },
+  "note": "First 3D quiz (reference draft from 22 Dec). Opening camera move split in two so something changes within 3.6 s; recap globe smaller and turned so Papua New Guinea is in view, counter over black space.",
+  "metrics": {}
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "to-scale-2-mauna-kea",
+  "format": "to-scale",
+  "series": 2,
+  "title": "To scale #2 – Mauna Kea is taller than Everest from base to summit",
+  "topic_keys": [
+   "mauna-kea",
+   "hawaii",
+   "everest",
+   "mountain-height",
+   "base-to-summit"
+  ],
+  "hook_type": "contradiction (highest is not tallest)",
+  "file": "media/2027-01-01-to-scale-2-mauna-kea.mp4",
+  "script": "scripts/2027-01-01-to-scale-2-mauna-kea.script.json",
+  "scene": "dive",
+  "pipeline": "3D v3 (narration 2)",
+  "commit": "eefa5141aaabe0babb29e48a03590aeff0cd2a38",
+  "buffer_post_id": "6b30eb7d099bea9d03f79438",
+  "dueAt": "2027-01-01T18:30:00+01:00",
+  "caption": "Mount Everest is the highest mountain on Earth. But it's not the tallest. 🌋\n\nMauna Kea in Hawaii rises about 4,205 m above the sea. Its base sits about 6,000 m below the surface, so from base to summit it measures about 10,205 m: more than a kilometer taller than Everest (8,849 m).\n\nSend this to a friend who loves mountains 🏔️\nFollow @tinyatlas.daily: a few seconds a day and you'll know the world better than your friends.\n\n#mountains #everest #hawaii #geography #funfacts",
+  "facts": [
+   {
+    "claim": "Mauna Kea rises 4,205 m above sea level",
+    "sources": [
+     "https://www.usgs.gov/faqs/how-big-are-hawaiian-volcanoes",
+     "https://www.guinnessworldrecords.com/world-records/tallest-mountain.html",
+     "https://www.sciencefocus.com/planet-earth/what-is-the-tallest-mountain-in-the-world"
+    ]
+   },
+   {
+    "claim": "Its base lies about 6,000 m below sea level; about 10,205 m from base to summit (USGS: nearly 10,211 m)",
+    "sources": [
+     "https://www.usgs.gov/faqs/how-big-are-hawaiian-volcanoes",
+     "https://www.guinnessworldrecords.com/world-records/tallest-mountain.html",
+     "https://www.sciencefocus.com/planet-earth/what-is-the-tallest-mountain-in-the-world",
+     "https://www.earthdate.org/episodes/worlds-tallest-mountain"
+    ]
+   },
+   {
+    "claim": "Taller than Everest (8,849 m) from base to summit by more than 1 km (10,205 - 8,849 = 1,356 m); above sea level not even half of Everest (47.5 %)",
+    "sources": [
+     "https://www.usgs.gov/faqs/how-big-are-hawaiian-volcanoes ('considerably higher than ... Mount Everest')",
+     "https://www.sciencefocus.com/planet-earth/what-is-the-tallest-mountain-in-the-world ('around 1.4km taller than Everest')",
+     "computed"
+    ]
+   }
+  ],
+  "duration": 24.5,
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "qa": "PASS (qa3, all 17 checks)",
+  "self_review": {
+   "hook": 4,
+   "clarity": 5,
+   "voice": 4,
+   "sync": 4,
+   "payoff": 4,
+   "polish": 4
+  },
+  "note": "Wildcard slot (between two planet reels, so not planet). Deliberately 'taller than Everest', not 'the tallest mountain': measured to its sunken base, USGS gives Mauna Loa about 17 km. Underwater part hidden (murk) until the dive.",
+  "metrics": {}
  }
 ]
