@@ -67,6 +67,7 @@ Daily 17:30 Europe/Vienna (English audience, US lunchtime). Up to 10 scheduled p
 4. **Refresh what is not posted yet**: reels that are scheduled but not published are rebuilt with the improved tool if the result is clearly better, then swapped with
    `edit_post` (same slot). Published reels are never touched, deleted or posted again.
 5. **New reels**: `list_posts` on channel `6b243690b77058c04000d6a0`, plan only the free days Sunday to Saturday, 17:30 Europe/Vienna, never more than 10 scheduled posts.
+   The `status: scheduled` filter sometimes comes back empty although posts are scheduled: check again with a `dueAt` range and no status filter.
    7 per week: 2–3 Not like this, 2–3 Self-test, 1 Routine, 1 experiment (the hypothesis). No exercise of the last 14 days; rotate hips, upper back, shoulders, hamstrings,
    ankles, neck, wrists.
 6. **Build**: `make.sh SCRIPT voice` → `stills` (look at the sheet, fix) → `all`. QA must PASS. Then look at the film strip and score 1–5: hook, clarity, anatomy, motion, sound,

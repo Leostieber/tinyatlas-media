@@ -4,6 +4,12 @@ This file is the brief for the scheduled weekly run that builds and schedules Ti
 Owner: Leo (GitHub `Leostieber`). Leo wants the account to run **fully automatically**: no previews,
 no approvals. He only gets a short summary afterwards. Write reports to Leo in **German** (du-Form, short).
 
+## Leo's direction (27 Dec 2026, standing)
+
+"Bitte jede Woche immer alle Videos anpassen mit neuen KI-Fähigkeiten und besseren Animationen und Selbstreflexion, wir wollen eine große
+Reichweite." Said for Mobility Minute; the same evening Leo confirmed that the weekly run of Tiny Atlas works the same way.
+→ Every week: look honestly at the own work, improve the tool, then make that week's reels with it. Never just repeat last week.
+
 ## Account facts
 
 | What | Value |
@@ -33,6 +39,15 @@ The very first run (Sunday 2026-12-06) must include **Map Lies #2** – Map Lies
 3. **Review performance**: `list_posts` for the channel, status `sent`, last 14 days, `includeMetrics: true`.
    Record views/reach, likes, comments, shares, saves into `posts.json` (field `metrics`). Note which format
    did best. From week 3 on, shift the format mix toward what gets the most reach + shares + saves.
+   **Self-reflection:** also compute watch time ÷ length, sends ÷ reach, likes ÷ reach. Watch the best and the weakest reel of last week as
+   film strips and be strict: Would I have stopped? Clear without sound? Anything wrong, empty, too small, hidden, or boring for more than two
+   seconds? (QA PASS does not answer that.) Was last week's hypothesis right? Write the answer and one new, measurable hypothesis into
+   *Learnings*. Differences between a few reels are often chance: say so.
+   **Upgrade:** at least one visible improvement every week (animation, camera, light, scene, sound, hook). Check what is new in this session's
+   tools and libraries and what currently works for map reels, test it on stills, document it in the skill. Keep what people recognise: the 3D
+   planet, Fenrir, the big two-line title.
+   **Refresh:** reels that are scheduled but not posted are rebuilt when the new version is clearly better and swapped with `edit_post` in the
+   same slot. Published reels stay untouched. Special reels agreed with Leo keep their content.
 4. **Check Buffer** (`list_posts` with a `dueAt` range and no status filter; the filter `scheduled` came back empty on 20 Dec although a
    post was scheduled): never exceed 10 scheduled posts. Skip days already filled.
 5. **Plan the week** (see Formats): first `ready.json`, then new reels for the free days. New topics only – nothing that repeats a topic or country set in `posts.json`.
@@ -121,6 +136,9 @@ Caption pattern (English, ≤ 5 hashtags, emojis sparingly):
 4. Hashtags: `#maps #geography` + up to 3 topic tags.
 
 Never write `#` followed by a number in a caption ("Map Lies #2" turns `#2` into a hashtag): write "part 2". On screen `#2` is fine.
+
+If `create_post` / `edit_post` asks for an asset id instead of a URL: `upload_asset` with the public URL first, then attach
+`{ video: { id, metadata: { thumbnailOffset: <ms> } } }`. `thumbnailOffset` picks the cover frame.
 
 ## posts.json schema
 
