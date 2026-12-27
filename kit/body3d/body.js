@@ -7,20 +7,20 @@ const { add, sub, mul, dot, len, norm, cross, lerp } = V;
 export const MUSCLES = ['quad', 'hamstring', 'adductor', 'glute', 'hipFlexor', 'calf', 'shin', 'lowerBack', 'upperBack', 'lats', 'abs', 'obliques', 'chest', 'deltoid', 'biceps', 'triceps', 'forearm', 'neck', 'trap'];
 const MID = Object.fromEntries(MUSCLES.map((m, i) => [m, i]));
 // parts: 0 torso+head, then per side (near 1–4, far 5–8): thigh, shin+foot, upper arm, forearm+hand
-const NP = 9, MAXP = 260;
-const F = 20, prim = new Float64Array(MAXP * F), pType = new Uint8Array(MAXP), pPart = new Uint8Array(MAXP), pMus = new Int8Array(MAXP), bb = new Float64Array(MAXP * 6); let n = 0;
+const NP = 9, MAXP = 420;
+const F = 20, prim = new Float64Array(MAXP * F), pType = new Uint8Array(MAXP), pPart = new Uint8Array(MAXP), pMus = new Int8Array(MAXP), pMat = new Uint8Array(MAXP), pGrp = new Uint8Array(MAXP), bb = new Float64Array(MAXP * 6); let n = 0;
 function bound(i, pts, r) { const o = i * 6; for (let k = 0; k < 3; k++) { let lo = 1e9, hi = -1e9; for (const p of pts) { lo = Math.min(lo, p[k]); hi = Math.max(hi, p[k]); } bb[o + k] = lo - r; bb[o + 3 + k] = hi + r; } }
 // spindle: tapered capsule with a belly; flat = [axis, factor] squeezes it along an axis
-function cap(part, a, b, ra, rb, { bulge = 0, m = null, flat = null, ref = null } = {}) {
+function cap(part, a, b, ra, rb, { bulge = 0, m = null, flat = null, ref = null, grp = 0 } = {}) {
   const o = n * F, d = sub(b, a), L2 = dot(d, d) || 1e-6; prim.set([...a, ...d, 1 / L2, ra, rb, bulge], o); const f = flat ? norm(flat[0]) : [0, 0, 0]; prim.set([...f, flat ? 1 / flat[1] - 1 : 0], o + 10);
   let q = ref || [0, 0, 1]; const u = norm(d); q = sub(q, mul(u, dot(q, u))); q = len(q) < 1e-3 ? norm(cross(u, [1, 0, 0])) : norm(q); prim.set(q, o + 14);
-  pType[n] = 0; pPart[n] = part; pMus[n] = m ? (m === 'digit' ? -2 : MID[m]) : -1; bound(n, [a, b], Math.max(ra, rb) + bulge); n++;
+  pType[n] = 0; pGrp[n] = grp; pPart[n] = part; pMus[n] = m ? (m === 'digit' ? -2 : MID[m]) : -1; bound(n, [a, b], Math.max(ra, rb) + bulge); n++;
 }
 function ell(part, c, ax, r, { m = null } = {}) {   // ax = [f, u, r] unit axes, r = radii
   const o = n * F; prim.set([...c, ...ax[0], ...ax[1], ...ax[2], 1 / r[0], 1 / r[1], 1 / r[2]], o); prim.set(ax[1], o + 15); prim[o + 18] = Math.max(...r);
-  pType[n] = 1; pPart[n] = part; pMus[n] = m ? MID[m] : -1; bound(n, [c], Math.max(...r)); n++;
+  pType[n] = 1; pGrp[n] = 0; pPart[n] = part; pMus[n] = m ? MID[m] : -1; bound(n, [c], Math.max(...r)); n++;
 }
-const accB = new Float64Array(NP), accM = new Float64Array(NP), accF = new Float64Array(NP);
+const accB = new Float64Array(NP), accM = new Float64Array(NP), accF = new Float64Array(NP), accG = new Float64Array(9);   // groups 1–8: heads of one torso muscle melt into one mass (characters only)
 let J, jx = new Float64Array(8 * 3), hitP = -1, hitP2 = 1e3, heatD = 1e3, wHeat = null, heatW = 0, lastS = 0, bestBase = 1e3;
 function dPrim(i, x, y, z) {
   const o = i * F, p = prim;
@@ -30,28 +30,35 @@ function dPrim(i, x, y, z) {
     if (fl) { const k = (qx * p[o + 10] + qy * p[o + 11] + qz * p[o + 12]) * fl; qx += p[o + 10] * k; qy += p[o + 11] * k; qz += p[o + 12] * k; }
     return Math.sqrt(qx * qx + qy * qy + qz * qz) - (p[o + 7] + (p[o + 8] - p[o + 7]) * t + p[o + 9] * 4 * t * (1 - t));
   }
+  if (pType[i] === 2) { let qx = x - p[o], qy = y - p[o + 1], qz = z - p[o + 2]; const L = Math.sqrt(1 / p[o + 6]), h = (qx * p[o + 3] + qy * p[o + 4] + qz * p[o + 5]) * p[o + 6]; if (h < 0) return Math.sqrt(qx * qx + qy * qy + qz * qz) - p[o + 7]; qx -= p[o + 3] * h; qy -= p[o + 4] * h; qz -= p[o + 5] * h; const c = h > 1 ? 1 : h; return Math.max(Math.sqrt(qx * qx + qy * qy + qz * qz) - (p[o + 7] + (p[o + 8] - p[o + 7]) * c), (h - 1) * L); }
   const qx = x - p[o], qy = y - p[o + 1], qz = z - p[o + 2], a = (qx * p[o + 3] + qy * p[o + 4] + qz * p[o + 5]) * p[o + 12], b = (qx * p[o + 6] + qy * p[o + 7] + qz * p[o + 8]) * p[o + 13], c = (qx * p[o + 9] + qy * p[o + 10] + qz * p[o + 11]) * p[o + 14];
   const k0 = Math.sqrt(a * a + b * b + c * c), a2 = a * p[o + 12], b2 = b * p[o + 13], c2 = c * p[o + 14], k1 = Math.sqrt(a2 * a2 + b2 * b2 + c2 * c2);
-  return k1 < 1e-9 ? -1 / Math.max(p[o + 12], p[o + 13], p[o + 14]) : k0 * (k0 - 1) / k1;
+  const de = k1 < 1e-9 ? -1 / Math.max(p[o + 12], p[o + 13], p[o + 14]) : k0 * (k0 - 1) / k1; return pType[i] === 3 ? Math.max(de, qx * p[o + 6] + qy * p[o + 7] + qz * p[o + 8] - p[o + 19]) : de;
 }
 const smin = (a, b, k) => { if (k <= 0.01) return a < b ? a : b; const h = k - Math.abs(a - b); return h <= 0 ? (a < b ? a : b) : (a < b ? a : b) - h * h / (4 * k); };
 const fade = (d, r0, r1) => { const t = (r1 - d) / (r1 - r0); return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t); };
-const KB = 2.6, KM = 0.75, KBM = 1.0;
+
 function combine(x, y, z) {
-  const P = i => { let b = accB[i]; const m = accM[i], f = accF[i]; if (m < 900) b = smin(b, m, KBM); return f < 900 ? smin(b, f, 0.9) : b; };
+  const P = i => { let b = accB[i]; const m = accM[i], f = accF[i]; if (m < 900) b = smin(b, m, ST.KBM); return f < 900 ? smin(b, f, 0.9) : b; };
   const near = (j, r0, r1) => { const o = j * 3; return fade(Math.sqrt((x - jx[o]) ** 2 + (y - jx[o + 1]) ** 2 + (z - jx[o + 2]) ** 2), r0, r1); };
-  let d = P(0);
+  let d = P(0); under = d; const hs = ST.hem !== undefined;
   for (let s = 0; s < 2; s++) { const q = 1 + s * 4;
-    const th = P(q), sh = P(q + 1), up = P(q + 2), fo = P(q + 3);
-    if (th < 900 || sh < 900) { const leg = smin(th, sh, th < 900 && sh < 900 ? 0.4 + 2.6 * near(s * 4 + 1, 6, 11) : 0); d = smin(d, leg, d < 900 && leg < 900 ? 0.3 + 4.2 * near(s * 4, 11, 21) : 0); }
-    if (up < 900 || fo < 900) { const arm = smin(up, fo, up < 900 && fo < 900 ? 0.3 + 2.0 * near(s * 4 + 3, 4, 8) : 0); d = smin(d, arm, d < 900 && arm < 900 ? 0.2 + 3.6 * near(s * 4 + 2, 7, 15) : 0); }
+    const th = P(q), sh = P(q + 1), up = P(q + 2), fo = P(q + 3); if (hs && th < 900) under = smin(under, th, under < 900 ? 0.3 + 4.2 * near(s * 4, 11, ST.hip1) : 0);
+    if (th < 900 || sh < 900) { const leg = smin(th, sh, th < 900 && sh < 900 ? 0.4 + 2.6 * near(s * 4 + 1, 6, 11) : 0); d = smin(d, leg, d < 900 && leg < 900 ? 0.3 + 4.2 * near(s * 4, 11, ST.hip1) : 0); }
+    if (up < 900 || fo < 900) { const arm = smin(up, fo, up < 900 && fo < 900 ? 0.3 + 2.0 * near(s * 4 + 3, 4, 8) : 0); d = smin(d, arm, d < 900 && arm < 900 ? 0.2 + ST.ksh * near(s * 4 + 2, 7, ST.sh1) : 0); }
   }
   return d;
 }
+let lastCloth = 1e3, lastSkin = 1e3, under = 1e3;
+// inside the shorts the cloth never sinks below the skin: signed distance to the region they cover (waist … hem)
+function zone(i, x, y, z) { const o = i * F, p = prim, qx = x - p[o], qy = y - p[o + 1], qz = z - p[o + 2];
+  if (pType[i] === 3) { const u = qx * p[o + 6] + qy * p[o + 7] + qz * p[o + 8], l = Math.sqrt(Math.max(0, qx * qx + qy * qy + qz * qz - u * u)); return Math.max(u - p[o + 19], -u - 12, l - 22); }
+  const L = Math.sqrt(1 / p[o + 6]), h = (qx * p[o + 3] + qy * p[o + 4] + qz * p[o + 5]) * p[o + 6], ax = qx - p[o + 3] * h, ay = qy - p[o + 4] * h, az = qz - p[o + 5] * h; return Math.max((h - 1) * L, -h * L - 4, Math.sqrt(ax * ax + ay * ay + az * az) - p[o + 7] - 3); }
 function field(x, y, z, list, st, cnt) {
-  accB.fill(1e3); accM.fill(1e3); accF.fill(1e3);
-  for (let q = 0; q < cnt; q++) { const i = list[st + q], d = dPrim(i, x, y, z), g = pPart[i]; if (pMus[i] === -1) accB[g] = smin(accB[g], d, KB); else if (pMus[i] === -2) accF[g] = smin(accF[g], d, 0.22); else accM[g] = smin(accM[g], d, KM); }
-  return combine(x, y, z);
+  accB.fill(1e3); accM.fill(1e3); accF.fill(1e3); accG.fill(1e3); let cl = 1e3, rg = 1e3;
+  for (let q = 0; q < cnt; q++) { const i = list[st + q], d = dPrim(i, x, y, z), g = pPart[i]; if (pMat[i]) { cl = smin(cl, d, 1.6); if (pMat[i] === 1) rg = Math.min(rg, zone(i, x, y, z)); continue; } if (pMus[i] === -1) accB[g] = smin(accB[g], d, ST.KB); else if (pMus[i] === -2) accF[g] = smin(accF[g], d, 0.22); else if (pGrp[i]) accG[pGrp[i]] = smin(accG[pGrp[i]], d, ST.KG); else accM[g] = smin(accM[g], d, ST.KM); }
+  if (ST.KG) for (let g = 1; g < 9; g++) if (accG[g] < 900) accM[0] = smin(accM[0], accG[g], ST.KM);
+  const b = combine(x, y, z); lastSkin = b; if (rg < 0.5 && under < 900) cl = Math.min(cl, Math.max(under - 0.5, rg)); if (cl < 900 && ST.fold) cl += ST.fold * (Math.sin(x * 0.9 + y * 0.35 + z * 0.5) + Math.sin(z * 1.1 - y * 0.5 + x * 0.3)) * 0.5; lastCloth = cl; return b < cl ? b : cl;
 }
 
 function build(j) {
@@ -114,9 +121,17 @@ function build(j) {
 }
 
 // ---------------------------------------------------------------- polygoniser
-const CELL = 0.95, BS = 8, MX = 260, MY = 290, MZ = 130, GR = new Float32Array(MX * MY * MZ), ID = new Int32Array(MX * MY * MZ);
-export function polygonise(j, focus, cell = CELL) {
-  build(j); let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], bb[i * 6 + k]); hi[k] = Math.max(hi[k], bb[i * 6 + 3 + k]); }
+const CELL = 0.95, BS = 8, MX = 260, MY = 290, MZ = 190, GR = new Float32Array(MX * MY * MZ), ID = new Int32Array(MX * MY * MZ);
+// ---- hooks for characters (hero.js): own prims, softer/harder creases, clothes as a second skin
+let ST = { KB: 2.6, KM: 0.75, KBM: 1.0, sh1: 15, hip1: 21, ksh: 3.6, KG: 0, hem: undefined, fold: 0 };
+const D0 = { ...ST }; export const api = { cap, ell, V, sleeve, trunk, joints: (s, H, K, Sh, E) => jx.set([...H, ...K, ...Sh, ...E], (s === 'near' ? 0 : 4) * 3) };
+const mat = m => { pMat[n - 1] = m; };
+function sleeve(part, a, b, ra, rb, m = 1) { cap(part, a, b, ra, rb); pType[n - 1] = 2; mat(m); bound(n - 1, [a, b], Math.max(ra, rb) + 1); }     // open tube, cut flat at b (hem)
+function trunk(part, c, ax, r, top, m = 1) { ell(part, c, ax, r); pType[n - 1] = 3; prim[(n - 1) * F + 19] = top; mat(m); }                          // hips of the shorts, cut flat at the waist
+export const setMat = mat;
+let REST = null;
+export function polygonise(j, focus, cell = CELL, look = null) {
+  pMat.fill(0); if (look) { n = 0; J = j; Object.assign(ST, D0, look.st || {}); look.build(j); REST = look.rest(j); } else { Object.assign(ST, D0); REST = null; build(j); } let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], bb[i * 6 + k]); hi[k] = Math.max(hi[k], bb[i * 6 + 3 + k]); }
   lo = lo.map(v => Math.floor((v - 2) / cell) * cell); const nb = lo.map((v, k) => Math.ceil((hi[k] + 2 - v) / cell / BS)), N = nb.map(b => b * BS + 1);
   if (N[0] > MX || N[1] > MY || N[2] > MZ) throw new Error('body grid too large: ' + N);
   const nB = nb[0] * nb[1] * nb[2], lists = Array.from({ length: nB }, () => []), W = BS * cell, MG = 3.6;
@@ -138,15 +153,16 @@ export function polygonise(j, focus, cell = CELL) {
       for (let k = 0; k < 3; k++) { const s = k === 0 ? 1 : k === 1 ? sx : sxy, b = GR[g + s] < 0; if (a === b) continue; const u = k === 0 ? sx : k === 1 ? sxy : 1, v = k === 0 ? sxy : k === 1 ? 1 : sx; if ((k !== 0 && !x) || (k !== 1 && !y) || (k !== 2 && !z)) continue;
         const v0 = ID[g], v1 = ID[g - u], v2 = ID[g - u - v], v3 = ID[g - v]; if (v0 < 0 || v1 < 0 || v2 < 0 || v3 < 0) continue; if (a) idx.push(v0, v1, v2, v0, v2, v3); else idx.push(v0, v2, v1, v0, v3, v2); } } }
   // ---- exact surface, normals and colour channels
-  const P = new Float32Array(pos), Nn = new Float32Array(nv * 3), Ch = new Float32Array(nv * 4), Ao = new Float32Array(nv), wt = MUSCLES.map(m => focus[m] || 0), wn = MUSCLES.map(m => focus['near:' + m] || 0), wf = MUSCLES.map(m => focus['far:' + m] || 0), e = 0.35, any = Object.keys(focus).length > 0;
+  const P = new Float32Array(pos), Nn = new Float32Array(nv * 3), Ch = new Float32Array(nv * 4), Ao = new Float32Array(nv), Rs = REST ? new Float32Array(nv * 4) : null, Zn = REST ? new Float32Array(nv * 4) : null, wt = MUSCLES.map(m => focus[m] || 0), wn = MUSCLES.map(m => focus['near:' + m] || 0), wf = MUSCLES.map(m => focus['far:' + m] || 0), e = 0.35, any = Object.keys(focus).length > 0;
   for (let i = 0; i < nv; i++) { const L = lists[vb[i]], c = L.length, o = i * 3; let x = P[o], y = P[o + 1], z = P[o + 2], gx, gy, gz;
     for (let it = 0; it < 2; it++) { const a = field(x + e, y - e, z - e, L, 0, c), b = field(x - e, y - e, z + e, L, 0, c), d = field(x - e, y + e, z - e, L, 0, c), f = field(x + e, y + e, z + e, L, 0, c); gx = a - b - d + f; gy = -a - b + d + f; gz = -a + b - d + f; const l = Math.hypot(gx, gy, gz) || 1; if (it === 0) { const s = (a + b + d + f) / 4, k = Math.max(-0.5, Math.min(0.5, s)) / l * Math.min(1, 4 * e / l) ; x -= gx * k; y -= gy * k; z -= gz * k; } gx /= l; gy /= l; gz /= l; }
     P[o] = x; P[o + 1] = y; P[o + 2] = z; Nn[o] = gx; Nn[o + 1] = gy; Nn[o + 2] = gz;
-    let d1 = 1e3, d2 = 1e3, p1 = -1, heat = 0, hb = 1e3; for (let q = 0; q < c; q++) { const w = L[q], m = pMus[w], d = dPrim(w, x, y, z); if (m < 0) { if (d < hb) hb = d; continue; } if (d < d1) { d2 = d1; d1 = d; p1 = w; } else if (d < d2) d2 = d;
+    let d1 = 1e3, d2 = 1e3, p1 = -1, heat = 0, hb = 1e3; for (let q = 0; q < c; q++) { const w = L[q], m = pMus[w]; if (pMat[w]) continue; const d = dPrim(w, x, y, z); if (m < 0) { if (d < hb) hb = d; continue; } const gr = pGrp[w]; if (d < d1) { if (!(gr && p1 >= 0 && pGrp[p1] === gr)) d2 = d1; d1 = d; p1 = w; } else if (d < d2 && !(gr && pGrp[p1] === gr)) d2 = d;
       if (any) { const far = (pPart[w] > 4) || (pPart[w] === 0 && (pType[w] === 0 ? prim[w * F + 2] : prim[w * F + 2]) < 0), hw = wt[m] + (far ? wf[m] : wn[m]); if (hw > 0) { const k = 1 - Math.max(0, Math.min(1, (d - 0.12) / 0.75)); if (k * hw > heat) heat = k * hw; } } }
     const mus = 1 - Math.max(0, Math.min(1, (d1 - hb - 0.15) / 0.9)); let fib = 0; if (p1 >= 0 && pType[p1] === 0) { const w = p1 * F; let qx = x - prim[w], qy = y - prim[w + 1], qz = z - prim[w + 2]; const t = Math.max(0, Math.min(1, (qx * prim[w + 3] + qy * prim[w + 4] + qz * prim[w + 5]) * prim[w + 6])); qx -= prim[w + 3] * t; qy -= prim[w + 4] * t; qz -= prim[w + 5] * t; const l = Math.hypot(qx, qy, qz) || 1; fib = (qx * prim[w + 14] + qy * prim[w + 15] + qz * prim[w + 16]) / l; } else if (p1 >= 0) { const w = p1 * F; fib = ((x - prim[w]) * prim[w + 9] + (z - prim[w + 2]) * prim[w + 11]) * 0.35; }
     Ch[i * 4] = mus; Ch[i * 4 + 1] = mus * (1 - Math.max(0, Math.min(1, (d2 - d1) / 0.55))); Ch[i * 4 + 2] = heat; Ch[i * 4 + 3] = fib;
+    if (REST) { field(x, y, z, L, 0, c); const zs = lastSkin, zc = lastCloth; REST(x, y, z, Rs, i * 4); let hem = 99, db = 99, u = 0, v = 0, bc = 1e3; for (let q = 0; q < c; q++) { const w = L[q], m = pMat[w]; if (!m) continue; const d = dPrim(w, x, y, z), o = w * F; if (m === 1) { if (pType[w] === 2) { const H = Math.sqrt(1 / prim[o + 6]), h = ((x - prim[o]) * prim[o + 3] + (y - prim[o + 1]) * prim[o + 4] + (z - prim[o + 2]) * prim[o + 5]) * prim[o + 6]; hem = Math.min(hem, Math.abs(H * (1 - h))); } else if (pType[w] === 3) hem = Math.min(hem, 0.2 + Math.abs(prim[o + 19] - ((x - prim[o]) * prim[o + 6] + (y - prim[o + 1]) * prim[o + 7] + (z - prim[o + 2]) * prim[o + 8])) * 0.6); } else if (d < bc) bc = d; if (m === 1 && d < db) db = d; } const c3 = v => Math.max(-3, Math.min(3, v)); Zn[i * 4] = c3(zs - zc); Zn[i * 4 + 1] = Math.min(5, hem); Zn[i * 4 + 2] = c3(db - bc); Zn[i * 4 + 3] = bc < 900 ? 1 : 0; }
     const o1 = field(x + gx * 1.6, y + gy * 1.6, z + gz * 1.6, L, 0, c), o2 = field(x + gx * 3.4, y + gy * 3.4, z + gz * 3.4, L, 0, c); Ao[i] = Math.max(0.25, Math.min(1, 1 - 0.55 * Math.max(0, 1.6 - o1) / 1.6 - 0.45 * Math.max(0, 3.4 - Math.min(3.4, o2)) / 3.4));
   }
-  return { pos: P, nor: Nn, ch: Ch, ao: Ao, idx: new Uint32Array(idx), prims: n };
+  return { pos: P, nor: Nn, ch: Ch, ao: Ao, rs: Rs, zn: Zn, idx: new Uint32Array(idx), prims: n };
 }

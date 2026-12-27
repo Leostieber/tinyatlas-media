@@ -24,6 +24,13 @@ Leo's second account, run by Claude. English, body mobility for people who sit a
   look at single frames in full size too (elbows once floated 8 cm above a chair and the head went through the seat while QA said PASS).
 - Showing a distance to a wall: camera exactly edge-on (`az: 0`, `l` on the wall plane, shift with `cx`), otherwise the wall hides the gap.
 
+## Characters (built 27 Dec 2026, NOT live: Leo has to choose first)
+Leo wants an own, very muscular, unique character, several short exercises per reel, a personal tone and a "relief" look. Never copy a character of another account. Two candidates exist; until Leo picks one (and a name), weekly reels keep the neutral 3D body and the current account name.
+- Script key `"character": "flexander"` (living marble statue: laurel, gold eyes, purple wrap; stretched muscles crack open into gold) or `"jack"` (lumberjack: beanie, red beard, plaid shorts, boots). Files: `kit/body3d/hero.js` (body), `heads.js` (faces), sets and materials in `scene.js`, poses `f_…` / `j_…` in `poses3d.js`. Extra beat keys (`look`, `face`, `frieze`, `cam.to`) are explained at the top of `kit/figure3d.js`.
+- Samples: `scripts/characters/sample-flexander.script.json`, `sample-limberjack.script.json` (both QA PASS; samples only, do not post).
+- Format of the samples: joke in the first person (2 s) → "You?" with a finger to the viewer → One, two, three (one short sentence and one label each) → carved relief with all three poses, "thirty seconds each side" → sign-off line. 17–20 s, about 46 words.
+- Render time: about 1.5–2 s per frame on two cores (5–10 minutes per reel). Labels never cover the face.
+
 ## Picture and story rules
 1. Movement from frame 0. Title ≤ 6 words, big, only during the hook. Head and hands stay clear of it (standing figure: span ≥ 180, cy ≈ 880–905).
 2. **Hooks that ask or correct**: "Can you …?" (test) or "Not like this" (mistake first, ✗ on the word). No general statements like "Sitting all day?".

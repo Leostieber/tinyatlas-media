@@ -1,0 +1,434 @@
+{
+ "name": "sample-limberjack",
+ "module": "figure3d.js",
+ "narration": 2,
+ "pause": {
+  "sentence": 0.37,
+  "comma": 0.2
+ },
+ "lead_in": 0.08,
+ "tail": 0.8,
+ "character": "jack",
+ "voice": "am_onyx",
+ "speed": 0.84,
+ "brand": {
+  "name": "Limber Jack",
+  "handle": "LIMBER JACK",
+  "accent": "#FFC53D",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(14,44,30,.94)",
+  "shade": "6,30,20"
+ },
+ "caption_y": 1440,
+ "loop": 0.7,
+ "chip": "3 MOVES · 30 SECONDS EACH",
+ "title": "Strong.\n*But stiff?*",
+ "title_until": "cant-0.3",
+ "music": {
+  "bpm": 104,
+  "key": 48,
+  "mood": "playful",
+  "drop": "one"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "I can {lift}lift a whole tree.",
+   "emph": [
+    "tree"
+   ],
+   "show": {
+    "pose": "j_press",
+    "to": "j_lift",
+    "go": "lift-0.15",
+    "dur": 0.6,
+    "face": "strain",
+    "look": "cam",
+    "props": {
+     "forest": {},
+     "pinelog": {
+      "hands": [
+       -6,
+       15,
+       0
+      ]
+     }
+    },
+    "cam": {
+     "l": [
+      0,
+      124,
+      0
+     ],
+     "span": 172,
+     "az": 56,
+     "el": 2,
+     "cy": 930,
+     "drift": 10,
+     "push": 0.1
+    },
+    "focus": {}
+   }
+  },
+  {
+   "id": "fail",
+   "say": "{cant}But I can't {toes}touch my toes.",
+   "emph": [
+    "can't"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_stand",
+    "to": "j_toes",
+    "go": "cant+0.1",
+    "dur": 0.9,
+    "face": "strain",
+    "look": 30,
+    "props": {
+     "forest": {}
+    },
+    "cam": {
+     "l": [
+      8,
+      82,
+      0
+     ],
+     "span": 138,
+     "az": 28,
+     "el": 4,
+     "cy": 880,
+     "drift": 10,
+     "push": 0.12
+    },
+    "focus": [
+     "hamstring"
+    ],
+    "ramp": true,
+    "verdict": {
+     "kind": "bad",
+     "go": "toes+0.2",
+     "x": 850,
+     "y": 560
+    }
+   }
+  },
+  {
+   "id": "you",
+   "say": "{you}You too? {join}Stretch with me.",
+   "emph": [
+    "You"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_hips",
+    "to": "f_point",
+    "go": "you",
+    "dur": 0.5,
+    "face": "happy",
+    "look": "cam",
+    "cam": {
+     "l": [
+      6,
+      134,
+      4
+     ],
+     "span": 96,
+     "az": 58,
+     "el": 2,
+     "cy": 900,
+     "drift": 6,
+     "push": 0.1
+    },
+    "focus": {}
+   }
+  },
+  {
+   "id": "one",
+   "say": "{one}One, heel up, {back}flat back.",
+   "emph": [
+    "flat"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "j_heel",
+    "to": "j_hinge",
+    "go": "back-0.3",
+    "dur": 0.8,
+    "props": {
+     "forest": {},
+     "stump": {
+      "x": 78
+     }
+    },
+    "cam": {
+     "l": [
+      28,
+      84,
+      0
+     ],
+     "span": 130,
+     "az": 18,
+     "el": 4,
+     "cy": 900,
+     "drift": 12,
+     "push": 0.12
+    },
+    "focus": [
+     "near:hamstring"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 1,
+     "text": "FLAT BACK",
+     "at": "upperBack",
+     "x": 330,
+     "y": 480,
+     "go": "back"
+    }
+   }
+  },
+  {
+   "id": "two",
+   "say": "{two}Two, push the tree, {heel}heel down.",
+   "emph": [
+    "heel"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "j_push",
+    "to": "j_calf",
+    "go": "heel-0.2",
+    "dur": 0.7,
+    "props": {
+     "forest": {},
+     "tree": {
+      "x": 72
+     }
+    },
+    "cam": {
+     "l": [
+      8,
+      84,
+      0
+     ],
+     "span": 126,
+     "az": 16,
+     "el": 4,
+     "cy": 890,
+     "drift": 12,
+     "push": 0.12
+    },
+    "focus": [
+     "near:calf"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 2,
+     "text": "HEEL DOWN",
+     "at": "heel",
+     "x": 330,
+     "y": 1100,
+     "go": "heel"
+    }
+   }
+  },
+  {
+   "id": "three",
+   "say": "{three}Three, grab an ankle, {knee}knee down.",
+   "emph": [
+    "ankle"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "j_tree",
+    "to": "j_quad",
+    "go": "three+0.35",
+    "dur": 1.0,
+    "props": {
+     "forest": {},
+     "tree": {
+      "x": 70
+     }
+    },
+    "look": 30,
+    "cam": {
+     "l": [
+      8,
+      92,
+      0
+     ],
+     "span": 126,
+     "az": 22,
+     "el": 4,
+     "cy": 880,
+     "drift": 12,
+     "push": 0.12
+    },
+    "focus": [
+     "near:quad"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 3,
+     "text": "KNEE DOWN",
+     "at": "knee",
+     "x": 760,
+     "y": 1130,
+     "go": "knee"
+    }
+   }
+  },
+  {
+   "id": "hold",
+   "say": "{thirty}Thirty seconds {each}each side.",
+   "emph": [
+    "Thirty"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_stand",
+    "props": {
+     "forest": {},
+     "totem": {
+      "y": 21
+     }
+    },
+    "talk": false,
+    "frieze": [
+     {
+      "pose": "j_hinge",
+      "dx": -165,
+      "sc": 0.86,
+      "dy": 21,
+      "focus": [
+       "near:hamstring"
+      ]
+     },
+     {
+      "pose": "j_calf",
+      "dx": -16,
+      "sc": 0.86,
+      "dy": 21,
+      "focus": [
+       "near:calf"
+      ]
+     },
+     {
+      "pose": "j_quad",
+      "dx": 111,
+      "sc": 0.86,
+      "dy": 21,
+      "focus": [
+       "near:quad"
+      ]
+     }
+    ],
+    "cam": {
+     "l": [
+      -132,
+      106,
+      0
+     ],
+     "span": 142,
+     "az": 20,
+     "el": 3,
+     "cy": 880,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       126,
+       118,
+       0
+      ],
+      "az": -20
+     }
+    },
+    "focus": {},
+    "big": {
+     "text": "30 SEC EACH",
+     "size": 128,
+     "y": 330,
+     "go": "thirty"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "{send}Send this to your stiffest friend. {limber}Stay limber.",
+   "emph": [
+    "stiffest"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_hips",
+    "to": "f_flex",
+    "go": "limber-0.2",
+    "dur": 0.6,
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "forest": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      124,
+      0
+     ],
+     "span": 106,
+     "az": 60,
+     "el": 2,
+     "cy": 900,
+     "drift": 8,
+     "push": 0.08
+    }
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "at": "lift-0.1",
+   "fx": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "at": "toes",
+   "fx": "boom",
+   "gain": 0.45
+  },
+  {
+   "at": "you",
+   "fx": "pop"
+  },
+  {
+   "at": "one",
+   "fx": "step"
+  },
+  {
+   "at": "two",
+   "fx": "step"
+  },
+  {
+   "at": "heel",
+   "fx": "step"
+  },
+  {
+   "at": "three",
+   "fx": "step"
+  },
+  {
+   "at": "thirty",
+   "fx": "boom",
+   "gain": 0.4
+  },
+  {
+   "at": "limber",
+   "fx": "chime",
+   "gain": 0.5
+  }
+ ],
+ "notes": "Character sample, not for posting. Standing hamstring stretch (heel on a stump, flat back), wall calf stretch, standing quad stretch: 30 s per side."
+}

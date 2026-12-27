@@ -1,0 +1,66 @@
+// Characters: far more muscular body with deep relief, clothes, sculpted head. Used through polygonise(j, focus, cell, LOOK[name]).
+import { api, setMat } from './body.js';
+const { cap, ell, sleeve, trunk, V } = api, { add, sub, mul, dot, len, norm, cross, lerp } = V;
+const at = (fr, f, u, r) => add(add(add(fr.o, fr.f, f), fr.u, u), fr.r, r), ax = fr => [fr.f, fr.u, fr.r], cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+// point on an ellipsoidal shell (angle from the front in degrees), so ribs and obliques always sit on the surface
+const shell = (fr, c, R, ang, u, k, push = 0) => { const q = Math.sqrt(Math.max(0.05, 1 - (u / R[1]) ** 2)), a = ang * Math.PI / 180; return at(fr, c + (R[0] * q + push) * Math.cos(a), u, (R[2] * q + push) * Math.sin(a) * k); };
+const RIB = [10.9, 17, 17.6], BEL = [9.2, 15, 12.8];
+function heroBody(j, { boots = false, cloth = 0.44, hem = 13.4 } = {}) {
+  const S = j.sp, T = 0; ell(T, at(j.pel, -0.5, 6, 0), ax(j.pel), [10.2, 11, 15.8]); ell(T, at(S[3], 0.2, 0, 0), ax(S[3]), BEL); ell(T, at(S[6], 0.5, 1.5, 0), ax(S[6]), RIB); ell(T, at(S[8], 0.2, 0.5, 0), ax(S[8]), [9.8, 8.8, 19]);
+  for (const s of ['near', 'far']) {
+    const k = s === 'near' ? 1 : -1, a = j.A[s], l = j.L[s], f8 = S[8].f, u8 = S[8].u, arm = (f, u, r = 0) => add(add(add(a.sh, f8, f), u8, u), S[8].r, r * k);
+    cap(T, at(S[10], -1, -1, 2 * k), a.sh, 5.2, 5.8);
+    cap(T, at(S[10], -2.6, 6.5, 2.6 * k), arm(-0.6, 3.6, -2), 3.4, 3.3, { bulge: 1.9, m: 'trap' }); cap(T, at(S[9], -9.0, 1, 2.6 * k), arm(-4.6, 1.0, -2), 3.3, 3.0, { bulge: 1.3, m: 'trap' }); cap(T, at(S[8], -10.2, -1, 2.4 * k), at(S[5], -9.8, 0, 1.7 * k), 2.6, 1.3, { bulge: 0.9, m: 'upperBack' });
+    cap(T, at(S[8], -9.6, -3, 8.2 * k), arm(-5.0, -2.6, -1), 3.7, 2.9, { bulge: 1.5, m: 'upperBack' }); cap(T, at(S[7], -8.8, -3, 10.5 * k), arm(-3.8, -6.0, -0.5), 2.8, 2.6, { bulge: 1.2, m: 'upperBack' });
+    const L_ = { m: 'lats', grp: k > 0 ? 1 : 2 }; cap(T, at(S[2], -7.4, 2, 4.6 * k), arm(-4.8, -10.0, -3.2), 2.6, 4.6, { bulge: 2.4, ...L_ }); cap(T, at(S[4], -5.8, -1, 10.6 * k), arm(-3.0, -11.0, -1.0), 2.4, 4.6, { bulge: 2.6, ...L_ }); cap(T, at(S[5], -2.8, 0, 14.2 * k), arm(-1.2, -11.0, -0.6), 1.9, 3.8, { bulge: 1.8, ...L_ });
+    cap(T, at(S[1], -8.0, 0, 3.4 * k), at(S[5], -9.0, 0, 3.6 * k), 2.9, 2.2, { bulge: 1.3, m: 'lowerBack' });
+    // chest: one fan from collar bone and breastbone to the arm, hard lower edge
+    const C_ = { m: 'chest', grp: k > 0 ? 3 : 4 }; cap(T, at(S[9], 6.6, 0.4, 3.0 * k), arm(4.2, 0.2, -1.2), 2.8, 2.6, { bulge: 1.5, ...C_ }); cap(T, at(S[8], 9.6, 0.2, 3.7 * k), arm(4.8, -2.8, -1.0), 3.9, 2.8, { bulge: 2.2, ...C_ }); cap(T, at(S[7], 10.9, 1.2, 4.2 * k), arm(4.6, -5.6, -1.4), 4.2, 2.6, { bulge: 2.7, ...C_ }); cap(T, at(S[7], 10.9, -1.0, 5.6 * k), arm(3.8, -8.4, -3.4), 3.6, 2.4, { bulge: 2.3, ...C_ });
+    cap(T, at(S[10], 3.2, -2.4, 2.0 * k), arm(1.4, 4.6, -4), 1.25, 1.35);                                                                     // collar bone
+    // abs: five rows of flat bricks
+    [[6, 11.0, -1.6, 5.0, 1.5], [5, 10.6, -1.6, 5.3, 0.9], [4, 10.0, -1.9, 5.2, 0.4], [3, 9.3, -2.2, 4.8, 0], [2, 8.9, -2.6, 4.2, -0.4]].forEach(([i, g, u, w, up]) => cap(T, at(S[i], g, u, 2.35 * k), at(S[i], g - 0.75, u + up, w * k), 2.62, 2.45, { flat: [S[i].f, 0.74], m: 'abs' }));
+    // obliques on the waist, then rib fingers (serratus) between chest and lats
+    const O_ = { m: 'obliques', grp: k > 0 ? 5 : 6 }; cap(T, shell(S[3], 0.2, BEL, 56, -6.5, k, -0.9), shell(S[4], 0.4, [9.8, 15, 14.6], 60, 3.4, k, -1.2), 2.3, 2.5, { bulge: 1.0, ...O_ }); cap(T, shell(S[3], 0.2, BEL, 84, -6.0, k, -0.9), shell(S[4], 0.4, [9.8, 15, 14.6], 84, 2.0, k, -1.2), 2.3, 2.4, { bulge: 1.0, ...O_ });
+    [[-6.6, 46, 74], [-3.1, 45, 76], [0.4, 46, 78]].forEach(([u, a0, a1]) => cap(T, shell(S[6], 0.5, RIB, a0, u - 1.0, k, 0.0), shell(S[6], 0.5, RIB, a1, u + 2.0, k, 0.1), 1.25, 1.35, { bulge: 0.75, m: 'obliques' }));
+    cap(T, at(S[10], 2.2, 0, 1.6 * k), add(add(j.head.o, j.head.u, 3.0), j.head.r, 5.2 * k), 1.5, 1.6, { bulge: 0.6, m: 'neck' }); cap(T, at(S[10], -3.0, 0, 2.4 * k), add(add(add(j.head.o, j.head.u, 5), j.head.r, 2.8 * k), j.head.f, -5.2), 2.8, 2.2, { bulge: 0.7, m: 'neck' });
+    // ---- leg
+    const p = 1 + (s === 'near' ? 0 : 4), H = l.hip, K = l.knee, An = l.ankle, tu = norm(sub(K, H)), tf = norm(sub(l.front, mul(tu, dot(l.front, tu)))), tr = norm(cross(tf, tu)), lat = dot(tr, j.pel.r) * k > 0 ? tr : mul(tr, -1), th = (t, f, r) => add(add(lerp(H, K, t), tf, f), lat, r), su = norm(sub(An, K)), bent = dot(tu, su), kf = cl((1 - bent) * 0.75);
+    let sf = sub(tf, mul(su, dot(tf, su))); sf = len(sf) > 0.15 ? norm(sf) : norm(sub(l.fd, mul(su, dot(l.fd, su)))); if (dot(sf, l.fd) < -0.2 && bent > 0.2) sf = mul(sf, -1); const sb = norm(add(mul(tu, Math.max(0, 1 - bent)), sf, Math.max(0.15, bent + 0.3))); sf = norm(sub(sb, mul(su, dot(sb, su)))); const sr0 = norm(cross(sf, su)), sr = dot(sr0, lat) > 0 ? sr0 : mul(sr0, -1), shn = (t, f, r) => add(add(lerp(K, An, t), sf, f), sr, r);
+    const ql = 1 - 0.25 * kf, hl = 1 + 0.35 * kf;
+    cap(p, H, K, 7.8, 5.0); ell(p, th(1.0, 2.2, 0), [tf, tu, lat], [4.3, 4.6, 4.5]);
+    cap(p, th(0.05, 5.2, 0.8), th(0.86, 3.9, 0.2), 3.2, 1.8, { bulge: 2.6 * ql, m: 'quad', ref: lat }); cap(p, th(0.1, 2.0, 6.4), th(0.91, 2.6, 3.6), 3.4, 2.0, { bulge: 2.9 * ql, m: 'quad', ref: tf }); cap(p, th(0.44, 3.0, -4.0), th(0.97, 3.0, -3.3), 2.2, 2.9, { bulge: 2.1 * ql, m: 'quad', ref: tf });
+    cap(p, th(0.05, -4.4, 3.0), th(1.03, -3.0, 3.4), 3.2, 1.3, { bulge: 2.6 * hl, m: 'hamstring', ref: lat }); cap(p, th(0.05, -4.6, -2.2), th(1.04, -3.0, -3.3), 3.2, 1.3, { bulge: 2.6 * hl, m: 'hamstring', ref: lat }); cap(p, th(0.03, 0.8, -4.6), th(0.62, 0.4, -3.4), 3.6, 1.8, { bulge: 1.7, m: 'adductor', ref: tf });
+    cap(p, at(j.pel, 6.4, 10, 9.6 * k), th(0.2, 5.6, 2.2), 2.6, 1.9, { bulge: 1.1, m: 'hipFlexor' }); cap(T, at(j.pel, -7.8, 8.5, 6.2 * k), add(add(H, tf, -5.4), lat, 2.0), 5.2, 5.6, { bulge: 2.6, m: 'glute' }); cap(T, at(j.pel, -2.8, 14, 11 * k), add(H, lat, 5.6), 3.0, 3.6, { bulge: 1.2, m: 'glute' });
+    const q = p + 1, cb = 1 + 0.2 * kf; cap(q, K, An, 4.4, 3.4); cap(q, shn(0.05, -3.1, 2.5), shn(0.5, -2.9, 1.5), 2.3, 1.3, { bulge: 2.9 * cb, m: 'calf', ref: sf }); cap(q, shn(0.05, -3.1, -2.4), shn(0.56, -2.9, -1.5), 2.4, 1.3, { bulge: 3.1 * cb, m: 'calf', ref: sf }); cap(q, shn(0.28, -1.6, 1.8), shn(0.84, -2.2, 0.5), 2.6, 1.4, { bulge: 1.2, m: 'calf', ref: sr }); cap(q, shn(0.08, 2.3, 1.8), shn(0.78, 1.8, 0.6), 2.0, 1.1, { bulge: 1.0, m: 'shin', ref: sr });
+    const fd = l.fd, fu = l.fu, fr = norm(cross(fd, fu)), ft = (f, u, r) => add(add(add(An, fd, f), fu, u), fr, r), toe = l.td ? (f, u, r) => add(add(add(ft(12.4, -6.1, 0), l.td, f - 12.4), [0, 1, 0], u + 6.1), fr, r) : ft;
+    cap(q, shn(0.84, -2.4, 0), ft(-4.6, -4.4, 0), 1.4, 1.7); ell(q, ft(-2.4, -4.6, 0), [fd, fu, fr], [4.1, 3.5, 3.4]); cap(q, ft(0.6, -0.8, 0), ft(10.5, -4.9, -0.6 * k), 3.6, 2.6); cap(q, ft(1, -5.5, 1.4 * k), ft(11, -5.9, 2.2 * k), 2.4, 2.0); ell(q, toe(11.8, -5.6, 0), [l.td || fd, l.td ? [0, 1, 0] : fu, fr], [4.4, 2.3, 4.7]);
+    if (!boots) [[17.4, -3.0 * k, 1.4], [17.0, -0.9 * k, 1.1], [16.3, 0.8 * k, 1.05], [15.4, 2.3 * k, 1.0], [14.3, 3.6 * k, 0.95]].forEach(([f, r, rad]) => cap(q, toe(f - 3.5, -6.1, r * 0.9), toe(f, -6.5, r), rad * 1.1, rad, { m: 'digit' }));
+    else { sleeve(q, An, shn(0.6, -0.6, 0), 5.0, 6.6, 3); cap(q, ft(-2.4, -3.9, 0), ft(4, -3.0, 0), 5.0, 5.4); setMat(3); cap(q, ft(3, -3.0, 0), toe(12.6, -3.2, 0), 5.3, 5.6); setMat(3); ell(q, toe(12.4, -4.4, 0), [l.td || fd, l.td ? [0, 1, 0] : fu, fr], [6.6, 4.4, 6.4]); setMat(3); }
+    // ---- arm
+    const g = p + 2, h = p + 3, Sh = a.sh, E = a.el, W = a.wr, uu = norm(sub(E, Sh)), ub = norm(sub(a.back, mul(uu, dot(a.back, uu)))), ur = norm(cross(ub, uu)), um = (t, f, r) => add(add(lerp(Sh, E, t), ub, -f), ur, r), fv = norm(sub(W, E)), ef = cl((1 - dot(uu, fv)) * 0.8);
+    cap(g, Sh, E, 4.6, 3.6); ell(g, um(1, -0.6, 0), [ub, uu, ur], [3.2, 3.6, 3.6]);
+    const out = norm(add(mul(S[8].r, k), S[8].u, 0.35)), od = norm(sub(out, mul(uu, dot(out, uu)))), of = norm(cross(uu, od)), df = dot(of, S[8].f) > 0 ? of : mul(of, -1);
+    cap(g, add(add(Sh, od, 3.0), uu, -1.8), add(lerp(Sh, E, 0.5), od, 2.6), 3.4, 1.4, { bulge: 2.5, m: 'deltoid', ref: df }); cap(g, add(add(Sh, df, 4.0), uu, -0.8), add(lerp(Sh, E, 0.46), add(mul(od, 2.0), df, 2.0)), 2.7, 1.2, { bulge: 1.9, m: 'deltoid', ref: od }); cap(g, add(add(Sh, df, -4.0), uu, -0.8), add(lerp(Sh, E, 0.46), add(mul(od, 2.0), df, -2.0)), 2.7, 1.2, { bulge: 1.9, m: 'deltoid', ref: od });
+    const bb = 1.7 + 1.7 * ef, tb = 2.1 - 0.5 * ef; cap(g, um(0.24, 2.7, 1.3), um(0.95, 2.5, 0.7), 2.0, 1.4, { bulge: bb, m: 'biceps', ref: ub }); cap(g, um(0.26, 2.7, -1.3), um(0.95, 2.5, -0.7), 2.0, 1.4, { bulge: bb, m: 'biceps', ref: ub });
+    cap(g, um(0.14, -2.7, 2.0), um(0.84, -2.4, 0.9), 2.4, 1.6, { bulge: tb, m: 'triceps', ref: ub }); cap(g, um(0.16, -2.7, -2.0), um(0.82, -2.4, -0.9), 2.4, 1.6, { bulge: tb, m: 'triceps', ref: ub }); cap(g, um(0.55, -0.2, 3.0), um(0.95, 0, 2.2), 1.6, 1.4, { bulge: 0.8, m: 'triceps', ref: ub }); cap(g, um(0.55, 0.2, -3.0), um(0.95, 0.2, -2.2), 1.6, 1.4, { bulge: 0.8, m: 'biceps', ref: ub });
+    let fb = sub(ub, mul(fv, dot(ub, fv))); fb = len(fb) > 0.1 ? norm(fb) : a.pm; const fs = norm(cross(fb, fv)), fm = (t, f, r) => add(add(lerp(E, W, t), fb, f), fs, r); cap(h, E, W, 3.4, 2.7);
+    cap(h, fm(-0.06, 0.4, 2.3), fm(0.62, 0.2, 1.0), 2.1, 1.2, { bulge: 1.9, m: 'forearm', ref: fb }); cap(h, fm(-0.02, 0.2, -2.3), fm(0.62, 0.2, -1.0), 2.1, 1.2, { bulge: 1.9, m: 'forearm', ref: fb }); cap(h, fm(0.05, 2.0, 0.2), fm(0.7, 1.2, 0), 1.7, 1.0, { bulge: 1.3, m: 'forearm', ref: fs });
+    const pm = a.pm, fg = a.fg, si0 = norm(cross(fg, pm)), up = add([0, 0.35, 0], S[8].f, 1), si = dot(si0, up) > 0 ? si0 : mul(si0, -1), Z = 1.12, hd = (f, d, t) => add(add(add(W, fg, f * Z), pm, d * Z), si, t * Z); cap(h, W, hd(4.4, 0, 0.2), 2.8, 3.4, { flat: [pm, 0.62] }); ell(h, hd(6.4, 0, 0), [fg, pm, si], [4.7, 2.0, 4.6]);
+    const c0 = a.grip, c1 = c0 * 1.5, bend = (L, an) => add(mul(fg, Math.cos(an) * L * Z), pm, Math.sin(an) * L * Z); [[3.0, 7.0, 1.12], [1.02, 7.6, 1.16], [-0.98, 7.1, 1.12], [-2.85, 5.8, 1.0]].forEach(([t, L, r]) => { const c0 = t > 2 ? a.grip * (1 - (a.point || 0)) : a.grip, c1 = c0 * 1.5, b0 = hd(9.4 - Math.abs(t) * 0.25, 0.1, t), m1 = add(b0, bend(L * 0.5, c0)), e = add(m1, bend(L * 0.5, c0 + c1)); cap(h, b0, m1, r * 1.05, r, { m: 'digit' }); cap(h, m1, e, r, r * 0.84, { m: 'digit' }); });
+    const t0 = hd(2.6, 0.6, 2.6), t1 = hd(6.0, 1.3 + c0, 5.0), t2 = add(add(t1, fg, 2.9), pm, 0.5 + c0 * 1.4); cap(h, t0, t1, 1.6, 1.3, { m: 'digit' }); cap(h, t1, t2, 1.25, 1.02, { m: 'digit' });
+    api.joints(s, H, K, Sh, E); sleeve(p, add(H, tf, 0.4), th(cloth, 0.8, 0.9), 11.6, hem, 1);
+  }
+  trunk(T, at(j.pel, -0.2, 4.0, 0), ax(j.pel), [13.0, 12.5, 18.4], 7.0, 1); const hd = j.head, hh = (f, u, r) => add(add(add(hd.o, hd.f, f), hd.u, u), hd.r, r); cap(T, at(S[10], -0.6, -1, 0), hh(-1.2, 3.8, 0), 7.4, 6.2);
+}
+// rest coordinates: stone veins and patterns stick to the body. Every bone maps the point into a standing T-pose; bones are blended by distance
+function restMap(j) {
+  const B = [], bone = (a, b, front, R0, dir, fr0, w) => { const u = norm(sub(b, a)); let f = sub(front, mul(u, dot(front, u))); f = norm(f); const r = cross(u, f); B.push({ a, u, f, r, L: len(sub(b, a)), R0, dir, fr0, r0: cross(dir, fr0), w }); };
+  const S = j.sp; bone(S[0].o, S[3].o, S[1].f, [0, 94, 0], [0, 1, 0], [1, 0, 0], 13); bone(S[3].o, S[6].o, S[5].f, [0, 110, 0], [0, 1, 0], [1, 0, 0], 13); bone(S[6].o, S[10].o, S[8].f, [0, 125, 0], [0, 1, 0], [1, 0, 0], 17);
+  for (const [s, k] of [['near', 1], ['far', -1]]) { const l = j.L[s], a = j.A[s]; bone(l.hip, l.knee, l.front, [0, 94, 10 * k], [0, -1, 0], [1, 0, 0], 9); bone(l.knee, l.ankle, l.front, [0, 50, 10 * k], [0, -1, 0], [1, 0, 0], 6); bone(a.sh, a.el, a.back, [0, 138, 24 * k], [0, -1, 0], [-1, 0, 0], 6); bone(a.el, a.wr, a.back, [0, 107, 24 * k], [0, -1, 0], [-1, 0, 0], 5); }
+  return (x, y, z, out, o) => { let sx = 0, sy = 0, sz = 0, sw = 0; for (const b of B) { const px = x - b.a[0], py = y - b.a[1], pz = z - b.a[2], t = px * b.u[0] + py * b.u[1] + pz * b.u[2], tc = Math.max(0, Math.min(b.L, t)), qx = px - b.u[0] * tc, qy = py - b.u[1] * tc, qz = pz - b.u[2] * tc, d = Math.max(0, Math.hypot(qx, qy, qz) - b.w * 0.6), w = Math.exp(-d * 0.55) + 1e-6, f = px * b.f[0] + py * b.f[1] + pz * b.f[2], r = px * b.r[0] + py * b.r[1] + pz * b.r[2]; sx += w * (b.R0[0] + b.dir[0] * t + b.fr0[0] * f + b.r0[0] * r); sy += w * (b.R0[1] + b.dir[1] * t + b.fr0[1] * f + b.r0[1] * r); sz += w * (b.R0[2] + b.dir[2] * t + b.fr0[2] * f + b.r0[2] * r); sw += w; } out[o] = sx / sw; out[o + 1] = sy / sw; out[o + 2] = sz / sw; out[o + 3] = 0; };
+}
+const ST = { KB: 2.6, KM: 0.42, KBM: 0.6, KG: 2.3, ksh: 1.7, sh1: 16, hip1: 22, hem: 1 };
+export const LOOK = {
+  flexander: { st: { ...ST, fold: 0.55 }, build: j => heroBody(j, { cloth: 0.5, hem: 14.6 }), rest: restMap },
+  jack: { st: { ...ST, fold: 0.12 }, build: j => heroBody(j, { boots: true, cloth: 0.5, hem: 13.2 }), rest: restMap },
+};
