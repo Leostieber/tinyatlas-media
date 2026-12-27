@@ -8,10 +8,11 @@
 //   hold: true                                breathing hold (tiny chest/head motion)
 //   focus: {seg:'nearThigh', from, to, color} | {at:'glute'|'hip'|…, color}   glowing target area
 //   cue: {n, text, at, side, dy, x, y}        numbered cue pill with a leader line to a joint (side 'left'|'right' forces the pill's side; x/y = fixed pill centre)
-//   verdict: 'good' | 'bad'                   big check / cross badge
+//   verdict: 'good' | 'bad' | {kind, x, y}    big check / cross badge (default centre 860, 560)
 //   timer: {secs, label, x, y}                ring that counts the hold down (sped up); default centre (840, 570)
 //   arrow: {from:[dx,h], to:[dx,h], color}    curved motion arrow (dx from centre, h above the floor)
-//   props: {stool, door:{x}, wall:{x}, desk:{x0,x1,h}}   simple props (persist until a beat sets props again)
+//   props: {stool | stool:{x}, door:{x}, wall:{x, side:'right'}, desk:{x0,x1,h}}   simple props (persist until a beat sets props again);
+//                                             stool x shifts the stool (dx), wall side 'right' = wall in front of the figure
 //   big: {text, y, size, color}               hero text
 //   follow: {line}                            follow card from this beat on
 //   flash: true
@@ -73,7 +74,7 @@ function solve(p) {
     else { const sh = a.shoulder || 0; elbow = add(shoulder, dir(sh), SEG.upper); wrist = add(elbow, dir(sh + (a.elbow || 0)), SEG.fore); }
     arms[side] = { shoulder, elbow, wrist };
   });
-  return { hip, neck, ctrl, shoulder, head, legs, arms, td, back, lean };
+  return { hip, neck, ctrl, shoulder, head, legs, arms, td, back, lean, chin: p.chin || 0 };
 }
 
 // pose blending (numbers and points lerp; anything else switches halfway)
@@ -161,7 +162,9 @@ const MUSC = {
     { id: 'abs', side: 1, t0: 0.2, t1: 0.62, inner: 0.3 }, { id: 'chest', side: 1, t0: 0.64, t1: 0.93, inner: 0.1 }, { id: 'hipFlexor', side: 1, t0: 0.0, t1: 0.24, inner: 0.45, only: true }],
   upper: [{ id: 'deltoid', side: 1, t0: 0.0, t1: 0.36, inner: -0.9 }, { id: 'biceps', side: 1, t0: 0.34, t1: 0.9, inner: 0.0 }, { id: 'triceps', side: -1, t0: 0.28, t1: 0.9, inner: 0.0 }],
   fore: [{ id: 'forearm', side: 1, t0: 0.04, t1: 0.64, inner: -0.5 }],
+  neck: [{ id: 'neck', side: 1, t0: 0.0, t1: 1.0, inner: 0.0, only: true }],   // back of the neck (neck frame: +1 = back)
 };
+MUSC.torso.push({ id: 'neck', side: -1, t0: 0.86, t1: 1.0, inner: 0.25, only: true });   // upper trapezius
 function musclePath(ctx, fr, P, m, n = 12) {
   const pts = (k) => { const arr = []; for (let i = 0; i <= n; i++) { const t = lerp(m.t0, m.t1, i / n), w = profAt(P, t), ws = m.side > 0 ? w[0] : w[1], wo = m.side > 0 ? w[1] : w[0];
     const dout = m.side * (ws - 3), din = m.inner >= 0 ? m.side * ws * m.inner : -m.side * wo * -m.inner, mid = (dout + din) / 2;
@@ -206,7 +209,9 @@ function strainMarks(ctx, fr, P, m, f) {     // little red zigzags pulsing outwa
   ctx.restore();
 }
 function headFrame(sk) {
-  const up = norm(sub(sk.head, sk.neck)); let fw = [-up[1], up[0]]; if (fw[0] < 0) fw = [up[1], -up[0]];
+  let up = norm(sub(sk.head, sk.neck));
+  if (sk.chin) { const c = rad(sk.chin); up = [up[0] * Math.cos(c) - up[1] * Math.sin(c), up[0] * Math.sin(c) + up[1] * Math.cos(c)]; }   // chin: nod the face (+ down) without moving the head
+  let fw = [-up[1], up[0]]; if (fw[0] < 0) fw = [up[1], -up[0]];
   const dn = [-up[0], -up[1]], c = sk.head, K = 0.86;
   return { up, c, P: (x, y) => [c[0] + (fw[0] * x + dn[0] * y) * K, c[1] + (fw[1] * x + dn[1] * y) * K] };
 }
@@ -262,7 +267,8 @@ function drawFigure(ctx, sk, fc = null, f = 0, opts = {}) {
   const tp = torsoPath(sk, 20), tf = curveFrame(tp, -1), pal = SKIN.near;
   const hn = norm(sub(sk.head, sk.neck)), nf = frame(add(sk.neck, hn, -6), add(sk.neck, hn, 36), 1);
   group([
-    shapeItem(pal, () => outlinePath(ctx, nf, PROF.neck), () => pal.base),
+    { pal, path: () => outlinePath(ctx, nf, PROF.neck), fill: () => pal.base,
+      muscles: () => MUSC.neck.forEach(m => { const tg = isTarget(fc, m.id, null); if (m.only && !tg) return; drawMuscle(ctx, nf, PROF.neck, m, pal, tg, f); if (tg) marks.push([nf, PROF.neck, m]); }) },
     { pal, path: () => outlinePath(ctx, tf, PROF.torso, 24), fill: () => shadeFill(ctx, tf, 56, pal),
       muscles: () => MUSC.torso.forEach(m => { const tg = isTarget(fc, m.id, null); if (m.only && !tg) return; drawMuscle(ctx, tf, PROF.torso, m, pal, tg, f); if (tg) marks.push([tf, PROF.torso, m]); }) },
     shapeItem(pal, () => headPath(ctx, sk), () => headFill(ctx, sk, pal)),
@@ -324,10 +330,10 @@ function floorAndMat(ctx, sk) {
   const x0 = Math.min(...xs) - 30, x1 = Math.max(...xs) + 30;
   ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.filter = 'blur(14px)'; ctx.beginPath(); ctx.ellipse((x0 + x1) / 2, FLOOR + 6, (x1 - x0) / 2, 16, 0, 0, 6.283); ctx.fill(); ctx.restore();
 }
-function stool(ctx, a) {
+function stool(ctx, a, dx = 0) {
   if (a <= 0) return;
   ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#29505A'; ctx.strokeStyle = 'rgba(92,255,210,0.35)'; ctx.lineWidth = 3;
-  const x0 = CX - 175, top = FLOOR - 205;
+  const x0 = CX - 175 + dx, top = FLOOR - 205;
   L.roundRect(ctx, x0, top, 190, 30, 10); ctx.fill(); ctx.stroke();
   ctx.fillRect(x0 + 18, top + 30, 18, 175); ctx.fillRect(x0 + 154, top + 30, 18, 175);
   ctx.restore();
@@ -343,10 +349,10 @@ function propsExtra(ctx, pr, a) {
     ctx.strokeStyle = 'rgba(92,255,210,0.35)'; ctx.lineWidth = 3; ctx.stroke();
   }
   if (pr.wall && a.wall > 0) {
-    ctx.globalAlpha = a.wall; const x = CX + pr.wall.x;
-    const g = ctx.createLinearGradient(x - 120, 0, x, 0); g.addColorStop(0, 'rgba(30,67,75,0)'); g.addColorStop(1, '#25505A');
-    ctx.fillStyle = g; ctx.fillRect(x - 120, FLOOR - 1100, 120, 1100);
-    ctx.fillStyle = 'rgba(92,255,210,0.45)'; ctx.fillRect(x - 3, FLOOR - 1100, 4, 1100);
+    ctx.globalAlpha = a.wall; const x = CX + pr.wall.x, r = pr.wall.side === 'right', x2 = r ? x + 120 : x - 120;
+    const g = ctx.createLinearGradient(x2, 0, x, 0); g.addColorStop(0, 'rgba(30,67,75,0)'); g.addColorStop(1, '#25505A');
+    ctx.fillStyle = g; ctx.fillRect(Math.min(x, x2), FLOOR - 1100, 120, 1100);
+    ctx.fillStyle = 'rgba(92,255,210,0.45)'; ctx.fillRect(x - 1, FLOOR - 1100, 4, 1100);
   }
   if (pr.desk && a.desk > 0) {
     ctx.globalAlpha = a.desk; const d = pr.desk, x0 = CX + d.x0, x1 = CX + d.x1, top = FLOOR - d.h;
@@ -373,9 +379,10 @@ function cuePill(ctx, sk, cue, f, s0, accent, T = p => p) {
   ctx.fillStyle = '#fff'; ctx.font = '38px IDBlack'; ctx.textAlign = 'left'; ctx.fillText(cue.text, -w / 2 + 76, 2);
   ctx.restore();
 }
-function verdictBadge(ctx, kind, f, s0) {
+function verdictBadge(ctx, v, f, s0) {
   const t = easeOutBack(clamp((f - s0) / 8)), a = clamp((f - s0) / 4); if (a <= 0) return;
-  const good = kind === 'good', c = good ? ACC.green : ACC.red, x = 860, y = 560;
+  const kind = typeof v === 'object' ? v.kind : v, good = kind === 'good', c = good ? ACC.green : ACC.red;
+  const x = (typeof v === 'object' && v.x) || 860, y = (typeof v === 'object' && v.y) || 560;
   ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(t, t);
   ctx.fillStyle = c; ctx.shadowColor = c; ctx.shadowBlur = 40; ctx.beginPath(); ctx.arc(0, 0, 84, 0, 6.283); ctx.fill();
   ctx.shadowBlur = 0; ctx.strokeStyle = '#fff'; ctx.lineWidth = 20; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
@@ -474,7 +481,8 @@ function makeReel(scriptFile, timelineFile) {
     let stoolA = lerp(stoolWas, stoolOn, clamp((f - b.s + 2) / 8));
     if (loopT > 0 && states[0].props && states[0].props.stool) stoolA = Math.max(stoolA, loopT);
     floorAndMat(ctx, sk);
-    stool(ctx, stoolA);
+    const stSpec = (s.props && s.props.stool) || (si > 0 && states[si - 1].props && states[si - 1].props.stool) || (states[0].props && states[0].props.stool);
+    stool(ctx, stoolA, stSpec && typeof stSpec === 'object' ? stSpec.x || 0 : 0);
     const pa = {}, prSpec = {};
     ['door', 'wall', 'desk'].forEach(key => {
       const on = s.props && s.props[key] ? 1 : 0, was = si > 0 && states[si - 1].props && states[si - 1].props[key] ? 1 : 0;
@@ -513,4 +521,4 @@ function makeReel(scriptFile, timelineFile) {
   return { script, tl, frames: tl.frames, draw, states };
 }
 
-module.exports = { makeReel, solve, POSES, drawFigure, background, floorAndMat, stool };
+module.exports = { makeReel, solve, POSES, drawFigure, background, floorAndMat, stool, propsExtra };

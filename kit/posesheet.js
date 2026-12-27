@@ -1,6 +1,7 @@
 // Pose sheet for figure.js: check new poses before scripting (side view must read clearly).
 //   node posesheet.js out.png pose [pose ...]        each pose may carry a red target: name@muscle or name@muscle/near|far
-//   add "+stool" to a pose to draw the stool prop (e.g. sit_slouch+stool@hipFlexor/near)
+//   add "+stool" to a pose to draw the stool prop (e.g. sit_slouch+stool@hipFlexor/near); +stool:300 shifts it,
+//   +door:X, +wall:X, +wallR:X (wall in front), +desk:X0:X1:H draw the other props
 const fs = require('fs');
 const path = require('path');
 const { createCanvas } = require('@napi-rs/canvas');
@@ -19,7 +20,11 @@ names.forEach((spec, i) => {
   const sk = F.solve(pose);
   ctx.save(); F.background(ctx, 0);
   const k = 1.22; ctx.translate(540, 1150); ctx.scale(k, k); ctx.translate(-540, -1150);
-  F.floorAndMat(ctx, sk); if (flags.includes('stool')) F.stool(ctx, 1);
+  F.floorAndMat(ctx, sk);
+  const pr = {}; flags.forEach(fl => { const [k, ...v] = fl.split(':').map((x, i) => (i ? +x : x));
+    if (k === 'stool') F.stool(ctx, 1, v[0] || 0); else if (k === 'door') pr.door = { x: v[0] }; else if (k === 'wall') pr.wall = { x: v[0] };
+    else if (k === 'wallR') pr.wall = { x: v[0], side: 'right' }; else if (k === 'desk') pr.desk = { x0: v[0], x1: v[1], h: v[2] }; });
+  F.propsExtra(ctx, pr, { door: 1, wall: 1, desk: 1 });
   F.drawFigure(ctx, sk, focus, 8); ctx.restore();
   const x = (i % cols) * tw, y = Math.floor(i / cols) * (th + 40);
   sx.drawImage(cv, 0, 0, L.W, L.H, x, y, tw, th);

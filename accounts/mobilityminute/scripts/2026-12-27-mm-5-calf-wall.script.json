@@ -1,0 +1,203 @@
+{
+ "name": "2026-12-27-mm-5-calf-wall",
+ "module": "figure.js",
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute.daily",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.93,
+ "music": {
+  "bpm": 100,
+  "key": 57
+ },
+ "chip": "CALVES · 1 MINUTE",
+ "title": "Stiff calves?\n*Grab a wall*",
+ "cover_at": 0.8,
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Sitting all day? Your calves need this too.",
+   "emph": "calves",
+   "show": {
+    "pose": "calf_lean",
+    "props": {
+     "wall": {
+      "x": 350,
+      "side": "right"
+     }
+    },
+    "focus": {
+     "muscle": "calf",
+     "side": "near"
+    },
+    "zoom": 1.0
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "wall",
+   "say": "Hands on a wall, step one foot back.",
+   "emph": "wall",
+   "show": {
+    "pose": "wall_stand",
+    "to": "calf_step",
+    "flash": true,
+    "zoom": 1.1
+   }
+  },
+  {
+   "id": "heel",
+   "say": "Press the back heel into the floor.",
+   "emph": "heel",
+   "show": {
+    "pose": "calf_step",
+    "to": "calf_set",
+    "focus": {
+     "muscle": "calf",
+     "side": "near"
+    },
+    "cue": {
+     "n": 1,
+     "text": "HEEL DOWN",
+     "at": "ankle",
+     "side": "left",
+     "x": 270,
+     "y": 860
+    },
+    "zoom": 1.1
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "lean",
+   "say": "Bend your front knee and lean in.",
+   "emph": "lean",
+   "show": {
+    "pose": "calf_set",
+    "to": "calf_lean",
+    "focus": {
+     "muscle": "calf",
+     "side": "near"
+    },
+    "cue": {
+     "n": 2,
+     "text": "LEAN IN",
+     "at": "hip",
+     "side": "left",
+     "x": 280,
+     "y": 700
+    },
+    "arrow": {
+     "from": [
+      -100,
+      300
+     ],
+     "to": [
+      40,
+      318
+     ],
+     "color": "mint"
+    },
+    "zoom": 1.1
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "straight",
+   "say": "Keep the back leg straight.",
+   "emph": "straight",
+   "show": {
+    "pose": "calf_lean",
+    "hold": true,
+    "focus": {
+     "muscle": "calf",
+     "side": "near"
+    },
+    "cue": {
+     "n": 3,
+     "text": "LEG STRAIGHT",
+     "at": "knee",
+     "side": "left",
+     "x": 300,
+     "y": 760
+    },
+    "zoom": 1.1
+   }
+  },
+  {
+   "id": "hold",
+   "say": "Hold thirty seconds, then switch legs.",
+   "emph": "thirty",
+   "show": {
+    "pose": "calf_lean",
+    "hold": true,
+    "focus": {
+     "muscle": "calf",
+     "side": "near"
+    },
+    "timer": {
+     "secs": 30,
+     "label": "EACH LEG",
+     "x": 250,
+     "y": 600
+    },
+    "zoom": 1.1
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "bad",
+   "say": "Don't let that heel pop up.",
+   "emph": "heel",
+   "show": {
+    "pose": "calf_heel_up",
+    "verdict": {
+     "kind": "bad",
+     "x": 250,
+     "y": 600
+    },
+    "zoom": 1.1
+   }
+  },
+  {
+   "id": "good",
+   "say": "Heel down, leg long.",
+   "emph": "long",
+   "show": {
+    "pose": "calf_lean",
+    "verdict": {
+     "kind": "good",
+     "x": 250,
+     "y": 600
+    },
+    "focus": {
+     "muscle": "calf",
+     "side": "near"
+    },
+    "zoom": 1.1
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "cta",
+   "say": "Follow for a new desk fix every day.",
+   "emph": "Follow",
+   "show": {
+    "pose": "calf_lean",
+    "hold": true,
+    "focus": {
+     "muscle": "calf",
+     "side": "near"
+    },
+    "follow": {
+     "line": "A new routine every day"
+    },
+    "zoom": 1.0
+   }
+  }
+ ],
+ "notes": "Standing wall calf stretch (gastrocnemius): hands on wall, back leg straight, heel down, lean in; 30 s per leg (ACSM static stretch 10-30 s, playbook 20-60 s). Mistake: back heel lifting."
+}
