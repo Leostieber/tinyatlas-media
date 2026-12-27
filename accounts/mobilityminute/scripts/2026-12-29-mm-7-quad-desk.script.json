@@ -1,0 +1,185 @@
+{
+ "name": "2026-12-29-mm-7-quad-desk",
+ "module": "figure.js",
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute.daily",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.93,
+ "music": {
+  "bpm": 102,
+  "key": 53
+ },
+ "chip": "QUADS · 1 MINUTE",
+ "title": "Tight thighs?\n*Use your desk*",
+ "cover_at": 0.8,
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Sitting all day? Stand up and grab your ankle.",
+   "emph": "ankle",
+   "show": {
+    "pose": "quad_stretch",
+    "props": {
+     "desk": {
+      "x0": 100,
+      "x1": 420,
+      "h": 300
+     }
+    },
+    "focus": {
+     "muscle": "quad",
+     "side": "near"
+    },
+    "zoom": 0.92
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "desk",
+   "say": "One hand on your desk for balance.",
+   "emph": "desk",
+   "show": {
+    "pose": "stand_desk",
+    "flash": true,
+    "zoom": 1.1
+   }
+  },
+  {
+   "id": "grab",
+   "say": "Bend one knee and hold your ankle.",
+   "emph": "ankle",
+   "show": {
+    "pose": "stand_desk",
+    "to": "quad_grab",
+    "focus": {
+     "muscle": "quad",
+     "side": "near"
+    },
+    "cue": {
+     "n": 1,
+     "text": "HOLD ANKLE",
+     "at": "hand",
+     "side": "left",
+     "x": 280,
+     "y": 760
+    },
+    "zoom": 1.1
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "knee",
+   "say": "Knee points straight down.",
+   "emph": "down",
+   "show": {
+    "pose": "quad_grab",
+    "to": "quad_stretch",
+    "focus": {
+     "muscle": "quad",
+     "side": "near"
+    },
+    "cue": {
+     "n": 2,
+     "text": "KNEE DOWN",
+     "at": "knee",
+     "side": "left",
+     "x": 280,
+     "y": 900
+    },
+    "zoom": 1.1
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "glute",
+   "say": "Squeeze your glute for a deeper stretch.",
+   "emph": "deeper",
+   "show": {
+    "pose": "quad_stretch",
+    "hold": true,
+    "focus": {
+     "muscle": "quad",
+     "side": "near"
+    },
+    "cue": {
+     "n": 3,
+     "text": "SQUEEZE GLUTE",
+     "at": "glute",
+     "side": "left",
+     "x": 300,
+     "y": 640
+    },
+    "zoom": 1.1
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "hold",
+   "say": "Hold thirty seconds, then switch legs.",
+   "emph": "thirty",
+   "show": {
+    "pose": "quad_stretch",
+    "hold": true,
+    "focus": {
+     "muscle": "quad",
+     "side": "near"
+    },
+    "timer": {
+     "secs": 30,
+     "label": "EACH LEG",
+     "x": 250,
+     "y": 580
+    },
+    "zoom": 1.1
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "bad",
+   "say": "Don't let the knee drift forward.",
+   "emph": "forward",
+   "show": {
+    "pose": "quad_bad",
+    "verdict": "bad",
+    "zoom": 1.1
+   }
+  },
+  {
+   "id": "good",
+   "say": "Stand tall, knees together.",
+   "emph": "together",
+   "show": {
+    "pose": "quad_stretch",
+    "verdict": "good",
+    "focus": {
+     "muscle": "quad",
+     "side": "near"
+    },
+    "zoom": 1.1
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "cta",
+   "say": "Now save this for your next desk break.",
+   "emph": "Save",
+   "show": {
+    "pose": "quad_stretch",
+    "hold": true,
+    "focus": {
+     "muscle": "quad",
+     "side": "near"
+    },
+    "follow": {
+     "line": "A new routine every day"
+    },
+    "zoom": 0.92
+   }
+  }
+ ],
+ "notes": "Standing quadriceps stretch holding a desk for balance: heel toward glute, knee pointing down, knees together, glute squeezed (posterior tilt); 30 s per leg (ACSM). Mistake: knee drifting forward."
+}

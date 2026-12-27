@@ -1,0 +1,226 @@
+{
+ "name": "2026-12-31-mm-9-deep-squat-test",
+ "module": "figure.js",
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute.daily",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.93,
+ "music": {
+  "bpm": 98,
+  "key": 55
+ },
+ "chip": "HIPS & ANKLES · SELF-TEST",
+ "title": "Can you squat\n*heels down?*",
+ "cover_at": 1.8,
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Try a deep squat. Can you keep your heels flat?",
+   "emph": "heels",
+   "show": {
+    "pose": "squat",
+    "focus": [
+     {
+      "muscle": "calf",
+      "side": "near"
+     },
+     {
+      "muscle": "glute"
+     }
+    ],
+    "zoom": 1.2
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "stay",
+   "say": "Stay there for thirty seconds.",
+   "emph": "thirty",
+   "show": {
+    "pose": "squat",
+    "hold": true,
+    "focus": [
+     {
+      "muscle": "calf",
+      "side": "near"
+     },
+     {
+      "muscle": "glute"
+     }
+    ],
+    "zoom": 1.3
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "fail",
+   "say": "Heels pop up, or you tip backwards?",
+   "emph": "backwards",
+   "show": {
+    "pose": "squat_heels_up",
+    "verdict": "bad",
+    "zoom": 1.3
+   }
+  },
+  {
+   "id": "door",
+   "say": "Hold a door frame and sink down slowly.",
+   "emph": "door",
+   "show": {
+    "pose": "stand_door",
+    "to": "squat_hold",
+    "props": {
+     "door": {
+      "x": 230
+     }
+    },
+    "flash": true,
+    "zoom": 1.15
+   },
+   "gap_after": 0.1
+  },
+  {
+   "id": "heels",
+   "say": "Heels flat, chest up.",
+   "emph": "flat",
+   "show": {
+    "pose": "squat_hold",
+    "hold": true,
+    "focus": [
+     {
+      "muscle": "calf",
+      "side": "near"
+     },
+     {
+      "muscle": "glute"
+     }
+    ],
+    "cue": {
+     "n": 1,
+     "text": "HEELS FLAT",
+     "at": "ankle",
+     "side": "left",
+     "x": 280,
+     "y": 860
+    },
+    "zoom": 1.3
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "knees",
+   "say": "Let your knees travel over your toes.",
+   "emph": "knees",
+   "show": {
+    "pose": "squat_hold",
+    "hold": true,
+    "focus": [
+     {
+      "muscle": "calf",
+      "side": "near"
+     },
+     {
+      "muscle": "glute"
+     }
+    ],
+    "cue": {
+     "n": 2,
+     "text": "KNEES FORWARD",
+     "at": "knee",
+     "side": "left",
+     "x": 300,
+     "y": 720
+    },
+    "zoom": 1.3
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "hold",
+   "say": "Hold thirty seconds and breathe.",
+   "emph": "thirty",
+   "show": {
+    "pose": "squat_hold",
+    "hold": true,
+    "focus": [
+     {
+      "muscle": "calf",
+      "side": "near"
+     },
+     {
+      "muscle": "glute"
+     }
+    ],
+    "timer": {
+     "secs": 30,
+     "label": "BREATHE",
+     "x": 260,
+     "y": 600
+    },
+    "zoom": 1.3
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "bad",
+   "say": "Don't let your heels lift.",
+   "emph": "heels",
+   "show": {
+    "pose": "squat_hold_heels",
+    "verdict": {
+     "kind": "bad",
+     "x": 260,
+     "y": 600
+    },
+    "zoom": 1.3
+   }
+  },
+  {
+   "id": "retest",
+   "say": "Then let go and try again.",
+   "emph": "again",
+   "show": {
+    "pose": "stand",
+    "to": "squat",
+    "props": {},
+    "focus": [
+     {
+      "muscle": "calf",
+      "side": "near"
+     },
+     {
+      "muscle": "glute"
+     }
+    ],
+    "zoom": 1.05
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Comment how long you lasted.",
+   "emph": "Comment",
+   "show": {
+    "pose": "squat",
+    "hold": true,
+    "focus": [
+     {
+      "muscle": "calf",
+      "side": "near"
+     },
+     {
+      "muscle": "glute"
+     }
+    ],
+    "follow": {
+     "line": "A new routine every day"
+    },
+    "zoom": 1.25
+   }
+  }
+ ],
+ "notes": "Self-test: deep squat with heels flat (common mobility screen). Drill: supported deep squat holding a door frame, heels flat, chest up, knees forward over toes; 30 s hold. Mistake: heels lifting."
+}

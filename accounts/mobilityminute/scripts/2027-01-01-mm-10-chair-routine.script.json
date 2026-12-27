@@ -1,0 +1,175 @@
+{
+ "name": "2027-01-01-mm-10-chair-routine",
+ "module": "figure.js",
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute.daily",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.93,
+ "music": {
+  "bpm": 96,
+  "key": 62
+ },
+ "chip": "ROUTINE · 1 MINUTE",
+ "title": "3 moves.\n*One chair.*",
+ "cover_at": 0.8,
+ "beats": [
+  {
+   "id": "hook",
+   "say": "New year, same chair? Try these three moves.",
+   "emph": "three",
+   "show": {
+    "pose": "sit_open",
+    "props": {
+     "stool": true
+    },
+    "zoom": 1.1,
+    "focus": {
+     "muscle": "chest"
+    }
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "one",
+   "say": "One. Reach both arms up tall.",
+   "emph": "tall",
+   "show": {
+    "pose": "sit_tall",
+    "to": "sit_reach",
+    "focus": {
+     "muscle": "lats"
+    },
+    "cue": {
+     "n": 1,
+     "text": "REACH UP",
+     "at": "hand",
+     "side": "right",
+     "x": 800,
+     "y": 520
+    },
+    "zoom": 0.95
+   },
+   "gap_after": 0.1
+  },
+  {
+   "id": "one_hold",
+   "say": "Twenty seconds, keep breathing.",
+   "emph": "breathing",
+   "show": {
+    "pose": "sit_reach",
+    "hold": true,
+    "focus": {
+     "muscle": "lats"
+    },
+    "timer": {
+     "secs": 20,
+     "label": "MOVE 1",
+     "x": 820,
+     "y": 700
+    },
+    "zoom": 0.95
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "two",
+   "say": "Two. Clasp your hands behind you and lift your chest.",
+   "emph": "chest",
+   "show": {
+    "pose": "sit_open",
+    "focus": {
+     "muscle": "chest"
+    },
+    "cue": {
+     "n": 2,
+     "text": "CHEST UP",
+     "at": "chest",
+     "side": "right",
+     "x": 800,
+     "y": 600
+    },
+    "zoom": 1.25
+   },
+   "gap_after": 0.1
+  },
+  {
+   "id": "two_hold",
+   "say": "Twenty more seconds.",
+   "emph": "twenty",
+   "show": {
+    "pose": "sit_open",
+    "hold": true,
+    "focus": {
+     "muscle": "chest"
+    },
+    "timer": {
+     "secs": 20,
+     "label": "MOVE 2",
+     "x": 820,
+     "y": 640
+    },
+    "zoom": 1.25
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "three",
+   "say": "Three. Fold over your legs and let your arms hang.",
+   "emph": "hang",
+   "show": {
+    "pose": "sit_fold",
+    "focus": {
+     "muscle": "lowerBack"
+    },
+    "cue": {
+     "n": 3,
+     "text": "LET GO",
+     "at": "lowerBack",
+     "side": "left",
+     "x": 300,
+     "y": 700
+    },
+    "zoom": 1.3
+   },
+   "gap_after": 0.1
+  },
+  {
+   "id": "three_hold",
+   "say": "Twenty seconds, then sit up slowly.",
+   "emph": "slowly",
+   "show": {
+    "pose": "sit_fold",
+    "hold": true,
+    "focus": {
+     "muscle": "lowerBack"
+    },
+    "timer": {
+     "secs": 20,
+     "label": "MOVE 3",
+     "x": 820,
+     "y": 520
+    },
+    "zoom": 1.3
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "cta",
+   "say": "Save this for your next long sit.",
+   "emph": "Save",
+   "show": {
+    "pose": "sit_tall",
+    "hold": true,
+    "follow": {
+     "line": "A new routine every day"
+    },
+    "zoom": 1.1
+   }
+  }
+ ],
+ "notes": "Routine, 3 bilateral seated stretches x 20 s: overhead reach (lats), hands clasped behind with chest lift (pectorals), seated forward fold (back extensors). Gentle, within pain-free range; sit up slowly."
+}

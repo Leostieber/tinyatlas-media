@@ -1,0 +1,181 @@
+{
+ "name": "2026-12-28-mm-6-arms-overhead-test",
+ "module": "figure.js",
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute.daily",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.93,
+ "music": {
+  "bpm": 94,
+  "key": 60
+ },
+ "chip": "SHOULDERS · SELF-TEST",
+ "title": "Can your arms\n*reach your ears?*",
+ "cover_at": 1.7,
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Arms straight up. Can they reach your ears?",
+   "emph": "ears",
+   "show": {
+    "pose": "stand",
+    "to": "arms_up",
+    "focus": {
+     "muscle": "lats"
+    },
+    "zoom": 0.82
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "ribs",
+   "say": "Ribs down, no arching.",
+   "emph": "arching",
+   "show": {
+    "pose": "arms_up",
+    "hold": true,
+    "focus": {
+     "muscle": "lats"
+    },
+    "cue": {
+     "n": 1,
+     "text": "RIBS DOWN",
+     "at": "chest",
+     "side": "right",
+     "x": 780,
+     "y": 900
+    },
+    "zoom": 0.88
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "fail",
+   "say": "Arms stuck in front, or your back arches?",
+   "emph": "stuck",
+   "show": {
+    "pose": "arms_up_short",
+    "to": "arms_up_arch",
+    "verdict": "bad",
+    "zoom": 0.88
+   }
+  },
+  {
+   "id": "lats",
+   "say": "Your lats need some length.",
+   "emph": "lats",
+   "show": {
+    "pose": "arms_up_arch",
+    "focus": {
+     "muscle": "lats"
+    },
+    "zoom": 0.92
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "kneel",
+   "say": "Kneel at a chair, elbows on the seat.",
+   "emph": "chair",
+   "show": {
+    "pose": "kneel_tall",
+    "to": "kneel_chair",
+    "props": {
+     "stool": {
+      "x": 225
+     }
+    },
+    "flash": true,
+    "zoom": 1.25
+   }
+  },
+  {
+   "id": "sink",
+   "say": "Lower your chest toward the floor.",
+   "emph": "chest",
+   "show": {
+    "pose": "kneel_chair",
+    "to": "kneel_chair_sink",
+    "focus": {
+     "muscle": "lats"
+    },
+    "cue": {
+     "n": 2,
+     "text": "CHEST DOWN",
+     "at": "upperBack",
+     "side": "left",
+     "x": 330,
+     "y": 700
+    },
+    "zoom": 1.3
+   },
+   "gap_after": 0.2
+  },
+  {
+   "id": "hold",
+   "say": "Hold thirty seconds and breathe.",
+   "emph": "thirty",
+   "show": {
+    "pose": "kneel_chair_sink",
+    "hold": true,
+    "focus": {
+     "muscle": "lats"
+    },
+    "timer": {
+     "secs": 30,
+     "label": "BREATHE"
+    },
+    "zoom": 1.3
+   },
+   "gap_after": 0.15
+  },
+  {
+   "id": "bad",
+   "say": "Don't let your lower back sag.",
+   "emph": "sag",
+   "show": {
+    "pose": "kneel_chair_sag",
+    "verdict": "bad",
+    "focus": {
+     "muscle": "lowerBack"
+    },
+    "zoom": 1.3
+   }
+  },
+  {
+   "id": "retest",
+   "say": "Then test your arms again.",
+   "emph": "again",
+   "show": {
+    "pose": "stand",
+    "to": "arms_up",
+    "props": {},
+    "focus": {
+     "muscle": "lats"
+    },
+    "zoom": 0.85
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Comment if yours reached.",
+   "emph": "Comment",
+   "show": {
+    "pose": "arms_up",
+    "hold": true,
+    "focus": {
+     "muscle": "lats"
+    },
+    "follow": {
+     "line": "A new routine every day"
+    },
+    "zoom": 0.82
+   }
+  }
+ ],
+ "notes": "Self-test: standing shoulder flexion with ribs down (arms in line with ears without lumbar arching), common mobility screen. Drill: kneeling lat stretch with elbows on a chair seat (bench 'prayer' stretch), 30 s hold. Mistake: lower back sagging."
+}

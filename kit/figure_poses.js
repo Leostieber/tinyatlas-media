@@ -101,7 +101,7 @@ P.kneel_tall = { pelvis: [-176, 202], torso: 2, curve: 0.05, head: 0, legs: kLeg
   arms: { near: { shoulder: 8, elbow: 10 }, far: { shoulder: 2, elbow: 10 } } };
 P.kneel_chair = { pelvis: [-176, 200], torso: 84, curve: 0.1, head: 14, legs: kLegs,
   arms: { near: { hand: [106, 342], bend: 'fwd' }, far: { hand: [94, 346], bend: 'fwd' } } };
-P.kneel_chair_sink = { pelvis: [-200, 196], torso: 98, curve: -0.15, head: 20, legs: kLegs,
+P.kneel_chair_sink = { pelvis: [-200, 196], torso: 98, curve: -0.15, head: 10, legs: kLegs,
   arms: { near: { hand: [78, 338], bend: 'fwd' }, far: { hand: [66, 342], bend: 'fwd' } } };
 P.kneel_chair_sag = { pelvis: [-168, 188], torso: 96, curve: -0.8, head: -12, legs: kLegs,
   arms: { near: { hand: [92, 340], bend: 'fwd' }, far: { hand: [80, 344], bend: 'fwd' } } };
@@ -123,7 +123,7 @@ P.quad_bad = { pelvis: [6, 350], torso: 12, curve: 0.3, head: 6,
 P.wall_back = { pelvis: [-8, 352], torso: -2, curve: 0.08, head: -4, chin: 4,
   legs: { near: { ankle: [-30, 22], foot: 96 }, far: { ankle: [-44, 22], foot: 96 } },
   arms: { near: { shoulder: 2, elbow: 6 }, far: { shoulder: -2, elbow: 6 } } };
-P.wall_back_fwd = { ...P.wall_back, torso: 0, curve: 0.3, head: 20, chin: -14 };
+P.wall_back_fwd = { ...P.wall_back, torso: 0, curve: 0.16, head: 32, chin: -22 };
 P.sit_tall = { pelvis: [-82, 232], torso: 0, curve: 0.05, head: 0,
   legs: { near: { ankle: [118, 22], foot: 96 }, far: { ankle: [96, 22], foot: 96 } },
   arms: { near: { hand: [44, 262], bend: 'down' }, far: { hand: [30, 266], bend: 'down' } } };
