@@ -1,7 +1,296 @@
 [
- {"date": "2026-12-18", "slug": "mm-1-hip-flexor", "format": "Desk fix", "title": "Sitting all day? Do this (kneeling hip flexor stretch)",
-  "file": "media/2026-12-18-mm-1-hip-flexor.mp4", "script": "accounts/mobilityminute/scripts/2026-12-18-mm-1-hip-flexor.script.json",
-  "buffer_post_id": "6b243a1422e2ae60a183fad5", "dueAt": "2026-12-18T17:30:00+01:00",
-  "muscles": ["hipFlexor"], "poses": ["sit_slouch", "kneel_hf", "kneel_hf_fwd", "kneel_hf_reach", "kneel_hf_arch"],
-  "note": "First reel. Anatomical figure v2 approved by Leo on 2026-12-17. jsDelivr URL was rejected by Buffer, raw.githubusercontent URL worked."}
+ {
+  "date": "2026-12-18",
+  "slug": "mm-1-hip-flexor",
+  "format": "Desk fix",
+  "title": "Sitting all day? Do this (kneeling hip flexor stretch)",
+  "file": "media/2026-12-18-mm-1-hip-flexor.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-18-mm-1-hip-flexor.script.json",
+  "buffer_post_id": "6b243a1422e2ae60a183fad5",
+  "dueAt": "2026-12-18T17:30:00+01:00",
+  "muscles": [
+   "hipFlexor"
+  ],
+  "poses": [
+   "sit_slouch",
+   "kneel_hf",
+   "kneel_hf_fwd",
+   "kneel_hf_reach",
+   "kneel_hf_arch"
+  ],
+  "note": "First reel. Anatomical figure v2 approved by Leo on 2026-12-17. jsDelivr URL was rejected by Buffer, raw.githubusercontent URL worked.",
+  "metrics": {
+   "as_of": "2026-12-27",
+   "views": 119,
+   "reach": 101,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": 1,
+   "avg_watch_s": 5.68
+  }
+ },
+ {
+  "date": "2026-12-20",
+  "slug": "mm-2-cat-cow",
+  "format": "Desk fix",
+  "title": "Stiff back from sitting? Cat-cow",
+  "file": "media/2026-12-20-mm-2-cat-cow.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-20-mm-2-cat-cow.script.json",
+  "buffer_post_id": "6b27ccb9544619e16009bd28",
+  "dueAt": "2026-12-20T17:30:00+01:00",
+  "muscles": [
+   "lowerBack"
+  ],
+  "poses": [
+   "quad",
+   "cat",
+   "cow",
+   "quad_nod_down",
+   "quad_nod_up"
+  ],
+  "metrics": {
+   "as_of": "2026-12-27",
+   "views": 124,
+   "reach": 107,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "avg_watch_s": 4.21
+  },
+  "note": "Logged retroactively on 2026-12-27 (missing from the 20 Dec run)."
+ },
+ {
+  "date": "2026-12-21",
+  "slug": "mm-3-toe-touch-test",
+  "format": "Self-test",
+  "title": "Can you touch your toes? (seated hamstring stretch)",
+  "file": "media/2026-12-21-mm-3-toe-touch-test.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-21-mm-3-toe-touch-test.script.json",
+  "buffer_post_id": "6b27ceac425e7504c4a5ebfe",
+  "dueAt": "2026-12-21T17:30:00+01:00",
+  "muscles": [
+   "hamstring"
+  ],
+  "poses": [
+   "fold_half",
+   "fold_straight",
+   "seat_ham",
+   "seat_ham_hinge",
+   "seat_ham_round"
+  ],
+  "metrics": {
+   "as_of": "2026-12-27",
+   "views": 123,
+   "reach": 117,
+   "likes": 3,
+   "comments": 0,
+   "shares": 2,
+   "saves": 1,
+   "avg_watch_s": 6.28
+  },
+  "note": "Logged retroactively on 2026-12-27. Best reel of the first week (most likes, shares, longest watch time)."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "mm-4-doorway-chest",
+  "format": "Desk fix",
+  "title": "Rounded shoulders? Doorway chest stretch",
+  "file": "media/2026-12-22-mm-4-doorway-chest.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-22-mm-4-doorway-chest.script.json",
+  "buffer_post_id": "6b27cead425e7504c4a5ec00",
+  "dueAt": "2026-12-22T17:30:00+01:00",
+  "muscles": [
+   "chest"
+  ],
+  "poses": [
+   "sit_slouch",
+   "door_setup",
+   "door_step",
+   "door_step_head"
+  ],
+  "metrics": {
+   "as_of": "2026-12-27",
+   "views": 114,
+   "reach": 105,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": 1,
+   "avg_watch_s": 4.14
+  },
+  "note": "Logged retroactively on 2026-12-27."
+ },
+ {
+  "date": "2026-12-27",
+  "slug": "mm-5-calf-wall",
+  "format": "Desk fix",
+  "title": "Stiff calves? Grab a wall (standing wall calf stretch)",
+  "file": "media/2026-12-27-mm-5-calf-wall.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-27-mm-5-calf-wall.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/aba826a8aa44e35d8cbdab58727f7e0c3609f011/media/2026-12-27-mm-5-calf-wall.mp4",
+  "buffer_asset_id": "6b3107c6974f2de7a8f9b631",
+  "buffer_post_id": "6b3107d03e18cd5004ac51cf",
+  "dueAt": "2026-12-27T17:30:00+01:00",
+  "muscles": [
+   "calf"
+  ],
+  "poses": [
+   "calf_lean",
+   "wall_stand",
+   "calf_step",
+   "calf_set",
+   "calf_heel_up"
+  ],
+  "qa": "PASS",
+  "note": "Weekly run 27 Dec. 20.1 s, 3.08 words/s."
+ },
+ {
+  "date": "2026-12-28",
+  "slug": "mm-6-arms-overhead-test",
+  "format": "Self-test",
+  "title": "Can your arms reach your ears? (kneeling lat stretch on a chair)",
+  "file": "media/2026-12-28-mm-6-arms-overhead-test.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-28-mm-6-arms-overhead-test.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/51a48eddc32bd922946ebe72023fb03e708891cf/media/2026-12-28-mm-6-arms-overhead-test.mp4",
+  "buffer_asset_id": "6b310c58a4282a85cc79af06",
+  "buffer_post_id": "6b310c79e1a66c0620c194c5",
+  "dueAt": "2026-12-28T17:30:00+01:00",
+  "muscles": [
+   "lats"
+  ],
+  "poses": [
+   "arms_up",
+   "arms_up_short",
+   "arms_up_arch",
+   "kneel_tall",
+   "kneel_chair",
+   "kneel_chair_sink",
+   "kneel_chair_sag"
+  ],
+  "qa": "PASS",
+  "note": "21.3 s."
+ },
+ {
+  "date": "2026-12-29",
+  "slug": "mm-7-quad-desk",
+  "format": "Desk fix",
+  "title": "Tight thighs? Use your desk (standing quad stretch)",
+  "file": "media/2026-12-29-mm-7-quad-desk.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-29-mm-7-quad-desk.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/51a48eddc32bd922946ebe72023fb03e708891cf/media/2026-12-29-mm-7-quad-desk.mp4",
+  "buffer_asset_id": "6b310c59a4282a85cc79af07",
+  "buffer_post_id": "6b310c7a7b4f623d926d1bf7",
+  "dueAt": "2026-12-29T17:30:00+01:00",
+  "muscles": [
+   "quad"
+  ],
+  "poses": [
+   "quad_stretch",
+   "stand_desk",
+   "quad_grab",
+   "quad_bad"
+  ],
+  "qa": "PASS",
+  "note": "20.8 s. Two lines rephrased after the listening check of the mix (onsets masked)."
+ },
+ {
+  "date": "2026-12-30",
+  "slug": "mm-8-head-wall-test",
+  "format": "Self-test",
+  "title": "Does your head touch the wall? (seated chin tucks)",
+  "file": "media/2026-12-30-mm-8-head-wall-test.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-30-mm-8-head-wall-test.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/51a48eddc32bd922946ebe72023fb03e708891cf/media/2026-12-30-mm-8-head-wall-test.mp4",
+  "buffer_asset_id": "6b310c5b5f8e78542d8e9026",
+  "buffer_post_id": "6b310c7a7b4f623d926d1bf9",
+  "dueAt": "2026-12-30T17:30:00+01:00",
+  "muscles": [
+   "neck"
+  ],
+  "poses": [
+   "wall_back_fwd",
+   "wall_back",
+   "sit_head_fwd",
+   "chin_tuck",
+   "chin_nod"
+  ],
+  "qa": "PASS",
+  "note": "21.3 s. New neck muscle + chin parameter in figure.js."
+ },
+ {
+  "date": "2026-12-31",
+  "slug": "mm-9-deep-squat-test",
+  "format": "Self-test (wildcard: best format of the last 2 weeks)",
+  "title": "Can you squat heels down? (supported deep squat at a door frame)",
+  "file": "media/2026-12-31-mm-9-deep-squat-test.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-31-mm-9-deep-squat-test.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/51a48eddc32bd922946ebe72023fb03e708891cf/media/2026-12-31-mm-9-deep-squat-test.mp4",
+  "buffer_asset_id": "6b310c5c2e3fff490bfb23b1",
+  "buffer_post_id": "6b310c7abdeb193644b498b1",
+  "dueAt": "2026-12-31T17:30:00+01:00",
+  "muscles": [
+   "calf",
+   "glute"
+  ],
+  "poses": [
+   "squat",
+   "squat_heels_up",
+   "stand_door",
+   "squat_hold",
+   "squat_hold_heels"
+  ],
+  "qa": "PASS",
+  "note": "21.7 s. Wildcard = Self-test because the toe-touch test was the best reel of week 1."
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "mm-10-chair-routine",
+  "format": "Routine",
+  "title": "3 moves, one chair (overhead reach, chest opener, seated fold, 20 s each)",
+  "file": "media/2027-01-01-mm-10-chair-routine.mp4",
+  "script": "accounts/mobilityminute/scripts/2027-01-01-mm-10-chair-routine.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/51a48eddc32bd922946ebe72023fb03e708891cf/media/2027-01-01-mm-10-chair-routine.mp4",
+  "buffer_asset_id": "6b310c5d8ecc7cccc5615076",
+  "buffer_post_id": "6b310c7bd030968943829ac1",
+  "dueAt": "2027-01-01T17:30:00+01:00",
+  "muscles": [
+   "lats",
+   "chest",
+   "lowerBack"
+  ],
+  "poses": [
+   "sit_open",
+   "sit_tall",
+   "sit_reach",
+   "sit_fold",
+   "sit_slouch"
+  ],
+  "qa": "PASS",
+  "note": "20.4 s. New Year hook."
+ },
+ {
+  "date": "2027-01-02",
+  "slug": "mm-11-knee-hug",
+  "format": "Desk fix",
+  "title": "Stiff hips? Hug one knee (seated knee-to-chest)",
+  "file": "media/2027-01-02-mm-11-knee-hug.mp4",
+  "script": "accounts/mobilityminute/scripts/2027-01-02-mm-11-knee-hug.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/51a48eddc32bd922946ebe72023fb03e708891cf/media/2027-01-02-mm-11-knee-hug.mp4",
+  "buffer_asset_id": "6b310c5fa4282a85cc79af15",
+  "buffer_post_id": "6b310c7ccd21efd2628e9520",
+  "dueAt": "2027-01-02T17:30:00+01:00",
+  "muscles": [
+   "glute"
+  ],
+  "poses": [
+   "knee_hug",
+   "sit_tall",
+   "knee_lift",
+   "knee_hug_round"
+  ],
+  "qa": "PASS",
+  "note": "19.1 s."
+ }
 ]

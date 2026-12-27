@@ -41,10 +41,15 @@ Daily 17:30 Europe/Vienna (English audience, US lunchtime). Up to 10 scheduled p
    Never more than 10 scheduled posts in this channel.
 3. 7 reels per week: 3 Desk fix, 2 Self-test, 1 Routine, 1 Wildcard (best format of the last 2 weeks). No exercise that
    ran in the last 14 days (`posts.json`). Rotate body areas: hips, upper back, shoulders, hamstrings, ankles, neck, wrists.
-4. New exercise → new poses in `figure_poses.js`, check them on a pose sheet (side view must read clearly), focus the red
+4. New exercise → new poses in `figure_poses.js`, check them on a pose sheet (`node posesheet.js out/x.png pose+wallR:350@calf/near …`;
+   props: +stool[:dx], +door:X, +wall:X, +wallR:X, +desk:X0:X1:H), side view must read clearly. `chin` nods only the face (chin tucks).
+   Standing figure: zoom ≤ 1.0 on the cover/hook so the head and raised arms stay clear of the title. Focus the red
    target with `{muscle: 'hipFlexor'|'hamstring'|'quad'|'calf'|'glute'|'lowerBack'|'lats'|'chest'|'deltoid'|…, side}`.
 5. Build: `./make.sh SCRIPT voice` → fix lines → `stills` → look at the sheet → `all` (QA PASS).
 6. Upload: copy to `media/YYYY-MM-DD-mm-N-<slug>.mp4`, commit, push. Schedule with the **raw.githubusercontent.com** URL
    (`https://raw.githubusercontent.com/Leostieber/tinyatlas-media/<SHA>/media/<file>.mp4`); Buffer rejected the jsDelivr URL
-   for this channel. Metadata `{instagram:{type:"reel",shouldShareToFeed:true,isAiGenerated:true}}`. Check with `get_post`.
+   for this channel. Buffer's create_post needs an asset id: `upload_asset` with that raw URL, then attach `{video:{id}}`.
+   Metadata `{instagram:{type:"reel",shouldShareToFeed:true,isAiGenerated:true}}`. Check with `get_post`.
+   Before posting also run `python3 listen.py NAME mix` on the finished reel: music/whooshes can mask a beat's first consonant
+   ("Knees" → "Ease"); rephrase such a line (the voice-only check can be 100 % while the mix is not).
 7. Log in `posts.json`, push. Report to Leo in German (du, ≤ 8 lines).
