@@ -157,9 +157,11 @@ function marks(t) {
       g2.save(); g2.font = F(900, sz); g2.letterSpacing = '-4px'; const w1 = g2.measureText(isNum(m.n) ? String(m.n) : n).width; g2.font = F(800, 46); g2.letterSpacing = '0px'; const w2 = g2.measureText(m.text).width, bw = Math.max(w1, w2) + 84, bh = 236;
       g2.globalAlpha = clamp(a * 1.4); g2.translate(clamp(p[0] + (m.dx ?? 0), bw * q / 2 + 24, W - bw * q / 2 - 24), p[1] + (m.dy ?? 0)); g2.scale(q, q); shadow('rgba(60,12,0,.35)', 34, 12); g2.fillStyle = m.bg || '#1D2B53'; g2.beginPath(); g2.roundRect(-bw / 2, -bh, bw, bh, 44); g2.fill(); shadow('transparent', 0); g2.beginPath(); g2.moveTo(-24, -2); g2.lineTo(24, -2); g2.lineTo(0, 30); g2.fill();
       g2.fillStyle = m.ink || '#fff'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.font = F(900, sz); g2.letterSpacing = '-4px'; g2.fillText(String(n), 0, -bh + 92); g2.font = F(800, 46); g2.letterSpacing = '0px'; g2.fillText(m.text, 0, -48); g2.restore();
-    } else if (m.type === 'big') {     // hero number: fixed place, counts up if `from` is given
+    } else if (m.type === 'big') {     // hero number: fixed place, counts up if `from` is given; shade 0..1 = dark spot behind it
       const n = m.from == null ? null : lerp(m.from, m.to, EASE.out((t - a0) / (m.dur ?? 1))), s = n == null ? m.text : Math.round(n).toLocaleString('en-US') + (m.suffix || '');
-      const q = 0.8 + 0.2 * EASE.back((t - a0) / 0.35); g2.save(); g2.translate(W / 2, m.y ?? 420); g2.scale(q, q); text(s, 0, 0, { size: m.size ?? 170, w: 900, a, color: m.color || '#fff', max: 960, ls: -3 }); if (m.sub) text(m.sub, 0, (m.size ?? 170) * 0.74, { size: 46, w: 700, a, color: 'rgba(255,255,255,.85)' }); g2.restore();
+      const q = 0.8 + 0.2 * EASE.back((t - a0) / 0.35); g2.save(); g2.translate(W / 2, m.y ?? 420); g2.scale(q, q);
+      if (m.shade) { const sz = m.size ?? 170, cy = sz * 0.28 / 0.42, R0 = 600; g2.save(); g2.globalAlpha = a; g2.scale(1, 0.42); const gr = g2.createRadialGradient(0, cy, 0, 0, cy, R0); gr.addColorStop(0, `rgba(4,8,20,${m.shade})`); gr.addColorStop(0.5, `rgba(4,8,20,${m.shade * 0.65})`); gr.addColorStop(1, 'rgba(4,8,20,0)'); g2.fillStyle = gr; g2.fillRect(-R0, cy - R0, 2 * R0, 2 * R0); g2.restore(); }   // shade: soft dark spot behind the number on a bright picture
+      text(s, 0, 0, { size: m.size ?? 170, w: 900, a, color: m.color || '#fff', max: 960, ls: -3 }); if (m.sub) text(m.sub, 0, (m.size ?? 170) * 0.74, { size: 46, w: 700, a, color: 'rgba(255,255,255,.85)' }); g2.restore();
     }
   }
 }

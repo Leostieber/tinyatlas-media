@@ -1,0 +1,440 @@
+{
+ "name": "2027-01-01-to-scale-2-mauna-kea",
+ "narration": 2,
+ "voice": "am_fenrir",
+ "scene3d": "dive",
+ "accent": "#FFC83D",
+ "chip": "HEIGHTS TO SCALE",
+ "title": "Is Everest\nthe *tallest*?",
+ "title_y": 330,
+ "music": {
+  "bpm": 84,
+  "key": 50,
+  "mood": "wonder",
+  "drop": "ten"
+ },
+ "above": true,
+ "meter": "BELOW THE SURFACE",
+ "caption_box": "rgba(6,14,32,.74)",
+ "objects": [
+  {
+   "id": "ev",
+   "kind": "mountain",
+   "h": 8.849,
+   "x": -3.0,
+   "top": 0,
+   "wide": 0.24,
+   "seed": 3,
+   "tag": 1.0,
+   "snow": 0.55
+  },
+  {
+   "id": "mk",
+   "kind": "mountain",
+   "h": 10.205,
+   "x": 2.6,
+   "top": -6.0,
+   "wide": 0.38,
+   "seed": 11,
+   "tag": 1.0,
+   "snow": 0.93,
+   "murk": true
+  },
+  {
+   "id": "ev2",
+   "kind": "mountain",
+   "h": 8.849,
+   "x": -3.0,
+   "top": -6.0,
+   "wide": 0.24,
+   "seed": 3,
+   "tag": 1.0,
+   "snow": 0.85,
+   "z": -0.4
+  }
+ ],
+ "floor": [
+  [
+   -30,
+   5.5
+  ],
+  [
+   -9,
+   5.6
+  ],
+  [
+   -5,
+   6.0
+  ],
+  [
+   7,
+   6.0
+  ],
+  [
+   10,
+   5.8
+  ],
+  [
+   30,
+   5.5
+  ]
+ ],
+ "levels": [
+  {
+   "y": 8.849,
+   "at": "highest",
+   "until": "under",
+   "text": "8,849 m"
+  },
+  {
+   "y": 4.205,
+   "at": "half",
+   "until": "under",
+   "text": "4,205 m",
+   "color": "#FFC83D"
+  },
+  {
+   "y": -6.0,
+   "at": "under+1.5",
+   "until": "ev",
+   "text": "6,000 m below"
+  },
+  {
+   "y": 2.849,
+   "at": "ev+0.9",
+   "until": "end-0.6",
+   "text": "Everest"
+  },
+  {
+   "y": 4.205,
+   "at": "ev+0.9",
+   "until": "end-0.6",
+   "text": "Mauna Kea",
+   "color": "#FFC83D"
+  }
+ ],
+ "start": {
+  "level": 5.0,
+  "zoom": 3.0,
+  "x": -0.2,
+  "sub": 0,
+  "lamp": 0,
+  "meter": 0,
+  "ruler": 0,
+  "depth": 0,
+  "subx": -0.24,
+  "subsize": 1,
+  "ev": 1,
+  "mk": 1,
+  "ev2": 0,
+  "murk_mk": 1
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Everest is the {highest}highest mountain on Earth.",
+   "emph": [
+    "highest"
+   ]
+  },
+  {
+   "id": "nott",
+   "say": "But it's not the {tallest}tallest.",
+   "emph": [
+    "tallest"
+   ]
+  },
+  {
+   "id": "meet",
+   "say": "Meet {mk}Mauna Kea, in Hawaii.",
+   "emph": [
+    "Mauna Kea"
+   ]
+  },
+  {
+   "id": "half",
+   "say": "Above the waves, it's not even {halfw}half as high.",
+   "emph": [
+    "half"
+   ],
+   "pause_after": 0.5
+  },
+  {
+   "id": "under",
+   "say": "But most of it is {uw}underwater.",
+   "emph": [
+    "underwater"
+   ],
+   "pause_after": 0.5
+  },
+  {
+   "id": "ten",
+   "say": "From base to top, it's over {tenk}ten thousand meters.",
+   "emph": [
+    "ten thousand"
+   ],
+   "pause_after": 0.6
+  },
+  {
+   "id": "ev",
+   "say": "More than a kilometer taller than {evr}Everest.",
+   "emph": [
+    "Everest"
+   ],
+   "pause_after": 0.4
+  },
+  {
+   "id": "cta",
+   "say": "Send this to a friend who loves {mtn}mountains.",
+   "emph": [
+    "mountains"
+   ]
+  }
+ ],
+ "keys": [
+  {
+   "at": "start",
+   "dur": 2.4,
+   "ease": "soft",
+   "set": {
+    "level": 5.0,
+    "zoom": 2.75,
+    "x": -2.0
+   },
+   "sound": false
+  },
+  {
+   "hit": "highest+0.35",
+   "dur": 1.2,
+   "set": {
+    "level": 5.6,
+    "zoom": 2.5,
+    "x": -3.0
+   }
+  },
+  {
+   "at": "hook.end",
+   "dur": 0.4,
+   "set": {
+    "ruler": 1
+   },
+   "sound": false
+  },
+  {
+   "hit": "tallest+0.25",
+   "dur": 0.85,
+   "set": {
+    "level": 3.0,
+    "zoom": 2.3,
+    "x": 2.4
+   }
+  },
+  {
+   "at": "mk",
+   "dur": 2.0,
+   "ease": "soft",
+   "set": {
+    "level": 2.7,
+    "zoom": 2.15,
+    "x": 2.5
+   },
+   "sound": false
+  },
+  {
+   "hit": "halfw+0.2",
+   "dur": 1.5,
+   "set": {
+    "level": 5.0,
+    "zoom": 3.0,
+    "x": -0.2
+   }
+  },
+  {
+   "at": "uw-0.4",
+   "dur": 2.6,
+   "ease": "inOut",
+   "set": {
+    "level": -3.2,
+    "zoom": 2.45,
+    "x": 2.4
+   }
+  },
+  {
+   "at": "uw-0.2",
+   "dur": 2.0,
+   "set": {
+    "murk_mk": 0.12
+   },
+   "sound": false
+  },
+  {
+   "at": "uw",
+   "dur": 0.6,
+   "set": {
+    "sub": 1,
+    "lamp": 1,
+    "meter": 1
+   },
+   "sound": false
+  },
+  {
+   "at": "uw",
+   "dur": 1.3,
+   "ease": "inOut",
+   "set": {
+    "depth": 6.0
+   },
+   "sound": false
+  },
+  {
+   "at": "uw+0.3",
+   "dur": 0.4,
+   "set": {
+    "ev": 0
+   },
+   "sound": false
+  },
+  {
+   "at": "tenk-0.5",
+   "dur": 0.4,
+   "set": {
+    "meter": 0
+   },
+   "sound": false
+  },
+  {
+   "hit": "tenk+0.3",
+   "dur": 1.7,
+   "set": {
+    "level": -1.2,
+    "zoom": 3.09,
+    "x": 0.75,
+    "sub": 0,
+    "lamp": 0
+   }
+  },
+  {
+   "at": "tenk+0.4",
+   "dur": 3.0,
+   "ease": "soft",
+   "set": {
+    "level": -1.1,
+    "zoom": 3.06
+   },
+   "sound": false
+  },
+  {
+   "at": "evr-0.2",
+   "dur": 1.5,
+   "ease": "out",
+   "set": {
+    "ev2": 1
+   }
+  },
+  {
+   "at": "cta",
+   "dur": 2.4,
+   "ease": "soft",
+   "set": {
+    "level": -0.9,
+    "zoom": 3.03,
+    "x": 0.6
+   },
+   "sound": false
+  }
+ ],
+ "marks": [
+  {
+   "at": "hook.end-0.2",
+   "until": "nott.end",
+   "type": "tag",
+   "on": "ev",
+   "text": "Mount Everest",
+   "dx": 250,
+   "dy": 40,
+   "size": 40
+  },
+  {
+   "at": "mk",
+   "until": "uw-0.3",
+   "type": "tag",
+   "on": "mk",
+   "text": "Mauna Kea, Hawaii",
+   "dx": -190,
+   "dy": -110,
+   "size": 40
+  },
+  {
+   "at": "tenk",
+   "until": "evr+0.4",
+   "type": "big",
+   "from": 0,
+   "to": 10205,
+   "dur": 1.3,
+   "suffix": " m",
+   "sub": "from base to summit",
+   "y": 250,
+   "size": 160,
+   "color": "#FFC83D"
+  },
+  {
+   "at": "evr+0.5",
+   "until": "end-0.7",
+   "type": "big",
+   "text": "+1,356 m",
+   "sub": "taller than Everest",
+   "y": 250,
+   "size": 160,
+   "color": "#FFC83D"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "uw",
+   "fx": "bubble"
+  },
+  {
+   "at": "uw+0.2",
+   "fx": "swell",
+   "gain": 0.8
+  },
+  {
+   "at": "tenk",
+   "fx": "boom",
+   "gain": 0.7
+  },
+  {
+   "at": "evr-0.1",
+   "fx": "rise",
+   "gain": 0.8
+  },
+  {
+   "at": "evr+0.5",
+   "fx": "chime",
+   "gain": 0.8
+  },
+  {
+   "at": "end-0.8",
+   "fx": "swell",
+   "gain": 0.6
+  }
+ ],
+ "follow": {
+  "at": "cta",
+  "line": "Your planet, to scale"
+ },
+ "pron": {
+  "Mauna": "mˈaʊnə",
+  "Kea": "kˈeɪə"
+ },
+ "facts": [
+  "Mauna Kea 4,205 m above sea level: USGS (how big are Hawaiian volcanoes), Guinness World Records, BBC Science Focus",
+  "About 6,000 m below sea level to its base: USGS, Guinness (Hawaiian Trough 5,500-6,000 m), BBC Science Focus",
+  "About 10,205 m from base to summit (USGS: nearly 10,211 m): Guinness, BBC Science Focus, Earthdate",
+  "Taller than Everest (8,849 m) from base to summit: USGS, Guinness, BBC Science Focus; 10,205 - 8,849 = 1,356 m; 4,205 / 8,849 = 47.5 % (not even half)"
+ ],
+ "listen_ok": [
+  "Mauna",
+  "Kea"
+ ]
+}

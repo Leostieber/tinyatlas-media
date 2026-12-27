@@ -1,0 +1,420 @@
+{
+ "name": "2027-01-02-map-lies-12-canada-australia",
+ "narration": 2,
+ "voice": "am_fenrir",
+ "scene3d": "planet",
+ "accent": "#7FE3FF",
+ "chip": "MAP LIES #12",
+ "title": "Canada vs\n*Australia*",
+ "title_y": 330,
+ "music": {
+  "bpm": 100,
+  "key": 55,
+  "mood": "wonder",
+  "drop": "not"
+ },
+ "view": [
+  -100,
+  50
+ ],
+ "turn": 0,
+ "sun_follows": true,
+ "caption_box": "rgba(6,14,32,.74)",
+ "countries": [
+  {
+   "id": "can",
+   "names": [
+    "Canada"
+   ],
+   "color": "#FFC83D"
+  },
+  {
+   "id": "aus",
+   "names": [
+    "Australia"
+   ],
+   "color": "#7FE3FF",
+   "lat": [
+    -45,
+    -9
+   ],
+   "to": [
+    -100,
+    60
+   ],
+   "turn": 0
+  }
+ ],
+ "shots": {
+  "can_wall": {
+   "focus": [
+    0.0,
+    0.5,
+    1
+   ],
+   "dist": 6.4,
+   "az": 0,
+   "el": 0
+  },
+  "can_wall_b": {
+   "focus": [
+    0.0,
+    0.58,
+    1
+   ],
+   "dist": 6.0,
+   "az": 0,
+   "el": 0
+  },
+  "aus_wall": {
+   "focus": [
+    -2.2,
+    -1.62,
+    1
+   ],
+   "dist": 6.0,
+   "az": 0,
+   "el": 0
+  },
+  "north_wall": {
+   "focus": [
+    -0.1,
+    0.3,
+    1
+   ],
+   "dist": 7.2,
+   "az": 0,
+   "el": 0
+  },
+  "na": {
+   "at": [
+    -100,
+    52
+   ],
+   "km": 10500,
+   "dy": -60
+  },
+  "na_wide": {
+   "at": [
+    -128,
+    30
+   ],
+   "km": 14500,
+   "dy": -40
+  },
+  "na_close": {
+   "at": [
+    -100,
+    57
+   ],
+   "km": 8200,
+   "dy": -80
+  },
+  "na_close_b": {
+   "at": [
+    -100,
+    57
+   ],
+   "km": 7600,
+   "tilt": 6,
+   "dy": -80
+  }
+ },
+ "start": {
+  "shot": "can_wall",
+  "flat": 1,
+  "clouds": 0,
+  "night": 0,
+  "can": 1,
+  "aus": 1,
+  "mv_aus": 0,
+  "sun": 20,
+  "sunel": 0.42
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "On your map, Canada looks {five}five times bigger than {aus}Australia.",
+   "emph": [
+    "five times"
+   ]
+  },
+  {
+   "id": "why",
+   "say": "But your map {swells}swells everything near the poles.",
+   "emph": [
+    "swells"
+   ]
+  },
+  {
+   "id": "rollb",
+   "say": "Roll it back into a {globe}globe, and Canada {shrinks}shrinks.",
+   "emph": [
+    "shrinks"
+   ],
+   "pause_after": 0.5
+  },
+  {
+   "id": "slideb",
+   "say": "Now slide {slide}Australia on top.",
+   "emph": [
+    "Australia"
+   ],
+   "pause_after": 0.6
+  },
+  {
+   "id": "nope",
+   "say": "Five times? {not}Not even close.",
+   "emph": [
+    "Not even close"
+   ],
+   "pause_after": 0.4
+  },
+  {
+   "id": "real",
+   "say": "Canada is only about {onept}one point three times bigger.",
+   "emph": [
+    "one point three"
+   ],
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Follow for map lies part thirteen.",
+   "emph": [
+    "Follow"
+   ]
+  }
+ ],
+ "keys": [
+  {
+   "at": "start",
+   "dur": 2.6,
+   "ease": "soft",
+   "set": {
+    "shot": "can_wall_b"
+   },
+   "sound": false
+  },
+  {
+   "at": "five",
+   "dur": 0.25,
+   "set": {
+    "can": 1.4
+   },
+   "sound": false
+  },
+  {
+   "at": "five+0.3",
+   "dur": 0.6,
+   "set": {
+    "can": 1
+   },
+   "sound": false
+  },
+  {
+   "hit": "aus+0.35",
+   "dur": 0.9,
+   "set": {
+    "shot": "aus_wall"
+   }
+  },
+  {
+   "at": "aus+0.4",
+   "dur": 0.25,
+   "set": {
+    "aus": 1.4
+   },
+   "sound": false
+  },
+  {
+   "at": "aus+0.7",
+   "dur": 0.5,
+   "set": {
+    "aus": 1
+   },
+   "sound": false
+  },
+  {
+   "hit": "swells+0.3",
+   "dur": 1.2,
+   "set": {
+    "shot": "north_wall"
+   }
+  },
+  {
+   "at": "globe-0.4",
+   "dur": 2.6,
+   "ease": "inOut",
+   "set": {
+    "flat": 0,
+    "shot": "na"
+   }
+  },
+  {
+   "at": "shrinks+0.1",
+   "dur": 0.25,
+   "set": {
+    "can": 1.4
+   },
+   "sound": false
+  },
+  {
+   "at": "shrinks+0.4",
+   "dur": 0.5,
+   "set": {
+    "can": 1
+   },
+   "sound": false
+  },
+  {
+   "at": "globe+1.4",
+   "dur": 1.0,
+   "set": {
+    "clouds": 0.3
+   },
+   "sound": false
+  },
+  {
+   "at": "slide-0.3",
+   "dur": 0.9,
+   "set": {
+    "shot": "na_wide",
+    "clouds": 0
+   }
+  },
+  {
+   "at": "slide+0.2",
+   "dur": 2.3,
+   "ease": "inOut",
+   "set": {
+    "mv_aus": 1
+   }
+  },
+  {
+   "hit": "not+0.1",
+   "dur": 1.3,
+   "set": {
+    "shot": "na_close"
+   }
+  },
+  {
+   "at": "onept-0.3",
+   "dur": 3.0,
+   "ease": "soft",
+   "set": {
+    "shot": "na_close_b"
+   },
+   "sound": false
+  },
+  {
+   "at": "cta",
+   "dur": 1.6,
+   "set": {
+    "shot": "na"
+   }
+  }
+ ],
+ "marks": [
+  {
+   "at": "hook+0.3",
+   "until": "five-0.05",
+   "type": "tag",
+   "on": "can",
+   "text": "Canada",
+   "dx": 0,
+   "dy": 120,
+   "size": 44
+  },
+  {
+   "at": "five",
+   "until": "aus-0.1",
+   "type": "big",
+   "text": "5×",
+   "sub": "on a flat map",
+   "y": 1080,
+   "size": 210,
+   "color": "#FFFFFF",
+   "shade": 0.6
+  },
+  {
+   "at": "aus+0.4",
+   "until": "why+0.6",
+   "type": "tag",
+   "on": "aus",
+   "text": "Australia",
+   "dx": 0,
+   "dy": -150,
+   "size": 44
+  },
+  {
+   "at": "not",
+   "until": "onept-0.1",
+   "type": "big",
+   "text": "5×",
+   "sub": "not even close",
+   "y": 330,
+   "size": 190,
+   "color": "#FF6B5D",
+   "shade": 0.6
+  },
+  {
+   "at": "onept",
+   "until": "cta+0.2",
+   "type": "big",
+   "text": "1.3×",
+   "sub": "true size, on the globe",
+   "y": 330,
+   "size": 200,
+   "color": "#FFC83D",
+   "shade": 0.6
+  }
+ ],
+ "sfx": [
+  {
+   "at": "five",
+   "fx": "pop"
+  },
+  {
+   "at": "aus+0.4",
+   "fx": "pop"
+  },
+  {
+   "at": "globe-0.3",
+   "fx": "swell"
+  },
+  {
+   "at": "globe+1.2",
+   "fx": "whoosh"
+  },
+  {
+   "at": "slide+0.2",
+   "fx": "swell"
+  },
+  {
+   "at": "not",
+   "fx": "boom",
+   "gain": 0.6
+  },
+  {
+   "at": "onept",
+   "fx": "chime",
+   "gain": 0.8
+  },
+  {
+   "at": "end-0.9",
+   "fx": "whoosh"
+  }
+ ],
+ "follow": {
+  "at": "cta",
+  "line": "Map Lies #13 is next"
+ },
+ "facts": [
+  "Canada 9,984,670 km2 total area: Statistics Canada; CIA World Factbook via IndexMundi",
+  "Australia 7,688,287 km2: Geoscience Australia; CIA World Factbook via IndexMundi 7,741,220 (incl. Lord Howe and Macquarie)",
+  "9,984,670 / 7,688,287 = 1.30; with the CIA figure 1.29; map data (world-atlas 50m) 1.28",
+  "Mercator areas in world-atlas 50m (d3.geoMercator): Canada 5.3x Australia",
+  "Australia is moved as a rigid turn of the sphere, so it keeps its true size"
+ ]
+}

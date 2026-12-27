@@ -20,7 +20,9 @@ for kind, f in (('voice alone', p + '.voice.wav'), ('finished mix', video)):
     check(share >= .9 and len(missed) <= 1, f'{kind}: every word is understood' if not missed else f"{kind}: not understood: {', '.join(missed)}")
 import soundfile as sf                       # caption times against the real sound: after every pause the first sound must be where the word starts
 au, sr = sf.read(p + '.voice.wav'); hop = int(.01 * sr); lev = np.array([np.sqrt((au[i:i + hop] ** 2).mean()) for i in range(0, len(au) - hop, hop)]); thr = np.percentile(lev, 95) * .045; late = []
-for a, b in zip([None] + W, W):
+ALL = [w for b in tl['beats'] for w in b['words']]; PREV = {id(w): (ALL[i - 1] if i else None) for i, w in enumerate(ALL)}   # the word heard just before, countdown numbers included
+for b in W:
+    a = PREV[id(b)]
     if a is None or b['start'] - a['end'] >= .25:
         i0 = int(((a['end'] + b['start']) / 2 if a else 0) * 100); on = next((i for i in range(i0, len(lev)) if lev[i] > thr and lev[i + 1] > thr), i0) / 100
         if abs(on - b['start']) > (.18 if b['raw'][:1].lower() in 'hfst' else .13):   # quiet first sounds (h, f, s, t) are heard a little later
