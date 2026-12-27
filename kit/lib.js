@@ -178,7 +178,7 @@ async function renderScene(outPath, frames, draw, { stills = [] } = {}) {
   const canvas = createCanvas(W, H); const ctx = canvas.getContext('2d');
   const wr = makeWriter(outPath);
   for (let f = 0; f < frames; f++) {
-    ctx.save(); draw(ctx, f); ctx.restore();
+    ctx.save(); await draw(ctx, f); ctx.restore();
     if (stills.includes(f)) fs.writeFileSync(outPath.replace(/\.mp4$/, `_f${f}.png`), await canvas.encode('png'));
     await wr.write(ctx);
   }

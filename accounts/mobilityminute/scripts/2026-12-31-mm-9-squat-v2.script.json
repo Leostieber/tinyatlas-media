@@ -1,0 +1,270 @@
+{
+ "name": "2026-12-31-mm-9-squat-v2",
+ "module": "figure3d.js",
+ "narration": 2,
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute.daily",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.89,
+ "pause": {
+  "sentence": 0.36,
+  "comma": 0.14
+ },
+ "lead_in": 0.08,
+ "tail": 0.75,
+ "music": {
+  "bpm": 104,
+  "key": 55,
+  "mood": "playful",
+  "drop": "post"
+ },
+ "chip": "HIPS & ANKLES · SELF-TEST",
+ "title": "Can you squat\n*heels down?*",
+ "sfx": [
+  {
+   "at": "deep",
+   "fx": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "at": "pop",
+   "fx": "pop"
+  },
+  {
+   "at": "post+0.7",
+   "fx": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "at": "knees",
+   "fx": "step"
+  },
+  {
+   "at": "let",
+   "fx": "chime",
+   "gain": 0.5
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Drop into a {deep}deep squat. {flat}Heels stay down.",
+   "emph": [
+    "down"
+   ],
+   "show": {
+    "cue": {
+     "text": "HEELS FLAT",
+     "at": "heel",
+     "x": 270,
+     "y": 760,
+     "go": "flat"
+    },
+    "pose": "stand",
+    "to": "squat",
+    "go": "hook+0.05",
+    "dur": 1.2,
+    "props": {
+     "mat": {}
+    },
+    "cam": {
+     "l": [
+      6,
+      80
+     ],
+     "span": 194,
+     "az": 28,
+     "el": 6,
+     "cy": 905,
+     "drift": 12,
+     "push": 0.16
+    },
+    "focus": {}
+   }
+  },
+  {
+   "id": "pop",
+   "say": "Did your heels {pop}pop up?",
+   "emph": [
+    "pop"
+   ],
+   "show": {
+    "pose": "squat",
+    "to": "squat_heels",
+    "go": "pop-0.35",
+    "dur": 0.6,
+    "cut": true,
+    "cam": {
+     "l": [
+      6,
+      20
+     ],
+     "span": 56,
+     "az": 16,
+     "el": 5,
+     "drift": 10
+    },
+    "focus": [
+     "calf"
+    ],
+    "tag": {
+     "text": "HEELS UP",
+     "at": "heel",
+     "x": 300,
+     "y": 520,
+     "go": "pop+0.1"
+    }
+   }
+  },
+  {
+   "id": "post",
+   "say": "{post}Hold a door frame and sit back down.",
+   "emph": [
+    "door"
+   ],
+   "show": {
+    "pose": "door_stand",
+    "to": "door_squat",
+    "go": "post+0.7",
+    "dur": 1.2,
+    "cut": true,
+    "props": {
+     "mat": {},
+     "door": {
+      "x": 42
+     }
+    },
+    "cam": {
+     "l": [
+      6,
+      72
+     ],
+     "span": 172,
+     "az": 24,
+     "el": 5,
+     "drift": 12
+    },
+    "focus": [
+     "calf",
+     "glute"
+    ],
+    "ramp": true
+   }
+  },
+  {
+   "id": "knees",
+   "say": "{knees}Push your knees out over your toes.",
+   "emph": [
+    "out"
+   ],
+   "show": {
+    "pose": "door_squat_in",
+    "to": "door_squat",
+    "go": "knees",
+    "dur": 0.9,
+    "cut": true,
+    "props": {
+     "mat": {},
+     "door": {
+      "x": 42
+     }
+    },
+    "cam": {
+     "l": [
+      2,
+      40
+     ],
+     "span": 92,
+     "az": 58,
+     "el": 10,
+     "drift": 12
+    },
+    "focus": [
+     "adductor"
+    ],
+    "cue": {
+     "n": 1,
+     "text": "KNEES OUT",
+     "at": "knee",
+     "x": 320,
+     "y": 480,
+     "go": "knees+0.2"
+    }
+   }
+  },
+  {
+   "id": "hold",
+   "say": "Stay there for thirty seconds and {br}breathe.",
+   "emph": [
+    "thirty"
+   ],
+   "show": {
+    "pose": "door_squat",
+    "cut": true,
+    "cam": {
+     "l": [
+      6,
+      48
+     ],
+     "span": 122,
+     "az": 26,
+     "el": 7,
+     "drift": 16
+    },
+    "focus": [
+     "calf",
+     "glute"
+    ],
+    "timer": {
+     "secs": 30,
+     "label": "BREATHE",
+     "x": 250,
+     "y": 520
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "{let}Now let go. Still down? {cm}Comment your seconds.",
+   "emph": [
+    "Comment"
+   ],
+   "show": {
+    "pose": "squat",
+    "cut": true,
+    "props": {
+     "mat": {}
+    },
+    "cam": {
+     "l": [
+      8,
+      50
+     ],
+     "span": 120,
+     "az": 32,
+     "el": 7,
+     "cy": 850,
+     "drift": 10
+    },
+    "focus": [
+     "calf",
+     "glute"
+    ],
+    "follow": {
+     "line": "One minute of mobility a day"
+    },
+    "big": {
+     "text": "HOW LONG?",
+     "size": 120,
+     "y": 400,
+     "go": "cm"
+    }
+   }
+  }
+ ],
+ "notes": "Self-test: deep squat with heels flat (common mobility screen). Drill: supported deep squat holding a door frame, knees out over the toes, 30 s. Mistake: heels lifting."
+}

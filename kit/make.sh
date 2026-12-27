@@ -18,6 +18,7 @@ if [ "$(FLAG narration)" = 2 ]; then      # narration v2 (Tiny Atlas since 27 De
     if [ "$MODE" != all ]; then python3 world3d/render.py "$SCRIPT" "$MODE"; exit $?; fi     # stills | frame:1.5,3
     python3 world3d/render.py "$SCRIPT" render
   else
+    if [ "$(FLAG module)" = figure3d.js ]; then node figure3d.js "$SCRIPT" "$MODE" || exit 1; fi      # Mobility Minute: 3D body first, text on top
     if [ "$MODE" = stills ]; then node render.js "$SCRIPT" stills; exit 0; fi
     node render.js "$SCRIPT" render
   fi

@@ -1,0 +1,258 @@
+{
+ "name": "2027-01-02-mm-11-hug-v2",
+ "module": "figure3d.js",
+ "narration": 2,
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute.daily",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.84,
+ "pause": {
+  "sentence": 0.36,
+  "comma": 0.14
+ },
+ "lead_in": 0.08,
+ "tail": 0.75,
+ "music": {
+  "bpm": 102,
+  "key": 56,
+  "mood": "playful",
+  "drop": "tall"
+ },
+ "chip": "GLUTES · 30 SECONDS",
+ "title": "Hug your knee.\n*Not like this*",
+ "sfx": [
+  {
+   "at": "bad",
+   "fx": "boom",
+   "gain": 0.45
+  },
+  {
+   "at": "tall",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "knee",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "here",
+   "fx": "chime",
+   "gain": 0.6
+  },
+  {
+   "at": "sw",
+   "fx": "step"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Stiff hips? Hug a knee, but {bad}not like this.",
+   "emph": [
+    "not"
+   ],
+   "show": {
+    "pose": "sit_edge",
+    "to": "hug_round",
+    "go": "hook+0.5",
+    "dur": 1.1,
+    "props": {
+     "mat": {},
+     "chair": {}
+    },
+    "cam": {
+     "l": [
+      16,
+      68
+     ],
+     "span": 142,
+     "az": 18,
+     "el": 5,
+     "cy": 880,
+     "drift": 12
+    },
+    "verdict": {
+     "kind": "bad",
+     "go": "bad-0.1",
+     "x": 860,
+     "y": 640
+    },
+    "focus": {}
+   }
+  },
+  {
+   "id": "tall",
+   "say": "{tall}Sit tall first.",
+   "emph": [
+    "tall"
+   ],
+   "show": {
+    "to": "sit_edge",
+    "go": "tall",
+    "dur": 0.7,
+    "cam": {
+     "l": [
+      10,
+      84
+     ],
+     "span": 112,
+     "az": 14,
+     "el": 4,
+     "cy": 800
+    },
+    "focus": {},
+    "cue": {
+     "n": 1,
+     "text": "SIT TALL",
+     "at": "upperBack",
+     "x": 800,
+     "y": 480,
+     "go": "tall+0.1"
+    }
+   }
+  },
+  {
+   "id": "bring",
+   "say": "Then bring the {knee}knee to you, not you to the knee.",
+   "emph": [
+    "knee"
+   ],
+   "show": {
+    "pose": "sit_edge",
+    "to": "hug",
+    "go": "knee-0.5",
+    "dur": 1.0,
+    "cam": {
+     "l": [
+      16,
+      76
+     ],
+     "span": 96,
+     "az": 34,
+     "el": 5,
+     "drift": 14
+    },
+    "focus": [
+     "near:glute"
+    ],
+    "ramp": true,
+    "arrow": {
+     "pts": [
+      [
+       52,
+       66,
+       10
+      ],
+      [
+       50,
+       92,
+       10
+      ],
+      [
+       34,
+       100,
+       10
+      ]
+     ],
+     "go": "knee-0.2",
+     "until": "knee+1.4"
+    }
+   }
+  },
+  {
+   "id": "feel",
+   "say": "You should feel it {here}back here.",
+   "emph": [
+    "here"
+   ],
+   "show": {
+    "pose": "hug",
+    "cut": true,
+    "cam": {
+     "l": [
+      2,
+      66
+     ],
+     "span": 88,
+     "az": -28,
+     "el": 8,
+     "drift": 14
+    },
+    "focus": [
+     "near:glute"
+    ],
+    "tag": {
+     "text": "GLUTE",
+     "at": "glute",
+     "x": 270,
+     "y": 520,
+     "go": "here"
+    }
+   }
+  },
+  {
+   "id": "hold",
+   "say": "Thirty seconds, {sw}then switch legs.",
+   "emph": [
+    "Thirty"
+   ],
+   "show": {
+    "pose": "hug",
+    "cut": true,
+    "cam": {
+     "l": [
+      16,
+      66
+     ],
+     "span": 132,
+     "az": 26,
+     "el": 6,
+     "drift": 16
+    },
+    "focus": [
+     "near:glute"
+    ],
+    "timer": {
+     "secs": 30,
+     "label": "EACH LEG",
+     "x": 860,
+     "y": 480
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Send this to someone who never leaves their desk.",
+   "emph": [
+    "Send"
+   ],
+   "show": {
+    "pose": "hug",
+    "cam": {
+     "l": [
+      16,
+      68
+     ],
+     "span": 142,
+     "az": 18,
+     "el": 5,
+     "cy": 860,
+     "drift": 5
+    },
+    "focus": [
+     "near:glute"
+    ],
+    "follow": {
+     "line": "One minute of mobility a day"
+    }
+   }
+  }
+ ],
+ "notes": "Seated single knee-to-chest stretch (gluteus maximus), sitting tall, knee pulled gently toward the chest, 30 s per leg (ACSM). Mistake: rounding down to the knee."
+}

@@ -1,0 +1,321 @@
+{
+ "name": "2026-12-30-mm-8-wall-v2",
+ "module": "figure3d.js",
+ "narration": 2,
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute.daily",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.89,
+ "pause": {
+  "sentence": 0.36,
+  "comma": 0.14
+ },
+ "lead_in": 0.08,
+ "tail": 0.75,
+ "music": {
+  "bpm": 92,
+  "key": 58,
+  "mood": "playful",
+  "drop": "tuck"
+ },
+ "chip": "NECK · SELF-TEST",
+ "title": "Does your head\n*touch the wall?*",
+ "sfx": [
+  {
+   "at": "gap",
+   "fx": "boom",
+   "gain": 0.4
+  },
+  {
+   "at": "tuck+1.0",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "nod",
+   "fx": "pop"
+  },
+  {
+   "at": "lvl",
+   "fx": "chime",
+   "gain": 0.5
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Back to the wall. Does your {head}head touch?",
+   "emph": [
+    "head"
+   ],
+   "show": {
+    "pose": "wall_gap",
+    "props": {
+     "mat": {},
+     "wall": {
+      "x": -12.5,
+      "ry": 180
+     }
+    },
+    "cam": {
+     "l": [
+      3,
+      134
+     ],
+     "span": 104,
+     "az": 26,
+     "el": 3,
+     "cy": 900,
+     "drift": -12,
+     "push": 0.14
+    },
+    "focus": {
+     "neck": 0.8
+    }
+   }
+  },
+  {
+   "id": "gap",
+   "say": "See that {gap}gap? Your head sits forward.",
+   "emph": [
+    "gap"
+   ],
+   "show": {
+    "pose": "wall_gap",
+    "cut": true,
+    "cam": {
+     "l": [
+      -12.5,
+      152
+     ],
+     "span": 48,
+     "az": 0,
+     "el": 0,
+     "cx": 330,
+     "drift": 0,
+     "push": 0.1
+    },
+    "focus": [
+     "neck"
+    ],
+    "arrow": {
+     "pts": [
+      [
+       -2.5,
+       164,
+       0
+      ],
+      [
+       -9,
+       164,
+       0
+      ]
+     ],
+     "color": "red",
+     "go": "gap",
+     "until": "gap+1.6"
+    },
+    "tag": {
+     "text": "GAP",
+     "at": [
+      -7,
+      164
+     ],
+     "x": 300,
+     "y": 400,
+     "go": "gap"
+    }
+   }
+  },
+  {
+   "id": "tuck",
+   "say": "{tuck}Sit down and slide your head straight back.",
+   "emph": [
+    "back"
+   ],
+   "show": {
+    "pose": "sit_headfwd",
+    "to": "sit_tuck",
+    "go": "tuck+1.0",
+    "dur": 1.1,
+    "cut": true,
+    "props": {
+     "mat": {},
+     "chair": {}
+    },
+    "cam": {
+     "l": [
+      5,
+      116
+     ],
+     "span": 74,
+     "az": 10,
+     "el": 3,
+     "drift": 10
+    },
+    "focus": [
+     "neck"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 1,
+     "text": "SLIDE BACK",
+     "at": "chin",
+     "x": 780,
+     "y": 720,
+     "go": "tuck+1.0"
+    }
+   }
+  },
+  {
+   "id": "double",
+   "say": "Yes, {dc}make a double chin.",
+   "emph": [
+    "double"
+   ],
+   "show": {
+    "to": "sit_tuck",
+    "pose": "sit_headfwd",
+    "go": "dc",
+    "dur": 0.7,
+    "cut": true,
+    "cam": {
+     "l": [
+      6,
+      121
+     ],
+     "span": 48,
+     "az": 48,
+     "el": 2,
+     "drift": 14
+    },
+    "focus": [
+     "neck"
+    ]
+   }
+  },
+  {
+   "id": "nod",
+   "say": "{nod}Don't nod down. {lvl}Eyes stay level.",
+   "emph": [
+    "nod",
+    "level"
+   ],
+   "show": {
+    "pose": "sit_nod",
+    "to": "sit_tuck",
+    "go": "lvl-0.1",
+    "dur": 0.7,
+    "cam": {
+     "l": [
+      5,
+      116
+     ],
+     "span": 66,
+     "az": 8,
+     "el": 3,
+     "drift": 8
+    },
+    "cut": true,
+    "focus": [],
+    "verdict": [
+     {
+      "kind": "bad",
+      "x": 850,
+      "y": 500,
+      "go": "nod",
+      "until": "lvl-0.05"
+     },
+     {
+      "kind": "good",
+      "x": 850,
+      "y": 500,
+      "go": "lvl+0.1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "reps",
+   "say": "Slow reps for thirty seconds.",
+   "emph": [
+    "thirty"
+   ],
+   "show": {
+    "pose": "sit",
+    "to": "sit_tuck",
+    "reps": 2,
+    "cut": true,
+    "cam": {
+     "l": [
+      10,
+      88
+     ],
+     "span": 124,
+     "az": 28,
+     "el": 6,
+     "drift": 16
+    },
+    "focus": [
+     "neck"
+    ],
+    "timer": {
+     "secs": 30,
+     "label": "SLOW REPS",
+     "x": 860,
+     "y": 520
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Back to the wall. {cm}Did your head touch? Tell me.",
+   "emph": [
+    "Tell"
+   ],
+   "show": {
+    "pose": "wall_gap",
+    "to": "wall_ok",
+    "go": "cm-0.6",
+    "dur": 0.9,
+    "cut": true,
+    "props": {
+     "mat": {},
+     "wall": {
+      "x": -12.5,
+      "ry": 180
+     }
+    },
+    "cam": {
+     "l": [
+      -12.5,
+      146
+     ],
+     "span": 62,
+     "az": 0,
+     "el": 0,
+     "cx": 380,
+     "drift": 0,
+     "push": 0.08
+    },
+    "verdict": {
+     "kind": "good",
+     "go": "cm+0.5",
+     "x": 850,
+     "y": 470
+    },
+    "focus": [
+     "neck"
+    ],
+    "follow": {
+     "line": "One minute of mobility a day"
+    }
+   }
+  }
+ ],
+ "notes": "Self-check: heels, hips and shoulder blades on the wall, does the back of the head touch with the chin level. Drill: seated chin tucks (cervical retraction), slow reps 30 s. Mistake: nodding down. No diagnosis."
+}

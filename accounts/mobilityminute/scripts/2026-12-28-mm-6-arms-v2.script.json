@@ -1,0 +1,300 @@
+{
+ "name": "2026-12-28-mm-6-arms-v2",
+ "module": "figure3d.js",
+ "narration": 2,
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute.daily",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.89,
+ "pause": {
+  "sentence": 0.36,
+  "comma": 0.14
+ },
+ "lead_in": 0.08,
+ "tail": 0.75,
+ "music": {
+  "bpm": 98,
+  "key": 60,
+  "mood": "playful",
+  "drop": "chair"
+ },
+ "chip": "SHOULDERS · SELF-TEST",
+ "title": "Can your arms\n*reach your ears?*",
+ "sfx": [
+  {
+   "at": "up",
+   "fx": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "at": "arch",
+   "fx": "boom",
+   "gain": 0.45
+  },
+  {
+   "at": "drop",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "side",
+   "fx": "chime",
+   "gain": 0.6
+  },
+  {
+   "at": "again",
+   "fx": "whoosh",
+   "gain": 0.45
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Can you {up}get your arms to your ears?",
+   "emph": [
+    "ears"
+   ],
+   "show": {
+    "pose": "stand",
+    "to": "arms_up",
+    "go": "up-0.35",
+    "dur": 1.0,
+    "props": {
+     "mat": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      100
+     ],
+     "span": 214,
+     "az": 24,
+     "el": 4,
+     "cy": 895,
+     "drift": 12
+    },
+    "focus": []
+   }
+  },
+  {
+   "id": "cheat",
+   "say": "Careful. {arch}Arching your back doesn't count.",
+   "emph": [
+    "Arching"
+   ],
+   "show": {
+    "pose": "arms_up",
+    "cut": true,
+    "second": {
+     "pose": "arms_up",
+     "to": "arms_arch",
+     "dx": -58,
+     "focus": [
+      "lowerBack"
+     ]
+    },
+    "go": "arch-0.1",
+    "dur": 0.7,
+    "cam": {
+     "l": [
+      -27,
+      126
+     ],
+     "span": 152,
+     "az": 6,
+     "el": 3,
+     "cy": 830,
+     "drift": 8
+    },
+    "split": [
+     "good",
+     "bad"
+    ],
+    "split_go": [
+     "arch+0.9",
+     "arch+0.3"
+    ],
+    "split_h": 46
+   }
+  },
+  {
+   "id": "chair",
+   "say": "Can't get there? {chair}Hands on your desk.",
+   "emph": [
+    "desk"
+   ],
+   "show": {
+    "pose": "desk_hinge",
+    "cut": true,
+    "props": {
+     "mat": {},
+     "desk": {
+      "x": 88
+     }
+    },
+    "cam": {
+     "l": [
+      58,
+      78
+     ],
+     "span": 168,
+     "az": 24,
+     "el": 6,
+     "drift": 14
+    },
+    "focus": {}
+   }
+  },
+  {
+   "id": "sink",
+   "say": "Step back and {drop}let your chest drop.",
+   "emph": [
+    "chest"
+   ],
+   "show": {
+    "pose": "desk_hinge",
+    "to": "desk_drop",
+    "go": "drop-0.15",
+    "dur": 1.0,
+    "cam": {
+     "l": [
+      52,
+      82
+     ],
+     "span": 112,
+     "az": 14,
+     "el": 5,
+     "drift": 10
+    },
+    "focus": [
+     "lats"
+    ],
+    "ramp": true,
+    "arrow": {
+     "pts": [
+      [
+       60,
+       128,
+       10
+      ],
+      [
+       60,
+       106,
+       10
+      ]
+     ],
+     "go": "drop",
+     "until": "drop+1.3"
+    },
+    "cue": {
+     "n": 1,
+     "text": "CHEST DOWN",
+     "at": "upperBack",
+     "x": 330,
+     "y": 470,
+     "go": "drop+0.1"
+    }
+   }
+  },
+  {
+   "id": "feel",
+   "say": "Feel it {side}down your sides.",
+   "emph": [
+    "sides"
+   ],
+   "show": {
+    "pose": "desk_drop",
+    "cut": true,
+    "cam": {
+     "l": [
+      40,
+      82
+     ],
+     "span": 86,
+     "az": -36,
+     "el": 20,
+     "drift": 16
+    },
+    "focus": [
+     "lats"
+    ],
+    "tag": {
+     "text": "LATS",
+     "at": "lat",
+     "x": 790,
+     "y": 470,
+     "go": "side"
+    }
+   }
+  },
+  {
+   "id": "hold",
+   "say": "Hold for thirty seconds and {br}breathe.",
+   "emph": [
+    "thirty"
+   ],
+   "show": {
+    "pose": "desk_drop",
+    "cut": true,
+    "cam": {
+     "l": [
+      54,
+      74
+     ],
+     "span": 150,
+     "az": 34,
+     "el": 9,
+     "drift": 16
+    },
+    "focus": [
+     "lats"
+    ],
+    "timer": {
+     "secs": 30,
+     "label": "BREATHE",
+     "x": 850,
+     "y": 480
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "{again}Test again, and send this to a desk friend.",
+   "emph": [
+    "send"
+   ],
+   "show": {
+    "pose": "stand",
+    "to": "arms_up",
+    "go": "again",
+    "dur": 1.0,
+    "cut": true,
+    "props": {
+     "mat": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      100
+     ],
+     "span": 214,
+     "az": 24,
+     "el": 4,
+     "cy": 880,
+     "drift": 6
+    },
+    "focus": [
+     "lats"
+    ],
+    "follow": {
+     "line": "One minute of mobility a day"
+    }
+   }
+  }
+ ],
+ "notes": "Self-test: standing arms overhead beside the ears without arching the lower back (common mobility screen). Drill: standing lat stretch with straight arms on a desk, hips back, chest sinks, 30 s. Mistake: arching the lower back."
+}

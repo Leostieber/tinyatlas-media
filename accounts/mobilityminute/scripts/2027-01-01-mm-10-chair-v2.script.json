@@ -1,0 +1,236 @@
+{
+ "name": "2027-01-01-mm-10-chair-v2",
+ "module": "figure3d.js",
+ "narration": 2,
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute.daily",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.89,
+ "pause": {
+  "sentence": 0.36,
+  "comma": 0.14
+ },
+ "lead_in": 0.08,
+ "tail": 0.75,
+ "music": {
+  "bpm": 100,
+  "key": 62,
+  "mood": "playful",
+  "drop": "one"
+ },
+ "chip": "ROUTINE · 1 MINUTE",
+ "title": "3 moves.\n*One chair.*",
+ "sfx": [
+  {
+   "at": "one",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "one+0.4",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "two",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "two+0.4",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "three",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "three+0.4",
+   "fx": "whoosh",
+   "gain": 0.4
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "New year, same chair? {go}Three moves, one minute.",
+   "emph": [
+    "Three"
+   ],
+   "show": {
+    "pose": "sit_slouch",
+    "to": "sit",
+    "go": "go-0.2",
+    "dur": 0.8,
+    "props": {
+     "mat": {},
+     "stool": {}
+    },
+    "cam": {
+     "l": [
+      16,
+      70
+     ],
+     "span": 146,
+     "az": 24,
+     "el": 5,
+     "cy": 880,
+     "drift": 12
+    },
+    "focus": {}
+   }
+  },
+  {
+   "id": "one",
+   "say": "{one}One. Reach for the ceiling.",
+   "emph": [
+    "Reach"
+   ],
+   "show": {
+    "pose": "sit",
+    "to": "sit_reach",
+    "go": "one+0.4",
+    "dur": 1.0,
+    "cut": true,
+    "cam": {
+     "l": [
+      6,
+      106
+     ],
+     "span": 158,
+     "az": 34,
+     "el": 4,
+     "drift": 16
+    },
+    "focus": [
+     "lats"
+    ],
+    "ramp": true,
+    "timer": {
+     "secs": 20,
+     "label": "MOVE 1",
+     "x": 860,
+     "y": 520,
+     "go": "one+0.4"
+    }
+   }
+  },
+  {
+   "id": "two",
+   "say": "{two}Two. Hands behind you, {ch}chest up.",
+   "emph": [
+    "chest"
+   ],
+   "show": {
+    "pose": "sit",
+    "to": "sit_open",
+    "go": "two+0.4",
+    "dur": 1.0,
+    "cut": true,
+    "cam": {
+     "l": [
+      2,
+      82
+     ],
+     "span": 104,
+     "az": 42,
+     "el": 4,
+     "drift": 18
+    },
+    "focus": [
+     "chest"
+    ],
+    "ramp": true,
+    "timer": {
+     "secs": 20,
+     "label": "MOVE 2",
+     "x": 860,
+     "y": 520,
+     "go": "two+0.4"
+    }
+   }
+  },
+  {
+   "id": "three",
+   "say": "{three}Three. Fold forward and {hang}let everything hang.",
+   "emph": [
+    "hang"
+   ],
+   "show": {
+    "pose": "sit",
+    "to": "sit_fold",
+    "go": "three+0.4",
+    "dur": 1.3,
+    "cut": true,
+    "cam": {
+     "l": [
+      20,
+      54
+     ],
+     "span": 118,
+     "az": 4,
+     "el": 27,
+     "drift": 18
+    },
+    "focus": [
+     "lowerBack"
+    ],
+    "ramp": true,
+    "timer": {
+     "secs": 20,
+     "label": "MOVE 3",
+     "x": 860,
+     "y": 480,
+     "go": "three+0.4"
+    }
+   }
+  },
+  {
+   "id": "up",
+   "say": "Come up {slow}slowly.",
+   "emph": [
+    "slowly"
+   ],
+   "show": {
+    "pose": "sit_fold",
+    "to": "sit",
+    "go": "up",
+    "dur": 1.1,
+    "cam": {
+     "l": [
+      16,
+      70
+     ],
+     "span": 146,
+     "az": 24,
+     "el": 5,
+     "cy": 850,
+     "drift": 8
+    },
+    "focus": {}
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Save it, and {tm}do it again tomorrow.",
+   "emph": [
+    "Save"
+   ],
+   "show": {
+    "to": "sit",
+    "pose": "sit",
+    "focus": {},
+    "follow": {
+     "line": "One minute of mobility a day"
+    }
+   }
+  }
+ ],
+ "notes": "Routine, 3 bilateral seated stretches x 20 s: overhead reach (lats), hands clasped behind with chest lift (pectorals), seated forward fold (back extensors). Gentle, pain-free range, sit up slowly."
+}

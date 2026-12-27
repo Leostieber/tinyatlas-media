@@ -1,0 +1,268 @@
+{
+ "name": "2026-12-29-mm-7-quad-v2",
+ "module": "figure3d.js",
+ "narration": 2,
+ "brand": {
+  "name": "Mobility Minute",
+  "handle": "@mobilityminute.daily",
+  "accent": "#5CFFD2",
+  "logo": "brands/mobility_logo.js"
+ },
+ "voice": "af_heart",
+ "speed": 0.84,
+ "pause": {
+  "sentence": 0.36,
+  "comma": 0.14
+ },
+ "lead_in": 0.08,
+ "tail": 0.75,
+ "music": {
+  "bpm": 104,
+  "key": 53,
+  "mood": "playful",
+  "drop": "down"
+ },
+ "chip": "QUADS · 30 SECONDS",
+ "title": "Quad stretch?\n*Not like this*",
+ "sfx": [
+  {
+   "at": "bad",
+   "fx": "boom",
+   "gain": 0.5
+  },
+  {
+   "at": "down",
+   "fx": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "at": "squeeze",
+   "fx": "pop"
+  },
+  {
+   "at": "here",
+   "fx": "chime",
+   "gain": 0.6
+  },
+  {
+   "at": "switch",
+   "fx": "step"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Quad stretch? {bad}Not like this.",
+   "emph": [
+    "Not"
+   ],
+   "show": {
+    "pose": "stand_hold",
+    "to": "quad_bad",
+    "dur": 0.8,
+    "props": {
+     "mat": {},
+     "chair": {
+      "x": 50,
+      "z": -18
+     }
+    },
+    "cam": {
+     "l": [
+      6,
+      84
+     ],
+     "span": 180,
+     "az": 16,
+     "el": 4,
+     "cy": 880,
+     "drift": 10
+    },
+    "verdict": {
+     "kind": "bad",
+     "go": "bad-0.1",
+     "x": 860,
+     "y": 640
+    },
+    "focus": []
+   }
+  },
+  {
+   "id": "down",
+   "say": "{down}Point your knee straight at the floor.",
+   "emph": [
+    "floor"
+   ],
+   "show": {
+    "to": "quad",
+    "go": "down",
+    "dur": 1.0,
+    "cam": {
+     "l": [
+      -4,
+      62
+     ],
+     "span": 104,
+     "az": 8,
+     "el": 2,
+     "cy": 800,
+     "go": "down"
+    },
+    "focus": [
+     "near:quad"
+    ],
+    "ramp": true,
+    "arrow": {
+     "pts": [
+      [
+       26,
+       62,
+       14
+      ],
+      [
+       20,
+       44,
+       14
+      ],
+      [
+       2,
+       38,
+       14
+      ]
+     ],
+     "go": "down+0.2",
+     "until": "down+1.7"
+    },
+    "cue": {
+     "n": 1,
+     "text": "KNEE DOWN",
+     "at": "knee",
+     "x": 760,
+     "y": 1090,
+     "go": "down+0.5"
+    }
+   }
+  },
+  {
+   "id": "glute",
+   "say": "{squeeze}Squeeze your glute and stand tall.",
+   "emph": [
+    "glute"
+   ],
+   "show": {
+    "pose": "quad",
+    "cut": true,
+    "cam": {
+     "l": [
+      -6,
+      92
+     ],
+     "span": 108,
+     "az": -52,
+     "el": 6,
+     "drift": 14
+    },
+    "focus": {
+     "near:quad": 0.5,
+     "near:glute": 1
+    },
+    "cue": {
+     "n": 2,
+     "text": "SQUEEZE",
+     "at": "glute",
+     "x": 800,
+     "y": 640,
+     "go": "squeeze+0.15"
+    }
+   }
+  },
+  {
+   "id": "feel",
+   "say": "You should feel it {here}here, not in your knee.",
+   "emph": [
+    "here"
+   ],
+   "show": {
+    "pose": "quad",
+    "cut": true,
+    "cam": {
+     "l": [
+      0,
+      74
+     ],
+     "span": 92,
+     "az": 34,
+     "el": 3,
+     "drift": 10
+    },
+    "focus": [
+     "near:quad"
+    ],
+    "tag": {
+     "text": "FRONT OF THE THIGH",
+     "at": "thighFront",
+     "x": 720,
+     "y": 560,
+     "go": "here"
+    }
+   }
+  },
+  {
+   "id": "hold",
+   "say": "Hold for thirty seconds, {switch}then switch legs.",
+   "emph": [
+    "thirty"
+   ],
+   "show": {
+    "pose": "quad",
+    "cam": {
+     "l": [
+      12,
+      88
+     ],
+     "span": 178,
+     "az": 26,
+     "el": 5,
+     "drift": 16
+    },
+    "focus": [
+     "near:quad"
+    ],
+    "timer": {
+     "secs": 30,
+     "label": "EACH LEG",
+     "x": 880,
+     "y": 540
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Save this for your next long call.",
+   "emph": [
+    "Save"
+   ],
+   "show": {
+    "pose": "quad",
+    "cam": {
+     "l": [
+      6,
+      84
+     ],
+     "span": 180,
+     "az": 16,
+     "el": 4,
+     "cy": 880,
+     "drift": 4
+    },
+    "focus": [
+     "near:quad"
+    ],
+    "follow": {
+     "line": "One minute of mobility a day"
+    }
+   }
+  }
+ ],
+ "notes": "Standing quadriceps stretch holding a chair for balance: knee pointing down, glute squeezed (posterior tilt), upright; 30 s per leg (ACSM). Mistake: knee drifting forward takes the stretch off the front of the thigh."
+}

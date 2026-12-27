@@ -32,12 +32,12 @@ const reel = mod.makeReel(scriptFile, tlFile);
   }
   // review stills: cover, every beat shortly after it starts, mid-beat, last frame
   const picks = [['cover', 0]];
-  reel.tl.beats.forEach(b => { picks.push([`${b.id}-a`, Math.min(reel.frames - 1, b.s + 6)]); picks.push([`${b.id}-b`, Math.min(reel.frames - 1, Math.round((b.s + b.next) / 2))]); });
+  reel.tl.beats.forEach(b => { picks.push([`${b.id}-a`, Math.min(reel.frames - 1, b.s + 6)]); picks.push([`${b.id}-b`, Math.min(reel.frames - 1, Math.round((b.s + b.next) / 2))]); if (reel.dir) picks.push([`${b.id}-c`, Math.min(reel.frames - 1, b.next - 4)]); });
   picks.push(['last', reel.frames - 1]);
   const canvas = createCanvas(L.W, L.H), ctx = canvas.getContext('2d');
   const files = [];
   for (const [label, f] of picks) {
-    ctx.save(); reel.draw(ctx, f); ctx.restore();
+    ctx.save(); await reel.draw(ctx, f); ctx.restore();
     const file = path.join(OUT, `${name}_s-${String(f).padStart(4, '0')}-${label}.png`);
     fs.writeFileSync(file, await canvas.encode('png')); files.push([label, f, file]);
   }
