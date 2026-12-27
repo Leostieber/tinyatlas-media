@@ -18,7 +18,11 @@ Leo's second account, run by Claude. English, body mobility for people who sit a
   studio, chair, stool, desk, wall, door (`scene.js`). All beat directives are explained at the top of `kit/figure3d.js`.
 - New pose → `node body3d/sheet.js out/x.jpg "pose|chair:50:-18|near:quad|25|150"` from two sides. It prints every hand or foot that misses its contact point.
 - Reference scripts: the six `*-v2.script.json` of 28 Dec – 2 Jan. The flat 2D figure (`figure.js`) is retired; do not go back.
-- Render about 0.35 s per frame with 2 workers (3–4 min per reel); unchanged frames are kept, so text changes are quick.
+- Rendering takes about 5 minutes per reel (2 cores); start it in the background and check with `grep RESULT`. Unchanged frames are kept, so text changes are quick. A change in
+  `body.js` or `scene.js` renders every frame again.
+- `POSE WARNING` = a hand, foot or body part is in the wrong place (misses its contact, sits inside a prop, below the floor). It must be gone. It does not see everything:
+  look at single frames in full size too (elbows once floated 8 cm above a chair and the head went through the seat while QA said PASS).
+- Showing a distance to a wall: camera exactly edge-on (`az: 0`, `l` on the wall plane, shift with `cx`), otherwise the wall hides the gap.
 
 ## Picture and story rules
 1. Movement from frame 0. Title ≤ 6 words, big, only during the hook. Head and hands stay clear of it (standing figure: span ≥ 180, cy ≈ 880–905).

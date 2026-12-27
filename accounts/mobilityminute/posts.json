@@ -148,13 +148,13 @@
  },
  {
   "date": "2026-12-28",
-  "slug": "mm-6-arms-overhead-test",
+  "slug": "mm-6-arms-v2",
   "format": "Self-test",
-  "title": "Can your arms reach your ears? (kneeling lat stretch on a chair)",
-  "file": "media/2026-12-28-mm-6-arms-overhead-test.mp4",
-  "script": "accounts/mobilityminute/scripts/2026-12-28-mm-6-arms-overhead-test.script.json",
-  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/51a48eddc32bd922946ebe72023fb03e708891cf/media/2026-12-28-mm-6-arms-overhead-test.mp4",
-  "buffer_asset_id": "6b310c58a4282a85cc79af06",
+  "title": "Can your arms reach your ears? (standing lat stretch with hands on a desk)",
+  "file": "media/2026-12-28-mm-6-arms-v2.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-28-mm-6-arms-v2.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/cddd13b57b52b4e5f1faa3fe1b6c6fae84814a41/media/2026-12-28-mm-6-arms-v2.mp4",
+  "buffer_asset_id": "6b3156fef18b2803f4dc1e15",
   "buffer_post_id": "6b310c79e1a66c0620c194c5",
   "dueAt": "2026-12-28T17:30:00+01:00",
   "muscles": [
@@ -162,97 +162,106 @@
   ],
   "poses": [
    "arms_up",
-   "arms_up_short",
-   "arms_up_arch",
-   "kneel_tall",
-   "kneel_chair",
-   "kneel_chair_sink",
-   "kneel_chair_sag"
+   "arms_arch",
+   "desk_hinge",
+   "desk_drop"
   ],
   "qa": "PASS",
-  "note": "21.3 s."
+  "note": "Rebuilt on 27 Dec with the 3D body before it was posted (same Buffer post, new video and caption).",
+  "cta": "send",
+  "length_s": 18.1,
+  "style": "3D v3"
  },
  {
   "date": "2026-12-29",
-  "slug": "mm-7-quad-desk",
-  "format": "Desk fix",
-  "title": "Tight thighs? Use your desk (standing quad stretch)",
-  "file": "media/2026-12-29-mm-7-quad-desk.mp4",
-  "script": "accounts/mobilityminute/scripts/2026-12-29-mm-7-quad-desk.script.json",
-  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/51a48eddc32bd922946ebe72023fb03e708891cf/media/2026-12-29-mm-7-quad-desk.mp4",
-  "buffer_asset_id": "6b310c59a4282a85cc79af07",
+  "slug": "mm-7-quad-v2",
+  "format": "Not like this",
+  "title": "Quad stretch? Not like this (standing quad stretch at a chair)",
+  "file": "media/2026-12-29-mm-7-quad-v2.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-29-mm-7-quad-v2.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/cddd13b57b52b4e5f1faa3fe1b6c6fae84814a41/media/2026-12-29-mm-7-quad-v2.mp4",
+  "buffer_asset_id": "6b3156ff3f34ab12282fcbf6",
   "buffer_post_id": "6b310c7a7b4f623d926d1bf7",
   "dueAt": "2026-12-29T17:30:00+01:00",
   "muscles": [
-   "quad"
+   "quad",
+   "glute"
   ],
   "poses": [
-   "quad_stretch",
-   "stand_desk",
-   "quad_grab",
-   "quad_bad"
+   "stand_hold",
+   "quad_bad",
+   "quad"
   ],
   "qa": "PASS",
-  "note": "20.8 s. Two lines rephrased after the listening check of the mix (onsets masked)."
+  "note": "Rebuilt on 27 Dec with the 3D body before it was posted (same Buffer post, new video and caption).",
+  "cta": "save",
+  "length_s": 15.7,
+  "style": "3D v3"
  },
  {
   "date": "2026-12-30",
-  "slug": "mm-8-head-wall-test",
+  "slug": "mm-8-wall-v2",
   "format": "Self-test",
   "title": "Does your head touch the wall? (seated chin tucks)",
-  "file": "media/2026-12-30-mm-8-head-wall-test.mp4",
-  "script": "accounts/mobilityminute/scripts/2026-12-30-mm-8-head-wall-test.script.json",
-  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/51a48eddc32bd922946ebe72023fb03e708891cf/media/2026-12-30-mm-8-head-wall-test.mp4",
-  "buffer_asset_id": "6b310c5b5f8e78542d8e9026",
+  "file": "media/2026-12-30-mm-8-wall-v2.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-30-mm-8-wall-v2.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/cddd13b57b52b4e5f1faa3fe1b6c6fae84814a41/media/2026-12-30-mm-8-wall-v2.mp4",
+  "buffer_asset_id": "6b31570099ac07dd4d3de7fb",
   "buffer_post_id": "6b310c7a7b4f623d926d1bf9",
   "dueAt": "2026-12-30T17:30:00+01:00",
   "muscles": [
    "neck"
   ],
   "poses": [
-   "wall_back_fwd",
-   "wall_back",
-   "sit_head_fwd",
-   "chin_tuck",
-   "chin_nod"
+   "wall_gap",
+   "wall_ok",
+   "sit_headfwd",
+   "sit_tuck",
+   "sit_nod"
   ],
   "qa": "PASS",
-  "note": "21.3 s. New neck muscle + chin parameter in figure.js."
+  "note": "Rebuilt on 27 Dec with the 3D body before it was posted (same Buffer post, new video and caption).",
+  "cta": "comment",
+  "length_s": 19.7,
+  "style": "3D v3"
  },
  {
   "date": "2026-12-31",
-  "slug": "mm-9-deep-squat-test",
-  "format": "Self-test (wildcard: best format of the last 2 weeks)",
+  "slug": "mm-9-squat-v2",
+  "format": "Self-test (wildcard)",
   "title": "Can you squat heels down? (supported deep squat at a door frame)",
-  "file": "media/2026-12-31-mm-9-deep-squat-test.mp4",
-  "script": "accounts/mobilityminute/scripts/2026-12-31-mm-9-deep-squat-test.script.json",
-  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/51a48eddc32bd922946ebe72023fb03e708891cf/media/2026-12-31-mm-9-deep-squat-test.mp4",
-  "buffer_asset_id": "6b310c5c2e3fff490bfb23b1",
+  "file": "media/2026-12-31-mm-9-squat-v2.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-31-mm-9-squat-v2.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/cddd13b57b52b4e5f1faa3fe1b6c6fae84814a41/media/2026-12-31-mm-9-squat-v2.mp4",
+  "buffer_asset_id": "6b31570172f4a35e7b6baef2",
   "buffer_post_id": "6b310c7abdeb193644b498b1",
   "dueAt": "2026-12-31T17:30:00+01:00",
   "muscles": [
    "calf",
-   "glute"
+   "glute",
+   "adductor"
   ],
   "poses": [
    "squat",
-   "squat_heels_up",
-   "stand_door",
-   "squat_hold",
-   "squat_hold_heels"
+   "squat_heels",
+   "door_stand",
+   "door_squat"
   ],
   "qa": "PASS",
-  "note": "21.7 s. Wildcard = Self-test because the toe-touch test was the best reel of week 1."
+  "note": "Rebuilt on 27 Dec with the 3D body before it was posted (same Buffer post, new video and caption).",
+  "cta": "comment",
+  "length_s": 16.9,
+  "style": "3D v3"
  },
  {
   "date": "2027-01-01",
-  "slug": "mm-10-chair-routine",
+  "slug": "mm-10-chair-v2",
   "format": "Routine",
   "title": "3 moves, one chair (overhead reach, chest opener, seated fold, 20 s each)",
-  "file": "media/2027-01-01-mm-10-chair-routine.mp4",
-  "script": "accounts/mobilityminute/scripts/2027-01-01-mm-10-chair-routine.script.json",
-  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/51a48eddc32bd922946ebe72023fb03e708891cf/media/2027-01-01-mm-10-chair-routine.mp4",
-  "buffer_asset_id": "6b310c5d8ecc7cccc5615076",
+  "file": "media/2027-01-01-mm-10-chair-v2.mp4",
+  "script": "accounts/mobilityminute/scripts/2027-01-01-mm-10-chair-v2.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/cddd13b57b52b4e5f1faa3fe1b6c6fae84814a41/media/2027-01-01-mm-10-chair-v2.mp4",
+  "buffer_asset_id": "6b3157032e3fff490bfba769",
   "buffer_post_id": "6b310c7bd030968943829ac1",
   "dueAt": "2027-01-01T17:30:00+01:00",
   "muscles": [
@@ -261,36 +270,41 @@
    "lowerBack"
   ],
   "poses": [
-   "sit_open",
-   "sit_tall",
+   "sit_slouch",
+   "sit",
    "sit_reach",
-   "sit_fold",
-   "sit_slouch"
+   "sit_open",
+   "sit_fold"
   ],
   "qa": "PASS",
-  "note": "20.4 s. New Year hook."
+  "note": "Rebuilt on 27 Dec with the 3D body before it was posted (same Buffer post, new video and caption).",
+  "cta": "save",
+  "length_s": 17.0,
+  "style": "3D v3"
  },
  {
   "date": "2027-01-02",
-  "slug": "mm-11-knee-hug",
-  "format": "Desk fix",
-  "title": "Stiff hips? Hug one knee (seated knee-to-chest)",
-  "file": "media/2027-01-02-mm-11-knee-hug.mp4",
-  "script": "accounts/mobilityminute/scripts/2027-01-02-mm-11-knee-hug.script.json",
-  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/51a48eddc32bd922946ebe72023fb03e708891cf/media/2027-01-02-mm-11-knee-hug.mp4",
-  "buffer_asset_id": "6b310c5fa4282a85cc79af15",
+  "slug": "mm-11-hug-v2",
+  "format": "Not like this",
+  "title": "Hug your knee. Not like this (seated knee-to-chest)",
+  "file": "media/2027-01-02-mm-11-hug-v2.mp4",
+  "script": "accounts/mobilityminute/scripts/2027-01-02-mm-11-hug-v2.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/cddd13b57b52b4e5f1faa3fe1b6c6fae84814a41/media/2027-01-02-mm-11-hug-v2.mp4",
+  "buffer_asset_id": "6b31570499ac07dd4d3de801",
   "buffer_post_id": "6b310c7ccd21efd2628e9520",
   "dueAt": "2027-01-02T17:30:00+01:00",
   "muscles": [
    "glute"
   ],
   "poses": [
-   "knee_hug",
-   "sit_tall",
-   "knee_lift",
-   "knee_hug_round"
+   "sit_edge",
+   "hug_round",
+   "hug"
   ],
   "qa": "PASS",
-  "note": "19.1 s."
+  "note": "Rebuilt on 27 Dec with the 3D body before it was posted (same Buffer post, new video and caption).",
+  "cta": "send",
+  "length_s": 16.2,
+  "style": "3D v3"
  }
 ]
