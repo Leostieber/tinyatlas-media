@@ -396,17 +396,17 @@
   {
    "at": "uw+0.2",
    "fx": "swell",
-   "gain": 0.8
+   "gain": 0.6
   },
   {
    "at": "tenk",
    "fx": "boom",
-   "gain": 0.7
+   "gain": 0.45
   },
   {
    "at": "evr-0.1",
    "fx": "rise",
-   "gain": 0.8
+   "gain": 0.55
   },
   {
    "at": "evr+0.5",
