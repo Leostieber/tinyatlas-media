@@ -1892,5 +1892,76 @@
   },
   "note": "Wildcard slot (between two planet reels, so not planet). Deliberately 'taller than Everest', not 'the tallest mountain': measured to its sunken base, USGS gives Mauna Loa about 17 km. Underwater part hidden (murk) until the dive.",
   "metrics": {}
+ },
+ {
+  "date": "2027-01-02",
+  "slug": "map-lies-12-canada-australia",
+  "format": "map-lies",
+  "series": 12,
+  "title": "Map Lies #12 – Canada looks 5× Australia on a flat map, it is only about 1.3× bigger",
+  "topic_keys": [
+   "canada",
+   "australia",
+   "mercator",
+   "globe",
+   "true-size"
+  ],
+  "hook_type": "contradiction",
+  "file": "media/2027-01-02-map-lies-12-canada-australia.mp4",
+  "script": "scripts/2027-01-02-map-lies-12-canada-australia.script.json",
+  "scene": "planet (flat wall map → globe)",
+  "pipeline": "3D v3 (narration 2)",
+  "commit": "7930d64a2e4ae1ac3fb9fbddf4ad6d7df3807297",
+  "buffer_post_id": "6b30f18ce1a66c0620b726ce",
+  "dueAt": "2027-01-02T18:30:00+01:00",
+  "caption": "Canada looks five times bigger than Australia on your map. It isn't. 🌏\n\nFlat maps stretch everything near the poles. On the globe, Canada covers about 9.98 million km² (lakes included) and Australia about 7.69 million km²: Canada is only about 1.3 times bigger.\n\nSend this to someone who still trusts maps 👇\nWant to actually know the world? Follow @tinyatlas.daily. Map Lies part 13 is next.\n\n#maps #geography #canada #australia #mercator",
+  "facts": [
+   {
+    "claim": "Canada total area 9,984,670 km² (incl. 891,163 km² fresh water)",
+    "sources": [
+     "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo01-eng.htm",
+     "https://www.indexmundi.com/factbook/compare/canada.australia (CIA World Factbook: 9,984,670)"
+    ]
+   },
+   {
+    "claim": "Australia 7,688,287 km² (Geoscience Australia); CIA 7,741,220 incl. Lord Howe and Macquarie",
+    "sources": [
+     "https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/australias-size-compared",
+     "https://www.indexmundi.com/factbook/compare/canada.australia"
+    ]
+   },
+   {
+    "claim": "Canada is about 1.3 times Australia (9,984,670 / 7,688,287 = 1.30; CIA figures 1.29; map data 1.28)",
+    "sources": [
+     "computed"
+    ]
+   },
+   {
+    "claim": "On a Mercator map Canada looks five times as big as Australia (projected area 5.3×)",
+    "sources": [
+     "computed: d3.geoMercator path areas, world-atlas 50m (Canada 1,251,268 vs Australia 237,390 units²)"
+    ]
+   },
+   {
+    "claim": "Australia slid onto Canada as a rigid turn of the sphere, so it keeps its true size",
+    "sources": [
+     "kit/world3d/planet.js (moveQ)"
+    ]
+   }
+  ],
+  "duration": 24.9,
+  "voice": "am_fenrir",
+  "ai_label": true,
+  "qa": "PASS (qa3, all 17 checks)",
+  "self_review": {
+   "hook": 5,
+   "clarity": 5,
+   "voice": 4,
+   "sync": 4,
+   "payoff": 4,
+   "polish": 4
+  },
+  "note": "Second render: a slow push on the wall map fills 5.5–8.1 s (the first render froze there, qa FAIL). Accent ice blue so the title reads on yellow Canada; hero numbers with shade over Arctic ice. Australia without Macquarie Island (lat filter).",
+  "metrics": {}
  }
 ]
