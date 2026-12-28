@@ -95,6 +95,15 @@ slot is free again once a post is out).
 **Videos must not fill the repository** (three a day would be about 100 MB a day). First choice: `upload_asset` with `file` (name, exact size) and one `curl --fail-with-body -X PUT --data-binary @FILE URL` to uploads.buffer.com (allowed by Leo on 28 Dec 2026, tested with a 39 MB reel); then nothing goes into `media/`.
 Only if that host is blocked: make a small copy (`ffmpeg -i IN -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p -c:a copy -movflags +faststart OUT`), commit it to `media/` and use the raw URL with the commit SHA. Clone with `--depth 1`.
 
+## Stock (since 28 Dec 2026, Leo: more usage over Christmas, "können wir ja vorproduzieren und dann erst später in buffer hochladen")
+- `ready.json` = finished reels without a date. **Until the night of 6 Jan 2027**: build six per night, first the three for the next free slots, then three for the stock. Stop building stock at 21 (one week). **From 7 Jan on**: fill the slots
+  from the stock first (oldest first, right kind for the slot) and build only what is missing; once the stock is below 6, three new ones per night again.
+- A stock reel passes the same QA and review as any other. It is timeless: no Christmas, New Year, weekday, date or "today".
+- Store it at once: script to `scripts/stock/`, video by direct upload to Buffer (`upload_asset` with `file`), **no post, no draft**. Entry in `ready.json`: slug, slot kind (desk / training / evening), script, buffer_asset_id, built, length_s, thumbnail_ms, caption, hook,
+  jokes, poses, dance, qa. Push after every reel. The repetition rules count from the planned day, so check `ready.json` as well as `posts.json`.
+- Use it: `list_assets` must say `ready`, then `create_post` with the asset, move the entry to `posts.json`, push. Is the asset gone, render the script again (`make.sh`, the voice is deterministic, so the result is the same) and upload it again.
+- New feedback from Leo also counts for the stock: rebuild or throw out what no longer fits before it is scheduled.
+
 ## Nightly routine (scheduled task "Flexus Maximus Nachtschicht", every night)
 Every night: 1, 5, 6, 7, 8 and a short look at yesterday's numbers. In the night to Sunday also the full 2, 3 and 4.
 1. **Setup**: `cd kit && npm i && ./setup_voice.sh`. Read this playbook, `LEARNINGS.md`, `posts.json`, the header of `kit/figure3d.js`, `kit/body3d/poses3d.js`.
