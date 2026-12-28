@@ -324,5 +324,36 @@
   "style": "Flexus Maximus v4",
   "note": "v4 orange, taken out of the plan on 28 Dec (Leo: old posts away). Draft in Buffer; the idea may be rebuilt in the approved template.",
   "status": "draft, not posted"
+ },
+ {
+  "date": "2026-12-29",
+  "slug": "story-1-intro",
+  "format": "story",
+  "title": "I owe you an apology (introduction)",
+  "file": "media/2026-12-29-flexus-story-1-intro.mp4",
+  "script": "accounts/mobilityminute/scripts/drafts/story-1-intro.script.json",
+  "buffer_asset_id": "6b32dc6e4fa709dd8387ff5e",
+  "buffer_post_id": "6b32dc82b3ada339868e6657",
+  "dueAt": "2026-12-29T13:00:00+01:00",
+  "hook": "Wait, don't scroll! I owe you an apology.",
+  "jokes": [
+   "crying pure gold",
+   "never skipped leg day",
+   "hide your protein"
+  ],
+  "poses": [
+   "i_squat"
+  ],
+  "dance": [
+   "rave",
+   "headbang",
+   "pecs"
+  ],
+  "qa": "PASS",
+  "length_s": 41.0,
+  "thumbnail_ms": 667,
+  "style": "Flexus Maximus v5 story",
+  "approved": "Leo, 28 Dec 22:57 (decision card)",
+  "status": "draft in Buffer: channel was disconnected on 28 Dec 23:02. The 13:00 slot is TAKEN by this reel. As soon as get_channel says isDisconnected false, schedule this draft (approved) for 13:00, or for the next free slot if that time is over."
  }
 ]
