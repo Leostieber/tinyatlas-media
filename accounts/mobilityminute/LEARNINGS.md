@@ -12,7 +12,12 @@ was a general statement ("Sitting all day?"); the first sound of some sentences 
 **Upgrade:** 3D body with muscles, hands and feet; real camera with cuts, close-ups and views from behind; red grows with the stretch; ✗/✓ side by side; calmer one-take
 voice with picture on the word; 15–20 s instead of 20–22 s; hooks that ask or correct; send / save / comment as the call to action. Reels 6–11 were rebuilt before they were posted.
 
-**Hypothesis:** average watch time rises from about 5 s to 7 s or more, and "Not like this" (29 Dec, 2 Jan) holds longer than the routine (1 Jan).
+**Changed on 28 Dec:** Leo wanted a character, several quick exercises per reel, a dance and training tips. Reels 6–11 were rebuilt again, now with Flexus Maximus (marble statue).
+
+**New hypothesis (28 Dec):** a character with a joke in the first two seconds and a dance at the end raises average watch time from about 5 s to 9 s or more; training reels (29 Dec, 1 and 2 Jan)
+get more sends than stretching reels (28, 30, 31 Dec). **Measure on 3 Jan** (old hypothesis below is replaced).
+
+**Old hypothesis (void):** average watch time rises from about 5 s to 7 s or more, and "Not like this" (29 Dec, 2 Jan) holds longer than the routine (1 Jan).
 **Measure on 3 Jan:** watch time ÷ length and sends ÷ reach of reels 6–11 against reels 1–5.
 
 ## Backlog of upgrades
