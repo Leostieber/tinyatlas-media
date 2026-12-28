@@ -334,7 +334,7 @@
   "script": "accounts/mobilityminute/scripts/drafts/story-1-intro.script.json",
   "buffer_asset_id": "6b32dc6e4fa709dd8387ff5e",
   "buffer_post_id": "6b32dc82b3ada339868e6657",
-  "dueAt": "2026-12-29T13:00:00+01:00",
+  "dueAt": "2026-12-29T09:00:00+01:00",
   "hook": "Wait, don't scroll! I owe you an apology.",
   "jokes": [
    "crying pure gold",
@@ -354,6 +354,6 @@
   "thumbnail_ms": 667,
   "style": "Flexus Maximus v5 story",
   "approved": "Leo, 28 Dec 22:57 (decision card)",
-  "status": "scheduled for 29 Dec 13:00 (channel reconnected 29 Dec 00:50). The 13:00 slot is TAKEN by this reel."
+  "status": "scheduled for 29 Dec 9:00 (moved from 13:00, Leo: \"machs früher\"). 13:00 is free again."
  }
 ]

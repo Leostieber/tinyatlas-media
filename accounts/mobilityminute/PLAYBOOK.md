@@ -70,8 +70,11 @@ being made of stone. Signs off with "Stay flexible, mortal." (stretching) or "St
 - Labels never cover the face; captions at y 1440; standing figure: head below y 560 while the title is on. A camera from behind needs `props: {"plinth": {}}` (the columns would stand in the way).
 
 ## Daily mix (3 reels a day since 29 Dec 2026, Leo: "drei pro tag machen wir, bau sie immer nachts")
+**First week, 29 Dec 2026 – 4 Jan 2027: four a day** (Leo, 29 Dec: "lass uns die erste woche 4 videos pro tag posten"), with the extra slot 9:00. From 5 Jan on three again.
+
 | Slot (Europe/Vienna) | Who sees it | Kind |
 |---|---|---|
+| 9:00 (only until 4 Jan) | Europe in the morning, London 8:00 | **Wake up**: standing stretches and mobility for the morning, no equipment |
 | 13:00 | London noon, New York 7:00 | **Desk and phone**: stretching for people who sit (neck, chest, wrists, hips, hamstrings) |
 | 17:30 | New York 11:30, London 16:30 | **Training**: home, gym or calisthenics in turn |
 | 22:00 | New York 16:00, Los Angeles 13:00, London 21:00 | **Evening**: loosen up after the day (hips, back, shoulders, calves), on the sofa rug or before bed; no sleep or health promises |
@@ -94,13 +97,13 @@ His hook line (in quotes if it is a sentence) + emoji → 3 numbered cues → do
 "Move within a pain-free range. Not medical advice." → ≤ 5 hashtags. "Watch till the end, he dances 🕺" now and then.
 
 ## Posting
-13:00, 17:30 and 22:00 Europe/Vienna, seven days a week. The three slots are also a test which time works best (compare every Sunday, only from about 14 reels per slot on). Never more than 10 scheduled posts in Buffer (free plan: 10 per channel at a time, a
+13:00, 17:30 and 22:00 Europe/Vienna, seven days a week; until 4 Jan 2027 also 9:00. A slot that holds a story reel is taken. The slots are also a test which time works best (compare every Sunday, only from about 14 reels per slot on). Never more than 10 scheduled posts in Buffer (free plan: 10 per channel at a time, a
 slot is free again once a post is out).
 **Videos must not fill the repository** (three a day would be about 100 MB a day). First choice: `upload_asset` with `file` (name, exact size) and one `curl --fail-with-body -X PUT --data-binary @FILE URL` to uploads.buffer.com (allowed by Leo on 28 Dec 2026, tested with a 39 MB reel); then nothing goes into `media/`.
 Only if that host is blocked: make a small copy (`ffmpeg -i IN -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p -c:a copy -movflags +faststart OUT`), commit it to `media/` and use the raw URL with the commit SHA. Clone with `--depth 1`.
 
 ## Stock (since 28 Dec 2026, Leo: more usage over Christmas, "können wir ja vorproduzieren und dann erst später in buffer hochladen")
-- `ready.json` = finished reels without a date. **Until the night of 6 Jan 2027**: build six per night, first the three for the next free slots, then three for the stock. Stop building stock at 21 (one week). **From 7 Jan on**: fill the slots
+- `ready.json` = finished reels without a date. **Until the night of 6 Jan 2027**: build six per night, first those for the next free slots (four while there are four a day, then three), the rest for the stock. Stop building stock at 21 (one week). **From 7 Jan on**: fill the slots
   from the stock first (oldest first, right kind for the slot) and build only what is missing; once the stock is below 6, three new ones per night again.
 - A stock reel passes the same QA and review as any other. It is timeless: no Christmas, New Year, weekday, date or "today".
 - Store it at once: script to `scripts/stock/`, video by direct upload to Buffer (`upload_asset` with `file`), **no post, no draft**. Entry in `ready.json`: slug, slot kind (desk / training / evening), script, buffer_asset_id, built, length_s, thumbnail_ms, caption, hook,
@@ -123,7 +126,7 @@ Every night: 1, 5, 6, 7, 8 and a short look at yesterday's numbers. In the night
    the account recognisable: Flexus in marble, gold cracks, purple shorts, temple above the clouds, techno dance, same voice.
 4. **Refresh what is not posted yet**: reels that are scheduled but not published are rebuilt with the improved tool if the result is clearly better, then swapped with
    `edit_post` (same slot). Published reels are never touched, deleted or posted again.
-5. **New reels**: `list_posts` on channel `6b243690b77058c04000d6a0`, find the next three free slots (13:00, 17:30, 22:00 Europe/Vienna) from now on and build for them, at most one day ahead.
+5. **New reels**: `list_posts` on channel `6b243690b77058c04000d6a0`, find the next free slots from now on (until 4 Jan 2027 four: 9:00, 13:00, 17:30, 22:00; then three: 13:00, 17:30, 22:00, Europe/Vienna) and build for them, at most one day ahead.
    The `status: scheduled` filter sometimes comes back empty although posts are scheduled: check again with a `dueAt` range and no status filter. Publish every finished reel at once, do not wait for all three.
    One reel takes about 35–45 minutes. Render one, write the next script and record its voice only when the render is through (2 cores).
 6. **Build**: `make.sh SCRIPT voice` → `stills` (look at the sheet, fix) → `all`. QA must PASS. Then look at the film strip and score 1–5: hook, clarity, anatomy, motion, sound,
