@@ -93,7 +93,9 @@ def main():
         if m[1] == 'end': return dur + off
         return (next(b['end'] for b in tl['beats'] if b['id'] == m[1]) if m[2] else 0.0 if m[1] == 'start' else cues[m[1]]) + off
     mu = sc.get('music', {}); drop = when(mu['drop']) if mu.get('drop') else next((b['start'] for b in tl['beats'] if b.get('reveal')), None)
-    m = music(dur, float(mu.get('bpm', 92)), int(mu.get('key', 50)), mu.get('mood', 'wonder'), drop, when(mu['party']) if mu.get('party') else None)
+    if mu.get('style'):                        # Greek battle techno for Flexus Maximus
+        import music_greek; music_greek.SR = SR; m = music_greek.music(dur, mu['style'], float(mu['bpm']) if mu.get('bpm') else None, drop or 0.0, when(mu['party']) if mu.get('party') else None)[:, :int(dur * SR)]
+    else: m = music(dur, float(mu.get('bpm', 92)), int(mu.get('key', 50)), mu.get('mood', 'wonder'), drop, when(mu['party']) if mu.get('party') else None)
     f = np.zeros((2, int((dur + 3) * SR))); n = 0; ev = []
     for q in sc.get('keys', []):
         if 'shot' in q['set'] and q.get('sound', True) and q.get('dur', .9) <= 2.4:

@@ -124,9 +124,17 @@ const pr = (h, z, o) => ({ both: { hand: [6, h, z], pole: [0.35, -1, 0.5], finge
 P.t_press = { ...P.f_stand, flex: 0, torso: 0, arms: pr(152, 40) };
 P.t_press_up = { ...P.f_stand, flex: 0, torso: 0, gaze: -4, arms: pr(190, 27) };
 P.t_rack = { ...P.f_stand, arms: { both: { sh: 6, el: 108, out: 8, grip: 1.15 } } };
+// ---- from the stand into the stretch, step by step (figure3d: "steps")
+P.g_stand = { ...P.f_stand, arms: { both: { sh: 5, el: 20, out: 14 } } };
+P.g_step = { pelvis: [15, 90.5], torso: 3, flex: -2, legs: { near: { at: [0, 14], yaw: 10, raise: 8 }, far: { at: [34, 13], yaw: 6 } }, arms: { near: { sh: 16, el: 24, out: 14 }, far: { sh: -8, el: 22, out: 14 } } };
+P.g_split = { pelvis: [-6, 78], torso: 4, flex: -2, legs: { near: { at: [-66, 12], yaw: 0, raise: 52 }, far: { at: [34, 13], yaw: 6 } }, arms: { both: { sh: 14, el: 30, out: 14 } } };
+P.g_kneel = { pelvis: [-24, 50], torso: 0, flex: 0, legs: { near: { knee: [-30, 6.5, 11], shin: -90, toes: -176 }, far: { at: [34, 13], yaw: 6 } }, arms: { both: { ...hip, hand: [-18, 58, 25] } } };
+P.g_lunge = { pelvis: [-4, 42], torso: -3, flex: -8, gaze: -4, legs: { near: { knee: [-30, 6.5, 11], shin: -90, toes: -176 }, far: { at: [34, 13], yaw: 6 } }, arms: { both: { ...hip, hand: [1, 50, 25] } } };
+P.g_col = { pelvis: [-3, 94], torso: 0, flex: -2, legs: { near: { at: [1, 13], yaw: 10 }, far: { at: [-6, 13], yaw: 10 } }, arms: { near: { sh: 5, el: 20, out: 14 }, far: col } };
+P.g_chest = { pelvis: [10, 92.4], torso: 5, flex: -10, twist: 10, protract: -1.5, gaze: 0, legs: { near: { at: [28, 13], yaw: 10 }, far: { at: [-8, 13], yaw: 10, raise: 6 } }, arms: { near: hip, far: col } };
 // ---- carved relief at the end of a reel: "frieze": ["j_quad", "j_hinge", "j_calf"] (figure3d.js places the three on their panels). dx = shift to the middle, col/block = x of the prop in pose coordinates
 P.RELIEF = {
-  f_lunge: { dx: 4, focus: ['near:quad'] }, f_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_side: { dx: 0, ry: -62, focus: { 'near:lats': 1, 'near:obliques': 0.8 } },
+  f_lunge: { dx: 4, focus: ['near:quad'] }, g_lunge: { dx: 14, focus: ['near:quad'] }, g_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_side: { dx: 0, ry: -62, focus: { 'near:lats': 1, 'near:obliques': 0.8 } },
   j_quad: { dx: -22, col: 65, focus: ['near:quad'] }, j_hinge: { dx: -30, block: 78, focus: ['near:hamstring'] }, j_calf: { dx: -13, col: 65, focus: ['near:calf'] },
   f_tuck: { dx: 0, focus: ['neck'] }, f_ear: { dx: 0, ry: -68, focus: ['near:neck', 'near:trap'] }, f_behind: { dx: 4, ry: -20, focus: ['chest'] },
   f_squat: { dx: -8, focus: ['quad'] }, f_sidelunge: { dx: 4, ry: -92, focus: ['near:adductor', 'near:hamstring'] },

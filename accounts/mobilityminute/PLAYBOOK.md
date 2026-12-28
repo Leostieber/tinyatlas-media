@@ -16,6 +16,20 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 - 28 Dec: the name is Flexus Maximus. "ich fänds auch cool wenn er zum schluss lustig tanzt" → every reel ends with a dance, another one every day.
 - 28 Dec: "und auch trainingstipps für daheim oder gym fänd ich gut oder manchmal calisthenics" → see the weekly mix.
 
+- 28 Dec, about the first Flexus reels ("grundsätzlich sehr gut"): **revise only ONE reel at a time, he gives feedback on it, and only after his OK are the others rebuilt.** Background not orange but the sky
+  above the clouds. He must not rattle on or list things choppily. Every exercise starts from standing and moves into the position, never spawns in it. Music like ancient Greek techno battle music.
+  **These rules overrule older lines in this playbook and in the weekly prompt (coral backdrop, `narration` 2, `cut: true` into an exercise).**
+
+## Version 5 (draft since 28 Dec 2026, waiting for Leo's choice of music 1–4 and voice A–C)
+- Reference: `scripts/drafts/draft-statue-sky.script.json`, generator `tools/flexus_v5.py`. Until Leo has chosen, build no other reel in this style and leave the scheduled ones alone.
+- Sky world: `kit/body3d/sky/` (`make_sky.py` paints panorama, reflections and single clouds). A bank of clouds hides the cut: `"wipe": true`.
+- Movement: `"steps": [{to, go, dur}, …]` in one beat (stand → step → knee down → hips forward → back up), camera flows (`cam.to`), no cut between exercises; the column stands there from the first frame.
+  Gold appears only with the last step.
+- Voice: `"narration": 3` (`kit/narrate3.py`): one sentence = one thought, same calm pace (`pace` 4.6 syllables/s), real pauses (`pause.sentence` 0.5, `pause_after` 0.6–0.9), the recogniser picks the best take.
+  Voices: A `super:7`, B `pocket:bm_lewis`, C `kokoro:bm_george`. Text: whole sentences with "First … Then … Next … And last", never "One, two, three" plus keywords.
+- Music: `kit/music_greek.py`, `"music": {"style": …, "bpm": 132, "gain": 1.6, "drop": "one", "party": "flex"}`; styles 1 `phalanx` (war drums, brass), 2 `lyra`, 3 `aulos`, 4 `olymp` (choir, fanfares).
+- Length 28–30 s with 65 words. If watch time drops, shorten the text, not the pauses.
+
 ## Who he is
 A marble statue that woke up after two thousand years: gold laurel, gold eyes, imperial purple shorts. Dry, proud, kind. Speaks in the first person, calls the viewer "mortal", jokes about
 being made of stone. Signs off with "Stay flexible, mortal." (stretching) or "Stay strong, mortal." (training). Never insults bodies, never shames. No copied character, no known dance choreography.

@@ -58,7 +58,7 @@ function blend(a, b, t) {   // both canonical. Planted feet stay planted, hands 
   for (const s in SIDES) {
     const A = a.legs[s], B = b.legs[s], L = { toes: lerp(A.toes, B.toes, t), yaw: lerp(A.yaw, B.yaw, t), raise: lerp(A.raise, B.raise, t), pole: norm(slerp(A.pole, B.pole, t)) };
     if (A.plant && B.plant) { const d = Math.hypot(A.plant[0] - B.plant[0], A.plant[1] - B.plant[1]); L.plant = lerpV(A.plant, B.plant, t); L.lift = lerp(A.lift || 0, B.lift || 0, t) + (d > 3 ? 7 * Math.sin(Math.PI * t) * Math.min(1, d / 18) : 0); L.ankle = ankleOf(L); }
-    else { L.ankle = lerpV(A.ankle, B.ankle, t); }
+    else { L.ankle = lerpV(A.ankle, B.ankle, t); const d = Math.hypot(A.ankle[0] - B.ankle[0], A.ankle[2] - B.ankle[2]); if (d > 12) L.ankle[1] += Math.min(6, d * 0.12) * Math.sin(Math.PI * t); }
     o.legs[s] = L;
     const P = a.arms[s], Q = b.arms[s], R = { grip: lerp(P.grip, Q.grip, t), point: lerp(P.point || 0, Q.point || 0, t), pole: norm(slerp(P.pole, Q.pole, t)) };
     if (P.world && Q.world) { R.W = lerpV(P.W, Q.W, t); R.rel = sub(R.W, so[s]); R.world = 1; } else { R.rel = slerp(P.rel, Q.rel, t); R.W = add(so[s], R.rel); R.world = 0; }
