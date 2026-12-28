@@ -4,10 +4,10 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 
 ## Account
 - Character and account name since 28 Dec 2026: **Flexus Maximus**. Leo renames the account himself in Instagram; the handle was `@mobilityminute.daily` (created 17 Dec 2026,
-  email luckyleostieber+mobility@gmail.com). Until Leo has confirmed the new handle, never write a handle into a caption: "Follow for 3 moves a day".
+  email luckyleostieber+mobility@gmail.com). Since 29 Dec 2026 Buffer shows the new handle `@flexus.maximus` (same channel id). Captions still go without a handle: "Follow for 3 moves a day".
 - Name field: "Flexus Maximus | Stretch & Gym". Bio: "Marble statue. More flexible than you 🏛️ / 3 moves a day: stretch · home · gym / Watch till the end, he dances 🕺 / Not medical advice."
 - Profile picture: `accounts/mobilityminute/avatar-flexus.png` (render again with `headCell: .15` in the plan for fine detail).
-- Buffer: org `6b0ef6170a8945177b6a615b`, channel `6b243690b77058c04000d6a0` (Instagram business, connected 17 Dec 2026). After the rename check with `get_channel` that it is still connected.
+- Buffer: org `6b0ef6170a8945177b6a615b`, channel `6b243690b77058c04000d6a0` (Instagram business, connected 17 Dec 2026). Renamed and reconnected on 29 Dec 2026 (the rename had cut the connection).
 
 ## Leo's direction (standing)
 - 27 Dec: "Bitte jede Woche immer alle Videos anpassen mit neuen KI-Fähigkeiten und besseren Animationen und Selbstreflexion, wir wollen eine große Reichweite."

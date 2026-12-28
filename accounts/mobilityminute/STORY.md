@@ -14,7 +14,7 @@ People in the interviews are invented characters, all adults. The women are stat
 ## Episodes
 | # | Episode | Needs | State |
 |---|---|---|---|
-| 1 | **I owe you an apology** (introduction, breakdown, name) | sad / sob / shock faces, golden tears, seat | approved by Leo (28 Dec) for 29 Dec 13:00; draft in Buffer until the channel is reconnected, see `posts.json` |
+| 1 | **I owe you an apology** (introduction, breakdown, name) | sad / sob / shock faces, golden tears, seat | approved by Leo (28 Dec) for 29 Dec 13:00; scheduled in Buffer |
 | 2 | **He steals the camera**: grabs the lens, runs, turns it on the film crew | shaky selfie camera, crew of three (all called Kevin), film lamps | built (`story-2-camera`), waits for Leo's OK |
 | 3 | **I trained Arnold** | dumbbells, second scene as a "memory" relief | script |
 | 4 | **I'm gonna carry the boats** | two boats, a lake, a duck, faceless hooded runner, marble road, real run and walk cycle | built (`story-4-boats`), waits for Leo's OK |

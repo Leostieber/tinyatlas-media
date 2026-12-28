@@ -354,6 +354,6 @@
   "thumbnail_ms": 667,
   "style": "Flexus Maximus v5 story",
   "approved": "Leo, 28 Dec 22:57 (decision card)",
-  "status": "draft in Buffer: channel was disconnected on 28 Dec 23:02. The 13:00 slot is TAKEN by this reel. As soon as get_channel says isDisconnected false, schedule this draft (approved) for 13:00, or for the next free slot if that time is over."
+  "status": "scheduled for 29 Dec 13:00 (channel reconnected 29 Dec 00:50). The 13:00 slot is TAKEN by this reel."
  }
 ]
