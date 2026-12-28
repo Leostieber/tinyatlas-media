@@ -156,7 +156,7 @@
   "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/84eda9537ca9a39f48973ea8c18b777627117e24/media/2026-12-28-fm-6-temple-v3.mp4",
   "buffer_asset_id": "6b327558c133e1baa120459d",
   "buffer_post_id": "6b310c79e1a66c0620c194c5",
-  "dueAt": "2026-12-28T17:30:00+01:00",
+  "dueAt": "2026-12-28T15:37:59.607Z",
   "poses": [
    "f_lunge",
    "f_chest",
@@ -172,7 +172,10 @@
   "cta": "follow",
   "length_s": 42.4,
   "style": "Flexus Maximus v5 (temple, voice am_adam, techno party) = approved template",
-  "note": "Approved by Leo on 28 Dec (\"passt mal so vorerst\")."
+  "note": "Approved by Leo on 28 Dec (\"passt mal so vorerst\").",
+  "status": "sent",
+  "sentAt": "2026-12-28T15:37:59.607Z",
+  "url": "https://www.instagram.com/reel/Dhf1xsxihMc/"
  },
  {
   "date": "2026-12-29",
