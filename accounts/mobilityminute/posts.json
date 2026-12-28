@@ -148,13 +148,13 @@
  },
  {
   "date": "2026-12-28",
-  "slug": "fm-6-statue",
+  "slug": "fm-6-temple",
   "format": "stretching",
   "title": "I haven't moved in two thousand years (hips, chest, side)",
-  "file": "media/2026-12-28-fm-6-statue.mp4",
-  "script": "accounts/mobilityminute/scripts/2026-12-28-fm-6-statue.script.json",
-  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/4dc0d0d3f24bf69485972998f29d8d90a33f8d01/media/2026-12-28-fm-6-statue.mp4",
-  "buffer_asset_id": "6b3210f0e79b84b1377112d6",
+  "file": "media/2026-12-28-fm-6-temple.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-28-fm-6-temple.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/0e6bc4b2cd8c3993ed1e7d755234ecf1308febbd/media/2026-12-28-fm-6-temple.mp4",
+  "buffer_asset_id": "6b325fe5e79b84b13771a120",
   "buffer_post_id": "6b310c79e1a66c0620c194c5",
   "dueAt": "2026-12-28T17:30:00+01:00",
   "poses": [
@@ -168,9 +168,9 @@
   ],
   "qa": "PASS",
   "cta": "follow",
-  "length_s": 23.5,
-  "style": "Flexus Maximus v4",
-  "note": "Replaced mm-6-arms-v2 on 28 Dec before it was posted (same Buffer post)."
+  "length_s": 37.9,
+  "style": "Flexus Maximus v5 (temple, rough voice A)",
+  "note": "Same Buffer post, swapped on 28 Dec before it was posted: v4 orange -> v5 sky (deep voice) -> v5 temple. Waiting for Leo's OK before any other reel is rebuilt; 29 Dec to 2 Jan are still v4 orange."
  },
  {
   "date": "2026-12-29",
