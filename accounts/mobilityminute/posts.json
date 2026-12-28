@@ -151,10 +151,10 @@
   "slug": "fm-6-temple",
   "format": "stretching",
   "title": "I haven't moved in two thousand years (hips, chest, side)",
-  "file": "media/2026-12-28-fm-6-temple.mp4",
+  "file": "media/2026-12-28-fm-6-temple-v2.mp4",
   "script": "accounts/mobilityminute/scripts/2026-12-28-fm-6-temple.script.json",
-  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/0e6bc4b2cd8c3993ed1e7d755234ecf1308febbd/media/2026-12-28-fm-6-temple.mp4",
-  "buffer_asset_id": "6b325fe5e79b84b13771a120",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/c68c33648d38e3d6bec4d3522b5e673c689302db/media/2026-12-28-fm-6-temple-v2.mp4",
+  "buffer_asset_id": "6b3269cfedd2b4228507f42a",
   "buffer_post_id": "6b310c79e1a66c0620c194c5",
   "dueAt": "2026-12-28T17:30:00+01:00",
   "poses": [
@@ -169,8 +169,8 @@
   "qa": "PASS",
   "cta": "follow",
   "length_s": 37.9,
-  "style": "Flexus Maximus v5 (temple, rough voice A)",
-  "note": "Same Buffer post, swapped on 28 Dec before it was posted: v4 orange -> v5 sky (deep voice) -> v5 temple. Waiting for Leo's OK before any other reel is rebuilt; 29 Dec to 2 Jan are still v4 orange."
+  "style": "Flexus Maximus v5 (temple, clean voice super:7)",
+  "note": "Same Buffer post, swapped on 28 Dec before it was posted: v4 orange -> v5 sky (deep voice) -> v5 temple (rough voice, noise) -> v5 temple v2 (clean voice). Waiting for Leo's OK before any other reel is rebuilt; 29 Dec to 2 Jan are still v4 orange."
  },
  {
   "date": "2026-12-29",
