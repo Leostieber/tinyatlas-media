@@ -152,6 +152,20 @@ P.i_rise = { pelvis: [-18, 72], torso: 38, flex: 4, gaze: 14, legs: bseat, arms:
 const sqF = { both: { ...sq2.both, at: [34, 20] } };
 P.i_fwd = { ...P.f_wide, pelvis: [26, 92.5], legs: sqF }; P.i_squat = { ...P.t_squat, pelvis: [7, 44], legs: sqF };
 P.i_down = { ...P.f_stand, torso: 5, flex: 2, gaze: 6, arms: { near: { hand: [42, 112, 40], pole: [0, -1, 0.4], fingers: [0.8, -0.5, 0.35], palm: [0.1, -1, 0], grip: 1.15, point: 1 }, far: hip } };
+// ---- he takes the camera (local camera at az 62) and the film crew
+P.c_whisper = { ...P.f_stand, pelvis: [3, 92], torso: 9, flex: 8, gaze: 2, arms: { near: { hand: [21, 137, 6], pole: [0, -1, 0.6], fingers: [-0.1, 1, -0.15], palm: [-0.8, 0, -0.6], grip: 1.1, point: 1 }, far: { sh: 8, el: 24, out: 14 } } };
+P.c_grab = { ...P.f_stand, pelvis: [5, 92], torso: 8, flex: 0, gaze: 0, arms: { near: { hand: [50, 144, 46], pole: [0, -1, 0.4], fingers: [0.85, 0.35, 0.42], palm: [0.75, -0.3, -0.5], grip: 0.35 }, far: { hand: [46, 134, 0], pole: [0, -1, 0.4], fingers: [0.85, 0.3, 0.42], palm: [0.6, -0.2, 0.6], grip: 0.35 } } };
+P.c_selfie = { ...P.f_stand, torso: 1, flex: -4, gaze: -2, arms: { near: { hand: [44, 126, 51], pole: [0, -1, 0.5], fingers: [0.88, 0.1, 0.47], palm: [-0.4, 0.3, 0.8], grip: 0.9 }, far: { sh: 20, el: 75, out: 16, grip: 1.1 } } };
+P.c_selfie_v = { ...P.c_selfie, arms: { near: P.c_selfie.arms.near, far: { hand: [16, 158, 34], pole: [0, -1, 0.6], fingers: [0.1, 1, 0.1], palm: [1, 0, 0], grip: 1.1, point: 1 } } };
+P.r_a = { pelvis: [0, 90], torso: 11, flex: -2, twist: 12, gaze: 2, legs: { near: { knee: [36, 72, 11], shin: -22, toes: -8 }, far: { knee: [-17, 50, 10], shin: -72, toes: -88 } }, arms: { near: { sh: -48, el: 84, out: 12, grip: 1.15 }, far: { sh: 44, el: 92, out: 8, grip: 1.15 } } };
+P.r_b = { ...P.r_a, twist: -12, legs: { near: P.r_a.legs.far, far: P.r_a.legs.near }, arms: { near: P.r_a.arms.far, far: P.r_a.arms.near } };
+P.k_boom = { ...P.f_stand, gaze: -4, arms: { near: { hand: [4, 190, 40], pole: [0.2, 0, 1], fingers: [-1, 0.25, 0], palm: [0.2, 1, 0], grip: 0.9 }, far: { hand: [4, 190, 18], pole: [0.2, 0, 1], fingers: [-1, 0.25, 0], palm: [0.2, 1, 0], grip: 0.9 } } };
+P.k_empty = { ...P.f_stand, torso: 3, gaze: 4, arms: { both: { hand: [38, 128, 15], pole: [-0.3, -1, 0.7], fingers: [0.9, 0.35, -0.1], palm: [0, 0, -1], grip: 0.45 } } };
+P.k_clap = { ...P.f_stand, arms: { both: { hand: [31, 118, 17], pole: [-0.3, -1, 0.7], fingers: [0.75, 0.1, -0.5], palm: [-0.3, 0.2, -1], grip: 0.9 } } };
+const down = { pelvis: [-17, 40], torso: 30, flex: -2, gaze: 0, legs: sq2 };
+P.k_boom_low = { ...down, torso: 20, arms: { near: { hand: [0, 142, 38], pole: [0.2, 0, 1], fingers: [-1, 0.25, 0], palm: [0.2, 1, 0], grip: 0.9 }, far: { hand: [0, 142, 16], pole: [0.2, 0, 1], fingers: [-1, 0.25, 0], palm: [0.2, 1, 0], grip: 0.9 } } };
+P.k_low = { ...down, arms: { both: { sh: 84, el: 6, out: 4, grip: 0.1 } } };
+P.k_wide = { pelvis: [0, 92.5], legs: sq2, arms: { both: { sh: 50, el: 40, out: 6 } } };
 // ---- carved relief at the end of a reel: "frieze": ["j_quad", "j_hinge", "j_calf"] (figure3d.js places the three on their panels). dx = shift to the middle, col/block = x of the prop in pose coordinates
 P.RELIEF = {
   f_lunge: { dx: 4, focus: ['near:quad'] }, g_lunge: { dx: 14, focus: ['near:quad'] }, g_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_side: { dx: 0, ry: -62, focus: { 'near:lats': 1, 'near:obliques': 0.8 } },

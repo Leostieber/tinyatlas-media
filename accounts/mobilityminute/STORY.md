@@ -14,8 +14,8 @@ People in the interviews are invented characters, all adults. The women are stat
 ## Episodes
 | # | Episode | Needs | State |
 |---|---|---|---|
-| 1 | **I owe you an apology** (introduction, breakdown, name) | sad / sob / shock faces, golden tears, seat | built, waits for Leo's OK |
-| 2 | **He steals the camera**: grabs the lens, runs, turns it on the film crew | shaky selfie camera, running, crew of three, film lamps | script |
+| 1 | **I owe you an apology** (introduction, breakdown, name) | sad / sob / shock faces, golden tears, seat | built (`story-1-intro`), waits for Leo's OK |
+| 2 | **He steals the camera**: grabs the lens, runs, turns it on the film crew | shaky selfie camera, crew of three (all called Kevin), film lamps | built (`story-2-camera`), waits for Leo's OK |
 | 3 | **I trained Arnold** | dumbbells, second scene as a "memory" relief | script |
 | 4 | **I'm gonna carry the boats** | two rowing boats, running, anonymous runner in a hoodie from behind | script |
 | 5 | **Shopping for protein** | supermarket aisle, trolley, food | script |
@@ -24,10 +24,15 @@ People in the interviews are invented characters, all adults. The women are stat
 | 8 | **Twenty push-ups on one finger for your number** | caryatids, one-finger push-up | script |
 
 ## Scripts (first versions)
-**2 Camera.** "Today, three squats for … no. I'm bored. Give me that camera! Ha ha ha! Now I film YOU. Look at them, mortals! This is Kevin. Kevin has not squatted since the Roman Empire. The sound guy? Hides behind a stick. Everybody down! Squat! Kevin, lower! Best episode ever." Crew does the squats while he dances.
 **3 Arnold.** "Arnold? Schwarzenegger? I trained him. He came to my temple and said: how do I get arms like you? I said: little one, stand still for two thousand years. He was impatient, so we did curls. Slow up, slower down, three sets. He still sends me postcards. Okay. I made up the postcards."
 **4 Boats.** Runner in front. "Good morning! Who's gonna carry the boats? I AM gonna carry the boats! Both of them! And the lake! Your turn: grab two heavy bags, stand tall, walk forty steps, three times. Stay hard? I'm marble. I have no choice!"
 **5 Shopping.** "Never go shopping hungry. I'm always hungry. Eggs, in. Greek yoghurt, obviously. Lentils, small, but warriors. Chicken, tuna, tofu, in. A cucumber? That is water in a costume. Some protein in every meal, mortal. Where do I pay with drachmas?"
 **6 Supplements.** "People ask what I take. Creatine, three to five grams a day, it is well studied. Protein powder, only when food is not enough. Coffee, for my personality. And this one? Marble polish. Do not drink the marble polish. Food first, sleep first." Caption: not medical advice, ask a doctor with an illness, in pregnancy or with medication.
 **7 Interview.** "Excuse me, mortal! Best exercise?" – "Uh, walking?" – "Walking! He walks! Respect." – "And you?" – "The plank." – "How long?" – "Ten seconds." – "I once planked for four hundred years." Ends with: "What is yours? Tell me in the comments."
 **8 Number.** "If I do twenty push-ups on one finger, do I get your number?" – "You don't have a phone." – "… Eighteen, nineteen, twenty!" They swoon, golden hearts. – "Fine. It's seven." – "Seven what?" – "We are statues. There are only nine of us." A clear note on the picture: do not try this at home, normal push-ups shown first.
+
+## What building episodes 1 and 2 taught
+- New keys in `kit/figure3d.js`: `faces`, `tears`, `sob`, `root`, `run`, `hide`, `crew`, camera `fov` / `shake` / `local` / `roll`. The film crew is the character `jack`, three times the same: "This is Kevin. That is Kevin. And that is also Kevin."
+- Running in the selfie view reads more like shaking; for episode 4 he has to be seen running from outside, full body.
+- A frame with four bodies takes about 4.5 s per worker: a reel like episode 2 needs about 20 minutes on 4 cores. Render in the background, never in a call that can time out.
+- `pip install playwright==1.63.0` if the container lacks the Python package (it must match the browser in /opt/pw-browsers).
