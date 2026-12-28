@@ -39,6 +39,9 @@ def goes(x):          # figure3d.js: every movement, label or camera move that s
     if isinstance(x, list): return [g for q in x for g in goes(q)]
     return ([x['go']] if 'go' in x else []) + [g for q in x.values() for g in goes(q)] if isinstance(x, dict) else []
 if sc.get('module') == 'figure3d.js': act += [when(g) for b in sc['beats'] for g in goes(b.get('show') or {}) if not str(g).startswith('hook+')]
+for b in sc['beats']:      # the dance: every new move counts as an action
+    D = (b.get('show') or {}).get('dance') if isinstance(b.get('show'), dict) else None
+    if D: act += [when(D['go']) + i * D.get('beats', 4) * 60 / sc['music']['bpm'] for i in range(len(D['moves']))]
 act = sorted(act + [when(m['at']) for m in sc.get('marks', [])]); idle = max(b - a for a, b in zip(act, act[1:])); check(idle <= 3.6, f'something happens at least every 3.6 s (longest wait {idle:.1f} s)')
 lazy = [b['id'] for b in tl['beats'] if b['end'] - b['start'] > 1.2 and not any(b['start'] - .9 <= a <= b['end'] for a in act)]; check(not lazy, 'every line has its own picture action' + (': missing in ' + ', '.join(lazy) if lazy else ''))
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'fps=10,scale=90:160,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout; fr = np.frombuffer(raw, np.uint8).reshape(-1, 160, 90).astype(np.float32); mid = fr[:, 26:108]; df = np.abs(np.diff(mid, axis=0)).mean((1, 2)); run = longest = 0

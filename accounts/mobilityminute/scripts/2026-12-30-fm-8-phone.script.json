@@ -37,7 +37,7 @@
  "title_until": "neck-0.15",
  "sfx": [
   {
-   "at": "mortal-0.35",
+   "at": "mortal-0.1",
    "fx": "whoosh",
    "gain": 0.4
   },
@@ -75,17 +75,18 @@
  "beats": [
   {
    "id": "hook",
-   "say": "Look up from your phone, {mortal}mortal.",
+   "say": "Hey, mortal. {mortal}Look up from your phone.",
    "emph": [
-    "mortal"
+    "mortal",
+    "Look"
    ],
    "show": {
     "pose": "f_text",
     "to": "f_text_up",
-    "go": "mortal-0.35",
+    "go": "mortal-0.15",
     "dur": 0.6,
     "look": "cam",
-    "look_go": "mortal-0.35",
+    "look_go": "mortal-0.15",
     "props": {
      "plinth": {},
      "colonnade": {},
@@ -144,7 +145,14 @@
     "focus": [
      "neck",
      "trap"
-    ]
+    ],
+    "tag": {
+     "text": "PHONE NECK",
+     "at": "neck",
+     "x": 330,
+     "y": 480,
+     "go": "neck+0.35"
+    }
    }
   },
   {

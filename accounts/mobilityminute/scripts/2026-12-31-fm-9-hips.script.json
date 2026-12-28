@@ -104,9 +104,9 @@
   },
   {
    "id": "you",
-   "say": "{you}Not yours. Get moving.",
+   "say": "{you}Yours should move.",
    "emph": [
-    "yours"
+    "move"
    ],
    "show": {
     "pose": "f_point",
@@ -179,16 +179,19 @@
     "to": "f_sidelunge",
     "go": "two+0.4",
     "dur": 0.9,
-    "look": 14,
+    "look": -22,
+    "props": {
+     "plinth": {}
+    },
     "cam": {
      "l": [
       0,
       66,
       4
      ],
-     "span": 134,
-     "az": 74,
-     "el": 4,
+     "span": 132,
+     "az": 116,
+     "el": 0,
      "cy": 900,
      "drift": 12,
      "push": 0.12
@@ -220,6 +223,10 @@
    ],
    "show": {
     "cut": true,
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
     "pose": "f_kneel",
     "to": "f_lunge",
     "go": "hips-0.25",

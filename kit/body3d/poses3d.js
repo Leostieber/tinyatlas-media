@@ -129,7 +129,7 @@ P.RELIEF = {
   f_lunge: { dx: 4, focus: ['near:quad'] }, f_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_side: { dx: 0, ry: -62, focus: { 'near:lats': 1, 'near:obliques': 0.8 } },
   j_quad: { dx: -22, col: 65, focus: ['near:quad'] }, j_hinge: { dx: -30, block: 78, focus: ['near:hamstring'] }, j_calf: { dx: -13, col: 65, focus: ['near:calf'] },
   f_tuck: { dx: 0, focus: ['neck'] }, f_ear: { dx: 0, ry: -68, focus: ['near:neck', 'near:trap'] }, f_behind: { dx: 4, ry: -20, focus: ['chest'] },
-  f_squat: { dx: -8, focus: ['quad'] }, f_sidelunge: { dx: 4, ry: -76, focus: ['near:adductor', 'near:hamstring'] },
+  f_squat: { dx: -8, focus: ['quad'] }, f_sidelunge: { dx: 4, ry: -114, focus: ['near:adductor', 'near:hamstring'] },
   f_sit_reach: { dx: -10, block: 0, focus: ['lats'] }, f_sit_twist: { dx: -10, block: 0, focus: ['obliques'] }, f_sit_fold: { dx: -10, block: 0, focus: ['lowerBack', 'lats'] },
   t_hang: { dx: 0, bar: 0, ry: -90, focus: ['forearm', 'lats'] }, t_scap: { dx: 0, bar: 0, ry: -90, focus: ['upperBack', 'lats'] }, t_top: { dx: 0, bar: 0, ry: -90, focus: ['lats', 'biceps'] },
   t_push_low: { dx: 8, sc: 0.7, focus: ['chest', 'triceps'] }, t_squat: { dx: -4, focus: ['quad'] }, t_plank: { dx: 4, sc: 0.7, focus: ['abs', 'obliques'] },
