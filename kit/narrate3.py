@@ -2,7 +2,8 @@
 speech recogniser (the best of several takes is kept), followed by a real pause. Word times come from the recogniser and are snapped to the sound.
   python3 narrate3.py SCRIPT.json OUT_PREFIX        script: "narration": 3, "voice": "super:7" | "pocket:bm_lewis" | "kokoro:bm_george", "speed": 0.95,
   "depth": 0.9 (deeper voice with a bigger chest, 1 = unchanged), "warm": 3 (dB of body around 130 Hz),
-  "rough": 0.4 (gravel in the voice: every second glottal pulse weaker, breath noise, a little drive). Tags of the voice model like <laugh> may stand in "say"; they are never shown.
+  No artificial roughness: the old "rough" effect sounded like a strange noise behind the voice (Leo, 28 Dec 2026). A rougher character must come from another voice, never from an effect.
+  Tags of the voice model like <laugh> may stand in "say"; they are never shown.
   "pause": {"sentence": 0.5}, "lead_in", "tail"; beat: "pause_after": 0.8. {cue} in front of a word as in narrate2. Write whole sentences with linking words ("First", "Then", "Next", "And last")."""
 import difflib, json, os, re, sys
 import numpy as np, soundfile as sf
@@ -56,19 +57,22 @@ def warmer(x, sr, g):      # more chest, less box, a little presence so that it 
     from scipy.signal import lfilter
     def peak(x, f0, g, Q): A = 10 ** (g / 40); w = 2 * np.pi * f0 / sr; al = np.sin(w) / 2 / Q; a = 1 + al / A; return lfilter([(1 + al * A) / a, -2 * np.cos(w) / a, (1 - al * A) / a], [1, -2 * np.cos(w) / a, (1 - al / A) / a], x)
     return peak(peak(peak(np.asarray(x, np.float64), 130, g, .8), 420, -g * .35, 1.0), 3200, g * .5, .9).astype(np.float32)
-def gravel(x, sr, a, seed=5):
-    if not a: return x
-    from scipy.signal import butter, sosfilt, resample_poly; x = np.asarray(x, np.float64); rng = np.random.default_rng(seed); n = len(x); h = int(.005 * sr); w = int(.036 * sr); bp = lambda y, lo, hi: sosfilt(butter(2, [lo, hi], 'band', fs=sr, output='sos'), y)
-    low = sosfilt(butter(2, 700, 'low', fs=sr, output='sos'), x); F, V = [], []; top = np.max(np.abs(x)); last = 100.0
-    for i in range(0, max(1, n - w), h):       # pitch track
-        s = low[i:i + w] - np.mean(low[i:i + w]); r = np.correlate(s, s, 'full')[w - 1:]; lo, hi = int(sr / 230), int(sr / 62); k = lo + int(np.argmax(r[lo:hi])) if w > hi else lo; v = r[k] / (r[0] + 1e-9) if r[0] > 0 else 0; ok = v > .5 and np.max(np.abs(s)) > .03 * top; last = sr / k if ok else last; F.append(last); V.append(1.0 if ok else 0.0)
-    t = np.arange(len(F)) * h + w // 2; f = np.interp(np.arange(n), t, np.convolve(np.pad(F, 3, mode='edge'), np.ones(7) / 7, 'valid')); v = np.interp(np.arange(n), t, np.convolve(np.pad(V, 2, mode='edge'), np.ones(5) / 5, 'valid'))
-    wob = np.interp(np.arange(n), np.arange(0, n + sr // 40, sr // 40), rng.standard_normal(n // (sr // 40) + 2)[:len(np.arange(0, n + sr // 40, sr // 40))]); ph = np.cumsum(2 * np.pi * (f * (1 + .02 * wob)) / 2 / sr); amt = a * (.75 + .25 * np.clip(wob, -1, 1))
-    y = x * (1 - amt * v * (.5 - .5 * np.cos(ph))); e = np.sqrt(np.convolve(bp(x, 300, 3500) ** 2, np.ones(int(.012 * sr)) / int(.012 * sr), 'same')); br = bp(rng.standard_normal(n), 1700, 6500); y += br / np.std(br) * e * a * .30 * (.6 + .4 * np.cos(ph))
-    m = bp(y, 350, 4200); g = np.percentile(np.abs(m), 98) + 1e-9; y += (np.tanh(m / g * 2.4) * g / 2.4 * 1.9 - m) * a * .55; return y.astype(np.float32)
+def tidy(x, sr, cut=14):      # takes the faint hiss of the voice model out of the gaps and between the harmonics (up to `cut` dB), nothing is added
+    from scipy.signal import stft, istft; from scipy.ndimage import uniform_filter
+    n = 1024
+    if len(x) < 3 * n: return x
+    f, t, Z = stft(x, sr, nperseg=n, noverlap=n * 3 // 4); P = np.abs(Z) ** 2; e = P.sum(0); q = e <= np.percentile(e, 12); nz = uniform_filter(P, (3, 3))[:, q].mean(1) + 1e-14
+    g = np.clip((10 * np.log10(uniform_filter(P, (3, 3)) / nz[:, None] + 1e-9) - 3) / 9, 0, 1); g = uniform_filter(10 ** (-cut * (1 - g) / 20), (5, 3)); _, y = istft(Z * g, sr, nperseg=n, noverlap=n * 3 // 4); y = y[:len(x)]
+    return np.pad(y, (0, len(x) - len(y))).astype(np.float32)
+def quality(x, sr):           # how clean and pleasant the voice sounds (DNSMOS, 1–5: speech, background, overall); None when the package is missing
+    try: from speechmos import dnsmos
+    except Exception: return None
+    from scipy.signal import resample_poly
+    y = resample_poly(np.asarray(x, np.float64), 16000, sr); y = y / (np.max(np.abs(y)) + 1e-9) * .7; y = np.tile(y, int(np.ceil(16000 * 9.1 / len(y)))) if len(y) < 16000 * 9.1 else y
+    r = dnsmos.run(y.astype(np.float32), sr=16000); return float(r['sig_mos']), float(r['bak_mos']), float(r['ovrl_mos'])
 def syllables(text): return sum(max(1, len(re.findall(r'[aeiouy]+', re.sub(r'(?<=[a-z]{2})e\b', '', w), re.I))) for w in re.findall(r"[A-Za-z']+", text))
 def main():
-    sc = json.load(open(sys.argv[1])); prefix = sys.argv[2]; raw = engine(sc['voice'], float(sc.get('speed', .95))); K = float(sc.get('depth', 1)); say = lambda *a: (lambda r: (gravel(warmer(deepen(r[0], K), r[1], float(sc.get('warm', 0))), r[1], float(sc.get('rough', 0))), r[1]))(raw(*a)); rec = listen.recogniser(); P = float((sc.get('pause') or {}).get('sentence', .5)); t = float(sc.get('lead_in', .12)); tail = float(sc.get('tail', 1)); parts = []; W_ = []; sr = None; rep = []
+    sc = json.load(open(sys.argv[1])); prefix = sys.argv[2]; raw = engine(sc['voice'], float(sc.get('speed', .95))); K = float(sc.get('depth', 1)); say = lambda *a: (lambda r: (warmer(deepen(r[0], K), r[1], float(sc.get('warm', 0))), r[1]))(raw(*a)); rec = listen.recogniser(); P = float((sc.get('pause') or {}).get('sentence', .5)); t = float(sc.get('lead_in', .12)); tail = float(sc.get('tail', 1)); parts = []; W_ = []; sr = None; rep = []
     for b in sc['beats']:
         S = re.split(W, b['say'].strip())
         for si, s in enumerate(S):
@@ -77,10 +81,12 @@ def main():
                 x, sr = say(tts, 0, m); d = len(trim(np.asarray(x, np.float32), sr)) / sr - .12 - .16 * len(re.findall(r'[,;:]', text)); v = syllables(text) / max(.2, d); q = pace * (.86 if syllables(text) <= 3 else 1) / v
                 if abs(q - 1) < .06: break
                 m = float(np.clip(m * q, .62, 1.5))
-            for k in range(int(sc.get('takes', 6))):
-                x, sr = say(tts, k, m); x = trim(np.asarray(x, np.float32), sr); ref, st, en, miss = words(x, sr, text, rec); score = len(miss) * 10 + abs(k) * .1
+            laugh = '<' in tts; good = 0
+            for k in range(int(sc.get('takes', 6)) + 4 * laugh):      # of the takes that are understood the cleanest one is kept; a laugh is chosen by its sound first
+                x, sr = say(tts, k, m); x = tidy(trim(np.asarray(x, np.float32), sr), sr); ref, st, en, miss = words(x, sr, text, rec); q = quality(x, sr); score = len(miss) * (.4 if laugh else 10) - (q[2] + .5 * q[1] if q else -abs(k) * .1)
                 if best is None or score < best[0]: best = (score, x, ref, st, en, miss)
-                if not miss: break
+                good += not miss
+                if not laugh and good >= (3 if q else 1): break
             _, x, ref, st, en, miss = best; x = x / np.sqrt(np.mean(x[np.abs(x) > .02 * np.max(np.abs(x))] ** 2)) * .12
             if not parts: parts.append(np.zeros(int(t * sr), np.float32))
             for w, a, e in zip(ref, st, en): W_.append({'w': w, 's': t + a, 'e': t + e, 'beat': b['id']})

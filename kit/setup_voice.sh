@@ -9,6 +9,7 @@ REL=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1
 [ -s "$KIT/tts/voices.bin" ] || curl -sL -o "$KIT/tts/voices.bin" $REL/voices-v1.0.bin
 python3 -c "from kokoro_onnx import Kokoro; k=Kokoro('$KIT/tts/kokoro.onnx','$KIT/tts/voices.bin'); assert k.has_timings, 'model without timings'; print('voice model ok, timings:', k.has_timings)" 2>&1 | grep -v -i warn
 # speech recogniser for the listening check (listen.py, qa3.py): NVIDIA Parakeet TDT 0.6B v2 (CC-BY-4.0), run offline via sherpa-onnx
+pip install --break-system-packages -q speechmos librosa 2>&1 | grep -v -i "warning" || true
 pip install --break-system-packages -q sherpa-onnx 2>&1 | grep -v -i "warning" || true
 # The archive now ships the encoder weights as a separate file (encoder.int8.weights); without it the recogniser fails to load.
 if [ ! -s "$KIT/tts/asr/tokens.txt" ] || { [ -n "$(cd "$KIT/tts/asr" && grep -l 'encoder.int8.weights' encoder.int8.onnx 2>/dev/null)" ] && [ ! -s "$KIT/tts/asr/encoder.int8.weights" ]; }; then

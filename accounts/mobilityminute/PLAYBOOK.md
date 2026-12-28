@@ -24,6 +24,8 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 - 28 Dec, about the second draft: the deep voice "hört sich etwas dumm an" → natural pitch, but **rougher**. When he goes at the audience he **laughs and then helps** ("but I'll help you"). A joke that compares must
   name the viewer: "My grandma is a vase. And she's not as stiff as you!" **"Hold for thirty seconds" directly after every single exercise**, never once at the end for all (makes them feel easier). The columns
   must not end in the sky: lightly roofed. **Always build only the first reel until he is happy with it.**
+- 28 Dec, 14:15, about the temple reel: "irgendwas stimmt mit dem audio nicht, es hat ein komisches hintergrundgeräusch". Cause: my "rough" voice effect (breath noise, a pulsing growl, distortion only 13 dB below the voice; listening score 2.9
+  instead of 3.5), plus whooshes and a muddy brass bed under words. QA had said PASS because it only checked that the words are understood. **Every new sound effect on the voice must be scored against the clean voice first.**
   **These rules overrule older lines in this playbook and in the weekly prompt (coral backdrop, `narration` 2, `cut: true` into an exercise).**
 
 ## Version 5 (since 28 Dec 2026, the valid style)
@@ -37,7 +39,9 @@ Leo's second account, run by Claude. English. One character, three exercises a d
   side, chest, face. `camcut: true` = camera cut into a beat without cutting the body.
 - **Humour**: one friendly dig per beat at most, two or three per reel, always about habits (desk, sofa, phone), mortality or his marble family ("My grandma bends further, and she's a vase."), never about
   bodies, weight or looks. After the joke 0.6–0.8 s pause and `laugh: "cue"` (shoulders shake). Then back to the exercise: the cue itself stays clear.
-- **Voice**: `"narration": 3` (`kit/narrate3.py`), `super:7`, `"depth": 1, "warm": 2, "rough": 0.5` (A; Leo may still choose B `super:5` or C `super:8`), `<laugh>` after "Haha!", `pace` 4.9, `pause.sentence` 0.37–0.4, `pause_after` 0.5–0.8. One sentence = one thought; "First … Then … Next … And last".
+- **Voice**: `"narration": 3` (`kit/narrate3.py`), `super:7`, `"depth": 1, "warm": 2`, **no effect that adds roughness** (see feedback of 28 Dec, 14:15), `<laugh>` after "Haha!", `pace` 4.9, `pause.sentence` 0.37–0.4, `pause_after` 0.5–0.8.
+  Of several takes the cleanest one is kept (DNSMOS score). QA stops a voice below 3.2 overall / 4.05 background. A rougher character = another voice: `kokoro:am_adam` or `kokoro:bm_lewis` raised by 13 % are rough by nature and clean. One sentence = one thought; "First … Then … Next … And last".
+- **Nothing noisy under words**: whooshes and risers are turned down to a fifth where he speaks (`sound3.py`), the brass is only a hint until the dance.
 - **Music**: `kit/music_greek.py`, `{"style": "phalanx", "bpm": 132, "gain": 1.6, "drop": "one", "party": "flex"}` (war drums and brass, the one in the draft Leo liked). Others: `lyra`, `aulos`, `olymp`.
 - Dose: "… and hold for thirty seconds" ends every exercise, with the ring `timer` (30, EACH SIDE). The ring ends by itself 21 frames before he gets up. A joke during a hold: second close-up on the punch line, label gone (`cue … "until": "she"`). A laugh is its own sentence ("Haha! <laugh>") and gets a pause after it.
 - Length up to 38 s (`max_length`), about 90 words, because of laugh and holds. If watch time drops, shorten the text, not the pauses.

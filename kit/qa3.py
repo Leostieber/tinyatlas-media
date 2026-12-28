@@ -18,6 +18,8 @@ check(not bad, 'no pause in the middle of a phrase' + (': ' + '; '.join(bad) if 
 for kind, f in (('voice alone', p + '.voice.wav'), ('finished mix', video)):
     heard, _ = listen.hear(f); share, missed, off = listen.compare(tl, heard); allow = {listen.norm(x) for x in sc.get('listen_ok', [])}; missed = [m for m in missed if listen.norm(m) not in allow]
     check(share >= .9 and len(missed) <= 1, f'{kind}: every word is understood' if not missed else f"{kind}: not understood: {', '.join(missed)}")
+if sc.get('narration') == 3:                  # is there noise or distortion in the voice? (DNSMOS 1–5; the clean voice has about 3.5 / 4.2, the "rough" effect Leo rejected had 2.9 / 3.95)
+    import narrate3, soundfile as sf; x, sr = sf.read(p + '.voice.wav'); q = narrate3.quality(x, sr); check(q is not None and q[2] >= 3.2 and q[1] >= 4.05, 'voice is clean, no noise behind it ' + (f'(overall {q[2]:.2f} ≥ 3.2, background {q[1]:.2f} ≥ 4.05)' if q else '(pip package speechmos is missing)'))
 import soundfile as sf                       # caption times against the real sound: after every pause the first sound must be where the word starts
 au, sr = sf.read(p + '.voice.wav'); hop = int(.01 * sr); lev = np.array([np.sqrt((au[i:i + hop] ** 2).mean()) for i in range(0, len(au) - hop, hop)]); thr = np.percentile(lev, 95) * .045; late = []
 ALL = [w for b in tl['beats'] for w in b['words']]; PREV = {id(w): (ALL[i - 1] if i else None) for i, w in enumerate(ALL)}   # the word heard just before, countdown numbers included

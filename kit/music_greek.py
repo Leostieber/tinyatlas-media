@@ -105,7 +105,7 @@ def music(dur, style='phalanx', bpm=None, drop=0.0, party=None):
                     if style == 'lyra' and z == 2: L['lyre2'].append((t, n + 12, s16 * 1.5, .6 * vel)); L['lyre2'].append((t, n, s16 * 1.5, .7 * vel))
             if style == 'phalanx':
                 if z == 2 or (z == 1 and idx(t0) % 4 == 3):
-                    for n, ln in on(BRASS): g = 1 if z == 2 else .35; L['brass'].append((t, n - 12, s16 * ln * .85, .95 * g)); L['brass'].append((t, n - 5, s16 * ln * .85, .7 * g)); L['brass2'].append((t, n, s16 * ln * .8, .85 * g))
+                    for n, ln in on(BRASS): g = 1 if z == 2 else .2; L['brass'].append((t, n - 12, s16 * ln * .85, .95 * g)); L['brass'].append((t, n - 5, s16 * ln * .85, .7 * g)); L['brass2'].append((t, n, s16 * ln * .8, .85 * g))
                 if z == 2 and ps in (4, 12): L['shout'] += [(t, n, s16 * 1.2, 1.0) for n in (40, 47, 52)]
             if style == 'aulos':
                 if z == 2 or (z == 0 and idx(t0) % 2 == 1) or (z == 1 and idx(t0) % 4 == 1):

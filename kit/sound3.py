@@ -119,7 +119,10 @@ def main():
                 at = drop + (n0 + m0 + q / 2) * bt
                 if at < dur - .6: ev.append(('pop', at, .8, -.5 if q % 2 == 0 else .5))
     for e in sc.get('sfx', []): ev.append((e['fx'], when(e['at']), e.get('gain', 1.0), e.get('pan', 0)))
-    for name, at, g, pan in ev: add(f, fx(name), at, pan, g); n += 1
+    said = [(w['start'], w['end']) for b in tl['beats'] for w in b['words']] if sc.get('narration') == 3 else []; NOISE = {'whoosh': .9, 'swell': 1.6, 'drain': 2.4, 'rise': 1.4}
+    for name, at, g, pan in ev:                # wind and hiss effects never lie under spoken words: there they sound like a fault in the recording
+        if name in NOISE and sum(max(0, min(e, at + NOISE[name]) - max(s, at)) for s, e in said) > .12: g *= .2
+        add(f, fx(name), at, pan, g); n += 1
     f = verb(f, 1.8, .28)[:, :int(dur * SR)]
     for arr, out, tgt in ((m, sys.argv[3], .8), (f, sys.argv[4], .8)):
         arr = arr / max(np.max(np.abs(arr)), 1e-6) * tgt; wavfile.write(out, SR, (arr.T * 32767).astype(np.int16))
