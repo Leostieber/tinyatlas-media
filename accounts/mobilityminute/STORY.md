@@ -15,12 +15,12 @@ People in the interviews are invented characters, all adults. The women are stat
 | # | Episode | Needs | State |
 |---|---|---|---|
 | 1 | **I owe you an apology** (introduction, breakdown, name) | sad / sob / shock faces, golden tears, seat | approved by Leo (28 Dec) ; scheduled for 29 Dec 9:00 ("machs früher") |
-| 2 | **He steals the camera**: grabs the lens, runs, turns it on the film crew | shaky selfie camera, crew of three (all called Kevin), film lamps | built (`story-2-camera`), waits for Leo's OK |
+| 2 | **He steals the camera**: grabs the lens, runs, turns it on the film crew | shaky selfie camera, crew of three (all called Kevin), film lamps | approved by Leo (29 Dec); scheduled for 30 Dec 9:00 (`story-2-camera`) |
 | 3 | **I trained Arnold** | dumbbells, second scene as a "memory" relief | script |
-| 4 | **I'm gonna carry the boats** | two boats, a lake, a duck, faceless hooded runner, marble road, real run and walk cycle | built (`story-4-boats`), waits for Leo's OK |
+| 4 | **I'm gonna carry the boats** | two boats, a lake, a duck, faceless hooded runner, marble road, real run and walk cycle | approved by Leo (29 Dec); scheduled for 31 Dec 9:00 (`story-4-boats`) |
 | 5 | **Shopping for protein** | supermarket aisle, trolley, food | script |
 | 6 | **What I take** (supplements) | shelf with jars | script, facts to be checked |
-| 7 | **Street interview: best exercise?** | street with shops, microphone, Dave, Mia, Rosa (own voices), pigeon | built (`story-7-street`), waits for Leo's OK |
+| 7 | **Street interview: best exercise?** | street with shops, microphone, Dave, Mia, Rosa (own voices), pigeon | approved by Leo (29 Dec); scheduled for 1 Jan 9:00 (`story-7-street`) |
 | 8 | **Twenty push-ups on one finger for your number** | caryatids, one-finger push-up | script |
 
 ## Scripts (first versions)

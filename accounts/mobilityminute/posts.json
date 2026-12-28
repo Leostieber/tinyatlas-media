@@ -355,5 +355,84 @@
   "style": "Flexus Maximus v5 story",
   "approved": "Leo, 28 Dec 22:57 (decision card)",
   "status": "scheduled for 29 Dec 9:00 (moved from 13:00, Leo: \"machs früher\"). 13:00 is free again."
+ },
+ {
+  "date": "2026-12-30",
+  "slug": "story-2-camera",
+  "format": "story",
+  "title": "He stole the camera",
+  "file": "media/2026-12-30-flexus-story-2-camera.mp4",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/72a619022ab730fcd73aa35c02f24c71e7b3729f/media/2026-12-30-flexus-story-2-camera.mp4",
+  "script": "accounts/mobilityminute/scripts/drafts/story-2-camera.script.json",
+  "buffer_asset_id": "6b32f6af6955cd12553262ea",
+  "buffer_post_id": "6b32f6c57cf40506c85e9ad9",
+  "dueAt": "2026-12-30T09:00:00+01:00",
+  "hook": "Give me that camera!",
+  "jokes": [
+   "Kevin, Kevin and Kevin",
+   "no squat since the Roman Empire"
+  ],
+  "poses": [
+   "squat"
+  ],
+  "qa": "PASS",
+  "length_s": 34.8,
+  "thumbnail_ms": 2170,
+  "style": "Flexus Maximus v5 story",
+  "approved": "Leo, 29 Dec 00:52 (project chat: \"ja\")",
+  "status": "scheduled"
+ },
+ {
+  "date": "2026-12-31",
+  "slug": "story-4-boats",
+  "format": "story",
+  "title": "Who carries the boats?",
+  "file": "media/2026-12-31-flexus-story-4-boats.mp4",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/72a619022ab730fcd73aa35c02f24c71e7b3729f/media/2026-12-31-flexus-story-4-boats.mp4",
+  "script": "accounts/mobilityminute/scripts/drafts/story-4-boats.script.json",
+  "buffer_asset_id": "6b32f6b1174c323f51e2ebb7",
+  "buffer_post_id": "6b32f6c57cf40506c85e9aef",
+  "dueAt": "2026-12-31T09:00:00+01:00",
+  "hook": "Who is gonna carry the boats?",
+  "jokes": [
+   "and the lake, and the duck",
+   "stay hard, I am made of marble"
+  ],
+  "poses": [
+   "farmer's carry"
+  ],
+  "qa": "PASS",
+  "length_s": 32.0,
+  "thumbnail_ms": 1000,
+  "style": "Flexus Maximus v5 story",
+  "approved": "Leo, 29 Dec 00:52 (project chat: \"ja\")",
+  "status": "scheduled"
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "story-7-street",
+  "format": "story",
+  "title": "Street interview: best exercise?",
+  "file": "media/2027-01-01-flexus-story-7-street.mp4",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/72a619022ab730fcd73aa35c02f24c71e7b3729f/media/2027-01-01-flexus-story-7-street.mp4",
+  "script": "accounts/mobilityminute/scripts/drafts/story-7-street.script.json",
+  "buffer_asset_id": "6b32f6b34fa709dd83882f76",
+  "buffer_post_id": "6b32f6c61d477da4c751bea5",
+  "dueAt": "2027-01-01T09:00:00+01:00",
+  "hook": "Excuse me, mortal! Best exercise?",
+  "jokes": [
+   "walking to the fridge",
+   "planked for four hundred years, a pigeon lived on me",
+   "my grandma is a vase, I want a new grandma"
+  ],
+  "poses": [
+   "squat"
+  ],
+  "qa": "PASS",
+  "length_s": 43.8,
+  "thumbnail_ms": 667,
+  "style": "Flexus Maximus v5 story",
+  "approved": "Leo, 29 Dec 00:52 (project chat: \"ja\")",
+  "status": "scheduled"
  }
 ]

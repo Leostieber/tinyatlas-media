@@ -71,6 +71,7 @@ being made of stone. Signs off with "Stay flexible, mortal." (stretching) or "St
 
 ## Daily mix (3 reels a day since 29 Dec 2026, Leo: "drei pro tag machen wir, bau sie immer nachts")
 **First week, 29 Dec 2026 – 4 Jan 2027: four a day** (Leo, 29 Dec: "lass uns die erste woche 4 videos pro tag posten"), with the extra slot 9:00. From 5 Jan on three again.
+Story and training alternate (Leo, 29 Dec: "ja, und gern noch ein paar wirkliche traingsets oder dehnsets dazwischen einbauen"): story episodes sit at 9:00 (29 Dec–1 Jan are taken), the other three slots stay real training and stretching sets. A 9:00 without a story (from 2 Jan) gets a wake-up set. The stories of 30 Dec and 1 Jan already contain squats.
 
 | Slot (Europe/Vienna) | Who sees it | Kind |
 |---|---|---|
