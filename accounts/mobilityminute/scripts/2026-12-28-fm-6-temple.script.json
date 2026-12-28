@@ -16,7 +16,7 @@
   "glow": "255,170,50",
   "shade": "10,34,96"
  },
- "voice": "super:7",
+ "voice": "kokoro:am_adam",
  "speed": 1.0,
  "depth": 1,
  "warm": 2,
@@ -25,13 +25,17 @@
   "sentence": 0.38
  },
  "lead_in": 0.1,
- "tail": 2.75,
- "max_length": 40,
+ "tail": 6.5,
+ "max_length": 45,
+ "listen_ok": [
+  "ha",
+  "Flexus"
+ ],
  "caption_y": 1440,
  "music": {
   "style": "phalanx",
   "bpm": 132,
-  "gain": 1.6,
+  "gain": 2.3,
   "drop": "one",
   "party": "flex"
  },
@@ -150,7 +154,7 @@
   },
   {
    "id": "you",
-   "say": "What's {your}your excuse, you {little}little desk-sitting {stink}stinker? {ha}Haha! <laugh> But don't {worry}worry, I'll {help}help you.",
+   "say": "What's {your}your excuse, you {little}little desk-sitting {stink}stinker? {ha}Ha ha ha! <laugh> But don't {worry}worry, I'll {help}help you.",
    "emph": [
     "excuse",
     "desk-sitting",
@@ -446,7 +450,7 @@
   },
   {
    "id": "three",
-   "say": "And last, reach {up}up, {lean}lean over, and {h3}hold for thirty seconds. My {gran}grandma is a vase. And {she}she's not as stiff as {yoo}you! {haha}Haha! <laugh>",
+   "say": "And last, reach {up}up, {lean}lean over, and {h3}hold for thirty seconds. My {gran}grandma is a vase. And {she}she's not as stiff as {yoo}you! {haha}Ha ha ha! <laugh>",
    "emph": [
     "up",
     "lean",
@@ -614,6 +618,74 @@
      },
      {
       "l": [
+       2,
+       122,
+       0
+      ],
+      "span": 168,
+      "az": 66,
+      "el": -9,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       142,
+       0
+      ],
+      "span": 92,
+      "az": 32,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       6,
+       128,
+       0
+      ],
+      "span": 104,
+      "az": 22,
+      "el": 2,
+      "cy": 900,
+      "drift": 8,
+      "push": 0.06,
+      "go": {
+       "beat": 8
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       116,
+       0
+      ],
+      "span": 150,
+      "az": 74,
+      "el": 12,
+      "cy": 930,
+      "drift": -12,
+      "push": 0.1,
+      "go": {
+       "beat": 10
+      },
+      "cut": true
+     },
+     {
+      "l": [
        4,
        131,
        0
@@ -625,7 +697,7 @@
       "drift": 6,
       "push": 0.06,
       "go": {
-       "beat": 4
+       "beat": 12
       },
       "cut": true
      },
@@ -642,7 +714,7 @@
       "drift": 10,
       "push": 0.1,
       "go": {
-       "beat": 6
+       "beat": 14
       },
       "cut": true
      }
@@ -650,10 +722,13 @@
     "dance": {
      "moves": [
       "disco",
+      "rave",
+      "headbang",
       "pecs"
      ],
      "go": "flex",
-     "beats": 4
+     "beats": 4,
+     "party": 1
     }
    }
   }

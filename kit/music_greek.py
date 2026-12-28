@@ -31,6 +31,12 @@ def hat(open_=False): t = T(.22 if open_ else .05); return filt(rng.standard_nor
 def bass(m, d, cut=700, drive=2.2, det=.10):
     t = T(d + .03); f = 440 * 2 ** ((m - 69) / 12); y = sum(((t * f * 2 ** (c / 12) + p) % 1) * 2 - 1 for c, p in ((0, 0), (det, .33), (-det, .71))) / 3 + .5 * np.sin(2 * np.pi * f * t)
     lo, hi = filt(y, 'low', cut * .35, 2), filt(y, 'low', cut * 1.6, 2); w = np.exp(-t / .07); y = sat(lo * (1 - w) + hi * w, drive); return y * np.minimum(1, t / .003) * np.minimum(1, np.maximum(0, (d + .03 - t) / .03))
+def acid(m, d, u, acc=1.0):   # squelchy bass line of the dance: saw through a resonant filter that closes on every note; u = 0…1 how far the filter is open
+    t = T(d + .02); f = 440 * 2 ** ((m - 69) / 12); y = ((t * f) % 1) * 2 - 1; fc = (380 + 1500 * u) * (1 + 1.6 * acc * np.exp(-t / .06)); o = np.zeros(len(t)); lo = bp = 0.0; q = .16; c = 2 * np.sin(np.pi * np.minimum(fc, 7000) / SR)
+    for i in range(len(t)): lo += c[i] * bp; hp = y[i] - lo - q * bp; bp += c[i] * hp; o[i] = lo
+    return sat(o * .55, 2.4) * np.minimum(1, t / .002) * np.minimum(1, np.maximum(0, (d + .02 - t) / .02))
+def stab(ms, d=.2):           # rave chord
+    t = T(d + .25); y = sum(((t * 440 * 2 ** ((m + e - 69) / 12) + p) % 1) * 2 - 1 for m in ms for e, p in ((-.12, .1), (0, .4), (.12, .8))) / (3 * len(ms)); return filt(filt(y, 'low', 4200), 'high', 260) * np.exp(-t / d) * np.minimum(1, t / .002)
 def riser(d): t = T(d); n = rng.standard_normal(len(t)); a = filt(n, 'band', [400, 2500]); b = filt(n, 'high', 3000); w = t / d; return (a * (1 - w) + b * w) * w ** 2 * .5
 def boom(): t = T(2.2); return sat(np.sin(2 * np.pi * np.cumsum(38 + 90 * np.exp(-t / .05)) / SR) * np.exp(-t / .55) + filt(rng.standard_normal(len(t)), 'low', 900) * np.exp(-t / .25) * .5, 1.8)
 def ir(sec, bright=5000): t = T(sec); x = rng.standard_normal((2, len(t))) * np.exp(-t / (sec / 5.5)); x = filt(filt(x, 'low', bright), 'high', 180); return x / np.sqrt(np.sum(x ** 2, 1, keepdims=True))
@@ -76,7 +82,8 @@ def music(dur, style='phalanx', bpm=None, drop=0.0, party=None):
     pidx = lambda t: int(np.floor((t - pb) / bar + .01))
     kicks = [t0 + q * beat for t0 in bars for q in range(4) if t0 + q * beat < dur and sec(t0 + q * beat) >= 1]; kicks = [k for k in kicks if not (pb - beat * 1.05 < k < pb - .02)]
     M = Bus(dur); D = Bus(dur); B = Bus(dur); L = {k: [] for k in ('lyre', 'lyre2', 'brass', 'brass2', 'reed', 'drone', 'choir', 'str', 'tp', 'taiko', 'bd', 'tamb', 'bell', 'shout')}
-    for k in kicks: D.add(kick(st['hard'] if sec(k) == 2 else st['hard'] * .3), k, 1.0 if sec(k) == 2 else .55)
+    for k in kicks: D.add(kick(st['hard'] * 1.5 if sec(k) == 2 else st['hard'] * .3), k, 1.12 if sec(k) == 2 else .55)
+    A = Bus(dur); ACID = [0, 0, 12, 0, 0, 1, 0, 12, 0, 0, 13, 12, 0, 3, 1, 0]      # techno layer of the dance: acid line in sixteenths, rave chords off the beat
     for t0 in bars:
         for s in range(16):
             t = t0 + s * s16
@@ -85,7 +92,9 @@ def music(dur, style='phalanx', bpm=None, drop=0.0, party=None):
             # drums
             if z == 2:
                 if ps % 4 == 2: D.add(hat(True), t, .8, .15)
-                if ps % 2 == 1: D.add(hat(), t, .5, -.3 if ps % 4 == 1 else .3)
+                if ps % 2 == 1: D.add(hat(), t, .62, -.3 if ps % 4 == 1 else .3)
+                pr = (t - pb) / max(.1, dur - pb); A.add(acid(E + 12 + r + ACID[ps], s16 * .85, .25 + .75 * pr, 1.3 if ps in (2, 7, 10) else .7), t, .34)
+                if ps in (2, 5, 10, 13): A.add(stab([E + 24 + r, E + 31 + r, E + 36 + r, E + 39 + r]), t, .42, .25 if ps % 4 == 2 else -.25)
                 if ps in (4, 12): D.add(clap(), t, .95)
                 if ps in WAR: L['taiko'].append((t, 45 if ps % 4 else 40, .3, .95 if ps % 4 == 0 else .55))
             elif z == 1:
@@ -135,7 +144,7 @@ def music(dur, style='phalanx', bpm=None, drop=0.0, party=None):
         x = verb(x, 2.6 if name in ('choir', 'reed', 'tp', 'bell', 'shout', 'lyre') else 1.6, .32 if name not in ('taiko', 'str', 'tamb') else .16)
         M.b += x * lev[name] * (g if name in ('choir', 'str', 'drone', 'brass') else g2)
     rum = rumble([k for k in kicks if sec(k) == 2], dur) if kicks else np.zeros(n); b = filt(B.b, 'high', 36) * g
-    mix = M.b * .8 + b * .42 + D.b * .62 + rum[None, :n] * .30 * g
+    mix = M.b * .8 + verb(echo(A.b, beat * .75, .35, .22), 1.4, .14) * g2 * .8 + b * .42 + D.b * .62 + rum[None, :n] * .30 * g
     if party < dur: bl = min(bar, 2.2); X = Bus(dur); X.add(riser(bl), pb - bl, .34); X.add(boom(), pb, .5); mix += verb(X.b, 2.4, .25); [D.add(clap(), pb - beat + k * s16, .3 + .12 * k) for k in range(4)]
     if drop > 1: X = Bus(dur); X.add(boom(), drop, .28); mix += X.b
     tt = np.arange(n) / SR; lvl = np.interp(tt, [0, max(.01, drop - .02), drop, max(drop + .01, pb - .02), pb], [.62, .62, .72, .82, 1.0]); mix = mix * lvl      # the piece grows

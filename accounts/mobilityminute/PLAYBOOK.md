@@ -25,7 +25,8 @@ Leo's second account, run by Claude. English. One character, three exercises a d
   name the viewer: "My grandma is a vase. And she's not as stiff as you!" **"Hold for thirty seconds" directly after every single exercise**, never once at the end for all (makes them feel easier). The columns
   must not end in the sky: lightly roofed. **Always build only the first reel until he is happy with it.**
 - 28 Dec, 14:15, about the temple reel: "irgendwas stimmt mit dem audio nicht, es hat ein komisches hintergrundgeräusch". Cause: my "rough" voice effect (breath noise, a pulsing growl, distortion only 13 dB below the voice; listening score 2.9
-  instead of 3.5), plus whooshes and a muddy brass bed under words. QA had said PASS because it only checked that the words are understood. **Every new sound effect on the voice must be scored against the clean voice first.**
+  instead of 3.5), plus whooshes and a muddy brass bed under words. QA had said PASS because it only checked that the words are understood. **Every new sound effect on the voice must be scored against the clean voice first.** After the fix: "2. stimme, ja geräusch ist weg" (voice 2 of 3 = `kokoro:am_adam`).
+- 28 Dec, 15:17: "musik etwas lauter. und zum schluss noch mehr tanzen bzw mehr tekkno. aber passt mal so vorerst." → **the temple reel is the approved template.** The four old orange reels of 30 Dec–2 Jan are drafts in Buffer, never schedule them again.
   **These rules overrule older lines in this playbook and in the weekly prompt (coral backdrop, `narration` 2, `cut: true` into an exercise).**
 
 ## Version 5 (since 28 Dec 2026, the valid style)
@@ -39,12 +40,14 @@ Leo's second account, run by Claude. English. One character, three exercises a d
   side, chest, face. `camcut: true` = camera cut into a beat without cutting the body.
 - **Humour**: one friendly dig per beat at most, two or three per reel, always about habits (desk, sofa, phone), mortality or his marble family ("My grandma bends further, and she's a vase."), never about
   bodies, weight or looks. After the joke 0.6–0.8 s pause and `laugh: "cue"` (shoulders shake). Then back to the exercise: the cue itself stays clear.
-- **Voice**: `"narration": 3` (`kit/narrate3.py`), `super:7`, `"depth": 1, "warm": 2`, **no effect that adds roughness** (see feedback of 28 Dec, 14:15), `<laugh>` after "Haha!", `pace` 4.9, `pause.sentence` 0.37–0.4, `pause_after` 0.5–0.8.
-  Of several takes the cleanest one is kept (DNSMOS score). QA stops a voice below 3.2 overall / 4.05 background. A rougher character = another voice: `kokoro:am_adam` or `kokoro:bm_lewis` raised by 13 % are rough by nature and clean. One sentence = one thought; "First … Then … Next … And last".
+- **Voice (chosen by Leo, 28 Dec, 14:55): `"voice": "kokoro:am_adam"`**, `"narration": 3` (`kit/narrate3.py`), `"depth": 1, "warm": 2`, rough by nature, **no voice effect of any kind**. `pace` 4.9, `pause.sentence` 0.37–0.4, `pause_after` 0.5–0.8.
+  Laugh: write "Ha ha ha! <laugh>" and `"listen_ok": ["ha", "Flexus"]` (the recogniser takes the laugh for a laugh, not for words). Of several takes the cleanest one is kept (DNSMOS score). QA stops a voice below 3.2 overall / 4.05 background.
+  One sentence = one thought; "First … Then … Next … And last".
 - **Nothing noisy under words**: whooshes and risers are turned down to a fifth where he speaks (`sound3.py`), the brass is only a hint until the dance.
-- **Music**: `kit/music_greek.py`, `{"style": "phalanx", "bpm": 132, "gain": 1.6, "drop": "one", "party": "flex"}` (war drums and brass, the one in the draft Leo liked). Others: `lyra`, `aulos`, `olymp`.
+- **Music**: `kit/music_greek.py`, `{"style": "phalanx", "bpm": 132, "gain": 2.3, "drop": "one", "party": "flex"}` (war drums and brass, the one in the draft Leo liked). Others: `lyra`, `aulos`, `olymp`.
+- **Dance = techno party**: 16 beats (7.3 s), `dance: {"moves": ["disco", "rave", "headbang", "pecs"], "beats": 4, "party": 1}` (dusk, light beams, soft pulse with the kick; never a hard flash), a new camera position every 2 beats, `tail` 6.5. The music adds acid line, rave chords and a harder kick from `party` on.
 - Dose: "… and hold for thirty seconds" ends every exercise, with the ring `timer` (30, EACH SIDE). The ring ends by itself 21 frames before he gets up. A joke during a hold: second close-up on the punch line, label gone (`cue … "until": "she"`). A laugh is its own sentence ("Haha! <laugh>") and gets a pause after it.
-- Length up to 38 s (`max_length`), about 90 words, because of laugh and holds. If watch time drops, shorten the text, not the pauses.
+- Length up to 43 s (`max_length` 45, 7 s of it dance), about 90 words, because of laugh and holds. If watch time drops, shorten the text, not the pauses.
 
 ## Who he is
 A marble statue that woke up after two thousand years: gold laurel, gold eyes, imperial purple shorts. Dry, proud, kind. Speaks in the first person, calls the viewer "mortal", jokes about
