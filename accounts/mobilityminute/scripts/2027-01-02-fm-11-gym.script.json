@@ -1,0 +1,368 @@
+{
+ "name": "2027-01-02-fm-11-gym",
+ "module": "figure3d.js",
+ "narration": 2,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "70,10,14"
+ },
+ "voice": "bm_george",
+ "speed": 0.94,
+ "pause": {
+  "sentence": 0.37,
+  "comma": 0.2
+ },
+ "lead_in": 0.08,
+ "tail": 3.3,
+ "caption_y": 1440,
+ "music": {
+  "bpm": 108,
+  "key": 48,
+  "mood": "playful",
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "GYM · 2–3 SETS OF 10",
+ "title": "Three lifts.\n*One cue each.*",
+ "title_until": "you-0.15",
+ "sfx": [
+  {
+   "at": "hook+0.1",
+   "fx": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "at": "you",
+   "fx": "pop"
+  },
+  {
+   "at": "one",
+   "fx": "step"
+  },
+  {
+   "at": "hips-0.2",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "two",
+   "fx": "step"
+  },
+  {
+   "at": "three",
+   "fx": "step"
+  },
+  {
+   "at": "sets",
+   "fx": "boom",
+   "gain": 0.45
+  },
+  {
+   "at": "flex",
+   "fx": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "The gym is my {temple}temple.",
+   "emph": [
+    "temple"
+   ],
+   "show": {
+    "pose": "t_press",
+    "to": "t_press_up",
+    "go": "hook+0.1",
+    "dur": 0.9,
+    "db": true,
+    "look": "cam",
+    "face": "strain",
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "cam": {
+     "l": [
+      4,
+      124,
+      0
+     ],
+     "span": 150,
+     "az": 56,
+     "el": 2,
+     "cy": 985,
+     "drift": 10,
+     "push": 0.08
+    },
+    "focus": {
+     "deltoid": 0.8
+    }
+   }
+  },
+  {
+   "id": "you",
+   "say": "{you}Three lifts. {right}Do them right.",
+   "emph": [
+    "Three",
+    "right"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "t_rack",
+    "look": "cam",
+    "db": true,
+    "cam": {
+     "l": [
+      4,
+      128,
+      0
+     ],
+     "span": 96,
+     "az": 56,
+     "el": 2,
+     "cy": 900,
+     "drift": 10,
+     "push": 0.12
+    },
+    "focus": {
+     "biceps": 0.8
+    }
+   }
+  },
+  {
+   "id": "one",
+   "say": "{one}One, hinge. {hips}Hips back, back flat.",
+   "emph": [
+    "Hips"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "t_dl_top",
+    "to": "t_dl_low",
+    "go": "hips-0.3",
+    "dur": 0.9,
+    "db": true,
+    "cam": {
+     "l": [
+      0,
+      84,
+      0
+     ],
+     "span": 140,
+     "az": 20,
+     "el": 4,
+     "cy": 900,
+     "drift": 14,
+     "push": 0.1
+    },
+    "focus": [
+     "hamstring",
+     "lowerBack"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 1,
+     "text": "HIPS BACK",
+     "at": "glute",
+     "x": 290,
+     "y": 640,
+     "go": "hips"
+    },
+    "arrow": {
+     "pts": [
+      [
+       -22,
+       96,
+       14
+      ],
+      [
+       -50,
+       96,
+       14
+      ]
+     ],
+     "go": "hips",
+     "until": "hips+1.2"
+    }
+   }
+  },
+  {
+   "id": "two",
+   "say": "{two}Two, row. {elbow}Elbows to your hips.",
+   "emph": [
+    "Elbows"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "t_row",
+    "to": "t_row_up",
+    "reps": 2,
+    "go": "two+0.2",
+    "db": true,
+    "cam": {
+     "l": [
+      2,
+      84,
+      0
+     ],
+     "span": 128,
+     "az": 28,
+     "el": 5,
+     "cy": 900,
+     "drift": 14,
+     "push": 0.1
+    },
+    "focus": [
+     "lats",
+     "upperBack"
+    ],
+    "cue": {
+     "n": 2,
+     "text": "ELBOWS BACK",
+     "at": "elbow",
+     "x": 300,
+     "y": 500,
+     "go": "elbow"
+    }
+   }
+  },
+  {
+   "id": "three",
+   "say": "{three}Three, press. {ribs}Ribs down, arms long.",
+   "emph": [
+    "Ribs"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "t_press",
+    "to": "t_press_up",
+    "reps": 2,
+    "go": "three+0.2",
+    "db": true,
+    "look": "cam",
+    "cam": {
+     "l": [
+      4,
+      128,
+      0
+     ],
+     "span": 134,
+     "az": 52,
+     "el": 2,
+     "cy": 920,
+     "drift": 14,
+     "push": 0.1
+    },
+    "focus": [
+     "deltoid",
+     "triceps"
+    ],
+    "cue": {
+     "n": 3,
+     "text": "RIBS DOWN",
+     "at": "ribs",
+     "x": 300,
+     "y": 1140,
+     "go": "ribs"
+    }
+   }
+  },
+  {
+   "id": "hold",
+   "say": "{sets}Two or three sets of ten.",
+   "emph": [
+    "Two",
+    "three",
+    "ten"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_stand",
+    "talk": false,
+    "frieze": [
+     "t_dl_low",
+     "t_row_up",
+     "t_press_up"
+    ],
+    "cam": {
+     "l": [
+      -126,
+      84,
+      0
+     ],
+     "span": 142,
+     "az": 20,
+     "el": 3,
+     "cy": 880,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       122,
+       108,
+       0
+      ],
+      "az": -20
+     }
+    },
+    "focus": {},
+    "big": {
+     "text": "2–3 SETS OF 10",
+     "size": 108,
+     "y": 330,
+     "go": "hold"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Save this for the gym. Stay {flex}strong, mortal.",
+   "emph": [
+    "Save",
+    "strong"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_hips",
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      112,
+      0
+     ],
+     "span": 132,
+     "az": 60,
+     "el": 2,
+     "cy": 900,
+     "drift": 10,
+     "push": 0.06
+    },
+    "dance": {
+     "moves": [
+      "pharaoh",
+      "twist"
+     ],
+     "go": "flex",
+     "beats": 4
+    }
+   }
+  }
+ ],
+ "notes": "Romanian deadlift (hinge), bent-over row, standing press with light dumbbells, one cue each (neutral spine; ribs do not flare). 2–3 sets (ACSM 2026: at least two sets per exercise)."
+}

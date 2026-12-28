@@ -1,0 +1,394 @@
+{
+ "name": "2026-12-29-fm-7-pullup",
+ "module": "figure3d.js",
+ "narration": 2,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "70,10,14"
+ },
+ "voice": "bm_george",
+ "speed": 0.94,
+ "pause": {
+  "sentence": 0.37,
+  "comma": 0.2
+ },
+ "lead_in": 0.08,
+ "tail": 3.3,
+ "caption_y": 1440,
+ "music": {
+  "bpm": 110,
+  "key": 52,
+  "mood": "playful",
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "CALISTHENICS · 3 ROUNDS",
+ "title": "First pull-up?\n*Start here.*",
+ "title_until": "you-0.15",
+ "sfx": [
+  {
+   "at": "hook+0.1",
+   "fx": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "at": "you",
+   "fx": "pop"
+  },
+  {
+   "at": "one",
+   "fx": "step"
+  },
+  {
+   "at": "blades-0.1",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "three",
+   "fx": "step"
+  },
+  {
+   "at": "slow",
+   "fx": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "at": "rounds",
+   "fx": "boom",
+   "gain": 0.45
+  },
+  {
+   "at": "flex",
+   "fx": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Pull yourself {together}together, mortal.",
+   "emph": [
+    "together"
+   ],
+   "show": {
+    "pose": "t_hang",
+    "to": "t_top",
+    "go": "hook+0.05",
+    "dur": 1.3,
+    "face": "strain",
+    "look": "cam",
+    "props": {
+     "plinth": {},
+     "bar": {
+      "x": 12
+     }
+    },
+    "cam": {
+     "l": [
+      4,
+      156,
+      0
+     ],
+     "span": 166,
+     "az": 56,
+     "el": 2,
+     "cy": 1000,
+     "drift": 10,
+     "push": 0.06
+    },
+    "focus": {
+     "lats": 0.8,
+     "biceps": 0.8
+    },
+    "ramp": true
+   }
+  },
+  {
+   "id": "you",
+   "say": "{you}No pull-up yet? {start}Start here.",
+   "emph": [
+    "No",
+    "Start"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_hips",
+    "to": "f_point",
+    "go": "you+0.2",
+    "dur": 0.5,
+    "look": "cam",
+    "props": {
+     "plinth": {},
+     "bar": {
+      "x": 12
+     }
+    },
+    "cam": {
+     "l": [
+      6,
+      132,
+      4
+     ],
+     "span": 92,
+     "az": 56,
+     "el": 2,
+     "cy": 900,
+     "drift": 6,
+     "push": 0.1
+    },
+    "focus": {}
+   }
+  },
+  {
+   "id": "one",
+   "say": "{one}One, just hang. {hang}Twenty seconds.",
+   "emph": [
+    "hang"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "t_scap",
+    "to": "t_hang",
+    "go": "one",
+    "dur": 0.7,
+    "look": "cam",
+    "cam": {
+     "l": [
+      4,
+      138,
+      0
+     ],
+     "span": 152,
+     "az": 50,
+     "el": 3,
+     "cy": 900,
+     "drift": 14,
+     "push": 0.1
+    },
+    "focus": [
+     "forearm",
+     "lats"
+    ],
+    "ramp": true,
+    "timer": {
+     "secs": 20,
+     "label": "HANG",
+     "x": 860,
+     "y": 1130,
+     "go": "hang"
+    }
+   }
+  },
+  {
+   "id": "two",
+   "say": "{two}Two, arms straight, {blades}shoulders down.",
+   "emph": [
+    "shoulders"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "t_hang",
+    "to": "t_scap",
+    "go": "blades-0.2",
+    "dur": 0.6,
+    "cam": {
+     "l": [
+      4,
+      164,
+      0
+     ],
+     "span": 118,
+     "az": -122,
+     "el": 3,
+     "cy": 900,
+     "drift": -14,
+     "push": 0.1
+    },
+    "focus": [
+     "upperBack",
+     "lats"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 2,
+     "text": "SHOULDERS DOWN",
+     "at": [
+      -8,
+      160,
+      8
+     ],
+     "x": 330,
+     "y": 1130,
+     "go": "blades"
+    },
+    "arrow": {
+     "pts": [
+      [
+       -14,
+       196,
+       0
+      ],
+      [
+       -14,
+       168,
+       0
+      ]
+     ],
+     "go": "blades-0.1",
+     "until": "blades+1.1"
+    }
+   }
+  },
+  {
+   "id": "three",
+   "say": "{three}Three, jump up, {slow}come down slowly.",
+   "emph": [
+    "slowly"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "t_top",
+    "to": "t_hang",
+    "go": "slow-0.1",
+    "dur": 1.9,
+    "look": "cam",
+    "face": "strain",
+    "cam": {
+     "l": [
+      4,
+      152,
+      0
+     ],
+     "span": 152,
+     "az": 54,
+     "el": 3,
+     "cy": 900,
+     "drift": 12,
+     "push": 0.08
+    },
+    "focus": [
+     "lats",
+     "biceps"
+    ],
+    "cue": {
+     "n": 3,
+     "text": "5 SECONDS DOWN",
+     "at": [
+      6,
+      140,
+      20
+     ],
+     "x": 330,
+     "y": 1150,
+     "go": "slow"
+    }
+   }
+  },
+  {
+   "id": "hold",
+   "say": "{rounds}Three rounds. {rest}Rest in between.",
+   "emph": [
+    "Three",
+    "Rest"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_stand",
+    "talk": false,
+    "frieze": [
+     "t_hang",
+     "t_scap",
+     "t_top"
+    ],
+    "cam": {
+     "l": [
+      -126,
+      116,
+      0
+     ],
+     "span": 142,
+     "az": 20,
+     "el": 3,
+     "cy": 880,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       124,
+       124,
+       0
+      ],
+      "az": -20
+     }
+    },
+    "focus": {},
+    "big": {
+     "text": "3 ROUNDS",
+     "size": 128,
+     "y": 330,
+     "go": "hold"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Save this. {flex}Tell me when you get your first one.",
+   "emph": [
+    "Save",
+    "first"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_hips",
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      112,
+      0
+     ],
+     "span": 132,
+     "az": 60,
+     "el": 2,
+     "cy": 900,
+     "drift": 10,
+     "push": 0.06,
+     "to": {
+      "l": [
+       4,
+       130,
+       0
+      ],
+      "span": 78,
+      "go": "flex+2.5",
+      "dur": 0.35
+     }
+    },
+    "dance": {
+     "moves": [
+      "roof",
+      "pecs"
+     ],
+     "go": "flex",
+     "beats": 4
+    }
+   }
+  }
+ ],
+ "notes": "Beginner steps to the first pull-up: dead hang (about 20 s), scapular pull with straight arms, slow negative (3–8 s down). 2–3 sets (ACSM 2026: at least two sets per exercise). Sources: hevyapp.com/pull-up-progression, garagegymreviews.com/pull-up-progression, PMC12965823."
+}

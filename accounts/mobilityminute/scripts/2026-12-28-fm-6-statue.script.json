@@ -1,0 +1,401 @@
+{
+ "name": "2026-12-28-fm-6-statue",
+ "module": "figure3d.js",
+ "narration": 2,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "70,10,14"
+ },
+ "voice": "bm_george",
+ "speed": 0.94,
+ "pause": {
+  "sentence": 0.37,
+  "comma": 0.2
+ },
+ "lead_in": 0.08,
+ "tail": 3.3,
+ "caption_y": 1440,
+ "music": {
+  "bpm": 108,
+  "key": 50,
+  "mood": "playful",
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 MOVES · 30 SECONDS EACH",
+ "title": "Stiff as\n*a statue?*",
+ "title_until": "you-0.15",
+ "sfx": [
+  {
+   "at": "move",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "you",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "one",
+   "fx": "step"
+  },
+  {
+   "at": "hips-0.2",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "two",
+   "fx": "step"
+  },
+  {
+   "at": "three",
+   "fx": "step"
+  },
+  {
+   "at": "lean",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "thirty",
+   "fx": "boom",
+   "gain": 0.45
+  },
+  {
+   "at": "flex",
+   "fx": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "I haven't {move}moved in two thousand years.",
+   "emph": [
+    "thousand"
+   ],
+   "show": {
+    "pose": "f_statue",
+    "to": "f_stand",
+    "go": "move",
+    "dur": 0.9,
+    "face": "sleep",
+    "wake": "move",
+    "look": "cam",
+    "look_go": "move",
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      122,
+      0
+     ],
+     "span": 116,
+     "az": 54,
+     "el": 3,
+     "cy": 930,
+     "drift": 10,
+     "push": 0.14
+    },
+    "focus": {}
+   }
+  },
+  {
+   "id": "you",
+   "say": "{you}You? Eight hours at a desk. {same}Same thing.",
+   "emph": [
+    "You",
+    "Same"
+   ],
+   "show": {
+    "pose": "f_point",
+    "look": "cam",
+    "cam": {
+     "l": [
+      6,
+      132,
+      4
+     ],
+     "span": 92,
+     "az": 58,
+     "el": 2,
+     "cy": 900,
+     "drift": 6,
+     "push": 0.1,
+     "dur": 0.5
+    }
+   }
+  },
+  {
+   "id": "one",
+   "say": "{one}One, drop a knee, {hips}hips forward.",
+   "emph": [
+    "hips"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_kneel",
+    "to": "f_lunge",
+    "go": "hips-0.25",
+    "dur": 0.8,
+    "cam": {
+     "l": [
+      8,
+      60,
+      0
+     ],
+     "span": 116,
+     "az": 26,
+     "el": 5,
+     "cy": 930,
+     "drift": 14,
+     "push": 0.12
+    },
+    "focus": [
+     "near:quad",
+     "near:hipFlexor"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 1,
+     "text": "HIPS FORWARD",
+     "at": [
+      18,
+      46,
+      12
+     ],
+     "x": 830,
+     "y": 790,
+     "go": "hips"
+    },
+    "arrow": {
+     "pts": [
+      [
+       -48,
+       50,
+       16
+      ],
+      [
+       -20,
+       50,
+       16
+      ]
+     ],
+     "go": "hips-0.1",
+     "until": "hips+1.0"
+    }
+   }
+  },
+  {
+   "id": "two",
+   "say": "{two}Two, arm on a column. {door}A door frame works too.",
+   "emph": [
+    "column"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_col",
+    "to": "f_chest",
+    "go": "two+0.75",
+    "dur": 0.9,
+    "look": "cam",
+    "props": {
+     "plinth": {},
+     "colonnade": {},
+     "pillar": {
+      "x": 22,
+      "z": -56
+     }
+    },
+    "cam": {
+     "l": [
+      6,
+      122,
+      -8
+     ],
+     "span": 104,
+     "az": 58,
+     "el": 3,
+     "cy": 880,
+     "drift": 12,
+     "push": 0.12
+    },
+    "focus": [
+     "far:chest"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 2,
+     "text": "STEP THROUGH",
+     "at": [
+      14,
+      128,
+      -14
+     ],
+     "x": 830,
+     "y": 1040,
+     "go": "two+1.0"
+    }
+   }
+  },
+  {
+   "id": "three",
+   "say": "{three}Three, reach up {lean}and lean away.",
+   "emph": [
+    "Reach"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_reach",
+    "to": "f_side",
+    "go": "lean-0.1",
+    "dur": 0.9,
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "cam": {
+     "l": [
+      0,
+      126,
+      0
+     ],
+     "span": 118,
+     "az": 60,
+     "el": 2,
+     "cy": 900,
+     "drift": 14,
+     "push": 0.1
+    },
+    "focus": [
+     "near:lats",
+     "near:obliques"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 3,
+     "text": "LEAN AWAY",
+     "at": [
+      -2,
+      118,
+      20
+     ],
+     "x": 290,
+     "y": 1180,
+     "go": "lean"
+    }
+   }
+  },
+  {
+   "id": "hold",
+   "say": "{thirty}Thirty seconds {each}each side.",
+   "emph": [
+    "Thirty",
+    "Twenty"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_stand",
+    "talk": false,
+    "frieze": [
+     "f_lunge",
+     "f_chest",
+     "f_side"
+    ],
+    "cam": {
+     "l": [
+      -126,
+      84,
+      0
+     ],
+     "span": 142,
+     "az": 20,
+     "el": 3,
+     "cy": 880,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       118,
+       100,
+       0
+      ],
+      "az": -20
+     }
+    },
+    "focus": {},
+    "big": {
+     "text": "30 SEC EACH",
+     "size": 128,
+     "y": 330,
+     "go": "hold"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "I'm {name}Flexus Maximus. Stay {flex}flexible, mortal.",
+   "emph": [
+    "Flexus",
+    "Maximus",
+    "flexible"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_hips",
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      112,
+      0
+     ],
+     "span": 132,
+     "az": 60,
+     "el": 2,
+     "cy": 900,
+     "drift": 10,
+     "push": 0.06,
+     "to": {
+      "l": [
+       4,
+       130,
+       0
+      ],
+      "span": 78,
+      "go": "flex+2.5",
+      "dur": 0.35
+     }
+    },
+    "dance": {
+     "moves": [
+      "disco",
+      "pecs"
+     ],
+     "go": "flex",
+     "beats": 4
+    }
+   }
+  }
+ ],
+ "notes": "Intro of the character. Half-kneeling hip flexor stretch, doorway chest stretch (one arm), standing side reach: 30 s per side (usual range 20–60 s)."
+}

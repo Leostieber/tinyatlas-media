@@ -15,7 +15,7 @@ function heroBody(j, { boots = false, cloth = 0.44, hem = 13.4 } = {}) {
     const L_ = { m: 'lats', grp: k > 0 ? 1 : 2 }; cap(T, at(S[2], -7.4, 2, 4.6 * k), arm(-4.8, -10.0, -3.2), 2.6, 4.6, { bulge: 2.4, ...L_ }); cap(T, at(S[4], -5.8, -1, 10.6 * k), arm(-3.0, -11.0, -1.0), 2.4, 4.6, { bulge: 2.6, ...L_ }); cap(T, at(S[5], -2.8, 0, 14.2 * k), arm(-1.2, -11.0, -0.6), 1.9, 3.8, { bulge: 1.8, ...L_ });
     cap(T, at(S[1], -8.0, 0, 3.4 * k), at(S[5], -9.0, 0, 3.6 * k), 2.9, 2.2, { bulge: 1.3, m: 'lowerBack' });
     // chest: one fan from collar bone and breastbone to the arm, hard lower edge
-    const C_ = { m: 'chest', grp: k > 0 ? 3 : 4 }; cap(T, at(S[9], 6.6, 0.4, 3.0 * k), arm(4.2, 0.2, -1.2), 2.8, 2.6, { bulge: 1.5, ...C_ }); cap(T, at(S[8], 9.6, 0.2, 3.7 * k), arm(4.8, -2.8, -1.0), 3.9, 2.8, { bulge: 2.2, ...C_ }); cap(T, at(S[7], 10.9, 1.2, 4.2 * k), arm(4.6, -5.6, -1.4), 4.2, 2.6, { bulge: 2.7, ...C_ }); cap(T, at(S[7], 10.9, -1.0, 5.6 * k), arm(3.8, -8.4, -3.4), 3.6, 2.4, { bulge: 2.3, ...C_ });
+    const C_ = { m: 'chest', grp: k > 0 ? 3 : 4 }; const pk = (j.pec || [0, 0])[k > 0 ? 0 : 1], pu = pk * 4.6, pb = pk * 2.4; cap(T, at(S[9], 6.6, 0.4 + pu * 0.4, 3.0 * k), arm(4.2, 0.2, -1.2), 2.8, 2.6, { bulge: 1.5, ...C_ }); cap(T, at(S[8], 9.6 + pk * 1.5, 0.2 + pu * 0.8, 3.7 * k), arm(4.8, -2.8, -1.0), 3.9, 2.8, { bulge: 2.2 + pb * 0.7, ...C_ }); cap(T, at(S[7], 10.9 + pk * 1.7, 1.2 + pu, 4.2 * k), arm(4.6, -5.6, -1.4), 4.2, 2.6, { bulge: 2.7 + pb, ...C_ }); cap(T, at(S[7], 10.9 + pk * 1.7, -1.0 + pu * 1.3, 5.6 * k), arm(3.8, -8.4, -3.4), 3.6, 2.4, { bulge: 2.3 + pb, ...C_ });
     cap(T, at(S[10], 3.2, -2.4, 2.0 * k), arm(1.4, 4.6, -4), 1.25, 1.35);                                                                     // collar bone
     // abs: five rows of flat bricks
     [[6, 11.0, -1.6, 5.0, 1.5], [5, 10.6, -1.6, 5.3, 0.9], [4, 10.0, -1.9, 5.2, 0.4], [3, 9.3, -2.2, 4.8, 0], [2, 8.9, -2.6, 4.2, -0.4]].forEach(([i, g, u, w, up]) => cap(T, at(S[i], g, u, 2.35 * k), at(S[i], g - 0.75, u + up, w * k), 2.62, 2.45, { flat: [S[i].f, 0.74], m: 'abs' }));
@@ -29,7 +29,7 @@ function heroBody(j, { boots = false, cloth = 0.44, hem = 13.4 } = {}) {
     const ql = 1 - 0.25 * kf, hl = 1 + 0.35 * kf;
     cap(p, H, K, 7.8, 5.0); ell(p, th(1.0, 2.2, 0), [tf, tu, lat], [4.3, 4.6, 4.5]);
     cap(p, th(0.05, 5.2, 0.8), th(0.86, 3.9, 0.2), 3.2, 1.8, { bulge: 2.6 * ql, m: 'quad', ref: lat }); cap(p, th(0.1, 2.0, 6.4), th(0.91, 2.6, 3.6), 3.4, 2.0, { bulge: 2.9 * ql, m: 'quad', ref: tf }); cap(p, th(0.44, 3.0, -4.0), th(0.97, 3.0, -3.3), 2.2, 2.9, { bulge: 2.1 * ql, m: 'quad', ref: tf });
-    cap(p, th(0.05, -4.4, 3.0), th(1.03, -3.0, 3.4), 3.2, 1.3, { bulge: 2.6 * hl, m: 'hamstring', ref: lat }); cap(p, th(0.05, -4.6, -2.2), th(1.04, -3.0, -3.3), 3.2, 1.3, { bulge: 2.6 * hl, m: 'hamstring', ref: lat }); cap(p, th(0.03, 0.8, -4.6), th(0.62, 0.4, -3.4), 3.6, 1.8, { bulge: 1.7, m: 'adductor', ref: tf });
+    cap(p, th(0.05, -4.4, 3.0), th(1.03, -3.0, 3.4), 3.2, 1.3, { bulge: 2.6 * hl, m: 'hamstring', ref: lat }); cap(p, th(0.05, -4.6, -2.2), th(1.04, -3.0, -3.3), 3.2, 1.3, { bulge: 2.6 * hl, m: 'hamstring', ref: lat }); cap(p, th(0.03, 0.8, -4.6), th(0.62, 0.4, -3.4), 3.6, 1.8, { bulge: 1.7, m: 'adductor', ref: tf }); cap(p, th(0.36, -0.6, -4.4), th(0.99, -1.4, -3.7), 2.3, 1.3, { bulge: 1.0, m: 'adductor', ref: tf });
     cap(p, at(j.pel, 6.4, 10, 9.6 * k), th(0.2, 5.6, 2.2), 2.6, 1.9, { bulge: 1.1, m: 'hipFlexor' }); cap(T, at(j.pel, -7.8, 8.5, 6.2 * k), add(add(H, tf, -5.4), lat, 2.0), 5.2, 5.6, { bulge: 2.6, m: 'glute' }); cap(T, at(j.pel, -2.8, 14, 11 * k), add(H, lat, 5.6), 3.0, 3.6, { bulge: 1.2, m: 'glute' });
     const q = p + 1, cb = 1 + 0.2 * kf; cap(q, K, An, 4.4, 3.4); cap(q, shn(0.05, -3.1, 2.5), shn(0.5, -2.9, 1.5), 2.3, 1.3, { bulge: 2.9 * cb, m: 'calf', ref: sf }); cap(q, shn(0.05, -3.1, -2.4), shn(0.56, -2.9, -1.5), 2.4, 1.3, { bulge: 3.1 * cb, m: 'calf', ref: sf }); cap(q, shn(0.28, -1.6, 1.8), shn(0.84, -2.2, 0.5), 2.6, 1.4, { bulge: 1.2, m: 'calf', ref: sr }); cap(q, shn(0.08, 2.3, 1.8), shn(0.78, 1.8, 0.6), 2.0, 1.1, { bulge: 1.0, m: 'shin', ref: sr });
     const fd = l.fd, fu = l.fu, fr = norm(cross(fd, fu)), ft = (f, u, r) => add(add(add(An, fd, f), fu, u), fr, r), toe = l.td ? (f, u, r) => add(add(add(ft(12.4, -6.1, 0), l.td, f - 12.4), [0, 1, 0], u + 6.1), fr, r) : ft;
@@ -61,6 +61,6 @@ function restMap(j) {
 }
 const ST = { KB: 2.6, KM: 0.42, KBM: 0.6, KG: 2.3, ksh: 1.7, sh1: 16, hip1: 22, hem: 1 };
 export const LOOK = {
-  flexander: { st: { ...ST, fold: 0.55 }, build: j => heroBody(j, { cloth: 0.5, hem: 14.6 }), rest: restMap },
+  flexus: { st: { ...ST, fold: 0.55 }, build: j => heroBody(j, { cloth: 0.5, hem: 14.6 }), rest: restMap },
   jack: { st: { ...ST, fold: 0.12 }, build: j => heroBody(j, { boots: true, cloth: 0.5, hem: 13.2 }), rest: restMap },
 };

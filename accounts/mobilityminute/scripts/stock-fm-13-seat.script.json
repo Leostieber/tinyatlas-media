@@ -1,0 +1,348 @@
+{
+ "name": "stock-fm-13-seat",
+ "module": "figure3d.js",
+ "narration": 2,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "70,10,14"
+ },
+ "voice": "bm_george",
+ "speed": 0.94,
+ "pause": {
+  "sentence": 0.37,
+  "comma": 0.2
+ },
+ "lead_in": 0.08,
+ "tail": 3.3,
+ "caption_y": 1440,
+ "music": {
+  "bpm": 102,
+  "key": 62,
+  "mood": "playful",
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 MOVES · 20 SECONDS EACH",
+ "title": "New year.\n*Same chair?*",
+ "title_until": "you-0.15",
+ "sfx": [
+  {
+   "at": "chair",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "stay",
+   "fx": "pop"
+  },
+  {
+   "at": "one+0.3",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "two+0.3",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "three+0.35",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "twenty",
+   "fx": "boom",
+   "gain": 0.45
+  },
+  {
+   "at": "flex",
+   "fx": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "New year. Same {chair}chair?",
+   "emph": [
+    "chair"
+   ],
+   "show": {
+    "pose": "f_slouch",
+    "to": "f_sit",
+    "go": "chair-0.1",
+    "dur": 0.8,
+    "look": "cam",
+    "look_go": "chair-0.2",
+    "props": {
+     "plinth": {},
+     "colonnade": {},
+     "block": {}
+    },
+    "cam": {
+     "l": [
+      10,
+      84,
+      0
+     ],
+     "span": 116,
+     "az": 46,
+     "el": 4,
+     "cy": 930,
+     "drift": 12,
+     "push": 0.14
+    },
+    "focus": {}
+   }
+  },
+  {
+   "id": "you",
+   "say": "{you}Fine. {stay}Don't even get up.",
+   "emph": [
+    "Don't"
+   ],
+   "show": {
+    "pose": "f_sit",
+    "look": "cam",
+    "face": "happy",
+    "cam": {
+     "l": [
+      6,
+      104,
+      0
+     ],
+     "span": 84,
+     "az": 50,
+     "el": 2,
+     "cy": 900,
+     "drift": 8,
+     "push": 0.1,
+     "dur": 0.5
+    }
+   }
+  },
+  {
+   "id": "one",
+   "say": "{one}One, reach for the {gods}gods.",
+   "emph": [
+    "gods"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_sit",
+    "to": "f_sit_reach",
+    "go": "one+0.3",
+    "dur": 0.9,
+    "cam": {
+     "l": [
+      8,
+      100,
+      0
+     ],
+     "span": 128,
+     "az": 40,
+     "el": 2,
+     "cy": 900,
+     "drift": 14,
+     "push": 0.12
+    },
+    "focus": [
+     "lats"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 1,
+     "text": "REACH UP",
+     "at": [
+      -2,
+      104,
+      18
+     ],
+     "x": 270,
+     "y": 760,
+     "go": "gods-0.3"
+    }
+   }
+  },
+  {
+   "id": "two",
+   "say": "{two}Two, turn and look {behind}behind you.",
+   "emph": [
+    "turn"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_sit",
+    "to": "f_sit_twist",
+    "go": "two+0.3",
+    "dur": 1.0,
+    "look": 40,
+    "cam": {
+     "l": [
+      8,
+      86,
+      0
+     ],
+     "span": 106,
+     "az": 36,
+     "el": 4,
+     "cy": 900,
+     "drift": 14,
+     "push": 0.12
+    },
+    "focus": [
+     "obliques"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 2,
+     "text": "TURN",
+     "at": [
+      8,
+      86,
+      12
+     ],
+     "x": 790,
+     "y": 700,
+     "go": "behind-0.4"
+    }
+   }
+  },
+  {
+   "id": "three",
+   "say": "{three}Three, fold down {breathe}and breathe.",
+   "emph": [
+    "fold"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_sit",
+    "to": "f_sit_fold",
+    "go": "three+0.35",
+    "dur": 1.1,
+    "cam": {
+     "l": [
+      16,
+      60,
+      0
+     ],
+     "span": 112,
+     "az": 28,
+     "el": 6,
+     "cy": 900,
+     "drift": 14,
+     "push": 0.12
+    },
+    "focus": [
+     "lowerBack",
+     "lats"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 3,
+     "text": "LET GO",
+     "at": "lowerBack",
+     "x": 300,
+     "y": 600,
+     "go": "breathe"
+    }
+   }
+  },
+  {
+   "id": "hold",
+   "say": "{twenty}Twenty seconds each. {min}One minute.",
+   "emph": [
+    "Thirty",
+    "Twenty"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_stand",
+    "talk": false,
+    "frieze": [
+     "f_sit_reach",
+     "f_sit_twist",
+     "f_sit_fold"
+    ],
+    "cam": {
+     "l": [
+      -122,
+      92,
+      0
+     ],
+     "span": 142,
+     "az": 20,
+     "el": 3,
+     "cy": 880,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       126,
+       78,
+       0
+      ],
+      "az": -20
+     }
+    },
+    "focus": {},
+    "big": {
+     "text": "20 SEC EACH",
+     "size": 128,
+     "y": 330,
+     "go": "hold"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Same time tomorrow. Stay {flex}flexible, mortal.",
+   "emph": [
+    "tomorrow",
+    "flexible"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_hips",
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      112,
+      0
+     ],
+     "span": 132,
+     "az": 60,
+     "el": 2,
+     "cy": 900,
+     "drift": 10,
+     "push": 0.06
+    },
+    "dance": {
+     "moves": [
+      "roof",
+      "disco"
+     ],
+     "go": "flex",
+     "beats": 4
+    }
+   }
+  }
+ ],
+ "notes": "Seated overhead reach, seated rotation, seated forward fold (come up slowly): 20 s each, one minute in total."
+}

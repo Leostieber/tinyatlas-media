@@ -1,0 +1,350 @@
+{
+ "name": "stock-fm-14-back",
+ "module": "figure3d.js",
+ "narration": 2,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "70,10,14"
+ },
+ "voice": "bm_george",
+ "speed": 0.94,
+ "pause": {
+  "sentence": 0.37,
+  "comma": 0.2
+ },
+ "lead_in": 0.08,
+ "tail": 3.3,
+ "caption_y": 1440,
+ "music": {
+  "bpm": 104,
+  "key": 57,
+  "mood": "playful",
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 MOVES · 30 SECONDS EACH",
+ "title": "Back like\n*a rock?*",
+ "title_until": "you-0.15",
+ "sfx": [
+  {
+   "at": "mine-0.2",
+   "fx": "boom",
+   "gain": 0.45
+  },
+  {
+   "at": "you",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "one",
+   "fx": "step"
+  },
+  {
+   "at": "drop",
+   "fx": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "at": "two",
+   "fx": "step"
+  },
+  {
+   "at": "three",
+   "fx": "step"
+  },
+  {
+   "at": "thirty",
+   "fx": "boom",
+   "gain": 0.45
+  },
+  {
+   "at": "flex",
+   "fx": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Back like a rock? {mine}Mine is one.",
+   "emph": [
+    "Mine"
+   ],
+   "show": {
+    "pose": "f_back",
+    "to": "f_flex",
+    "go": "mine-0.3",
+    "dur": 0.7,
+    "talk": false,
+    "props": {
+     "plinth": {}
+    },
+    "cam": {
+     "l": [
+      -2,
+      124,
+      0
+     ],
+     "span": 104,
+     "az": -128,
+     "el": 3,
+     "cy": 930,
+     "drift": -16,
+     "push": 0.14
+    },
+    "focus": {}
+   }
+  },
+  {
+   "id": "you",
+   "say": "{you}Yours should bend.",
+   "emph": [
+    "bend"
+   ],
+   "show": {
+    "pose": "f_point",
+    "look": "cam",
+    "cam": {
+     "l": [
+      6,
+      132,
+      4
+     ],
+     "span": 92,
+     "az": 58,
+     "el": 2,
+     "cy": 900,
+     "drift": 6,
+     "push": 0.1,
+     "dur": 0.5
+    },
+    "cut": true
+   }
+  },
+  {
+   "id": "one",
+   "say": "{one}One, round your back, {drop}then let it drop.",
+   "emph": [
+    "round"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_cat",
+    "to": "f_cow",
+    "go": "drop-0.1",
+    "dur": 1.0,
+    "cam": {
+     "l": [
+      16,
+      42,
+      0
+     ],
+     "span": 116,
+     "az": 20,
+     "el": 6,
+     "cy": 900,
+     "drift": 14,
+     "push": 0.12
+    },
+    "focus": [
+     "lowerBack",
+     "upperBack"
+    ],
+    "cue": {
+     "n": 1,
+     "text": "UP AND DOWN",
+     "at": "lowerBack",
+     "x": 380,
+     "y": 560,
+     "go": "one+0.4"
+    }
+   }
+  },
+  {
+   "id": "two",
+   "say": "{two}Two, elbows on a seat, {sink}chest down.",
+   "emph": [
+    "chest"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_kneelseat",
+    "to": "f_sink",
+    "go": "sink-0.35",
+    "dur": 0.9,
+    "props": {
+     "plinth": {},
+     "colonnade": {},
+     "block": {
+      "x": 82
+     }
+    },
+    "cam": {
+     "l": [
+      32,
+      48,
+      0
+     ],
+     "span": 138,
+     "az": 18,
+     "el": 7,
+     "cy": 900,
+     "drift": 12,
+     "push": 0.12
+    },
+    "focus": [
+     "lats"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 2,
+     "text": "CHEST DOWN",
+     "at": "upperBack",
+     "x": 330,
+     "y": 560,
+     "go": "sink"
+    }
+   }
+  },
+  {
+   "id": "three",
+   "say": "{three}Three, hips to heels, {long}arms long.",
+   "emph": [
+    "heels"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_four",
+    "to": "f_child",
+    "go": "three+0.35",
+    "dur": 1.1,
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "cam": {
+     "l": [
+      4,
+      34,
+      0
+     ],
+     "span": 122,
+     "az": 28,
+     "el": 9,
+     "cy": 900,
+     "drift": 14,
+     "push": 0.12
+    },
+    "focus": [
+     "lats",
+     "lowerBack"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 3,
+     "text": "ARMS LONG",
+     "at": "hand",
+     "x": 800,
+     "y": 700,
+     "go": "long"
+    }
+   }
+  },
+  {
+   "id": "hold",
+   "say": "{thirty}Thirty seconds {each}each.",
+   "emph": [
+    "Thirty",
+    "Twenty"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_stand",
+    "talk": false,
+    "frieze": [
+     "f_cat",
+     "f_sink",
+     "f_child"
+    ],
+    "cam": {
+     "l": [
+      -124,
+      78,
+      0
+     ],
+     "span": 142,
+     "az": 20,
+     "el": 3,
+     "cy": 880,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       122,
+       78,
+       0
+      ],
+      "az": -20
+     }
+    },
+    "focus": {},
+    "big": {
+     "text": "30 SEC EACH",
+     "size": 128,
+     "y": 330,
+     "go": "hold"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Send this to a desk friend. Stay {flex}flexible, mortal.",
+   "emph": [
+    "Send",
+    "flexible"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_hips",
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      112,
+      0
+     ],
+     "span": 132,
+     "az": 60,
+     "el": 2,
+     "cy": 900,
+     "drift": 10,
+     "push": 0.06
+    },
+    "dance": {
+     "moves": [
+      "disco",
+      "pharaoh"
+     ],
+     "go": "flex",
+     "beats": 4
+    }
+   }
+  }
+ ],
+ "notes": "Cat-cow, kneeling lat and upper back stretch with the elbows on a seat, child's pose: 30 s each."
+}

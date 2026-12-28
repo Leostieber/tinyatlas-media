@@ -1,0 +1,357 @@
+{
+ "name": "stock-fm-12-legs",
+ "module": "figure3d.js",
+ "narration": 2,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "70,10,14"
+ },
+ "voice": "bm_george",
+ "speed": 0.94,
+ "pause": {
+  "sentence": 0.37,
+  "comma": 0.2
+ },
+ "lead_in": 0.08,
+ "tail": 3.3,
+ "caption_y": 1440,
+ "music": {
+  "bpm": 106,
+  "key": 53,
+  "mood": "playful",
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 MOVES · 30 SECONDS EACH",
+ "title": "Stiff legs?\n*Try these.*",
+ "title_until": "you-0.15",
+ "sfx": [
+  {
+   "at": "hook+0.1",
+   "fx": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "at": "you",
+   "fx": "pop"
+  },
+  {
+   "at": "one",
+   "fx": "step"
+  },
+  {
+   "at": "two",
+   "fx": "step"
+  },
+  {
+   "at": "three",
+   "fx": "step"
+  },
+  {
+   "at": "heel",
+   "fx": "step"
+  },
+  {
+   "at": "thirty",
+   "fx": "boom",
+   "gain": 0.45
+  },
+  {
+   "at": "flex",
+   "fx": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "My {legs}legs are two thousand years old.",
+   "emph": [
+    "thousand"
+   ],
+   "show": {
+    "pose": "f_hips",
+    "to": "f_flex",
+    "go": "hook+0.1",
+    "dur": 0.7,
+    "look": "cam",
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      104,
+      0
+     ],
+     "span": 152,
+     "az": 58,
+     "el": 1,
+     "cy": 985,
+     "drift": 12,
+     "push": 0.1
+    },
+    "focus": {}
+   }
+  },
+  {
+   "id": "you",
+   "say": "{you}Why do yours feel older?",
+   "emph": [
+    "yours"
+   ],
+   "show": {
+    "pose": "f_point",
+    "look": "cam",
+    "cam": {
+     "l": [
+      6,
+      132,
+      4
+     ],
+     "span": 92,
+     "az": 58,
+     "el": 2,
+     "cy": 900,
+     "drift": 6,
+     "push": 0.1,
+     "dur": 0.5
+    }
+   }
+  },
+  {
+   "id": "one",
+   "say": "{one}One, grab an ankle, {knee}knee down.",
+   "emph": [
+    "knee"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "j_tree",
+    "to": "j_quad",
+    "go": "one+0.3",
+    "dur": 1.0,
+    "props": {
+     "plinth": {},
+     "colonnade": {},
+     "column": {
+      "x": 65
+     }
+    },
+    "cam": {
+     "l": [
+      8,
+      92,
+      0
+     ],
+     "span": 126,
+     "az": 22,
+     "el": 4,
+     "cy": 890,
+     "drift": 12,
+     "push": 0.12
+    },
+    "focus": [
+     "near:quad"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 1,
+     "text": "KNEE DOWN",
+     "at": "knee",
+     "x": 760,
+     "y": 1150,
+     "go": "knee"
+    }
+   }
+  },
+  {
+   "id": "two",
+   "say": "{two}Two, heel up, {back}flat back.",
+   "emph": [
+    "flat"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "j_heel",
+    "to": "j_hinge",
+    "go": "back-0.3",
+    "dur": 0.8,
+    "props": {
+     "plinth": {},
+     "colonnade": {},
+     "block": {
+      "x": 78
+     }
+    },
+    "cam": {
+     "l": [
+      28,
+      84,
+      0
+     ],
+     "span": 130,
+     "az": 18,
+     "el": 4,
+     "cy": 900,
+     "drift": 12,
+     "push": 0.12
+    },
+    "focus": [
+     "near:hamstring"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 2,
+     "text": "FLAT BACK",
+     "at": "upperBack",
+     "x": 300,
+     "y": 480,
+     "go": "back"
+    }
+   }
+  },
+  {
+   "id": "three",
+   "say": "{three}Three, push the column, {heel}heel down.",
+   "emph": [
+    "heel"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "j_push",
+    "to": "j_calf",
+    "go": "heel-0.2",
+    "dur": 0.7,
+    "props": {
+     "plinth": {},
+     "colonnade": {},
+     "column": {
+      "x": 65
+     }
+    },
+    "cam": {
+     "l": [
+      8,
+      84,
+      0
+     ],
+     "span": 126,
+     "az": 16,
+     "el": 4,
+     "cy": 890,
+     "drift": 12,
+     "push": 0.12
+    },
+    "focus": [
+     "near:calf"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 3,
+     "text": "HEEL DOWN",
+     "at": "heel",
+     "x": 330,
+     "y": 1110,
+     "go": "heel"
+    }
+   }
+  },
+  {
+   "id": "hold",
+   "say": "{thirty}Thirty seconds {each}each leg.",
+   "emph": [
+    "Thirty",
+    "Twenty"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_stand",
+    "talk": false,
+    "frieze": [
+     "j_quad",
+     "j_hinge",
+     "j_calf"
+    ],
+    "cam": {
+     "l": [
+      -126,
+      100,
+      0
+     ],
+     "span": 142,
+     "az": 20,
+     "el": 3,
+     "cy": 880,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       118,
+       100,
+       0
+      ],
+      "az": -20
+     }
+    },
+    "focus": {},
+    "big": {
+     "text": "30 SEC EACH",
+     "size": 128,
+     "y": 330,
+     "go": "hold"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Save this for leg day. Stay {flex}flexible, mortal.",
+   "emph": [
+    "Save",
+    "flexible"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_hips",
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      112,
+      0
+     ],
+     "span": 132,
+     "az": 60,
+     "el": 2,
+     "cy": 900,
+     "drift": 10,
+     "push": 0.06
+    },
+    "dance": {
+     "moves": [
+      "march",
+      "twist"
+     ],
+     "go": "flex",
+     "beats": 4
+    }
+   }
+  }
+ ],
+ "notes": "Standing quadriceps stretch with support, standing hamstring stretch with the heel on a seat and a flat back, standing calf stretch: 30 s per leg."
+}

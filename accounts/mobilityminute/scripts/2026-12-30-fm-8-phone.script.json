@@ -1,0 +1,378 @@
+{
+ "name": "2026-12-30-fm-8-phone",
+ "module": "figure3d.js",
+ "narration": 2,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "70,10,14"
+ },
+ "voice": "bm_george",
+ "speed": 0.94,
+ "pause": {
+  "sentence": 0.37,
+  "comma": 0.2
+ },
+ "lead_in": 0.08,
+ "tail": 3.3,
+ "caption_y": 1440,
+ "music": {
+  "bpm": 100,
+  "key": 58,
+  "mood": "playful",
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 MOVES · 30 SECONDS EACH",
+ "title": "Phone neck?\n*Look up.*",
+ "title_until": "neck-0.15",
+ "sfx": [
+  {
+   "at": "mortal-0.35",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "neck",
+   "fx": "pop"
+  },
+  {
+   "at": "one",
+   "fx": "step"
+  },
+  {
+   "at": "slide-0.2",
+   "fx": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "at": "two",
+   "fx": "step"
+  },
+  {
+   "at": "three",
+   "fx": "step"
+  },
+  {
+   "at": "thirty",
+   "fx": "boom",
+   "gain": 0.45
+  },
+  {
+   "at": "flex",
+   "fx": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Look up from your phone, {mortal}mortal.",
+   "emph": [
+    "mortal"
+   ],
+   "show": {
+    "pose": "f_text",
+    "to": "f_text_up",
+    "go": "mortal-0.35",
+    "dur": 0.6,
+    "look": "cam",
+    "look_go": "mortal-0.35",
+    "props": {
+     "plinth": {},
+     "colonnade": {},
+     "phone": {
+      "hands": [
+       9,
+       13,
+       0
+      ]
+     }
+    },
+    "cam": {
+     "l": [
+      6,
+      126,
+      0
+     ],
+     "span": 96,
+     "az": 56,
+     "el": 3,
+     "cy": 930,
+     "drift": 10,
+     "push": 0.14
+    },
+    "focus": {
+     "neck": 0.8
+    }
+   }
+  },
+  {
+   "id": "neck",
+   "say": "{neck}Three moves for that neck.",
+   "emph": [
+    "neck"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_headfwd",
+    "cam": {
+     "l": [
+      4,
+      152,
+      0
+     ],
+     "span": 58,
+     "az": 14,
+     "el": 3,
+     "cy": 900,
+     "drift": 14,
+     "push": 0.12
+    },
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "focus": [
+     "neck",
+     "trap"
+    ]
+   }
+  },
+  {
+   "id": "one",
+   "say": "{one}One, slide your head {slide}straight back.",
+   "emph": [
+    "back"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_headfwd",
+    "to": "f_tuck",
+    "go": "slide-0.35",
+    "dur": 0.8,
+    "cam": {
+     "l": [
+      4,
+      146,
+      0
+     ],
+     "span": 76,
+     "az": 8,
+     "el": 2,
+     "cy": 900,
+     "drift": 10,
+     "push": 0.1
+    },
+    "focus": [
+     "neck"
+    ],
+    "ramp": true,
+    "arrow": {
+     "pts": [
+      [
+       40,
+       164,
+       0
+      ],
+      [
+       22,
+       164,
+       0
+      ]
+     ],
+     "go": "slide-0.3",
+     "until": "slide+1.0"
+    },
+    "cue": {
+     "n": 1,
+     "text": "SLIDE BACK",
+     "at": "chin",
+     "x": 800,
+     "y": 1010,
+     "go": "slide"
+    }
+   }
+  },
+  {
+   "id": "two",
+   "say": "{two}Two, ear to shoulder. {pull}Don't pull.",
+   "emph": [
+    "shoulder"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_neck",
+    "to": "f_ear",
+    "go": "two+0.4",
+    "dur": 0.9,
+    "look": "cam",
+    "cam": {
+     "l": [
+      2,
+      144,
+      0
+     ],
+     "span": 82,
+     "az": 70,
+     "el": 2,
+     "cy": 900,
+     "drift": 10,
+     "push": 0.1
+    },
+    "focus": [
+     "near:neck",
+     "near:trap"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 2,
+     "text": "EAR TO SHOULDER",
+     "at": [
+      0,
+      150,
+      13
+     ],
+     "x": 330,
+     "y": 470,
+     "go": "two+0.6"
+    }
+   }
+  },
+  {
+   "id": "three",
+   "say": "{three}Three, hands behind you, {chest}chest up.",
+   "emph": [
+    "chest"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_back",
+    "to": "f_behind",
+    "go": "three+0.35",
+    "dur": 1.0,
+    "look": 20,
+    "cam": {
+     "l": [
+      0,
+      124,
+      0
+     ],
+     "span": 98,
+     "az": 46,
+     "el": 3,
+     "cy": 890,
+     "drift": 14,
+     "push": 0.12
+    },
+    "focus": [
+     "chest"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 3,
+     "text": "CHEST UP",
+     "at": "chest",
+     "x": 790,
+     "y": 1080,
+     "go": "chest"
+    }
+   }
+  },
+  {
+   "id": "hold",
+   "say": "{thirty}Thirty seconds {each}each.",
+   "emph": [
+    "Thirty",
+    "Twenty"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_stand",
+    "talk": false,
+    "frieze": [
+     "f_tuck",
+     "f_ear",
+     "f_behind"
+    ],
+    "cam": {
+     "l": [
+      -122,
+      108,
+      0
+     ],
+     "span": 142,
+     "az": 20,
+     "el": 3,
+     "cy": 880,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       122,
+       108,
+       0
+      ],
+      "az": -20
+     }
+    },
+    "focus": {},
+    "big": {
+     "text": "30 SEC EACH",
+     "size": 128,
+     "y": 330,
+     "go": "hold"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Save this. {flex}Then put the phone down.",
+   "emph": [
+    "Save",
+    "phone",
+    "down"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_hips",
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      112,
+      0
+     ],
+     "span": 132,
+     "az": 60,
+     "el": 2,
+     "cy": 900,
+     "drift": 10,
+     "push": 0.06
+    },
+    "dance": {
+     "moves": [
+      "pharaoh",
+      "roof"
+     ],
+     "go": "flex",
+     "beats": 4
+    }
+   }
+  }
+ ],
+ "notes": "Chin tucks (cervical retraction, slow), gentle neck side bend without pulling, hands clasped behind the back with the chest up: 30 s each."
+}

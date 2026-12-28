@@ -74,4 +74,66 @@ P.j_calf = { pelvis: [-5, 85], torso: 17, flex: -4, gaze: 4, legs: { near: { at:
 const trf = { hand: [45, 132, 16], pole: [-0.3, -1, 0.55], fingers: [0.25, 1, 0.05], palm: [1, -0.1, -0.35], grip: 0.12 };
 P.j_tree = { ...P.f_stand, arms: { near: {}, far: trf } };
 P.j_quad = { pelvis: [1, 94], torso: 0, flex: -2, legs: { near: { knee: [-5, 50, 12], shin: 206, toes: -235 }, far: { at: [0, 11], yaw: 6 } }, arms: { near: { hand: [-29, 97, 17], pole: [-1, 0.1, 0.5], fingers: [-0.25, -1, -0.1], palm: [0.9, -0.1, -0.35], grip: 0.9 }, far: trf } };
+// ---- Flexus Maximus, week 1: legs (j_ poses with {column:{x:65}} / {block:{x:78}}), neck, hips, seat, back
+P.f_text = { pelvis: [-1, 94], torso: 4, flex: 18, gaze: 38, headFwd: 5, legs: hf(), arms: { both: { hand: [27, 118, 5.5], pole: [-0.5, -1, 0.7], fingers: [0.55, 0.8, -0.1], palm: [0.1, 0.1, -1], grip: 0.75 } } };
+P.f_text_up = { ...P.f_text, flex: 4, torso: 1, gaze: 0, headFwd: 1 };
+P.f_headfwd = { ...P.f_stand, torso: 1, flex: 14, headFwd: 9, gaze: -4 };
+P.f_tuck = { ...P.f_stand, torso: -1, flex: -2, headFwd: -3, gaze: 6 };
+P.f_ear = { ...P.f_stand, tilt: -30, shrug: -1.5 };
+P.f_neck = { ...P.f_stand, flex: 2 };
+P.f_behind = { ...P.f_stand, torso: -3, flex: -24, protract: -4, gaze: -10, arms: { both: { hand: [-23, 101, 6], pole: [-1, 0.2, 0.8], fingers: [-0.3, -1, -0.35], palm: [0.6, 0, -0.8], grip: 0.7 } } };
+P.f_back = { ...P.f_stand, arms: { both: { sh: -6, el: 14, out: 13 } } };
+const sq2 = { both: { at: [8, 20], yaw: 28, pole: [1, 0.35, 0.75] } };
+P.f_wide = { pelvis: [0, 92.5], legs: sq2, arms: { both: { sh: 40, el: 60, out: 6 } } };
+P.f_squat = { pelvis: [-15, 31], torso: 25, flex: 12, gaze: 2, legs: sq2, arms: { both: { sh: 80, el: 6, out: 4, grip: 0.1 } } };
+const wide = { near: { at: [0, 50], yaw: 8, pole: [1, 0.1, 0.3] }, far: { at: [0, 34], yaw: 24, pole: [1, 0.2, 0.55] } };
+P.f_astride = { pelvis: [-2, 80, 8], torso: 4, legs: wide, arms: { near: hip, far: { ...hip, hand: [4, 88, 15] } } };
+P.f_astride.arms.near = { ...hip, hand: [4, 88, 31] };
+P.f_sidelunge = { pelvis: [-15, 59, -23], torso: 26, flex: 4, gaze: 6, legs: wide, arms: { near: { hand: [27, 96, -17], pole: [-0.2, -1, 0.8], fingers: [0.4, 0.8, -0.6], palm: [0, 0, -1], grip: 0.7 }, far: { hand: [27, 96, 28], pole: [-0.2, -1, 0.8], fingers: [0.4, 0.8, -0.6], palm: [0, 0, -1], grip: 0.7 } } };
+const lap2 = { both: { hand: [25, 68.5, 15], pole: [-1, -0.2, 0.6], fingers: [1, -0.25, 0], palm: [0, -1, 0], grip: 0.25 } }, seat = { both: { at: [38, 13], yaw: 10 } };
+P.f_slouch = { pelvis: [2, 57], torso: 14, flex: 48, headFwd: 6, gaze: 14, legs: seat, arms: { both: { ...lap2.both, hand: [31, 69, 14] } } };
+P.f_sit = { pelvis: [0, 57.3], torso: 0, flex: 0, legs: seat, arms: lap2 };
+P.f_sit_reach = { ...P.f_sit, torso: -2, flex: -8, gaze: -8, arms: { both: { hand: [1, 159, 5.5], pole: [0.3, 0, 1], fingers: [0, 1, 0], palm: [0, 0, -1], grip: 0.1 } } };
+P.f_sit_twist = { ...P.f_sit, twist: -42, flex: -4, arms: { near: { hand: [-15, 52.5, 20], pole: [-1, 0.1, 0.6], fingers: [-0.6, -0.5, 0.5], palm: [0, -1, 0], grip: 0.2 }, far: { hand: [27, 69, -13], pole: [0.2, -0.6, 1], fingers: [1, -0.2, -0.4], palm: [0, -1, 0], grip: 0.3 } } };
+P.f_sit_fold = { ...P.f_sit, torso: 80, flex: 54, gaze: 112, legs: { both: { at: [36, 19], yaw: 12 } }, arms: { both: { hand: [46, 18, 9], pole: [-0.6, 0.2, 1], fingers: [0.1, -1, 0], palm: [-0.4, 0, -1], grip: 0.3 } } };
+const four = { legs: { both: { knee: [0, 6.5, 11], shin: -90, toes: -176 } }, arms: { both: { hand: [47, 7, 21], pole: [-1, 0.1, 0.35], fingers: [1, -0.04, 0], palm: [0, -1, 0], grip: 0.04 } } };
+P.f_four = { pelvis: [0, 50.4], torso: 76, flex: 4, gaze: 78, ...four };
+P.f_cat = { pelvis: [2, 50.3], torso: 80, flex: 104, gaze: 142, ...four };
+P.f_cow = { pelvis: [-1, 50.4], torso: 79, flex: -44, gaze: 42, ...four };
+P.f_kneelseat = { ...P.kneel_chair, pelvis: [-1, 50.3], legs: four.legs, arms: { both: { hand: [65, 76, 6], pole: [1, -0.55, 0.35], fingers: [-0.35, 1, 0], palm: [0, 0, -1], grip: 0.05 } } };
+P.f_sink = { ...P.f_kneelseat, pelvis: [-5, 50], torso: 94, flex: -16, gaze: 84, arms: { both: { hand: [61, 76, 6], pole: [1, -0.55, 0.35], fingers: [-0.35, 1, 0], palm: [0, 0, -1], grip: 0.05 } } };
+P.f_child = { pelvis: [-39.3, 26.5], torso: 86, flex: 30, gaze: 106, legs: { both: { knee: [0, 6.5, 16], shin: [-1, 0, -0.28], toes: -176 } }, arms: { both: { hand: [56, 6, 17], pole: [-0.3, 1, 0.5], fingers: [1, -0.04, 0], palm: [0, -1, 0], grip: 0.04 } } };
+// ---- training. Calisthenics on {bar:{x:12}} (golden bar 226 cm high), at home (floor), gym with "db": true (dumbbells)
+const grip = { pole: [0.25, -1, 0.55], fingers: [0.25, 1, 0], palm: [1, -0.2, 0], grip: 1.05 }, hangLeg = (x, h) => ({ both: { ankle: [x, h, 7], toes: -38, pole: [1, 0.2, 0.1] } });
+P.t_reach = { ...P.f_stand, gaze: -12, arms: { both: { sh: 172, el: 4, out: 6, grip: 0.3 } } };
+P.t_hang = { pelvis: [7, 115.5], torso: 3, flex: -4, gaze: -6, legs: hangLeg(-4, 31), arms: { both: { hand: [9.5, 218, 29], ...grip } } };
+P.t_scap = { pelvis: [5, 120.5], torso: -2, flex: -16, shrug: -5, gaze: -14, legs: hangLeg(-7, 36), arms: { both: { hand: [9.5, 218, 29], ...grip } } };
+P.t_top = { pelvis: [-2, 168], torso: -8, flex: -14, gaze: -8, legs: hangLeg(-16, 78), arms: { both: { hand: [9.5, 218, 31], ...grip, pole: [0.1, -1, 0.7] } } };
+const toe = { both: { at: [-92, 8], yaw: 0, raise: 74 } }, palmDown = { fingers: [1, -0.04, 0], palm: [0, -1, 0], grip: 0.04 };
+P.t_push = { pelvis: [3.5, 46.5], torso: 69, flex: 0, gaze: 62, legs: toe, arms: { both: { hand: [46, 7, 25], pole: [-1, 0.2, 0.4], ...palmDown } } };
+P.t_push_low = { pelvis: [8.2, 28.5], torso: 81, flex: 0, gaze: 72, legs: toe, arms: { both: { hand: [46, 7, 27], pole: [-1, 0.6, 0.75], ...palmDown } } };
+P.t_plank = { pelvis: [7.4, 32], torso: 79, flex: 6, gaze: 74, legs: toe, arms: { both: { hand: [76, 5.5, 14], pole: [-0.6, -1, 0.15], fingers: [1, 0, -0.1], palm: [0, 0, -1], grip: 1.15 } } };
+P.t_plank_sag = { ...P.t_plank, pelvis: [8, 23], torso: 76, flex: -34, gaze: 60 };
+P.t_squat = { ...P.f_squat, pelvis: [-19, 44], torso: 33, flex: -4, gaze: 8 };
+const dl = { both: { at: [0, 13], yaw: 10 } }, dbh = (x, h, z, o = {}) => ({ both: { hand: [x, h, z], pole: [-1, 0.1, 0.35], fingers: [0.05, -1, 0], palm: [-1, 0, 0], grip: 1.15, ...o } });
+P.t_dl_top = { pelvis: [0, 94], torso: 0, flex: -6, legs: dl, arms: dbh(12, 84, 23) };
+P.t_dl_low = { pelvis: [-17, 89], torso: 64, flex: -8, gaze: 44, legs: dl, arms: dbh(21, 60, 21) };
+P.t_row = { pelvis: [-15, 87], torso: 56, flex: -8, gaze: 38, legs: dl, arms: dbh(25, 56, 22, { palm: [0, 0, -1] }) };
+P.t_row_up = { ...P.t_row, arms: dbh(8, 83, 25, { pole: [-1, 0.9, 0.35], palm: [0, 0, -1], fingers: [0.15, -1, 0] }) };
+const pr = (h, z, o) => ({ both: { hand: [6, h, z], pole: [0.35, -1, 0.5], fingers: [0.1, 1, 0], palm: [1, 0, 0], grip: 1.15, ...o } });
+P.t_press = { ...P.f_stand, flex: 0, torso: 0, arms: pr(152, 40) };
+P.t_press_up = { ...P.f_stand, flex: 0, torso: 0, gaze: -4, arms: pr(190, 27) };
+P.t_rack = { ...P.f_stand, arms: { both: { sh: 6, el: 108, out: 8, grip: 1.15 } } };
+// ---- carved relief at the end of a reel: "frieze": ["j_quad", "j_hinge", "j_calf"] (figure3d.js places the three on their panels). dx = shift to the middle, col/block = x of the prop in pose coordinates
+P.RELIEF = {
+  f_lunge: { dx: 4, focus: ['near:quad'] }, f_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_side: { dx: 0, ry: -62, focus: { 'near:lats': 1, 'near:obliques': 0.8 } },
+  j_quad: { dx: -22, col: 65, focus: ['near:quad'] }, j_hinge: { dx: -30, block: 78, focus: ['near:hamstring'] }, j_calf: { dx: -13, col: 65, focus: ['near:calf'] },
+  f_tuck: { dx: 0, focus: ['neck'] }, f_ear: { dx: 0, ry: -68, focus: ['near:neck', 'near:trap'] }, f_behind: { dx: 4, ry: -20, focus: ['chest'] },
+  f_squat: { dx: -8, focus: ['quad'] }, f_sidelunge: { dx: 4, ry: -76, focus: ['near:adductor', 'near:hamstring'] },
+  f_sit_reach: { dx: -10, block: 0, focus: ['lats'] }, f_sit_twist: { dx: -10, block: 0, focus: ['obliques'] }, f_sit_fold: { dx: -10, block: 0, focus: ['lowerBack', 'lats'] },
+  t_hang: { dx: 0, bar: 0, ry: -90, focus: ['forearm', 'lats'] }, t_scap: { dx: 0, bar: 0, ry: -90, focus: ['upperBack', 'lats'] }, t_top: { dx: 0, bar: 0, ry: -90, focus: ['lats', 'biceps'] },
+  t_push_low: { dx: 8, sc: 0.7, focus: ['chest', 'triceps'] }, t_squat: { dx: -4, focus: ['quad'] }, t_plank: { dx: 4, sc: 0.7, focus: ['abs', 'obliques'] },
+  t_dl_low: { dx: -6, db: 1, focus: ['hamstring', 'lowerBack'] }, t_row_up: { dx: -6, db: 1, focus: ['lats', 'upperBack'] }, t_press_up: { dx: 0, db: 1, ry: -50, focus: ['deltoid', 'triceps'] },
+  f_cat: { dx: -6, focus: ['lowerBack', 'upperBack'] }, f_sink: { dx: -22, sc: 0.78, block: 82, focus: ['lats'] }, f_child: { dx: -2, focus: ['lats', 'lowerBack'] },
+};
 module.exports = P;

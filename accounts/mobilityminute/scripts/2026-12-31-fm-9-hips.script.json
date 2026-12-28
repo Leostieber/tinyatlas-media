@@ -1,0 +1,362 @@
+{
+ "name": "2026-12-31-fm-9-hips",
+ "module": "figure3d.js",
+ "narration": 2,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "70,10,14"
+ },
+ "voice": "bm_george",
+ "speed": 0.94,
+ "pause": {
+  "sentence": 0.37,
+  "comma": 0.2
+ },
+ "lead_in": 0.08,
+ "tail": 3.3,
+ "caption_y": 1440,
+ "music": {
+  "bpm": 108,
+  "key": 55,
+  "mood": "playful",
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 MOVES · 30 SECONDS EACH",
+ "title": "Hips of\n*stone?*",
+ "title_until": "you-0.15",
+ "sfx": [
+  {
+   "at": "stone",
+   "fx": "boom",
+   "gain": 0.45
+  },
+  {
+   "at": "you",
+   "fx": "pop"
+  },
+  {
+   "at": "one+0.3",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "two+0.4",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "three",
+   "fx": "step"
+  },
+  {
+   "at": "thirty",
+   "fx": "boom",
+   "gain": 0.45
+  },
+  {
+   "at": "flex",
+   "fx": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Hips of {stone}stone? That's my job.",
+   "emph": [
+    "stone"
+   ],
+   "show": {
+    "pose": "f_stand",
+    "to": "f_hips",
+    "go": "hook+0.05",
+    "dur": 0.6,
+    "look": "cam",
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      108,
+      0
+     ],
+     "span": 130,
+     "az": 56,
+     "el": 2,
+     "cy": 960,
+     "drift": 12,
+     "push": 0.1
+    },
+    "focus": {}
+   }
+  },
+  {
+   "id": "you",
+   "say": "{you}Not yours. Get moving.",
+   "emph": [
+    "yours"
+   ],
+   "show": {
+    "pose": "f_point",
+    "look": "cam",
+    "cam": {
+     "l": [
+      6,
+      132,
+      4
+     ],
+     "span": 92,
+     "az": 58,
+     "el": 2,
+     "cy": 900,
+     "drift": 6,
+     "push": 0.1,
+     "dur": 0.5
+    }
+   }
+  },
+  {
+   "id": "one",
+   "say": "{one}One, sit deep, {knees}knees out.",
+   "emph": [
+    "deep"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_wide",
+    "to": "f_squat",
+    "go": "one+0.3",
+    "dur": 0.9,
+    "cam": {
+     "l": [
+      4,
+      62,
+      0
+     ],
+     "span": 122,
+     "az": 46,
+     "el": 6,
+     "cy": 900,
+     "drift": 12,
+     "push": 0.12
+    },
+    "focus": [
+     "quad",
+     "adductor"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 1,
+     "text": "KNEES OUT",
+     "at": "knee",
+     "x": 280,
+     "y": 1010,
+     "go": "knees"
+    }
+   }
+  },
+  {
+   "id": "two",
+   "say": "{two}Two, side lunge, {leg}one leg long.",
+   "emph": [
+    "long"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_astride",
+    "to": "f_sidelunge",
+    "go": "two+0.4",
+    "dur": 0.9,
+    "look": 14,
+    "cam": {
+     "l": [
+      0,
+      66,
+      4
+     ],
+     "span": 134,
+     "az": 74,
+     "el": 4,
+     "cy": 900,
+     "drift": 12,
+     "push": 0.12
+    },
+    "focus": [
+     "near:adductor",
+     "near:hamstring"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 2,
+     "text": "LEG LONG",
+     "at": [
+      2,
+      36,
+      30
+     ],
+     "x": 270,
+     "y": 1010,
+     "go": "leg"
+    }
+   }
+  },
+  {
+   "id": "three",
+   "say": "{three}Three, drop a knee, {hips}hips forward.",
+   "emph": [
+    "hips"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_kneel",
+    "to": "f_lunge",
+    "go": "hips-0.25",
+    "dur": 0.8,
+    "cam": {
+     "l": [
+      8,
+      60,
+      0
+     ],
+     "span": 116,
+     "az": 26,
+     "el": 5,
+     "cy": 930,
+     "drift": 14,
+     "push": 0.12
+    },
+    "focus": [
+     "near:quad",
+     "near:hipFlexor"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 3,
+     "text": "HIPS FORWARD",
+     "at": [
+      18,
+      46,
+      12
+     ],
+     "x": 830,
+     "y": 790,
+     "go": "hips"
+    },
+    "arrow": {
+     "pts": [
+      [
+       -48,
+       50,
+       16
+      ],
+      [
+       -20,
+       50,
+       16
+      ]
+     ],
+     "go": "hips-0.1",
+     "until": "hips+1.0"
+    }
+   }
+  },
+  {
+   "id": "hold",
+   "say": "{thirty}Thirty seconds {each}each.",
+   "emph": [
+    "Thirty",
+    "Twenty"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_stand",
+    "talk": false,
+    "frieze": [
+     "f_squat",
+     "f_sidelunge",
+     "f_lunge"
+    ],
+    "cam": {
+     "l": [
+      -124,
+      84,
+      0
+     ],
+     "span": 142,
+     "az": 20,
+     "el": 3,
+     "cy": 880,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       122,
+       84,
+       0
+      ],
+      "az": -20
+     }
+    },
+    "focus": {},
+    "big": {
+     "text": "30 SEC EACH",
+     "size": 128,
+     "y": 330,
+     "go": "hold"
+    }
+   }
+  },
+  {
+   "id": "cta",
+   "say": "Send this to a stiff friend. Stay {flex}flexible, mortal.",
+   "emph": [
+    "Send",
+    "flexible"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_hips",
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "plinth": {},
+     "colonnade": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      112,
+      0
+     ],
+     "span": 132,
+     "az": 60,
+     "el": 2,
+     "cy": 900,
+     "drift": 10,
+     "push": 0.06
+    },
+    "dance": {
+     "moves": [
+      "twist",
+      "disco"
+     ],
+     "go": "flex",
+     "beats": 4
+    }
+   }
+  }
+ ],
+ "notes": "Deep squat hold with the knees over the toes, side lunge for the inner thigh, half-kneeling hip flexor stretch: 30 s each."
+}

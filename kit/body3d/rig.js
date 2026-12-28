@@ -36,7 +36,7 @@ function ankleOf(L) { // planted foot: rotates around the ball of the foot, so i
   return [x + fw[0] * SEG.ball + fw[0] * v[0], 2 + v[1] + (L.lift || 0), z + fw[2] * SEG.ball + fw[2] * v[0]];
 }
 function solve(p) {
-  const c = { pelvis: [p.pelvis[0], p.pelvis[1], p.pelvis[2] || 0], torso: p.torso || 0, flex: p.flex ?? 4, side: p.side || 0, twist: p.twist || 0, gaze: p.gaze ?? (p.torso || 0) * 0.5, headFwd: p.headFwd ?? 1.5, shrug: p.shrug || 0, look: p.look || 0, protract: p.protract || 0, legs: {}, arms: {} };
+  const c = { pelvis: [p.pelvis[0], p.pelvis[1], p.pelvis[2] || 0], torso: p.torso || 0, flex: p.flex ?? 4, side: p.side || 0, twist: p.twist || 0, gaze: p.gaze ?? (p.torso || 0) * 0.5, headFwd: p.headFwd ?? 1.5, shrug: p.shrug || 0, look: p.look || 0, tilt: p.tilt || 0, protract: p.protract || 0, legs: {}, arms: {} };
   const sp = spine(c);
   for (const s in SIDES) {
     const z = SIDES[s], hip = add(sp.pel.o, sp.pel.r, z * SEG.hipW), l = (p.legs || {})[s] || (p.legs || {}).both || { at: [0] }, pole = l.pole ? norm([l.pole[0], l.pole[1], (l.pole[2] || 0) * z]) : null;
@@ -53,7 +53,7 @@ function solve(p) {
 }
 function blend(a, b, t) {   // both canonical. Planted feet stay planted, hands on a wall stay on the wall, everything else swings on arcs
   if (t <= 0) return a; if (t >= 1) return b;
-  const o = { legs: {}, arms: {} }; for (const k of ['pelvis', 'torso', 'flex', 'side', 'twist', 'gaze', 'headFwd', 'shrug', 'look', 'protract']) o[k] = Array.isArray(a[k]) ? lerpV(a[k], b[k], t) : lerp(a[k], b[k], t);
+  const o = { legs: {}, arms: {} }; for (const k of ['pelvis', 'torso', 'flex', 'side', 'twist', 'gaze', 'headFwd', 'shrug', 'look', 'tilt', 'protract']) o[k] = Array.isArray(a[k]) ? lerpV(a[k], b[k], t) : lerp(a[k], b[k], t);
   const so = {}; const sp = spine(o); for (const s in SIDES) so[s] = shoulderOf(sp, SIDES[s], o);
   for (const s in SIDES) {
     const A = a.legs[s], B = b.legs[s], L = { toes: lerp(A.toes, B.toes, t), yaw: lerp(A.yaw, B.yaw, t), raise: lerp(A.raise, B.raise, t), pole: norm(slerp(A.pole, B.pole, t)) };
@@ -73,6 +73,7 @@ function joints(c) {
   const nb = sp.at(1), g = c.gaze * D, hu = [Math.sin(g), Math.cos(g), 0], hf = [Math.cos(g), -Math.sin(g), 0]; let sk = add(add(nb.o, nb.u, 7.5), nb.f, 2 + c.headFwd);
   J.neck = nb; J.head = { o: sk, f: hf, u: hu, r: [0, 0, 1] };
   if (c.twist) { const w = c.twist * D * 0.8; J.head.f = rot(hf, [0, 1, 0], w); J.head.r = rot([0, 0, 1], [0, 1, 0], w); }
+  if (c.tilt) { const w = c.tilt * D; J.head.u = rot(J.head.u, J.head.f, w); J.head.r = rot(J.head.r, J.head.f, w); J.head.o = add(J.head.o, [0, -Math.abs(Math.sin(w)) * 1.5, Math.sin(w) * 5]); }   // tilt > 0: ear toward the near shoulder
   if (c.look) { const w = -c.look * D; J.head.f = rot(J.head.f, [0, 1, 0], w); J.head.r = rot(J.head.r, [0, 1, 0], w); J.head.u = rot(J.head.u, [0, 1, 0], w); }   // look > 0: turns the face to the viewer
   for (const s in SIDES) {
     const z = SIDES[s], hip = add(sp.pel.o, sp.pel.r, z * SEG.hipW), L = c.legs[s], k = ik(hip, L.ankle, SEG.thigh, SEG.shin, L.pole);

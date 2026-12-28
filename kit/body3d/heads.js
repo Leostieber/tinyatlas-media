@@ -25,7 +25,7 @@ const lids = (x, y, z0, lid) => { const z = Math.abs(z0), s = sph(x, y, z, [6.75
 let seed = 7; const rnd = () => ((seed = seed * 16807 % 2147483647) / 2147483647);
 function curls(list) { const g = new Map(), k = (a, b, c) => (a + 40) * 10000 + (b + 40) * 100 + c + 40; list.forEach(q => { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) { const h = k(Math.floor(q[0] / 3.2) + a, Math.floor(q[1] / 3.2) + b, Math.floor(q[2] / 3.2) + c); if (!g.has(h)) g.set(h, []); g.get(h).push(q); } });
   return (x, y, z) => { const l = g.get(k(Math.floor(x / 3.2), Math.floor(y / 3.2), Math.floor(z / 3.2))); let d = 3; if (l) for (const q of l) { const dx = x - q[0], dy = y - q[1], dz = z - q[2], r = H(dx, dy, dz), sw = 0.16 * S(r * 5.5 + Math.atan2(dy, dz) * 2 + q[4]); d = smin(d, r - q[3] + sw, 0.35); } return d; }; }
-function flexander(e) {
+function flexus(e) {
   seed = 11; const hair = [], beard = [], N = 210; for (let i = 0; i < N; i++) { const y = 1 - (i + 0.5) / N * 1.45, a = i * 2.39996, q = Math.sqrt(mx(0, 1 - y * y)), dx = C(a) * q, dz = S(a) * q; const p = [-0.8 + dx * 9.9, 11.4 + y * 8.9, dz * 8.0]; if (p[0] > 5.6 && p[1] < 14.6) continue; if (p[0] > 0.5 && p[1] < 11.5) continue; if (p[1] < 3.5) continue; hair.push([p[0], p[1], p[2], 1.35 + rnd() * 0.55, rnd() * 6]); }
   for (let i = 0; i < 7; i++) { const z = -4.8 + i * 1.6; hair.push([7.4 - Math.abs(z) * 0.42, 14.9 - Math.abs(z) * 0.18 + (i % 2) * 0.5, z, 1.35, i]); }
   for (let i = 0; i < 150; i++) { const a = (i / 150 * 2 - 1) * 1.75, h = rnd(), r = 6.0 + 0.4 * rnd(), jaw = e.open * 1.5; const x = 1.2 + C(a) * (5.9 - h * 0.6), z = S(a) * (6.3 - h * 1.8), y = 1.6 - h * 5.0 * (0.45 + 0.55 * C(a * 0.8)) + Math.abs(a) * 1.4 - jaw * 0.8; if (Math.abs(z) < 2.6 && y > 0.4 - jaw) continue; beard.push([x + 0.5, y, z, 0.95 + rnd() * 0.45, rnd() * 6]); }
@@ -47,7 +47,7 @@ function jack(e) {
   const all = [['skin', base], ['eye', eyeball], ['hair', beard], ['hair', tash], ['hair', brow], ['hair', hairb], ['hat', beanie], ['pom', pom]];
   return { d: (x, y, z) => { let d = 9; for (const [, f] of all) d = mn(d, f(x, y, z)); return d; }, mat: (x, y, z) => { let b = 9, m = 'skin'; for (const [n, f] of all) { const v = f(x, y, z); if (v < b) { b = v; m = n; } } if (m === 'hat' && Math.abs(y - 13.5 - x * 0.02) < 1.75) return 'brim'; if (m === 'skin' && inMouth(x, y, z, e)) return 'mouth'; return m; } };
 }
-const TYPES = { flexander, jack };
+const TYPES = { flexus, jack };
 const EXPR = { calm: { brow: 0.3, open: 0, smile: 0.5, lid: 0 }, talk1: { brow: 0.35, open: 0.4, smile: 0.4, lid: 0 }, talk2: { brow: 0.5, open: 0.85, smile: 0.45, lid: 0 }, strain: { brow: -1, open: 0.28, smile: -0.5, lid: 0.35 }, happy: { brow: 0.6, open: 0.45, smile: 1, lid: 0.12 }, blink: { brow: 0.3, open: 0, smile: 0.5, lid: 1 }, sleep: { brow: 0, open: 0, smile: 0, lid: 1 } };
 const cache = {};
 export function head(name, expr = 'calm', cell = 0.3) {

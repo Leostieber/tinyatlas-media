@@ -38,7 +38,7 @@ MOODS = {   # chords as semitones above the key; every mood has its own instrume
     'wonder': [[0, 7, 12, 16], [-5, 7, 11, 14], [-3, 4, 12, 16], [-7, 5, 9, 12]],
     'deep': [[0, 7, 12, 15], [-4, 8, 12, 15], [-7, 5, 8, 12], [-2, 5, 10, 14]],
     'playful': [[0, 7, 12, 16], [-3, 4, 9, 12], [5, 9, 12, 17], [-5, 7, 11, 14]]}
-def music(dur, bpm, key, mood, drop):
+def music(dur, bpm, key, mood, drop, party=None):
     beat = 60 / bpm; bar = beat * 4; buf = np.zeros((2, int((dur + 3) * SR))); dry = np.zeros_like(buf); off = (drop % bar) if drop else 0.0
     i = -1
     while off + i * bar < dur:
@@ -56,7 +56,13 @@ def music(dur, bpm, key, mood, drop):
         if full:
             for q in ((0, 2) if mood == 'wonder' else (0,) if mood == 'deep' else (0, 1, 2, 3)): add(dry, thump(), t0 + q * beat, 0, .9 if mood != 'playful' else .7)
             if mood == 'playful': add(dry, snap(), t0 + beat); add(dry, snap(), t0 + 3 * beat)
-        if near and t0 > -bar: pass
+        if party is not None:                   # dance at the end: claps, off-beat hats and a bouncing bass
+            for q in range(4):
+                tq = t0 + q * beat
+                if tq < party - .02: continue
+                add(dry, shaker(1.0), tq + beat / 2, .35, 1.5); add(dry, thump(), tq, 0, .55)
+                if q % 2: add(dry, snap(), tq, -.2, 1.5); add(dry, snap(), tq + .012, .25, 1.2)
+                add(dry, sub(ch[0] - 12 + (0, 12, 7, 12)[q], beat * .42), tq + beat / 2, 0, .9); add(buf, mallet(ch[(3, 2, 3, 1)[q]] + 36, .8), tq + beat * .75, .4)
         i += 1
     x = verb(buf, 3.0 if mood != 'playful' else 1.6, .42 if mood != 'playful' else .22) + dry; x = x[:, :int(dur * SR)]
     f = int(.7 * SR); x[:, -f:] *= np.linspace(1, 0, f) ** .7; return x
@@ -87,7 +93,7 @@ def main():
         if m[1] == 'end': return dur + off
         return (next(b['end'] for b in tl['beats'] if b['id'] == m[1]) if m[2] else 0.0 if m[1] == 'start' else cues[m[1]]) + off
     mu = sc.get('music', {}); drop = when(mu['drop']) if mu.get('drop') else next((b['start'] for b in tl['beats'] if b.get('reveal')), None)
-    m = music(dur, float(mu.get('bpm', 92)), int(mu.get('key', 50)), mu.get('mood', 'wonder'), drop)
+    m = music(dur, float(mu.get('bpm', 92)), int(mu.get('key', 50)), mu.get('mood', 'wonder'), drop, when(mu['party']) if mu.get('party') else None)
     f = np.zeros((2, int((dur + 3) * SR))); n = 0; ev = []
     for q in sc.get('keys', []):
         if 'shot' in q['set'] and q.get('sound', True) and q.get('dur', .9) <= 2.4:
@@ -103,6 +109,13 @@ def main():
         if sh.get('big') or sh.get('counter') or sh.get('follow'): ev.append(('pop', b['start'] + .05, .6, 0))
     if sc.get('follow'): ev.append(('pop', when(sc['follow']['at']), .6, 0))
     if drop: ev += [('rise', drop - 1.4, .5, 0), ('boom', drop, .75, 0)]
+    for b in sc['beats']:                      # chest muscles that bounce in the dance get a pop each
+        D = (b.get('show') or {}).get('dance')
+        if D and drop is not None and 'pecs' in D['moves']:
+            bt = 60 / float(mu.get('bpm', 92)); n0 = int(np.ceil((when(D['go']) - drop) / bt - .05)); per = D.get('beats', 4); m0 = D['moves'].index('pecs') * per
+            for q in range(per * 2 + 2):
+                at = drop + (n0 + m0 + q / 2) * bt
+                if at < dur - .6: ev.append(('pop', at, .8, -.5 if q % 2 == 0 else .5))
     for e in sc.get('sfx', []): ev.append((e['fx'], when(e['at']), e.get('gain', 1.0), e.get('pan', 0)))
     for name, at, g, pan in ev: add(f, fx(name), at, pan, g); n += 1
     f = verb(f, 1.8, .28)[:, :int(dur * SR)]
