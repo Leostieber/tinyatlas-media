@@ -184,7 +184,7 @@
      "span": 172,
      "az": 14,
      "el": 2,
-     "cy": 930,
+     "cy": 1030,
      "drift": 6,
      "push": 0.08,
      "shake": 0.5
@@ -224,8 +224,8 @@
      "text": "DAVE, 38",
      "go": "walking",
      "until": "where-0.1",
-     "y": 330,
-     "size": 74,
+     "y": 215,
+     "size": 92,
      "color": "#FFD24A"
     },
     "camcut": true,
@@ -329,7 +329,7 @@
       "pose": "d_stand",
       "steps": [
        {
-        "to": "d_point",
+        "to": "d_hips",
         "go": "fridge-0.1",
         "dur": 0.4
        }
@@ -397,7 +397,7 @@
       "x": 44,
       "z": 0,
       "ry": 180,
-      "pose": "d_point",
+      "pose": "d_hips",
       "face": "happy"
      }
     ],
@@ -451,8 +451,8 @@
      "text": "MIA, 29",
      "go": "plank",
      "until": "long-0.1",
-     "y": 330,
-     "size": 74,
+     "y": 215,
+     "size": 92,
      "color": "#FFD24A"
     },
     "camcut": true,
@@ -785,8 +785,8 @@
      "text": "ROSA, 81",
      "go": "squats",
      "until": "mo-0.2",
-     "y": 330,
-     "size": 74,
+     "y": 215,
+     "size": 92,
      "color": "#FFD24A"
     },
     "camcut": true,
