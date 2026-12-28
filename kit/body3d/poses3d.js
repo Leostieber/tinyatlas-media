@@ -149,6 +149,8 @@ P.i_slump = { pelvis: [-36, 57], torso: 27, flex: 44, headFwd: 5, gaze: 34, legs
 P.i_wail = { pelvis: [-37, 57.2], torso: 0, flex: -12, gaze: -20, legs: bseat, arms: { both: { hand: [-1, 88, 45], pole: [-0.5, -1, 0.3], fingers: [0.75, 0.3, 0.55], palm: [0, 1, 0], grip: 0.25 } } };
 P.i_wipe = { pelvis: [-37, 57.2], torso: 10, flex: 12, gaze: 8, legs: bseat, arms: { near: { hand: [-13, 116, 19], pole: [0.1, -0.7, 1], fingers: [-0.1, 0.65, -0.75], palm: [-1, 0, 0], grip: 0.8 }, far: { hand: [-11, 68.5, 16], pole: [-1, -0.2, 0.6], fingers: [1, -0.25, 0], palm: [0, -1, 0], grip: 0.9 } } };
 P.i_rise = { pelvis: [-18, 72], torso: 38, flex: 4, gaze: 14, legs: bseat, arms: { both: { sh: -8, el: 26, out: 16, grip: 1 } } };
+const sqF = { both: { ...sq2.both, at: [34, 20] } };
+P.i_fwd = { ...P.f_wide, pelvis: [26, 92.5], legs: sqF }; P.i_squat = { ...P.t_squat, pelvis: [7, 44], legs: sqF };
 P.i_down = { ...P.f_stand, torso: 5, flex: 2, gaze: 6, arms: { near: { hand: [42, 112, 40], pole: [0, -1, 0.4], fingers: [0.8, -0.5, 0.35], palm: [0.1, -1, 0], grip: 1.15, point: 1 }, far: hip } };
 // ---- carved relief at the end of a reel: "frieze": ["j_quad", "j_hinge", "j_calf"] (figure3d.js places the three on their panels). dx = shift to the middle, col/block = x of the prop in pose coordinates
 P.RELIEF = {
