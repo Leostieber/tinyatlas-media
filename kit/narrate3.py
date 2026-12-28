@@ -2,13 +2,14 @@
 speech recogniser (the best of several takes is kept), followed by a real pause. Word times come from the recogniser and are snapped to the sound.
   python3 narrate3.py SCRIPT.json OUT_PREFIX        script: "narration": 3, "voice": "super:7" | "pocket:bm_lewis" | "kokoro:bm_george", "speed": 0.95,
   "depth": 0.9 (deeper voice with a bigger chest, 1 = unchanged), "warm": 3 (dB of body around 130 Hz),
+  "rough": 0.4 (gravel in the voice: every second glottal pulse weaker, breath noise, a little drive). Tags of the voice model like <laugh> may stand in "say"; they are never shown.
   "pause": {"sentence": 0.5}, "lead_in", "tail"; beat: "pause_after": 0.8. {cue} in front of a word as in narrate2. Write whole sentences with linking words ("First", "Then", "Next", "And last")."""
 import difflib, json, os, re, sys
 import numpy as np, soundfile as sf
 from narrate import caption_form, norm, ortho_words
 from narrate2 import clean, cue_words
 import listen
-KIT = os.path.dirname(os.path.abspath(__file__)); W = r'(?<=[.!?…])\s+(?=[A-Z{"“])'
+KIT = os.path.dirname(os.path.abspath(__file__)); W = r'(?<=[.!?…>])\s+(?!<)(?=[A-Z{"“])'
 def engine(spec, speed):
     import sherpa_onnx as so; kind, _, who = spec.partition(':')
     if kind == 'super':
@@ -55,19 +56,29 @@ def warmer(x, sr, g):      # more chest, less box, a little presence so that it 
     from scipy.signal import lfilter
     def peak(x, f0, g, Q): A = 10 ** (g / 40); w = 2 * np.pi * f0 / sr; al = np.sin(w) / 2 / Q; a = 1 + al / A; return lfilter([(1 + al * A) / a, -2 * np.cos(w) / a, (1 - al * A) / a], [1, -2 * np.cos(w) / a, (1 - al / A) / a], x)
     return peak(peak(peak(np.asarray(x, np.float64), 130, g, .8), 420, -g * .35, 1.0), 3200, g * .5, .9).astype(np.float32)
+def gravel(x, sr, a, seed=5):
+    if not a: return x
+    from scipy.signal import butter, sosfilt, resample_poly; x = np.asarray(x, np.float64); rng = np.random.default_rng(seed); n = len(x); h = int(.005 * sr); w = int(.036 * sr); bp = lambda y, lo, hi: sosfilt(butter(2, [lo, hi], 'band', fs=sr, output='sos'), y)
+    low = sosfilt(butter(2, 700, 'low', fs=sr, output='sos'), x); F, V = [], []; top = np.max(np.abs(x)); last = 100.0
+    for i in range(0, max(1, n - w), h):       # pitch track
+        s = low[i:i + w] - np.mean(low[i:i + w]); r = np.correlate(s, s, 'full')[w - 1:]; lo, hi = int(sr / 230), int(sr / 62); k = lo + int(np.argmax(r[lo:hi])) if w > hi else lo; v = r[k] / (r[0] + 1e-9) if r[0] > 0 else 0; ok = v > .5 and np.max(np.abs(s)) > .03 * top; last = sr / k if ok else last; F.append(last); V.append(1.0 if ok else 0.0)
+    t = np.arange(len(F)) * h + w // 2; f = np.interp(np.arange(n), t, np.convolve(np.pad(F, 3, mode='edge'), np.ones(7) / 7, 'valid')); v = np.interp(np.arange(n), t, np.convolve(np.pad(V, 2, mode='edge'), np.ones(5) / 5, 'valid'))
+    wob = np.interp(np.arange(n), np.arange(0, n + sr // 40, sr // 40), rng.standard_normal(n // (sr // 40) + 2)[:len(np.arange(0, n + sr // 40, sr // 40))]); ph = np.cumsum(2 * np.pi * (f * (1 + .02 * wob)) / 2 / sr); amt = a * (.75 + .25 * np.clip(wob, -1, 1))
+    y = x * (1 - amt * v * (.5 - .5 * np.cos(ph))); e = np.sqrt(np.convolve(bp(x, 300, 3500) ** 2, np.ones(int(.012 * sr)) / int(.012 * sr), 'same')); br = bp(rng.standard_normal(n), 1700, 6500); y += br / np.std(br) * e * a * .30 * (.6 + .4 * np.cos(ph))
+    m = bp(y, 350, 4200); g = np.percentile(np.abs(m), 98) + 1e-9; y += (np.tanh(m / g * 2.4) * g / 2.4 * 1.9 - m) * a * .55; return y.astype(np.float32)
 def syllables(text): return sum(max(1, len(re.findall(r'[aeiouy]+', re.sub(r'(?<=[a-z]{2})e\b', '', w), re.I))) for w in re.findall(r"[A-Za-z']+", text))
 def main():
-    sc = json.load(open(sys.argv[1])); prefix = sys.argv[2]; raw = engine(sc['voice'], float(sc.get('speed', .95))); K = float(sc.get('depth', 1)); say = lambda *a: (lambda r: (warmer(deepen(r[0], K), r[1], float(sc.get('warm', 0))), r[1]))(raw(*a)); rec = listen.recogniser(); P = float((sc.get('pause') or {}).get('sentence', .5)); t = float(sc.get('lead_in', .12)); tail = float(sc.get('tail', 1)); parts = []; W_ = []; sr = None; rep = []
+    sc = json.load(open(sys.argv[1])); prefix = sys.argv[2]; raw = engine(sc['voice'], float(sc.get('speed', .95))); K = float(sc.get('depth', 1)); say = lambda *a: (lambda r: (gravel(warmer(deepen(r[0], K), r[1], float(sc.get('warm', 0))), r[1], float(sc.get('rough', 0))), r[1]))(raw(*a)); rec = listen.recogniser(); P = float((sc.get('pause') or {}).get('sentence', .5)); t = float(sc.get('lead_in', .12)); tail = float(sc.get('tail', 1)); parts = []; W_ = []; sr = None; rep = []
     for b in sc['beats']:
         S = re.split(W, b['say'].strip())
         for si, s in enumerate(S):
-            text = clean(s); best = None; pace = float(b.get('pace', sc.get('pace', 4.2))); m = 1.0      # pace: syllables per second, the same calm speed for every sentence
-            for _ in range(3):
-                x, sr = say(text, 0, m); d = len(trim(np.asarray(x, np.float32), sr)) / sr - .12 - .16 * len(re.findall(r'[,;:]', text)); v = syllables(text) / max(.2, d); q = pace * (.86 if syllables(text) <= 3 else 1) / v
+            tts = clean(s); text = re.sub(r'\s*<[a-z]+>', '', tts).strip(); best = None; pace = float(b.get('pace', sc.get('pace', 4.2))); m = 1.0      # pace: syllables per second, the same calm speed for every sentence
+            for _ in range(0 if '<' in tts else 3):      # a laugh has its own tempo
+                x, sr = say(tts, 0, m); d = len(trim(np.asarray(x, np.float32), sr)) / sr - .12 - .16 * len(re.findall(r'[,;:]', text)); v = syllables(text) / max(.2, d); q = pace * (.86 if syllables(text) <= 3 else 1) / v
                 if abs(q - 1) < .06: break
                 m = float(np.clip(m * q, .62, 1.5))
             for k in range(int(sc.get('takes', 6))):
-                x, sr = say(text, k, m); x = trim(np.asarray(x, np.float32), sr); ref, st, en, miss = words(x, sr, text, rec); score = len(miss) * 10 + abs(k) * .1
+                x, sr = say(tts, k, m); x = trim(np.asarray(x, np.float32), sr); ref, st, en, miss = words(x, sr, text, rec); score = len(miss) * 10 + abs(k) * .1
                 if best is None or score < best[0]: best = (score, x, ref, st, en, miss)
                 if not miss: break
             _, x, ref, st, en, miss = best; x = x / np.sqrt(np.mean(x[np.abs(x) > .02 * np.max(np.abs(x))] ** 2)) * .12
@@ -78,10 +89,10 @@ def main():
     cues, B = {}, []; vow = re.compile(r'[aeiouy]+', re.I)
     for b in sc['beats']:
         ws = [w for w in W_ if w['beat'] == b['id']]; em = [b['emph']] if isinstance(b.get('emph'), str) else b.get('emph', []); em = {norm(q) for e in em for q in e.split()}
-        for c, i in cue_words(b['say']):
+        for c, i in cue_words(re.sub(r'<[a-z]+>\s*', '', b['say'])):
             if c in cues: sys.exit(f'cue {{{c}}} is used twice')
             cues[c] = round(ws[min(i, len(ws) - 1)]['s'], 3)
-        wl = [{'w': caption_form(w['w']), 'raw': w['w'], 'start': round(w['s'], 3), 'end': round(w['e'], 3), 'emph': norm(w['w']) in em} for w in ws]; o = {**b, 'say': clean(b['say']), 'start': wl[0]['start'], 'end': wl[-1]['end'], 'words': wl}; B.append(o); cues[b['id']] = cues.get(b['id'], o['start'])
+        wl = [{'w': caption_form(w['w']), 'raw': w['w'], 'start': round(w['s'], 3), 'end': round(w['e'], 3), 'emph': norm(w['w']) in em} for w in ws]; o = {**b, 'say': re.sub(r'\s*<[a-z]+>', '', clean(b['say'])), 'start': wl[0]['start'], 'end': wl[-1]['end'], 'words': wl}; B.append(o); cues[b['id']] = cues.get(b['id'], o['start'])
     sent = []
     for text, d, miss in rep: n = len(ortho_words(text)); syl = syllables(text); sent.append({'text': text, 'syl_per_s': round(syl / d, 2), 'words_per_s': round(n / d, 2), 'words': n})
     json.dump({'fps': 30, 'duration': round(dur, 3), 'frames': int(np.ceil(dur * 30)), 'voice': sc['voice'], 'speed': sc.get('speed'), 'narration': 3, 'cues': cues, 'beats': B, 'stats': {'words': len(W_), 'speech_seconds': round(sum(r[1] for r in rep), 2), 'words_per_second': round(len(W_) / (last - W_[0]['s']), 2), 'first_word_at': round(W_[0]['s'], 3), 'sentences': sent, 'alignment_fallback_beats': []}}, open(prefix + '.timeline.json', 'w'), ensure_ascii=False, indent=1)

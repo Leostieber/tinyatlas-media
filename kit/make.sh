@@ -9,7 +9,7 @@ NAME=$(python3 -c "import json,os,sys; s=json.load(open(sys.argv[1])); print(s.g
 cd "$KIT"; mkdir -p out
 FLAG() { python3 -c "import json,sys; s=json.load(open(sys.argv[1])); print(s.get(sys.argv[2]) or '')" "$SCRIPT" "$1"; }
 if [ "$(FLAG narration)" = 2 ] || [ "$(FLAG narration)" = 3 ]; then      # narration v2 (Tiny Atlas since 27 Dec 2026): one calm take, pauses at punctuation, word cues
-  SUM=$(python3 -c "import json,sys,hashlib; s=json.load(open(sys.argv[1])); print(hashlib.md5(json.dumps([{k:s.get(k) for k in ('voice','speed','style','pron','pause','lead_in','tail','takes','pace','depth','warm')},[{k:b.get(k) for k in ('id','say','emph','pause_after','countdown','show')} for b in s['beats']]]).encode()).hexdigest())" "$SCRIPT")
+  SUM=$(python3 -c "import json,sys,hashlib; s=json.load(open(sys.argv[1])); print(hashlib.md5(json.dumps([{k:s.get(k) for k in ('voice','speed','style','pron','pause','lead_in','tail','takes','pace','depth','warm','rough')},[{k:b.get(k) for k in ('id','say','emph','pause_after','countdown','show')} for b in s['beats']]]).encode()).hexdigest())" "$SCRIPT")
   if [ "$MODE" = voice ] || [ ! -f "out/$NAME.timeline.json" ] || [ "$(cat "out/$NAME.say.md5" 2>/dev/null)" != "$SUM" ]; then
     python3 narrate$(FLAG narration).py "$SCRIPT" "out/$NAME" 2>&1 | grep -v -i "warn"; echo "$SUM" > "out/$NAME.say.md5"; python3 listen.py "$NAME" 2>/dev/null
   fi

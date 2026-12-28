@@ -4,7 +4,7 @@ import numpy as np
 import listen
 KIT = os.path.dirname(os.path.abspath(__file__)); name = sys.argv[1]; p = os.path.join(KIT, 'out', name); video = p + '.mp4'; tl = json.load(open(p + '.timeline.json')); sc = json.load(open(sys.argv[2])); res = []
 def check(ok, msg): res.append(bool(ok)); print('PASS ' if ok else 'FAIL ', msg)
-dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video])); top = 38 if any(w.get('cd') for b in tl['beats'] for w in b['words']) else 32; check(14 <= dur <= top, f'length {dur:.1f} s (14–{top})')
+dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video])); top = sc['max_length'] if sc.get('max_length') else 38 if any(w.get('cd') for b in tl['beats'] for w in b['words']) else 32; check(14 <= dur <= top, f'length {dur:.1f} s (14–{top})')
 W = [w for b in tl['beats'] for w in b['words'] if not w.get('cd')]; st = tl['stats']
 # voice
 check(W[0]['start'] <= .35, f"first word at {W[0]['start']:.2f} s"); quiet = sum(max(w['end'] for w in b['words'] if w.get('cd')) - max(w['end'] for w in b['words'] if not w.get('cd')) for b in tl['beats'] if any(w.get('cd') for w in b['words'])); pace = round(len(W) / (W[-1]['end'] - W[0]['start'] - quiet), 2); check(1.8 <= pace <= 2.85, f'pace {pace} words/s including pauses (1.8–2.85)')

@@ -39,7 +39,7 @@ Leo's second account, run by Claude. English. One character, three exercises a d
   bodies, weight or looks. After the joke 0.6–0.8 s pause and `laugh: "cue"` (shoulders shake). Then back to the exercise: the cue itself stays clear.
 - **Voice**: `"narration": 3` (`kit/narrate3.py`), `super:7`, `"depth": 1, "warm": 2, "rough": 0.5` (A; Leo may still choose B `super:5` or C `super:8`), `<laugh>` after "Haha!", `pace` 4.9, `pause.sentence` 0.37–0.4, `pause_after` 0.5–0.8. One sentence = one thought; "First … Then … Next … And last".
 - **Music**: `kit/music_greek.py`, `{"style": "phalanx", "bpm": 132, "gain": 1.6, "drop": "one", "party": "flex"}` (war drums and brass, the one in the draft Leo liked). Others: `lyra`, `aulos`, `olymp`.
-- Dose: "… and hold for thirty seconds" ends every exercise, with the ring `timer` (30, EACH SIDE).
+- Dose: "… and hold for thirty seconds" ends every exercise, with the ring `timer` (30, EACH SIDE). The ring ends by itself 21 frames before he gets up. A joke during a hold: second close-up on the punch line, label gone (`cue … "until": "she"`). A laugh is its own sentence ("Haha! <laugh>") and gets a pause after it.
 - Length up to 38 s (`max_length`), about 90 words, because of laugh and holds. If watch time drops, shorten the text, not the pauses.
 
 ## Who he is

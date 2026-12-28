@@ -13,7 +13,7 @@ F = {"plinth": {}, "colonnade": {}}
 def cam(l, span, az, el=3, cy=900, drift=12, push=0.12, **k): return {"l": l, "span": span, "az": az, "el": el, "cy": cy, "drift": drift, "push": push, **k}
 def hold(say, *poses, big="30 SEC EACH", l0=[-126, 84, 0], l1=[118, 100, 0], emph=["Thirty", "Twenty"]): return B("hold", say, emph, cut=True, pose="f_stand", talk=False, frieze=list(poses), cam={"l": l0, "span": 142, "az": 20, "el": 3, "cy": 880, "drift": 0, "push": 0, "to": {"l": l1, "az": -20}}, focus={}, big={"text": big, "size": 128 if len(big) < 13 else 108, "y": 330, "go": "hold"})
 def cta(say, emph, moves): return B("cta", say, emph, cut=True, pose="f_hips", face="happy", look="cam", props=F, cam=cam([2, 112, 0], 132, 60, 2, 900, 10, 0.06, **({"to": {"l": [4, 130, 0], "span": 78, "go": "flex+2.5", "dur": 0.35}} if moves[1] == "pecs" else {})), dance={"moves": moves, "go": "flex", "beats": 4})
-def cue(n, text, at, x, y, go): return {"n": n, "text": text, "at": at, "x": x, "y": y, "go": go}
+def cue(n, text, at, x, y, go, **k): return {"n": n, "text": text, "at": at, "x": x, "y": y, "go": go, **k}
 C30 = "3 MOVES · 30 SECONDS EACH"
 def you(say, emph, **k): return B("you", say, emph, pose="f_point", look="cam", cam=cam([6, 132, 4], 92, 58, 2, 900, 6, 0.1, dur=0.5), **k)
 

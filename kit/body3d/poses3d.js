@@ -132,6 +132,9 @@ P.g_kneel = { pelvis: [-24, 50], torso: 0, flex: 0, legs: { near: { knee: [-30, 
 P.g_lunge = { pelvis: [-4, 42], torso: -3, flex: -8, gaze: -4, legs: { near: { knee: [-30, 6.5, 11], shin: -90, toes: -176 }, far: { at: [34, 13], yaw: 6 } }, arms: { both: { ...hip, hand: [1, 50, 25] } } };
 P.g_col = { pelvis: [-3, 94], torso: 0, flex: -2, legs: { near: { at: [1, 13], yaw: 10 }, far: { at: [-6, 13], yaw: 10 } }, arms: { near: { sh: 5, el: 20, out: 14 }, far: col } };
 P.g_chest = { pelvis: [10, 92.4], torso: 5, flex: -10, twist: 10, protract: -1.5, gaze: 0, legs: { near: { at: [28, 13], yaw: 10 }, far: { at: [-8, 13], yaw: 10, raise: 6 } }, arms: { near: hip, far: col } };
+// he laughs (hands on the belly, leaning back) and offers help (open hands)
+P.g_laugh = { ...P.g_stand, pelvis: [3, 93], torso: -9, flex: -4, gaze: -14, arms: { both: { hand: [16, 113, 9], pole: [-0.4, -0.3, 1], fingers: [0.15, 0.1, -1], palm: [-1, 0, 0], grip: 0.2 } } };
+P.g_open = { ...P.g_stand, torso: 1, gaze: 2, arms: { both: { hand: [29, 113, 34], pole: [-0.4, -1, 0.5], fingers: [0.8, 0.15, 0.55], palm: [0, 1, 0.1], grip: 0.12 } } };
 // bar: crouch, then jump to the bar (and land the same way)
 P.g_bar = { ...P.g_stand, pelvis: [3, 94], gaze: -16 };
 P.g_crouch = { pelvis: [-4, 76], torso: 20, flex: 2, gaze: -12, legs: { both: { at: [3, 14], yaw: 14, pole: [1, 0.3, 0.35] } }, arms: { both: { sh: -26, el: 18, out: 14 } } };
