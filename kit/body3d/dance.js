@@ -17,7 +17,7 @@ const MOVES = {
 // pose at beat b (float) since the dance started; pec = chest muscle bounce [near, far]
 function at(moves, b, per = 4) {
   const T = i => { const m = MOVES[moves[Math.min(moves.length - 1, Math.floor(i / per)) ]]; if (!m) throw new Error('unknown dance move ' + moves); return R.solve(m[i % per % m.length]); };
-  const i = Math.floor(b), u = b - i, p = R.blend(T(i), T(i + 1), smooth((u - 0.4) / 0.6)), name = moves[Math.min(moves.length - 1, Math.floor(b / per))], still = name === 'pecs' ? 0.15 : 1;
+  const i = Math.floor(b), u = b - i, p = R.blend(T(i), T(i + 1), smooth((u - 0.08) / 0.92)), name = moves[Math.min(moves.length - 1, Math.floor(b / per))], still = name === 'pecs' ? 0.15 : 1;
   const dip = (0.5 + 0.5 * Math.cos(u * 2 * Math.PI)) * 3.2 * still, q = { ...p, pelvis: [p.pelvis[0], p.pelvis[1] - dip, p.pelvis[2]] };
   const pop = x => { x = ((x % 1) + 1) % 1; x = Math.min(x, 1 - x); return Math.max(0, 1 - (x / 0.26) ** 2); }; if (name === 'pecs') q.side = (pop(b) - pop(b + 0.5)) * 3; return { pose: q, pec: name === 'pecs' ? [pop(b), pop(b + 0.5)] : [0, 0], face: name === 'pecs' ? 'calm' : 'happy' };
 }

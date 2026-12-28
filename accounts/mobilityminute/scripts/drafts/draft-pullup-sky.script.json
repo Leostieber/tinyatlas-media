@@ -1,0 +1,604 @@
+{
+ "name": "draft-pullup-sky",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "super:7",
+ "speed": 1.0,
+ "depth": 0.88,
+ "warm": 3,
+ "pace": 4.85,
+ "pause": {
+  "sentence": 0.4
+ },
+ "lead_in": 0.1,
+ "tail": 2.85,
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 134,
+  "gain": 1.6,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "CALISTHENICS · 3 ROUNDS",
+ "title": "First pull-up?\n*Start here.*",
+ "title_until": "you-0.25",
+ "sfx": [
+  {
+   "at": "hook+0.1",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "you-0.15",
+   "fx": "step",
+   "gain": 0.7
+  },
+  {
+   "at": "sofa",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "jump+0.1",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "wash",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "blades-0.1",
+   "fx": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "at": "three",
+   "fx": "step",
+   "gain": 0.7
+  },
+  {
+   "at": "top-0.3",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "slower",
+   "fx": "boom",
+   "gain": 0.35
+  },
+  {
+   "at": "keep-0.4",
+   "fx": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "at": "cta-0.4",
+   "fx": "whoosh",
+   "gain": 0.6
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Pull yourself {together}together, mortal.",
+   "emph": [
+    "Pull",
+    "together"
+   ],
+   "show": {
+    "pose": "t_hang",
+    "steps": [
+     {
+      "to": "t_top",
+      "go": "hook+0.05",
+      "dur": 1.2
+     }
+    ],
+    "face": "strain",
+    "look": "cam",
+    "props": {
+     "plinth": {
+      "s": 1.25
+     },
+     "bar": {
+      "x": 12
+     }
+    },
+    "cam": {
+     "l": [
+      4,
+      156,
+      0
+     ],
+     "span": 166,
+     "az": 54,
+     "el": 2,
+     "cy": 1000,
+     "drift": 10,
+     "push": 0.06
+    },
+    "focus": {
+     "lats": 0.8,
+     "biceps": 0.8
+    },
+    "ramp": true
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "you",
+   "say": "Still {no}no pull-up, you little {sofa}sofa warrior?",
+   "emph": [
+    "no",
+    "sofa",
+    "warrior"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "g_crouch",
+      "go": "you-0.8",
+      "dur": 0.75
+     },
+     {
+      "to": "g_bar",
+      "go": "you-0.2",
+      "dur": 0.6
+     },
+     {
+      "to": "f_point",
+      "go": "no+0.1",
+      "dur": 0.65
+     },
+     {
+      "to": "g_bar",
+      "go": "sofa+1.05",
+      "dur": 0.75
+     }
+    ],
+    "face": "happy",
+    "laugh": "sofa+0.75",
+    "look": "cam",
+    "cam": {
+     "l": [
+      6,
+      120,
+      4
+     ],
+     "span": 124,
+     "az": 56,
+     "el": 2,
+     "cy": 920,
+     "drift": 6,
+     "push": 0.06,
+     "go": "you-0.75",
+     "dur": 1.0
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       152,
+       0
+      ],
+      "span": 54,
+      "az": 62,
+      "el": 1,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.1,
+      "go": "sofa",
+      "cut": true
+     }
+    ],
+    "focus": {}
+   },
+   "pause_after": 0.6
+  },
+  {
+   "id": "one",
+   "say": "First, {jump}jump up, and just {hang}hang there. Like your {wash}laundry.",
+   "emph": [
+    "jump",
+    "hang",
+    "laundry"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "g_crouch",
+      "go": "one",
+      "dur": 0.55
+     },
+     {
+      "to": "t_hang",
+      "go": "jump+0.05",
+      "dur": 0.6
+     }
+    ],
+    "look": "cam",
+    "look_go": "wash-0.2",
+    "cam": {
+     "l": [
+      4,
+      128,
+      0
+     ],
+     "span": 178,
+     "az": 46,
+     "el": 3,
+     "cy": 940,
+     "drift": 10,
+     "push": 0.08,
+     "go": "one-0.4",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       6,
+       172,
+       0
+      ],
+      "span": 84,
+      "az": 58,
+      "el": 1,
+      "cy": 900,
+      "drift": 6,
+      "push": 0.08,
+      "go": "wash-0.05",
+      "cut": true
+     }
+    ],
+    "focus": [
+     "forearm",
+     "lats"
+    ],
+    "ramp": true,
+    "timer": {
+     "secs": 20,
+     "label": "HANG",
+     "x": 860,
+     "y": 1130,
+     "go": "hang"
+    }
+   },
+   "pause_after": 0.7
+  },
+  {
+   "id": "two",
+   "say": "Then keep your arms {straight}straight, and pull your {blades}shoulders down. Even {even}you can do that.",
+   "emph": [
+    "straight",
+    "shoulders",
+    "you"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "t_scap",
+      "go": "blades-0.15",
+      "dur": 0.7
+     },
+     {
+      "to": "t_hang",
+      "go": "even+0.2",
+      "dur": 0.6
+     },
+     {
+      "to": "t_scap",
+      "go": "even+0.95",
+      "dur": 0.6
+     }
+    ],
+    "cam": {
+     "l": [
+      4,
+      164,
+      0
+     ],
+     "span": 118,
+     "az": -124,
+     "el": 3,
+     "cy": 900,
+     "drift": -14,
+     "push": 0.08
+    },
+    "cams": [],
+    "focus": [
+     "upperBack",
+     "lats"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 2,
+     "text": "SHOULDERS DOWN",
+     "at": [
+      -8,
+      160,
+      8
+     ],
+     "x": 330,
+     "y": 1130,
+     "go": "blades"
+    },
+    "arrow": {
+     "pts": [
+      [
+       -14,
+       196,
+       0
+      ],
+      [
+       -14,
+       168,
+       0
+      ]
+     ],
+     "go": "blades-0.1",
+     "until": "blades+1.0"
+    },
+    "camcut": true
+   },
+   "pause_after": 0.7
+  },
+  {
+   "id": "three",
+   "say": "And last, jump to the {top}top, and come {slow}down slowly. {slower}Slower! You're not a {pot}potato.",
+   "emph": [
+    "top",
+    "slowly",
+    "Slower",
+    "potato"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "g_crouch",
+      "go": "three-0.45",
+      "dur": 0.55
+     },
+     {
+      "to": "t_top",
+      "go": "top-0.45",
+      "dur": 0.9
+     },
+     {
+      "to": "t_hang",
+      "go": "slow-0.05",
+      "dur": 3.4
+     }
+    ],
+    "look": "cam",
+    "look_go": "slow",
+    "face": "strain",
+    "cam": {
+     "l": [
+      4,
+      134,
+      0
+     ],
+     "span": 182,
+     "az": 52,
+     "el": 3,
+     "cy": 950,
+     "drift": 10,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       5,
+       182,
+       0
+      ],
+      "span": 78,
+      "az": 60,
+      "el": 1,
+      "cy": 960,
+      "drift": 6,
+      "push": 0.06,
+      "go": "slower-0.05",
+      "cut": true
+     }
+    ],
+    "focus": [
+     "lats",
+     "biceps"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 3,
+     "text": "5 SECONDS DOWN",
+     "at": [
+      6,
+      140,
+      20
+     ],
+     "x": 330,
+     "y": 1150,
+     "go": "slow"
+    },
+    "laugh": "pot+0.4",
+    "camcut": true
+   },
+   "pause_after": 0.8
+  },
+  {
+   "id": "hold",
+   "say": "{keep}Three rounds.",
+   "emph": [
+    "Three",
+    "rounds"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_stand",
+    "talk": false,
+    "frieze": [
+     "t_hang",
+     "t_scap",
+     "t_top"
+    ],
+    "cam": {
+     "l": [
+      -126,
+      116,
+      0
+     ],
+     "span": 142,
+     "az": 20,
+     "el": 3,
+     "cy": 880,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       124,
+       124,
+       0
+      ],
+      "az": -20
+     }
+    },
+    "focus": {},
+    "big": {
+     "text": "3 ROUNDS",
+     "size": 128,
+     "y": 330,
+     "go": "keep"
+    },
+    "wipe": true
+   },
+   "pause_after": 0.75
+  },
+  {
+   "id": "cta",
+   "say": "Tell me when you get your {first}first one. Stay {flex}strong, mortal.",
+   "emph": [
+    "first",
+    "strong"
+   ],
+   "show": {
+    "cut": true,
+    "wipe": true,
+    "pose": "t_hang",
+    "steps": [
+     {
+      "to": "g_crouch",
+      "go": "cta-0.3",
+      "dur": 0.7
+     },
+     {
+      "to": "f_hips",
+      "go": "cta+0.3",
+      "dur": 0.9
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "plinth": {
+      "s": 1.25
+     },
+     "bar": {
+      "x": 12
+     }
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      2,
+      112,
+      0
+     ],
+     "span": 140,
+     "az": 58,
+     "el": 2,
+     "cy": 930,
+     "drift": 10,
+     "push": 0.06
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       104,
+       0
+      ],
+      "span": 116,
+      "az": 20,
+      "el": -5,
+      "cy": 900,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       3,
+       118,
+       0
+      ],
+      "span": 104,
+      "az": 82,
+      "el": 3,
+      "cy": 900,
+      "drift": 8,
+      "push": 0.08,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       3,
+       138,
+       0
+      ],
+      "span": 72,
+      "az": 50,
+      "el": -3,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.1,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "roof",
+      "twist"
+     ],
+     "go": "flex",
+     "beats": 4
+    }
+   }
+  }
+ ],
+ "notes": "Beginner steps to the first pull-up: dead hang (about 20 s), scapular pull with straight arms, slow negative (3–8 s down), 3 rounds. Sources: hevyapp.com/pull-up-progression, garagegymreviews.com/pull-up-progression, PMC12965823. v5 style, every move starts from standing."
+}

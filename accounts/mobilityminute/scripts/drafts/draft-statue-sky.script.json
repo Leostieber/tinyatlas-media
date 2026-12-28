@@ -18,12 +18,14 @@
  },
  "voice": "super:7",
  "speed": 1.0,
- "pace": 4.6,
+ "depth": 0.88,
+ "warm": 3,
+ "pace": 4.85,
  "pause": {
-  "sentence": 0.5
+  "sentence": 0.37
  },
  "lead_in": 0.1,
- "tail": 3.2,
+ "tail": 2.7,
  "caption_y": 1440,
  "music": {
   "style": "phalanx",
@@ -34,7 +36,7 @@
  },
  "chip": "3 MOVES · 30 SECONDS EACH",
  "title": "Stiff as\n*a statue?*",
- "title_until": "you-0.2",
+ "title_until": "you-0.25",
  "sfx": [
   {
    "at": "move",
@@ -45,6 +47,21 @@
    "at": "you",
    "fx": "whoosh",
    "gain": 0.35
+  },
+  {
+   "at": "little",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "none",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "vase",
+   "fx": "chime",
+   "gain": 0.4
   },
   {
    "at": "long",
@@ -126,45 +143,65 @@
     },
     "focus": {}
    },
-   "pause_after": 0.6
+   "pause_after": 0.5
   },
   {
    "id": "you",
-   "say": "And {you}you? Eight hours at a desk. {same}Same thing.",
+   "say": "What's {your}your excuse, you {little}little desk-sitting {stink}stinker?",
    "emph": [
-    "you",
-    "Same"
+    "excuse",
+    "desk-sitting",
+    "stinker"
    ],
    "show": {
     "steps": [
      {
       "to": "f_point",
-      "go": "you-0.1",
-      "dur": 0.6
+      "go": "you-0.05",
+      "dur": 0.55
      },
      {
       "to": "g_stand",
-      "go": "same+0.6",
+      "go": "stink+0.75",
       "dur": 0.8
      }
     ],
     "look": "cam",
+    "face": "happy",
+    "laugh": "stink+0.45",
     "cam": {
      "l": [
       6,
-      130,
+      126,
       4
      ],
-     "span": 96,
+     "span": 104,
      "az": 58,
      "el": 2,
      "cy": 910,
      "drift": 6,
      "push": 0.08,
-     "dur": 0.9
-    }
+     "dur": 0.7
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       152,
+       0
+      ],
+      "span": 52,
+      "az": 64,
+      "el": 1,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.1,
+      "go": "little",
+      "cut": true
+     }
+    ]
    },
-   "pause_after": 0.75
+   "pause_after": 0.6
   },
   {
    "id": "one",
@@ -257,13 +294,15 @@
      "until": "hips+1.1"
     }
    },
-   "pause_after": 0.9
+   "pause_after": 0.6
   },
   {
    "id": "two",
-   "say": "Next, put your {arm}arm on a column, or a door frame, and {through}step through.",
+   "say": "Next, put your {arm}arm on a column. No {none}column? A door will do, peasant. And now, {through}step through.",
    "emph": [
     "arm",
+    "No",
+    "peasant",
     "through"
    ],
    "show": {
@@ -304,18 +343,40 @@
      "drift": 8,
      "push": 0.04,
      "go": "two-0.7",
-     "dur": 1.5,
-     "to": {
+     "dur": 1.5
+    },
+    "cams": [
+     {
       "l": [
-       6,
-       120,
+       4,
+       146,
+       0
+      ],
+      "span": 60,
+      "az": 66,
+      "el": 1,
+      "cy": 940,
+      "drift": 6,
+      "push": 0.08,
+      "go": "none-0.05",
+      "cut": true
+     },
+     {
+      "l": [
+       8,
+       118,
        -8
       ],
-      "span": 104,
-      "go": "through-0.2",
-      "dur": 1.4
+      "span": 112,
+      "az": 40,
+      "el": 5,
+      "cy": 910,
+      "drift": 12,
+      "push": 0.1,
+      "go": "through-0.15",
+      "cut": true
      }
-    },
+    ],
     "focus": [
      "far:chest"
     ],
@@ -333,14 +394,16 @@
      "go": "through"
     }
    },
-   "pause_after": 0.9
+   "pause_after": 0.6
   },
   {
    "id": "three",
-   "say": "And last, reach {up}up high, and {lean}lean over.",
+   "say": "And last, reach {up}up, and {lean}lean over. My {gran}grandma bends further, and she's a {vase}vase.",
    "emph": [
     "up",
-    "lean"
+    "lean",
+    "grandma",
+    "vase"
    ],
    "show": {
     "steps": [
@@ -381,6 +444,24 @@
      "go": "three-0.5",
      "dur": 1.2
     },
+    "laugh": "vase+0.45",
+    "cams": [
+     {
+      "l": [
+       4,
+       146,
+       0
+      ],
+      "span": 66,
+      "az": 66,
+      "el": 1,
+      "cy": 930,
+      "drift": 6,
+      "push": 0.1,
+      "go": "gran-0.1",
+      "cut": true
+     }
+    ],
     "focus": [
      "near:lats",
      "near:obliques"
@@ -399,11 +480,11 @@
      "go": "lean"
     }
    },
-   "pause_after": 0.9
+   "pause_after": 0.8
   },
   {
    "id": "hold",
-   "say": "{keep}Hold each side for thirty seconds.",
+   "say": "{keep}Thirty seconds each side.",
    "emph": [
     "thirty"
    ],
@@ -459,7 +540,19 @@
    "show": {
     "cut": true,
     "wipe": true,
-    "pose": "f_hips",
+    "pose": "f_side",
+    "steps": [
+     {
+      "to": "f_reach",
+      "go": "cta-0.35",
+      "dur": 0.7
+     },
+     {
+      "to": "f_hips",
+      "go": "cta+0.2",
+      "dur": 0.9
+     }
+    ],
     "face": "happy",
     "look": "cam",
     "props": {
@@ -481,18 +574,61 @@
      "el": 2,
      "cy": 910,
      "drift": 10,
-     "push": 0.06,
-     "to": {
+     "push": 0.06
+    },
+    "cams": [
+     {
       "l": [
-       4,
-       130,
+       2,
+       104,
        0
       ],
-      "span": 78,
-      "go": "flex+1.95",
-      "dur": 0.35
+      "span": 116,
+      "az": 18,
+      "el": -5,
+      "cy": 900,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       131,
+       0
+      ],
+      "span": 66,
+      "az": 74,
+      "el": 1,
+      "cy": 900,
+      "drift": 6,
+      "push": 0.06,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       3,
+       152,
+       0
+      ],
+      "span": 50,
+      "az": 50,
+      "el": -3,
+      "cy": 940,
+      "drift": 10,
+      "push": 0.1,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
      }
-    },
+    ],
     "dance": {
      "moves": [
       "disco",

@@ -121,7 +121,7 @@ function build(j) {
 }
 
 // ---------------------------------------------------------------- polygoniser
-const CELL = 0.95, BS = 8, MX = 260, MY = 290, MZ = 190, GR = new Float32Array(MX * MY * MZ), ID = new Int32Array(MX * MY * MZ);
+const CELL = 0.95, BS = 8, MX = 260, MY = 290, MZ = 235, GR = new Float32Array(MX * MY * MZ), ID = new Int32Array(MX * MY * MZ);
 // ---- hooks for characters (hero.js): own prims, softer/harder creases, clothes as a second skin
 let ST = { KB: 2.6, KM: 0.75, KBM: 1.0, sh1: 15, hip1: 21, ksh: 3.6, KG: 0, hem: undefined, fold: 0 };
 const D0 = { ...ST }; export const api = { cap, ell, V, sleeve, trunk, joints: (s, H, K, Sh, E) => jx.set([...H, ...K, ...Sh, ...E], (s === 'near' ? 0 : 4) * 3) };

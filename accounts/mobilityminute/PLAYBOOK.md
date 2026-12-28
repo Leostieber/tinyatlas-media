@@ -18,24 +18,31 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 
 - 28 Dec, about the first Flexus reels ("grundsätzlich sehr gut"): **revise only ONE reel at a time, he gives feedback on it, and only after his OK are the others rebuilt.** Background not orange but the sky
   above the clouds. He must not rattle on or list things choppily. Every exercise starts from standing and moves into the position, never spawns in it. Music like ancient Greek techno battle music.
+- 28 Dec, about the sky draft ("das ist genial"): voice a little more masculine but pleasant; the camera position changes, for example while he dances; **he always makes a little fun of the viewers**
+  ("you little desk-sitting stinker"); **always one smooth movement, nothing may stutter, he never spawns in the start position of the next exercise: "immer in einem durch"**; reels for two days ahead are
+  enough for now, not the whole week.
   **These rules overrule older lines in this playbook and in the weekly prompt (coral backdrop, `narration` 2, `cut: true` into an exercise).**
 
-## Version 5 (draft since 28 Dec 2026, waiting for Leo's choice of music 1–4 and voice A–C)
-- Reference: `scripts/drafts/draft-statue-sky.script.json`, generator `tools/flexus_v5.py`. Until Leo has chosen, build no other reel in this style and leave the scheduled ones alone.
-- Sky world: `kit/body3d/sky/` (`make_sky.py` paints panorama, reflections and single clouds). A bank of clouds hides the cut: `"wipe": true`.
-- Movement: `"steps": [{to, go, dur}, …]` in one beat (stand → step → knee down → hips forward → back up), camera flows (`cam.to`), no cut between exercises; the column stands there from the first frame.
-  Gold appears only with the last step.
-- Voice: `"narration": 3` (`kit/narrate3.py`): one sentence = one thought, same calm pace (`pace` 4.6 syllables/s), real pauses (`pause.sentence` 0.5, `pause_after` 0.6–0.9), the recogniser picks the best take.
-  Voices: A `super:7`, B `pocket:bm_lewis`, C `kokoro:bm_george`. Text: whole sentences with "First … Then … Next … And last", never "One, two, three" plus keywords.
-- Music: `kit/music_greek.py`, `"music": {"style": …, "bpm": 132, "gain": 1.6, "drop": "one", "party": "flex"}`; styles 1 `phalanx` (war drums, brass), 2 `lyra`, 3 `aulos`, 4 `olymp` (choir, fanfares).
-- Length 28–30 s with 65 words. If watch time drops, shorten the text, not the pauses.
+## Version 5 (since 28 Dec 2026, the valid style)
+- References: `scripts/drafts/draft-statue-sky.script.json`, `draft-pullup-sky.script.json`; generator `tools/flexus_v5.py` (functions `V5`, `pull`). One reel at a time, then Leo's feedback.
+- **World**: `kit/body3d/sky/` (`make_sky.py` paints panorama, reflections, single clouds). A bank of clouds hides the only two cuts, into and out of the relief: `"wipe": true`.
+- **Movement**: `"steps": [{to, go, dur}, …]`, stand → … → stretch → … → stand. All steps between two cuts are ONE flowing line (`figure3d.js`, chain): a step may start before its sentence, the next one begins
+  while the last one runs out. After the relief he is still in the last exercise and flows out of it. `MOTION: the body jumps …` in the render log = must be fixed. Before 28 Dec evening a step that began
+  before its beat made the body jump by 36 cm; QA had not seen it, Leo had.
+- **Camera**: `cams: [{go, cut: true, …}]` = more positions inside a beat while the body keeps moving. Close-up on his face for every joke; in the dance a new position every 2 beats (`go: {"beat": 2}`): low from the
+  side, chest, face. `camcut: true` = camera cut into a beat without cutting the body.
+- **Humour**: one friendly dig per beat at most, two or three per reel, always about habits (desk, sofa, phone), mortality or his marble family ("My grandma bends further, and she's a vase."), never about
+  bodies, weight or looks. After the joke 0.6–0.8 s pause and `laugh: "cue"` (shoulders shake). Then back to the exercise: the cue itself stays clear.
+- **Voice**: `"narration": 3` (`kit/narrate3.py`), `super:7` with `"depth": 0.88, "warm": 3` (87 Hz, was 97), `pace` 4.85, `pause.sentence` 0.37–0.4, `pause_after` 0.5–0.8. One sentence = one thought; "First … Then … Next … And last".
+- **Music**: `kit/music_greek.py`, `{"style": "phalanx", "bpm": 132, "gain": 1.6, "drop": "one", "party": "flex"}` (war drums and brass, the one in the draft Leo liked). Others: `lyra`, `aulos`, `olymp`.
+- Length 28–32 s, about 65–72 words. If watch time drops, shorten the text, not the pauses.
 
 ## Who he is
 A marble statue that woke up after two thousand years: gold laurel, gold eyes, imperial purple shorts. Dry, proud, kind. Speaks in the first person, calls the viewer "mortal", jokes about
 being made of stone. Signs off with "Stay flexible, mortal." (stretching) or "Stay strong, mortal." (training). Never insults bodies, never shames. No copied character, no known dance choreography.
 
 ## How a reel is made (version 4, since 28 Dec 2026)
-- `"module": "figure3d.js"`, `"character": "flexus"`, `"narration": 2`, voice `bm_george`, speed 0.94, pause 0.37 / 0.2, `tail` 3.3 (the dance). Start from `tools/flexus_scripts.py`: helpers `cam`, `you`, `hold`, `cta`, `cue`
+- (Version 4, replaced by version 5 above; still true: structure, files, labels.) `"narration": 2`, voice `bm_george`, `tail` 3.3 (the dance). Start from `tools/flexus_scripts.py`: helpers `cam`, `you`, `hold`, `cta`, `cue`
   and nine finished scripts. All beat keys are explained at the top of `kit/figure3d.js`.
 - Structure, 17–24 s, 36–47 words: **hook** (joke in the first person, ≤ 2.5 s, title ≤ 6 words) → **you** (finger to the viewer) → **One, two, three** (one short sentence, one label each, camera move,
   target muscle breaks open in gold) → **relief** (`"frieze": ["pose","pose","pose"]`, layout in `RELIEF` in `poses3d.js`) with the dose → **sign-off + dance** (`dance: {moves:[a,b], go:"flex", beats:4}`,

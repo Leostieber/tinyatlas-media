@@ -1,0 +1,644 @@
+{
+ "name": "2026-12-28-fm-6-sky",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "super:7",
+ "speed": 1.0,
+ "depth": 0.88,
+ "warm": 3,
+ "pace": 4.85,
+ "pause": {
+  "sentence": 0.37
+ },
+ "lead_in": 0.1,
+ "tail": 2.7,
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 132,
+  "gain": 1.6,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 MOVES · 30 SECONDS EACH",
+ "title": "Stiff as\n*a statue?*",
+ "title_until": "you-0.25",
+ "sfx": [
+  {
+   "at": "move",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "you",
+   "fx": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "at": "little",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "none",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "vase",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "long",
+   "fx": "step",
+   "gain": 0.7
+  },
+  {
+   "at": "long+0.8",
+   "fx": "step",
+   "gain": 0.6
+  },
+  {
+   "at": "low+0.8",
+   "fx": "step",
+   "gain": 0.7
+  },
+  {
+   "at": "hips-0.2",
+   "fx": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "at": "through",
+   "fx": "step",
+   "gain": 0.7
+  },
+  {
+   "at": "lean",
+   "fx": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "at": "keep-0.4",
+   "fx": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "at": "cta-0.4",
+   "fx": "whoosh",
+   "gain": 0.6
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "I haven't {move}moved in two thousand years.",
+   "emph": [
+    "thousand"
+   ],
+   "show": {
+    "pose": "f_statue",
+    "to": "g_stand",
+    "go": "move",
+    "dur": 1.1,
+    "face": "sleep",
+    "wake": "move",
+    "look": "cam",
+    "look_go": "move",
+    "props": {
+     "plinth": {},
+     "colonnade": {},
+     "pillar": {
+      "x": 22,
+      "z": -56
+     }
+    },
+    "cam": {
+     "l": [
+      2,
+      116,
+      0
+     ],
+     "span": 124,
+     "az": 54,
+     "el": 3,
+     "cy": 960,
+     "drift": 10,
+     "push": 0.12
+    },
+    "focus": {}
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "you",
+   "say": "What's {your}your excuse, you {little}little desk-sitting {stink}stinker?",
+   "emph": [
+    "excuse",
+    "desk-sitting",
+    "stinker"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "f_point",
+      "go": "you-0.05",
+      "dur": 0.55
+     },
+     {
+      "to": "g_stand",
+      "go": "stink+0.75",
+      "dur": 0.8
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "laugh": "stink+0.45",
+    "cam": {
+     "l": [
+      6,
+      126,
+      4
+     ],
+     "span": 104,
+     "az": 58,
+     "el": 2,
+     "cy": 910,
+     "drift": 6,
+     "push": 0.08,
+     "dur": 0.7
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       152,
+       0
+      ],
+      "span": 52,
+      "az": 64,
+      "el": 1,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.1,
+      "go": "little",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.6
+  },
+  {
+   "id": "one",
+   "say": "First, take a {long}long step, and {low}lower your back knee. Then push your {hips}hips forward.",
+   "emph": [
+    "long",
+    "lower",
+    "hips"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "g_step",
+      "go": "long-0.1",
+      "dur": 0.6
+     },
+     {
+      "to": "g_split",
+      "go": "long+0.45",
+      "dur": 0.65
+     },
+     {
+      "to": "g_kneel",
+      "go": "low+0.1",
+      "dur": 0.85
+     },
+     {
+      "to": "g_lunge",
+      "go": "hips-0.25",
+      "dur": 1.0
+     }
+    ],
+    "cam": {
+     "l": [
+      0,
+      84,
+      0
+     ],
+     "span": 140,
+     "az": 32,
+     "el": 4,
+     "cy": 930,
+     "drift": 8,
+     "push": 0.04,
+     "go": "one-0.3",
+     "dur": 1.2,
+     "to": {
+      "l": [
+       -2,
+       58,
+       0
+      ],
+      "span": 112,
+      "az": 26,
+      "go": "low",
+      "dur": 1.6
+     }
+    },
+    "focus": [
+     "near:quad",
+     "near:hipFlexor"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 1,
+     "text": "HIPS FORWARD",
+     "at": [
+      4,
+      46,
+      12
+     ],
+     "x": 830,
+     "y": 760,
+     "go": "hips"
+    },
+    "arrow": {
+     "pts": [
+      [
+       -62,
+       50,
+       16
+      ],
+      [
+       -33,
+       50,
+       16
+      ]
+     ],
+     "go": "hips-0.1",
+     "until": "hips+1.1"
+    }
+   },
+   "pause_after": 0.6
+  },
+  {
+   "id": "two",
+   "say": "Next, put your {arm}arm on a column. No {none}column? A door will do, peasant. And now, {through}step through.",
+   "emph": [
+    "arm",
+    "No",
+    "peasant",
+    "through"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "g_split",
+      "go": "two-0.75",
+      "dur": 0.7
+     },
+     {
+      "to": "g_stand",
+      "go": "two-0.1",
+      "dur": 0.8
+     },
+     {
+      "to": "g_col",
+      "go": "arm-0.1",
+      "dur": 0.9
+     },
+     {
+      "to": "g_chest",
+      "go": "through-0.2",
+      "dur": 1.0
+     }
+    ],
+    "look": "cam",
+    "look_go": "two",
+    "cam": {
+     "l": [
+      6,
+      108,
+      -8
+     ],
+     "span": 128,
+     "az": 56,
+     "el": 3,
+     "cy": 910,
+     "drift": 8,
+     "push": 0.04,
+     "go": "two-0.7",
+     "dur": 1.5
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       146,
+       0
+      ],
+      "span": 60,
+      "az": 66,
+      "el": 1,
+      "cy": 940,
+      "drift": 6,
+      "push": 0.08,
+      "go": "none-0.05",
+      "cut": true
+     },
+     {
+      "l": [
+       8,
+       118,
+       -8
+      ],
+      "span": 112,
+      "az": 40,
+      "el": 5,
+      "cy": 910,
+      "drift": 12,
+      "push": 0.1,
+      "go": "through-0.15",
+      "cut": true
+     }
+    ],
+    "focus": [
+     "far:chest"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 2,
+     "text": "STEP THROUGH",
+     "at": [
+      14,
+      128,
+      -14
+     ],
+     "x": 820,
+     "y": 1060,
+     "go": "through"
+    }
+   },
+   "pause_after": 0.6
+  },
+  {
+   "id": "three",
+   "say": "And last, reach {up}up, and {lean}lean over. My {gran}grandma bends further, and she's a {vase}vase.",
+   "emph": [
+    "up",
+    "lean",
+    "grandma",
+    "vase"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "g_col",
+      "go": "three-0.75",
+      "dur": 0.6
+     },
+     {
+      "to": "g_stand",
+      "go": "three-0.25",
+      "dur": 0.7
+     },
+     {
+      "to": "f_reach",
+      "go": "up-0.35",
+      "dur": 0.8
+     },
+     {
+      "to": "f_side",
+      "go": "lean-0.1",
+      "dur": 1.0
+     }
+    ],
+    "look": "cam",
+    "cam": {
+     "l": [
+      0,
+      116,
+      0
+     ],
+     "span": 142,
+     "az": 62,
+     "el": 2,
+     "cy": 930,
+     "drift": 10,
+     "push": 0.12,
+     "go": "three-0.5",
+     "dur": 1.2
+    },
+    "laugh": "vase+0.45",
+    "cams": [
+     {
+      "l": [
+       4,
+       146,
+       0
+      ],
+      "span": 66,
+      "az": 66,
+      "el": 1,
+      "cy": 930,
+      "drift": 6,
+      "push": 0.1,
+      "go": "gran-0.1",
+      "cut": true
+     }
+    ],
+    "focus": [
+     "near:lats",
+     "near:obliques"
+    ],
+    "ramp": true,
+    "cue": {
+     "n": 3,
+     "text": "LEAN OVER",
+     "at": [
+      -2,
+      118,
+      20
+     ],
+     "x": 290,
+     "y": 1180,
+     "go": "lean"
+    }
+   },
+   "pause_after": 0.8
+  },
+  {
+   "id": "hold",
+   "say": "{keep}Thirty seconds each side.",
+   "emph": [
+    "thirty"
+   ],
+   "show": {
+    "cut": true,
+    "pose": "f_stand",
+    "talk": false,
+    "frieze": [
+     "g_lunge",
+     "g_chest",
+     "f_side"
+    ],
+    "cam": {
+     "l": [
+      -126,
+      84,
+      0
+     ],
+     "span": 142,
+     "az": 20,
+     "el": 3,
+     "cy": 880,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       118,
+       100,
+       0
+      ],
+      "az": -20
+     }
+    },
+    "focus": {},
+    "big": {
+     "text": "30 SEC EACH",
+     "size": 128,
+     "y": 330,
+     "go": "keep"
+    },
+    "wipe": true
+   },
+   "pause_after": 0.55
+  },
+  {
+   "id": "cta",
+   "say": "I'm {name}Flexus Maximus. Stay {flex}flexible, mortal.",
+   "emph": [
+    "Flexus",
+    "Maximus",
+    "flexible"
+   ],
+   "show": {
+    "cut": true,
+    "wipe": true,
+    "pose": "f_side",
+    "steps": [
+     {
+      "to": "f_reach",
+      "go": "cta-0.35",
+      "dur": 0.7
+     },
+     {
+      "to": "f_hips",
+      "go": "cta+0.2",
+      "dur": 0.9
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "plinth": {},
+     "colonnade": {},
+     "pillar": {
+      "x": 22,
+      "z": -56
+     }
+    },
+    "cam": {
+     "l": [
+      2,
+      112,
+      0
+     ],
+     "span": 132,
+     "az": 58,
+     "el": 2,
+     "cy": 910,
+     "drift": 10,
+     "push": 0.06
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       104,
+       0
+      ],
+      "span": 116,
+      "az": 18,
+      "el": -5,
+      "cy": 900,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       131,
+       0
+      ],
+      "span": 66,
+      "az": 74,
+      "el": 1,
+      "cy": 900,
+      "drift": 6,
+      "push": 0.06,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       3,
+       152,
+       0
+      ],
+      "span": 50,
+      "az": 50,
+      "el": -3,
+      "cy": 940,
+      "drift": 10,
+      "push": 0.1,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "disco",
+      "pecs"
+     ],
+     "go": "flex",
+     "beats": 4
+    }
+   }
+  }
+ ],
+ "notes": "Draft for Leo's review (28 Dec). Same three stretches as fm-6; every move starts from standing."
+}

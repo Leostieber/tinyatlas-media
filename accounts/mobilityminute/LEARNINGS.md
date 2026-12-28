@@ -24,6 +24,9 @@ get more sends than stretching reels (28, 30, 31 Dec). **Measure on 3 Jan** (old
 The target muscle must be visible from the chosen camera (the inner thigh only from `az` about 115). Labels go beside the body, never over the face. In the relief, limbs that point into the slab
 disappear: turn the figure so that they lie in the plane.
 
+**Leo's feedback on 28 Dec and what it taught:** he sees stutter and "spawning" that the technical check called PASS. Since then the renderer measures every joint from frame to frame. He likes: sky, relief, dance, dry
+jokes. He dislikes: orange backdrop, lists of keywords, sentences without a breath, starting inside the exercise.
+
 ## Backlog of upgrades
 - New dance moves (kick, air guitar, wave) · a prop gag per week (amphora as a weight, pigeon on the shoulder) · Flexus gets a visitor (second character) · Second body type (female) · floor drills that the flat figure could not show (90/90, thread the needle, figure four) · hands with a real grip for wrist drills
 - Office scene with window light · ghost of the wrong pose behind the right one · real-time follow-along version (30 s) as an experiment · on-beat cuts with the music

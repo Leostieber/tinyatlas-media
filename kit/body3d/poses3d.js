@@ -132,6 +132,9 @@ P.g_kneel = { pelvis: [-24, 50], torso: 0, flex: 0, legs: { near: { knee: [-30, 
 P.g_lunge = { pelvis: [-4, 42], torso: -3, flex: -8, gaze: -4, legs: { near: { knee: [-30, 6.5, 11], shin: -90, toes: -176 }, far: { at: [34, 13], yaw: 6 } }, arms: { both: { ...hip, hand: [1, 50, 25] } } };
 P.g_col = { pelvis: [-3, 94], torso: 0, flex: -2, legs: { near: { at: [1, 13], yaw: 10 }, far: { at: [-6, 13], yaw: 10 } }, arms: { near: { sh: 5, el: 20, out: 14 }, far: col } };
 P.g_chest = { pelvis: [10, 92.4], torso: 5, flex: -10, twist: 10, protract: -1.5, gaze: 0, legs: { near: { at: [28, 13], yaw: 10 }, far: { at: [-8, 13], yaw: 10, raise: 6 } }, arms: { near: hip, far: col } };
+// bar: crouch, then jump to the bar (and land the same way)
+P.g_bar = { ...P.g_stand, pelvis: [3, 94], gaze: -16 };
+P.g_crouch = { pelvis: [-4, 76], torso: 20, flex: 2, gaze: -12, legs: { both: { at: [3, 14], yaw: 14, pole: [1, 0.3, 0.35] } }, arms: { both: { sh: -26, el: 18, out: 14 } } };
 // ---- carved relief at the end of a reel: "frieze": ["j_quad", "j_hinge", "j_calf"] (figure3d.js places the three on their panels). dx = shift to the middle, col/block = x of the prop in pose coordinates
 P.RELIEF = {
   f_lunge: { dx: 4, focus: ['near:quad'] }, g_lunge: { dx: 14, focus: ['near:quad'] }, g_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_side: { dx: 0, ry: -62, focus: { 'near:lats': 1, 'near:obliques': 0.8 } },

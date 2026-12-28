@@ -38,7 +38,7 @@ for k in sc.get('keys', []): d = k.get('dur', .9); t0 = when(k['hit']) - d if 'h
 def goes(x):          # figure3d.js: every movement, label or camera move that starts on a spoken word ("go")
     if isinstance(x, list): return [g for q in x for g in goes(q)]
     return ([x['go']] if 'go' in x else []) + [g for q in x.values() for g in goes(q)] if isinstance(x, dict) else []
-if sc.get('module') == 'figure3d.js': act += [when(g) for b in sc['beats'] for g in goes(b.get('show') or {}) if not str(g).startswith('hook+')]
+if sc.get('module') == 'figure3d.js': act += [when(g) for b in sc['beats'] for g in goes(b.get('show') or {}) if not isinstance(g, dict) and not str(g).startswith('hook+')]
 for b in sc['beats']:      # the dance: every new move counts as an action
     D = (b.get('show') or {}).get('dance') if isinstance(b.get('show'), dict) else None
     if D: act += [when(D['go']) + i * D.get('beats', 4) * 60 / sc['music']['bpm'] for i in range(len(D['moves']))]
