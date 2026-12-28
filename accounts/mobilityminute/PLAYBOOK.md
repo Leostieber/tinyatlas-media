@@ -92,7 +92,7 @@ His hook line (in quotes if it is a sentence) + emoji → 3 numbered cues → do
 ## Posting
 13:00, 17:30 and 22:00 Europe/Vienna, seven days a week. The three slots are also a test which time works best (compare every Sunday, only from about 14 reels per slot on). Never more than 10 scheduled posts in Buffer (free plan: 10 per channel at a time, a
 slot is free again once a post is out).
-**Videos must not fill the repository** (three a day would be about 100 MB a day). First choice: `upload_asset` with `file` (name, exact size) and one `curl --fail-with-body -X PUT --data-binary @FILE URL` to uploads.buffer.com; then nothing goes into `media/`.
+**Videos must not fill the repository** (three a day would be about 100 MB a day). First choice: `upload_asset` with `file` (name, exact size) and one `curl --fail-with-body -X PUT --data-binary @FILE URL` to uploads.buffer.com (allowed by Leo on 28 Dec 2026, tested with a 39 MB reel); then nothing goes into `media/`.
 Only if that host is blocked: make a small copy (`ffmpeg -i IN -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p -c:a copy -movflags +faststart OUT`), commit it to `media/` and use the raw URL with the commit SHA. Clone with `--depth 1`.
 
 ## Nightly routine (scheduled task "Flexus Maximus Nachtschicht", every night)
