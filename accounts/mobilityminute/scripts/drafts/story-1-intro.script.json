@@ -1,0 +1,902 @@
+{
+ "name": "story-1-intro",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 4.6,
+ "max_length": 48,
+ "listen_ok": [
+  "ha",
+  "boo",
+  "hoo",
+  "Flexus"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 132,
+  "gain": 2.3,
+  "drop": "flexus",
+  "party": "protein"
+ },
+ "chip": "FLEXUS MAXIMUS",
+ "title": "I owe you\n*an apology.*",
+ "title_until": "burst-0.25",
+ "sfx": [
+  {
+   "at": "hook",
+   "fx": "boom",
+   "gain": 0.4
+  },
+  {
+   "at": "in",
+   "fx": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "at": "stink",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "name",
+   "fx": "boom",
+   "gain": 0.35
+  },
+  {
+   "at": "al+0.7",
+   "fx": "step",
+   "gain": 0.8
+  },
+  {
+   "at": "hello",
+   "fx": "drip",
+   "gain": 0.6
+  },
+  {
+   "at": "boo+0.6",
+   "fx": "drip",
+   "gain": 0.8
+  },
+  {
+   "at": "boo+1.0",
+   "fx": "bubble",
+   "gain": 0.6
+  },
+  {
+   "at": "leak-0.2",
+   "fx": "drip",
+   "gain": 0.7
+  },
+  {
+   "at": "gold",
+   "fx": "chime",
+   "gain": 0.6
+  },
+  {
+   "at": "gold+0.6",
+   "fx": "drip",
+   "gain": 0.8
+  },
+  {
+   "at": "iam-0.1",
+   "fx": "step",
+   "gain": 0.9
+  },
+  {
+   "at": "flexus",
+   "fx": "boom",
+   "gain": 0.6
+  },
+  {
+   "at": "leg",
+   "fx": "step",
+   "gain": 0.8
+  },
+  {
+   "at": "city",
+   "fx": "pop",
+   "gain": 0.6
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Wait, {dont}don't scroll! I owe you an {apol}apology.",
+   "emph": [
+    "Wait",
+    "apology"
+   ],
+   "show": {
+    "pose": "i_burst",
+    "steps": [
+     {
+      "to": "i_heart",
+      "go": "dont+0.2",
+      "dur": 0.7
+     }
+    ],
+    "face": "shock",
+    "faces": [
+     {
+      "go": "apol-0.5",
+      "face": "sad"
+     }
+    ],
+    "look": "cam",
+    "props": {
+     "temple": {},
+     "plinth": {},
+     "block": {
+      "x": -38
+     }
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      6,
+      150,
+      0
+     ],
+     "span": 62,
+     "az": 62,
+     "el": 1,
+     "cy": 985,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       4,
+       132,
+       0
+      ],
+      "span": 98,
+      "az": 56,
+      "go": "dont-0.1",
+      "dur": 0.8
+     }
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "burst",
+   "say": "In my first video, I just {in}burst in, called you a {stink}stinker, and made you {stretch}stretch.",
+   "emph": [
+    "burst",
+    "stinker",
+    "stretch"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "i_burst",
+      "go": "in-0.25",
+      "dur": 0.45
+     },
+     {
+      "to": "f_point",
+      "go": "stink-0.4",
+      "dur": 0.5
+     },
+     {
+      "to": "f_side",
+      "go": "stretch-0.35",
+      "dur": 0.7
+     }
+    ],
+    "face": "calm",
+    "look": "cam",
+    "cam": {
+     "l": [
+      2,
+      122,
+      0
+     ],
+     "span": 122,
+     "az": 54,
+     "el": 2,
+     "cy": 940,
+     "drift": 8,
+     "push": 0.1,
+     "dur": 0.6
+    },
+    "cams": [
+     {
+      "l": [
+       8,
+       138,
+       8
+      ],
+      "span": 84,
+      "az": 68,
+      "el": 0,
+      "cy": 940,
+      "drift": 6,
+      "push": 0.1,
+      "go": "stink-0.35",
+      "cut": true
+     },
+     {
+      "l": [
+       0,
+       118,
+       4
+      ],
+      "span": 140,
+      "az": 46,
+      "el": 2,
+      "cy": 920,
+      "drift": 8,
+      "push": 0.08,
+      "go": "stretch-0.3",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "name",
+   "say": "And I {never}never even told you my {name}name!",
+   "emph": [
+    "never",
+    "name"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "g_stand",
+      "go": "name-1.1",
+      "dur": 0.55
+     },
+     {
+      "to": "i_shock",
+      "go": "name-0.3",
+      "dur": 0.45
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "never",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "l": [
+      4,
+      134,
+      0
+     ],
+     "span": 96,
+     "az": 60,
+     "el": 1,
+     "cy": 950,
+     "drift": 6,
+     "push": 0.05,
+     "dur": 0.6
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       153,
+       0
+      ],
+      "span": 50,
+      "az": 62,
+      "el": 0,
+      "cy": 960,
+      "drift": 4,
+      "push": 0.14,
+      "go": "name-0.1",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.6
+  },
+  {
+   "id": "alone",
+   "say": "Two thousand years {al}alone on a cloud, and I {forgot}forgot how to say {hello}hello.",
+   "emph": [
+    "alone",
+    "forgot",
+    "hello"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "i_shame",
+      "go": "alone-0.3",
+      "dur": 0.7
+     },
+     {
+      "to": "i_sit",
+      "go": "al-0.2",
+      "dur": 1.1
+     },
+     {
+      "to": "i_slump",
+      "go": "forgot-0.1",
+      "dur": 1.0
+     }
+    ],
+    "face": "sad",
+    "look": "cam",
+    "camcut": true,
+    "cam": {
+     "l": [
+      -8,
+      100,
+      0
+     ],
+     "span": 165,
+     "az": 40,
+     "el": 4,
+     "cy": 960,
+     "drift": 10,
+     "push": 0.1,
+     "to": {
+      "l": [
+       -16,
+       92,
+       0
+      ],
+      "span": 128,
+      "az": 58,
+      "el": 2,
+      "go": "al-0.3",
+      "dur": 2.2
+     }
+    },
+    "cams": [
+     {
+      "l": [
+       -14,
+       116,
+       0
+      ],
+      "span": 58,
+      "az": 66,
+      "el": -4,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.1,
+      "go": "hello-0.35",
+      "cut": true
+     }
+    ],
+    "tears": {
+     "go": "forgot",
+     "until": "boo",
+     "dry": "boo"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cry",
+   "say": "I'm so {sorry}sorry! {boo}Boo hoo hoo hoo!",
+   "emph": [
+    "sorry",
+    "Boo",
+    "hoo"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "i_wail",
+      "go": "sorry-0.15",
+      "dur": 0.6
+     }
+    ],
+    "face": "sad",
+    "faces": [
+     {
+      "go": "boo-0.15",
+      "face": "sob"
+     }
+    ],
+    "look": "cam",
+    "cam": {
+     "l": [
+      -24,
+      104,
+      0
+     ],
+     "span": 98,
+     "az": 60,
+     "el": 0,
+     "cy": 950,
+     "drift": 6,
+     "push": 0.05,
+     "dur": 0.6
+    },
+    "cams": [
+     {
+      "l": [
+       -28,
+       128,
+       0
+      ],
+      "span": 66,
+      "az": 72,
+      "el": -2,
+      "cy": 1000,
+      "drift": 4,
+      "push": 0.05,
+      "go": "boo-0.1",
+      "cut": true
+     },
+     {
+      "l": [
+       -12,
+       82,
+       0
+      ],
+      "span": 138,
+      "az": 46,
+      "el": 6,
+      "cy": 930,
+      "drift": 12,
+      "push": 0.1,
+      "go": "boo+1.25",
+      "cut": true
+     }
+    ],
+    "tears": {
+     "go": "boo-0.1",
+     "until": "gold+1.0",
+     "dry": "okay+0.4",
+     "fountain": 1,
+     "power": 2.2,
+     "puddle": [
+      22,
+      6
+     ]
+    },
+    "sob": {
+     "go": "boo-0.1",
+     "until": "leak+0.1"
+    }
+   },
+   "pause_after": 1.1
+  },
+  {
+   "id": "look",
+   "say": "{leak}Look at me. I'm crying pure {gold}gold!",
+   "emph": [
+    "gold"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "i_slump",
+      "go": "leak-0.1",
+      "dur": 0.6
+     },
+     {
+      "to": "i_wail",
+      "go": "gold-0.35",
+      "dur": 0.6
+     }
+    ],
+    "face": "sad",
+    "faces": [
+     {
+      "go": "gold+0.45",
+      "face": "sob"
+     }
+    ],
+    "look": "cam",
+    "cam": {
+     "l": [
+      -26,
+      122,
+      0
+     ],
+     "span": 64,
+     "az": 60,
+     "el": 1,
+     "cy": 960,
+     "drift": 5,
+     "push": 0.06
+    },
+    "cams": [
+     {
+      "l": [
+       -14,
+       88,
+       0
+      ],
+      "span": 126,
+      "az": 46,
+      "el": 5,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.1,
+      "go": "gold+0.3",
+      "cut": true
+     }
+    ],
+    "sob": {
+     "go": "gold+0.3",
+     "until": "gold+1.2"
+    }
+   },
+   "pause_after": 0.9
+  },
+  {
+   "id": "okay",
+   "say": "Okay. {enough}Enough.",
+   "emph": [
+    "Enough"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "i_wipe",
+      "go": "okay-0.45",
+      "dur": 0.5
+     },
+     {
+      "to": "i_sit",
+      "go": "enough-0.1",
+      "dur": 0.45
+     }
+    ],
+    "face": "calm",
+    "faces": [
+     {
+      "go": "enough",
+      "face": "angry"
+     }
+    ],
+    "look": "cam",
+    "cam": {
+     "l": [
+      -22,
+      124,
+      0
+     ],
+     "span": 62,
+     "az": 62,
+     "el": 0,
+     "cy": 960,
+     "drift": 3,
+     "push": 0.1
+    },
+    "camcut": true
+   },
+   "pause_after": 0.55
+  },
+  {
+   "id": "iam",
+   "say": "I am {flexus}Flexus Maximus! I'm two thousand years {old}old, and I never skipped {leg}leg day.",
+   "emph": [
+    "Flexus",
+    "Maximus",
+    "never",
+    "leg",
+    "day"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "i_rise",
+      "go": "iam-0.45",
+      "dur": 0.4
+     },
+     {
+      "to": "f_flex",
+      "go": "iam-0.05",
+      "dur": 0.65
+     },
+     {
+      "to": "f_hips",
+      "go": "old-0.5",
+      "dur": 0.6
+     },
+     {
+      "to": "f_wide",
+      "go": "leg-0.8",
+      "dur": 0.4
+     },
+     {
+      "to": "t_squat",
+      "go": "leg-0.35",
+      "dur": 0.55
+     }
+    ],
+    "face": "angry",
+    "faces": [
+     {
+      "go": "old-0.6",
+      "face": "calm"
+     },
+     {
+      "go": "leg+0.5",
+      "face": "happy"
+     }
+    ],
+    "look": "cam",
+    "camcut": true,
+    "focus": {
+     "quad": 1
+    },
+    "ramp": "leg-0.1",
+    "big": {
+     "text": "FLEXUS MAXIMUS",
+     "go": "flexus",
+     "until": "old-0.4",
+     "y": 400,
+     "size": 108
+    },
+    "cam": {
+     "l": [
+      -2,
+      118,
+      0
+     ],
+     "span": 126,
+     "az": 60,
+     "el": -8,
+     "cy": 960,
+     "drift": 10,
+     "push": 0.18
+    },
+    "cams": [
+     {
+      "l": [
+       -6,
+       92,
+       0
+      ],
+      "span": 134,
+      "az": 42,
+      "el": 2,
+      "cy": 930,
+      "drift": 8,
+      "push": 0.1,
+      "go": "old-0.55",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "plan",
+   "say": "I will make you {strong}strong. And soon, I'm coming down to your {city}city.",
+   "emph": [
+    "strong",
+    "soon",
+    "city"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "f_wide",
+      "go": "plan-0.35",
+      "dur": 0.45
+     },
+     {
+      "to": "f_flex",
+      "go": "strong-0.45",
+      "dur": 0.6
+     },
+     {
+      "to": "i_down",
+      "go": "city-0.6",
+      "dur": 0.6
+     }
+    ],
+    "face": "calm",
+    "faces": [
+     {
+      "go": "city+0.3",
+      "face": "happy"
+     }
+    ],
+    "look": "cam",
+    "focus": {
+     "biceps": 1,
+     "chest": 0.7
+    },
+    "ramp": "strong-0.2",
+    "focus_off": "city-0.9",
+    "cam": {
+     "l": [
+      2,
+      134,
+      0
+     ],
+     "span": 112,
+     "az": 58,
+     "el": 0,
+     "cy": 940,
+     "drift": 8,
+     "push": 0.1,
+     "dur": 0.6
+    },
+    "cams": [
+     {
+      "l": [
+       10,
+       142,
+       6
+      ],
+      "span": 66,
+      "az": 66,
+      "el": 3,
+      "cy": 950,
+      "drift": 5,
+      "push": 0.12,
+      "go": "city-0.75",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "cta",
+   "say": "So hide your {protein}protein, mortal!",
+   "emph": [
+    "Hide",
+    "protein",
+    "mortal"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "f_hips",
+      "go": "cta-0.1",
+      "dur": 0.6
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      2,
+      118,
+      0
+     ],
+     "span": 150,
+     "az": 54,
+     "el": 1,
+     "cy": 960,
+     "drift": 8,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       104,
+       0
+      ],
+      "span": 116,
+      "az": 18,
+      "el": -5,
+      "cy": 900,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       122,
+       0
+      ],
+      "span": 168,
+      "az": 66,
+      "el": -9,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       142,
+       0
+      ],
+      "span": 92,
+      "az": 32,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       131,
+       0
+      ],
+      "span": 66,
+      "az": 74,
+      "el": 1,
+      "cy": 900,
+      "drift": 6,
+      "push": 0.06,
+      "go": {
+       "beat": 8
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       3,
+       152,
+       0
+      ],
+      "span": 50,
+      "az": 50,
+      "el": -3,
+      "cy": 940,
+      "drift": 10,
+      "push": 0.1,
+      "go": {
+       "beat": 10
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "rave",
+      "headbang",
+      "pecs"
+     ],
+     "go": "protein",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "Introduction: he apologises for bursting in, breaks down in golden tears, pulls himself together and says who he is."
+}

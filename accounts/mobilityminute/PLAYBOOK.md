@@ -29,6 +29,10 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 - 28 Dec, 15:17: "musik etwas lauter. und zum schluss noch mehr tanzen bzw mehr tekkno. aber passt mal so vorerst." → **the temple reel is the approved template.** The four old orange reels of 30 Dec–2 Jan are drafts in Buffer, never schedule them again.
   **These rules overrule older lines in this playbook and in the weekly prompt (coral backdrop, `narration` 2, `cut: true` into an exercise).**
 
+- 28 Dec, 21:18, new direction: "er soll als person sehr bekannt werden, die ersten paar videos als sportcoach und dann mit der zeit soll er immer mehr charakter bekommen" – street interviews, shopping for protein, supplements, stealing the camera from the
+  film crew, tall stories (Arnold, carrying the boats), an introduction in which he apologises and cries. "es sollen sehr intensive videos sein welche einen mitreissen", "gern immer zwischenergebnisse liefern". → **`STORY.md`** holds the character, the rules, the episodes and scripts.
+  Story reels are built one at a time in Leo's thread and shown to him first. The nightly task keeps making coach reels and may borrow his character (faces `sad`, `sob`, `shock`, `angry`, golden tears; keys at the top of `kit/figure3d.js`) sparingly.
+
 ## Version 5 (since 28 Dec 2026, the valid style)
 - References: `scripts/drafts/draft-statue-sky.script.json`, `draft-pullup-sky.script.json`; generator `tools/flexus_v5.py` (functions `V5`, `pull`). One reel at a time, then Leo's feedback.
 - **Current references: `V6` (stretching, `draft-statue-temple`) and `pull6` (training, `draft-pullup-temple`) in `tools/flexus_v5.py`**. Profile picture: `avatar-flexus.png` (face `angry`; `growl` = with open mouth). `ramp: "cue"` lights the muscles from a word on, `focus_off` puts them out, `timer.until` ends the ring early: round temple (`props: {"temple": {}, "plinth": {}, "pillar": {…}}`), opening from wide to close (`cam.to`), no cut at all, no relief finale any more.

@@ -138,6 +138,18 @@ P.g_open = { ...P.g_stand, torso: 1, gaze: 2, arms: { both: { hand: [29, 113, 34
 // bar: crouch, then jump to the bar (and land the same way)
 P.g_bar = { ...P.g_stand, pelvis: [3, 94], gaze: -16 };
 P.g_crouch = { pelvis: [-4, 76], torso: 20, flex: 2, gaze: -12, legs: { both: { at: [3, 14], yaw: 14, pole: [1, 0.3, 0.35] } }, arms: { both: { sh: -26, el: 18, out: 14 } } };
+// ---- the introduction (29 Dec 2026): apology, breakdown on the marble block behind him (props {block:{x:-38}}), comeback
+P.i_burst = { ...P.f_stand, flex: -12, gaze: -4, legs: { both: { at: [0, 22], yaw: 22 } }, pelvis: [0, 92.4], arms: { both: { hand: [14, 172, 62], pole: [-0.2, -1, 0.4], fingers: [0.25, 0.8, 0.5], palm: [1, 0, 0], grip: 0.05 } } };
+P.i_shame = { ...P.f_stand, torso: 4, flex: 16, gaze: 22, arms: { near: { hand: [6, 150, 13], pole: [0.2, -0.6, 1], fingers: [-0.6, 0.6, -0.5], palm: [-0.7, 0, -0.7], grip: 0.4 }, far: hip } };
+P.i_shock = { ...P.f_stand, torso: -3, flex: -4, gaze: -4, arms: { both: { hand: [5, 165, 17], pole: [0, 0.1, 1], fingers: [-0.35, 0.75, -0.6], palm: [-0.3, 0, -1], grip: 0.3 } } };
+P.i_heart = { ...P.f_stand, torso: 3, flex: 6, gaze: 4, arms: { near: { hand: [18, 128, 4], pole: [-0.3, -0.8, 1], fingers: [0.1, 0.25, -1], palm: [-1, 0, 0], grip: 0.12 }, far: { sh: 8, el: 24, out: 14 } } };
+const bseat = { both: { at: [0, 15], yaw: 14 } };
+P.i_sit = { pelvis: [-38, 57.3], torso: 8, flex: 10, gaze: 8, legs: bseat, arms: { both: { hand: [-11, 68.5, 16], pole: [-1, -0.2, 0.6], fingers: [1, -0.25, 0], palm: [0, -1, 0], grip: 0.25 } } };
+P.i_slump = { pelvis: [-36, 57], torso: 27, flex: 44, headFwd: 5, gaze: 34, legs: bseat, arms: { both: { hand: [2, 57, 9], pole: [-0.7, -0.1, 1], fingers: [0.5, -0.8, -0.3], palm: [-0.2, -0.3, -1], grip: 0.4 } } };
+P.i_wail = { pelvis: [-37, 57.2], torso: 0, flex: -12, gaze: -20, legs: bseat, arms: { both: { hand: [-1, 88, 45], pole: [-0.5, -1, 0.3], fingers: [0.75, 0.3, 0.55], palm: [0, 1, 0], grip: 0.25 } } };
+P.i_wipe = { pelvis: [-37, 57.2], torso: 10, flex: 12, gaze: 8, legs: bseat, arms: { near: { hand: [-13, 116, 19], pole: [0.1, -0.7, 1], fingers: [-0.1, 0.65, -0.75], palm: [-1, 0, 0], grip: 0.8 }, far: { hand: [-11, 68.5, 16], pole: [-1, -0.2, 0.6], fingers: [1, -0.25, 0], palm: [0, -1, 0], grip: 0.9 } } };
+P.i_rise = { pelvis: [-18, 72], torso: 38, flex: 4, gaze: 14, legs: bseat, arms: { both: { sh: -8, el: 26, out: 16, grip: 1 } } };
+P.i_down = { ...P.f_stand, torso: 5, flex: 2, gaze: 6, arms: { near: { hand: [42, 112, 40], pole: [0, -1, 0.4], fingers: [0.8, -0.5, 0.35], palm: [0.1, -1, 0], grip: 1.15, point: 1 }, far: hip } };
 // ---- carved relief at the end of a reel: "frieze": ["j_quad", "j_hinge", "j_calf"] (figure3d.js places the three on their panels). dx = shift to the middle, col/block = x of the prop in pose coordinates
 P.RELIEF = {
   f_lunge: { dx: 4, focus: ['near:quad'] }, g_lunge: { dx: 14, focus: ['near:quad'] }, g_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_side: { dx: 0, ry: -62, focus: { 'near:lats': 1, 'near:obliques': 0.8 } },

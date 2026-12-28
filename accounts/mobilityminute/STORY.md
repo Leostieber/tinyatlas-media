@@ -1,0 +1,33 @@
+# Flexus Maximus – story reels ("Kultfigur", Leo, 28 Dec 2026)
+Goal: he becomes famous as a person. First a sports coach, then more character with every week. "Sehr intensive Videos, die einen mitreißen." Leo wants to see intermediate results.
+Generator: `tools/flexus_story.py`. Look, voice, music and dance as in PLAYBOOK version 5. Story reels are made one at a time and shown to Leo **before** they are scheduled. The nightly task goes on with coach reels and does not build story reels until this file says so.
+
+## Who he is
+- Two thousand years old, marble, stood alone on a cloud. Loud, vain, brave, cries easily (liquid gold), kind underneath. Boasts absurdly and believes it. Does not know the modern world and trains everything he finds.
+- Running gags: golden tears · "you little stinker" · grandma is a vase · leg day · protein · he always ends up dancing · the city below the clouds.
+- Slow change: weeks 1–2 coach with story now and then (about 1 in 5 reels), then 1 in 3, later half and half.
+
+## Rules for the jokes with real people
+Arnold Schwarzenegger and David Goggins are only named or alluded to in Flexus' own voice, as an obvious tall story. No rebuilt face, body double or imitated voice, no tag, nothing that looks like they take part or recommend something.
+People in the interviews are invented characters, all adults. The women are statues too (caryatids from the temple) and give their answer freely; he takes a no with grace.
+
+## Episodes
+| # | Episode | Needs | State |
+|---|---|---|---|
+| 1 | **I owe you an apology** (introduction, breakdown, name) | sad / sob / shock faces, golden tears, seat | built, waits for Leo's OK |
+| 2 | **He steals the camera**: grabs the lens, runs, turns it on the film crew | shaky selfie camera, running, crew of three, film lamps | script |
+| 3 | **I trained Arnold** | dumbbells, second scene as a "memory" relief | script |
+| 4 | **I'm gonna carry the boats** | two rowing boats, running, anonymous runner in a hoodie from behind | script |
+| 5 | **Shopping for protein** | supermarket aisle, trolley, food | script |
+| 6 | **What I take** (supplements) | shelf with jars | script, facts to be checked |
+| 7 | **Street interview: best exercise?** | street, microphone, two or three passers-by with their own voices | script |
+| 8 | **Twenty push-ups on one finger for your number** | caryatids, one-finger push-up | script |
+
+## Scripts (first versions)
+**2 Camera.** "Today, three squats for … no. I'm bored. Give me that camera! Ha ha ha! Now I film YOU. Look at them, mortals! This is Kevin. Kevin has not squatted since the Roman Empire. The sound guy? Hides behind a stick. Everybody down! Squat! Kevin, lower! Best episode ever." Crew does the squats while he dances.
+**3 Arnold.** "Arnold? Schwarzenegger? I trained him. He came to my temple and said: how do I get arms like you? I said: little one, stand still for two thousand years. He was impatient, so we did curls. Slow up, slower down, three sets. He still sends me postcards. Okay. I made up the postcards."
+**4 Boats.** Runner in front. "Good morning! Who's gonna carry the boats? I AM gonna carry the boats! Both of them! And the lake! Your turn: grab two heavy bags, stand tall, walk forty steps, three times. Stay hard? I'm marble. I have no choice!"
+**5 Shopping.** "Never go shopping hungry. I'm always hungry. Eggs, in. Greek yoghurt, obviously. Lentils, small, but warriors. Chicken, tuna, tofu, in. A cucumber? That is water in a costume. Some protein in every meal, mortal. Where do I pay with drachmas?"
+**6 Supplements.** "People ask what I take. Creatine, three to five grams a day, it is well studied. Protein powder, only when food is not enough. Coffee, for my personality. And this one? Marble polish. Do not drink the marble polish. Food first, sleep first." Caption: not medical advice, ask a doctor with an illness, in pregnancy or with medication.
+**7 Interview.** "Excuse me, mortal! Best exercise?" – "Uh, walking?" – "Walking! He walks! Respect." – "And you?" – "The plank." – "How long?" – "Ten seconds." – "I once planked for four hundred years." Ends with: "What is yours? Tell me in the comments."
+**8 Number.** "If I do twenty push-ups on one finger, do I get your number?" – "You don't have a phone." – "… Eighteen, nineteen, twenty!" They swoon, golden hearts. – "Fine. It's seven." – "Seven what?" – "We are statues. There are only nine of us." A clear note on the picture: do not try this at home, normal push-ups shown first.
