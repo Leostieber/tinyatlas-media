@@ -65,8 +65,15 @@ being made of stone. Signs off with "Stay flexible, mortal." (stretching) or "St
   renders every frame again. `POSE WARNING` must be gone (over 2 cm).
 - Labels never cover the face; captions at y 1440; standing figure: head below y 560 while the title is on. A camera from behind needs `props: {"plinth": {}}` (the columns would stand in the way).
 
-## Weekly mix (7 reels)
-3 stretching · 2 training at home · 1 gym · 1 calisthenics or experiment. Never two of the same kind in a row; body regions alternate; no exercise of the last 14 days twice.
+## Daily mix (3 reels a day since 29 Dec 2026, Leo: "drei pro tag machen wir, bau sie immer nachts")
+| Slot (Europe/Vienna) | Who sees it | Kind |
+|---|---|---|
+| 13:00 | London noon, New York 7:00 | **Desk and phone**: stretching for people who sit (neck, chest, wrists, hips, hamstrings) |
+| 17:30 | New York 11:30, London 16:30 | **Training**: home, gym or calisthenics in turn |
+| 22:00 | New York 16:00, Los Angeles 13:00, London 21:00 | **Evening**: loosen up after the day (hips, back, shoulders, calves), on the sofa rug or before bed; no sleep or health promises |
+- 21 reels a week need variety: never the same three exercises again within 14 days, a single exercise at the earliest after 3 days, a joke or comparison only once in 30 days, hook and title never twice, dance order different from the last 6 reels.
+  Look at `posts.json` first (fields `poses`, `dance`, `hook`, `jokes`; fill them for every reel).
+- Rather two good reels than three mediocre ones: what does not pass is not posted, the slot stays empty and Leo is told.
 - Stretching: 30 s per side (20–60 s). Home: push-up, squat, plank, glute bridge, dead bug, lunge … Gym: one lift = one cue (hinge, row, press, pull-down, goblet squat …), light weights.
   Calisthenics: beginner steps (hang, scapular pull, negatives, dips on a seat, hollow hold), never risky skills.
 - Dose for training: 2–3 sets, two or more days a week; training to failure is not needed (ACSM position stand 2026, PMC12965823).
@@ -83,9 +90,13 @@ His hook line (in quotes if it is a sentence) + emoji → 3 numbered cues → do
 "Move within a pain-free range. Not medical advice." → ≤ 5 hashtags. "Watch till the end, he dances 🕺" now and then.
 
 ## Posting
-Daily 17:30 Europe/Vienna (English audience, US lunchtime). Up to 10 scheduled posts in Buffer (free plan, per channel).
+13:00, 17:30 and 22:00 Europe/Vienna, seven days a week. The three slots are also a test which time works best (compare every Sunday, only from about 14 reels per slot on). Never more than 10 scheduled posts in Buffer (free plan: 10 per channel at a time, a
+slot is free again once a post is out).
+**Videos must not fill the repository** (three a day would be about 100 MB a day). First choice: `upload_asset` with `file` (name, exact size) and one `curl --fail-with-body -X PUT --data-binary @FILE URL` to uploads.buffer.com; then nothing goes into `media/`.
+Only if that host is blocked: make a small copy (`ffmpeg -i IN -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p -c:a copy -movflags +faststart OUT`), commit it to `media/` and use the raw URL with the commit SHA. Clone with `--depth 1`.
 
-## Weekly routine (scheduled task "Mobility Minute Wochenpaket", Sundays)
+## Nightly routine (scheduled task "Flexus Maximus Nachtschicht", every night)
+Every night: 1, 5, 6, 7, 8 and a short look at yesterday's numbers. In the night to Sunday also the full 2, 3 and 4.
 1. **Setup**: `cd kit && npm i && ./setup_voice.sh`. Read this playbook, `LEARNINGS.md`, `posts.json`, the header of `kit/figure3d.js`, `kit/body3d/poses3d.js`.
 2. **Self-reflection first** (before any new script):
    - `list_posts` with metrics for the last 14 days. Per reel: average watch time ÷ length, sends ÷ reach, likes ÷ reach, saves ÷ reach, reach. Add them to `posts.json`.
@@ -96,14 +107,14 @@ Daily 17:30 Europe/Vienna (English audience, US lunchtime). Up to 10 scheduled p
      differences are mostly chance: say so and do not over-read them.
 3. **Upgrade the tool**: at least one visible improvement every week (animation, camera, light, body, scene, sound, hook format). Check first what is new: tools of this
    session, libraries, what currently works for exercise reels. Pick from the backlog in `LEARNINGS.md` or something better. Test it on a sheet. Keep what makes
-   the account recognisable: Flexus in marble, gold cracks, purple shorts, coral backdrop with columns, relief finale, dance, same voice.
+   the account recognisable: Flexus in marble, gold cracks, purple shorts, temple above the clouds, techno dance, same voice.
 4. **Refresh what is not posted yet**: reels that are scheduled but not published are rebuilt with the improved tool if the result is clearly better, then swapped with
    `edit_post` (same slot). Published reels are never touched, deleted or posted again.
-5. **New reels**: `list_posts` on channel `6b243690b77058c04000d6a0`, plan only the free days Sunday to Saturday, 17:30 Europe/Vienna, never more than 10 scheduled posts.
-   The `status: scheduled` filter sometimes comes back empty although posts are scheduled: check again with a `dueAt` range and no status filter.
-   7 per week after the weekly mix above, one of them is the experiment for the hypothesis. First use the ready scripts (`stock-…`).
+5. **New reels**: `list_posts` on channel `6b243690b77058c04000d6a0`, find the next three free slots (13:00, 17:30, 22:00 Europe/Vienna) from now on and build for them, at most one day ahead.
+   The `status: scheduled` filter sometimes comes back empty although posts are scheduled: check again with a `dueAt` range and no status filter. Publish every finished reel at once, do not wait for all three.
+   One reel takes about 35–45 minutes. Render one, write the next script and record its voice only when the render is through (2 cores).
 6. **Build**: `make.sh SCRIPT voice` → `stills` (look at the sheet, fix) → `all`. QA must PASS. Then look at the film strip and score 1–5: hook, clarity, anatomy, motion, sound,
    would-I-send-it. Average ≥ 4 and nothing below 3, otherwise fix it.
-7. **Publish**: copy to `media/YYYY-MM-DD-fm-N-<slug>.mp4`, commit, push. `upload_asset` with the raw.githubusercontent.com URL (jsDelivr is rejected), attach `{video:{id, metadata:{thumbnailOffset: ms}}}`
+7. **Publish**: upload as described under Posting (jsDelivr is rejected), attach `{video:{id, metadata:{thumbnailOffset: ms}}}`
    (cover = the strongest frame with the title, usually 1.2–2 s). Metadata `{instagram:{type:"reel",shouldShareToFeed:true,isAiGenerated:true}}`. Check with `get_post`.
 8. Log in `posts.json` and `LEARNINGS.md`, push. Report to Leo in German (du, ≤ 10 lines): reels and days, numbers, what was improved, what did not work.
