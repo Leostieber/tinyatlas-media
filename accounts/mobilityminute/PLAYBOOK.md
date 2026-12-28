@@ -37,7 +37,7 @@ being made of stone. Signs off with "Stay flexible, mortal." (stretching) or "St
 - Stretching: 30 s per side (20–60 s). Home: push-up, squat, plank, glute bridge, dead bug, lunge … Gym: one lift = one cue (hinge, row, press, pull-down, goblet squat …), light weights.
   Calisthenics: beginner steps (hang, scapular pull, negatives, dips on a seat, hollow hold), never risky skills.
 - Dose for training: 2–3 sets, two or more days a week; training to failure is not needed (ACSM position stand 2026, PMC12965823).
-- Ready but not posted yet: `scripts/stock-fm-12-legs`, `stock-fm-13-seat`, `stock-fm-14-back` (stills checked, voice recorded; render, QA, look, post).
+- Ready but not posted yet (voice and stills done on 28 Dec, before the last body changes: run stills again, look, render, QA, post): `scripts/stock-fm-12-legs`, `stock-fm-13-seat`, `stock-fm-14-back`.
 
 ## Safety and facts (non-negotiable)
 - Only common, low-risk drills and beginner-friendly strength exercises (hip flexor stretch, cat-cow, thoracic rotation, 90/90, deep squat hold, hamstring floss, wall angels…).

@@ -20,7 +20,11 @@ get more sends than stretching reels (28, 30, 31 Dec). **Measure on 3 Jan** (old
 **Old hypothesis (void):** average watch time rises from about 5 s to 7 s or more, and "Not like this" (29 Dec, 2 Jan) holds longer than the routine (1 Jan).
 **Measure on 3 Jan:** watch time ÷ length and sends ÷ reach of reels 6–11 against reels 1–5.
 
+**Lessons from building the character (28 Dec):** a first word can be misheard badly ("Look up from your phone" was understood as "Hook up …"): read the recogniser line, not only PASS.
+The target muscle must be visible from the chosen camera (the inner thigh only from `az` about 115). Labels go beside the body, never over the face. In the relief, limbs that point into the slab
+disappear: turn the figure so that they lie in the plane.
+
 ## Backlog of upgrades
-- Second body type (female) and alternate them · floor drills that the flat figure could not show (90/90, thread the needle, figure four) · hands with a real grip for wrist drills
+- New dance moves (kick, air guitar, wave) · a prop gag per week (amphora as a weight, pigeon on the shoulder) · Flexus gets a visitor (second character) · Second body type (female) · floor drills that the flat figure could not show (90/90, thread the needle, figure four) · hands with a real grip for wrist drills
 - Office scene with window light · ghost of the wrong pose behind the right one · real-time follow-along version (30 s) as an experiment · on-beat cuts with the music
 - Series with a number ("Desk test #1") · answer comments as reels, once there are any · Trial Reels once the account is allowed to use them
