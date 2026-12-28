@@ -151,10 +151,10 @@
   "slug": "fm-6-temple",
   "format": "stretching",
   "title": "I haven't moved in two thousand years (hips, chest, side)",
-  "file": "media/2026-12-28-fm-6-temple-v2.mp4",
+  "file": "media/2026-12-28-fm-6-temple-v3.mp4",
   "script": "accounts/mobilityminute/scripts/2026-12-28-fm-6-temple.script.json",
-  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/c68c33648d38e3d6bec4d3522b5e673c689302db/media/2026-12-28-fm-6-temple-v2.mp4",
-  "buffer_asset_id": "6b3269cfedd2b4228507f42a",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/84eda9537ca9a39f48973ea8c18b777627117e24/media/2026-12-28-fm-6-temple-v3.mp4",
+  "buffer_asset_id": "6b327558c133e1baa120459d",
   "buffer_post_id": "6b310c79e1a66c0620c194c5",
   "dueAt": "2026-12-28T17:30:00+01:00",
   "poses": [
@@ -164,23 +164,25 @@
   ],
   "dance": [
    "disco",
+   "rave",
+   "headbang",
    "pecs"
   ],
   "qa": "PASS",
   "cta": "follow",
-  "length_s": 37.9,
-  "style": "Flexus Maximus v5 (temple, clean voice super:7)",
-  "note": "Same Buffer post, swapped on 28 Dec before it was posted: v4 orange -> v5 sky (deep voice) -> v5 temple (rough voice, noise) -> v5 temple v2 (clean voice). Waiting for Leo's OK before any other reel is rebuilt; 29 Dec to 2 Jan are still v4 orange."
+  "length_s": 42.4,
+  "style": "Flexus Maximus v5 (temple, voice am_adam, techno party) = approved template",
+  "note": "Approved by Leo on 28 Dec (\"passt mal so vorerst\")."
  },
  {
   "date": "2026-12-29",
-  "slug": "fm-7-pullup",
+  "slug": "fm-7-pullup-temple",
   "format": "calisthenics",
   "title": "First pull-up? Start here (hang, scapular pull, slow negative)",
-  "file": "media/2026-12-29-fm-7-pullup.mp4",
-  "script": "accounts/mobilityminute/scripts/2026-12-29-fm-7-pullup.script.json",
-  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/4dc0d0d3f24bf69485972998f29d8d90a33f8d01/media/2026-12-29-fm-7-pullup.mp4",
-  "buffer_asset_id": "6b3212c8e79b84b1377115bc",
+  "file": "media/2026-12-29-fm-7-pullup-temple.mp4",
+  "script": "accounts/mobilityminute/scripts/2026-12-29-fm-7-pullup-temple.script.json",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/4c7702e494d12bb841ebe29c0a4a2f41a301ce62/media/2026-12-29-fm-7-pullup-temple.mp4",
+  "buffer_asset_id": "6b327ea74fa709dd83872e90",
   "buffer_post_id": "6b310c7a7b4f623d926d1bf7",
   "dueAt": "2026-12-29T17:30:00+01:00",
   "poses": [
@@ -190,13 +192,15 @@
   ],
   "dance": [
    "roof",
+   "twist",
+   "rave",
    "pecs"
   ],
   "qa": "PASS",
   "cta": "comment",
-  "length_s": 21.3,
-  "style": "Flexus Maximus v4",
-  "note": "Replaced mm-7-quad-v2 on 28 Dec before it was posted (same Buffer post)."
+  "length_s": 38.4,
+  "style": "Flexus Maximus v5 (temple, voice am_adam, techno party)",
+  "note": "Replaced the v4 orange version on 28 Dec (same Buffer post)."
  },
  {
   "date": "2026-12-30",
@@ -222,7 +226,8 @@
   "cta": "save",
   "length_s": 19.7,
   "style": "Flexus Maximus v4",
-  "note": "Replaced mm-8-wall-v2 on 28 Dec before it was posted (same Buffer post)."
+  "note": "v4 orange, taken out of the plan on 28 Dec (Leo: old posts away). Draft in Buffer; the idea may be rebuilt in the approved template.",
+  "status": "draft, not posted"
  },
  {
   "date": "2026-12-31",
@@ -248,7 +253,8 @@
   "cta": "send",
   "length_s": 19.8,
   "style": "Flexus Maximus v4",
-  "note": "Replaced mm-9-squat-v2 on 28 Dec before it was posted (same Buffer post)."
+  "note": "v4 orange, taken out of the plan on 28 Dec (Leo: old posts away). Draft in Buffer; the idea may be rebuilt in the approved template.",
+  "status": "draft, not posted"
  },
  {
   "date": "2027-01-01",
@@ -274,7 +280,8 @@
   "cta": "send",
   "length_s": 23.6,
   "style": "Flexus Maximus v4",
-  "note": "Replaced mm-10-chair-v2 on 28 Dec before it was posted (same Buffer post)."
+  "note": "v4 orange, taken out of the plan on 28 Dec (Leo: old posts away). Draft in Buffer; the idea may be rebuilt in the approved template.",
+  "status": "draft, not posted"
  },
  {
   "date": "2027-01-02",
@@ -300,6 +307,7 @@
   "cta": "save",
   "length_s": 21.6,
   "style": "Flexus Maximus v4",
-  "note": "Replaced mm-11-hug-v2 on 28 Dec before it was posted (same Buffer post)."
+  "note": "v4 orange, taken out of the plan on 28 Dec (Leo: old posts away). Draft in Buffer; the idea may be rebuilt in the approved template.",
+  "status": "draft, not posted"
  }
 ]

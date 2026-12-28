@@ -31,7 +31,7 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 
 ## Version 5 (since 28 Dec 2026, the valid style)
 - References: `scripts/drafts/draft-statue-sky.script.json`, `draft-pullup-sky.script.json`; generator `tools/flexus_v5.py` (functions `V5`, `pull`). One reel at a time, then Leo's feedback.
-- **Current reference: `V6` in `tools/flexus_v5.py`** (`draft-statue-temple`): round temple (`props: {"temple": {}, "plinth": {}, "pillar": {…}}`), opening from wide to close (`cam.to`), no cut at all, no relief finale any more.
+- **Current references: `V6` (stretching, `draft-statue-temple`) and `pull6` (training, `draft-pullup-temple`) in `tools/flexus_v5.py`**. Profile picture: `avatar-flexus.png` (face `angry`; `growl` = with open mouth). `ramp: "cue"` lights the muscles from a word on, `focus_off` puts them out, `timer.until` ends the ring early: round temple (`props: {"temple": {}, "plinth": {}, "pillar": {…}}`), opening from wide to close (`cam.to`), no cut at all, no relief finale any more.
 - **World**: `kit/body3d/sky/` (`make_sky.py` paints panorama, reflections, single clouds). The front of the temple (camera azimuth 18–85) has no columns. For a relief or another scene a bank of clouds hides the cut: `"wipe": true`.
 - **Movement**: `"steps": [{to, go, dur}, …]`, stand → … → stretch → … → stand. All steps between two cuts are ONE flowing line (`figure3d.js`, chain): a step may start before its sentence, the next one begins
   while the last one runs out. After the relief he is still in the last exercise and flows out of it. `MOTION: the body jumps …` in the render log = must be fixed. Before 28 Dec evening a step that began
