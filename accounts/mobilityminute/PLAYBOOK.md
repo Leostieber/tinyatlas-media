@@ -21,11 +21,15 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 - 28 Dec, about the sky draft ("das ist genial"): voice a little more masculine but pleasant; the camera position changes, for example while he dances; **he always makes a little fun of the viewers**
   ("you little desk-sitting stinker"); **always one smooth movement, nothing may stutter, he never spawns in the start position of the next exercise: "immer in einem durch"**; reels for two days ahead are
   enough for now, not the whole week.
+- 28 Dec, about the second draft: the deep voice "hört sich etwas dumm an" → natural pitch, but **rougher**. When he goes at the audience he **laughs and then helps** ("but I'll help you"). A joke that compares must
+  name the viewer: "My grandma is a vase. And she's not as stiff as you!" **"Hold for thirty seconds" directly after every single exercise**, never once at the end for all (makes them feel easier). The columns
+  must not end in the sky: lightly roofed. **Always build only the first reel until he is happy with it.**
   **These rules overrule older lines in this playbook and in the weekly prompt (coral backdrop, `narration` 2, `cut: true` into an exercise).**
 
 ## Version 5 (since 28 Dec 2026, the valid style)
 - References: `scripts/drafts/draft-statue-sky.script.json`, `draft-pullup-sky.script.json`; generator `tools/flexus_v5.py` (functions `V5`, `pull`). One reel at a time, then Leo's feedback.
-- **World**: `kit/body3d/sky/` (`make_sky.py` paints panorama, reflections, single clouds). A bank of clouds hides the only two cuts, into and out of the relief: `"wipe": true`.
+- **Current reference: `V6` in `tools/flexus_v5.py`** (`draft-statue-temple`): round temple (`props: {"temple": {}, "plinth": {}, "pillar": {…}}`), opening from wide to close (`cam.to`), no cut at all, no relief finale any more.
+- **World**: `kit/body3d/sky/` (`make_sky.py` paints panorama, reflections, single clouds). The front of the temple (camera azimuth 18–85) has no columns. For a relief or another scene a bank of clouds hides the cut: `"wipe": true`.
 - **Movement**: `"steps": [{to, go, dur}, …]`, stand → … → stretch → … → stand. All steps between two cuts are ONE flowing line (`figure3d.js`, chain): a step may start before its sentence, the next one begins
   while the last one runs out. After the relief he is still in the last exercise and flows out of it. `MOTION: the body jumps …` in the render log = must be fixed. Before 28 Dec evening a step that began
   before its beat made the body jump by 36 cm; QA had not seen it, Leo had.
@@ -33,9 +37,10 @@ Leo's second account, run by Claude. English. One character, three exercises a d
   side, chest, face. `camcut: true` = camera cut into a beat without cutting the body.
 - **Humour**: one friendly dig per beat at most, two or three per reel, always about habits (desk, sofa, phone), mortality or his marble family ("My grandma bends further, and she's a vase."), never about
   bodies, weight or looks. After the joke 0.6–0.8 s pause and `laugh: "cue"` (shoulders shake). Then back to the exercise: the cue itself stays clear.
-- **Voice**: `"narration": 3` (`kit/narrate3.py`), `super:7` with `"depth": 0.88, "warm": 3` (87 Hz, was 97), `pace` 4.85, `pause.sentence` 0.37–0.4, `pause_after` 0.5–0.8. One sentence = one thought; "First … Then … Next … And last".
+- **Voice**: `"narration": 3` (`kit/narrate3.py`), `super:7`, `"depth": 1, "warm": 2, "rough": 0.5` (A; Leo may still choose B `super:5` or C `super:8`), `<laugh>` after "Haha!", `pace` 4.9, `pause.sentence` 0.37–0.4, `pause_after` 0.5–0.8. One sentence = one thought; "First … Then … Next … And last".
 - **Music**: `kit/music_greek.py`, `{"style": "phalanx", "bpm": 132, "gain": 1.6, "drop": "one", "party": "flex"}` (war drums and brass, the one in the draft Leo liked). Others: `lyra`, `aulos`, `olymp`.
-- Length 28–32 s, about 65–72 words. If watch time drops, shorten the text, not the pauses.
+- Dose: "… and hold for thirty seconds" ends every exercise, with the ring `timer` (30, EACH SIDE).
+- Length up to 38 s (`max_length`), about 90 words, because of laugh and holds. If watch time drops, shorten the text, not the pauses.
 
 ## Who he is
 A marble statue that woke up after two thousand years: gold laurel, gold eyes, imperial purple shorts. Dry, proud, kind. Speaks in the first person, calls the viewer "mortal", jokes about
