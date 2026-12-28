@@ -17,10 +17,10 @@ People in the interviews are invented characters, all adults. The women are stat
 | 1 | **I owe you an apology** (introduction, breakdown, name) | sad / sob / shock faces, golden tears, seat | approved by Leo (28 Dec) for 29 Dec 13:00; draft in Buffer until the channel is reconnected, see `posts.json` |
 | 2 | **He steals the camera**: grabs the lens, runs, turns it on the film crew | shaky selfie camera, crew of three (all called Kevin), film lamps | built (`story-2-camera`), waits for Leo's OK |
 | 3 | **I trained Arnold** | dumbbells, second scene as a "memory" relief | script |
-| 4 | **I'm gonna carry the boats** | two rowing boats, running, anonymous runner in a hoodie from behind | script |
+| 4 | **I'm gonna carry the boats** | two boats, a lake, a duck, faceless hooded runner, marble road, real run and walk cycle | built (`story-4-boats`), waits for Leo's OK |
 | 5 | **Shopping for protein** | supermarket aisle, trolley, food | script |
 | 6 | **What I take** (supplements) | shelf with jars | script, facts to be checked |
-| 7 | **Street interview: best exercise?** | street, microphone, two or three passers-by with their own voices | script |
+| 7 | **Street interview: best exercise?** | street with shops, microphone, Dave, Mia, Rosa (own voices), pigeon | built (`story-7-street`), waits for Leo's OK |
 | 8 | **Twenty push-ups on one finger for your number** | caryatids, one-finger push-up | script |
 
 ## Scripts (first versions)
@@ -36,3 +36,10 @@ People in the interviews are invented characters, all adults. The women are stat
 - Running in the selfie view reads more like shaking; for episode 4 he has to be seen running from outside, full body.
 - A frame with four bodies takes about 4.5 s per worker: a reel like episode 2 needs about 20 minutes on 4 cores. Render in the background, never in a call that can time out.
 - `pip install playwright==1.63.0` if the container lacks the Python package (it must match the browser in /opt/pw-browsers).
+
+## What building episodes 4 and 7 taught
+- `run: {kind: "run"|"walk", arms: "keep"}` is the real stride (the old arm-only run stays for the selfie in episode 2). He runs on the spot; `road: {v: 430}` moves the marble road and the clouds. Seen from the side or from the front it reads at once.
+- `carry` puts a prop on his hands or his head, `drop: "cue"` lets it fall from the sky and bounce. The duck and the pigeon are good running gags.
+- Other people: `crew` with `look` "dave", "mia", "rosa" (clothes in `WEAR` in `scene.js`, heads in `human()` in `heads.js`, build in `person()` in `hero.js`). A new person = one line in each of the three. A guest speaks when the beat has `"voice": "kokoro:af_sarah"`, the crew member `talk: 1` and Flexus `talk: false`.
+- Interview framing: two-shot az 4–14, guest az −34, Flexus az 44–54; the microphone below the chin, never in front of the mouth.
+- Work on the next episode in the clone, render from a copy of `kit/` (render.js reads the code again after the 3D part).

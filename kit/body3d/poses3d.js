@@ -166,6 +166,31 @@ const down = { pelvis: [-17, 40], torso: 30, flex: -2, gaze: 0, legs: sq2 };
 P.k_boom_low = { ...down, torso: 20, arms: { near: { hand: [0, 142, 38], pole: [0.2, 0, 1], fingers: [-1, 0.25, 0], palm: [0.2, 1, 0], grip: 0.9 }, far: { hand: [0, 142, 16], pole: [0.2, 0, 1], fingers: [-1, 0.25, 0], palm: [0.2, 1, 0], grip: 0.9 } } };
 P.k_low = { ...down, arms: { both: { sh: 84, el: 6, out: 4, grip: 0.1 } } };
 P.k_wide = { pelvis: [0, 92.5], legs: sq2, arms: { both: { sh: 50, el: 40, out: 6 } } };
+// ---- the boats (episode 4): a boat on each palm; two heavy bags; a knock on his marble chest
+const tray = (h, z) => ({ hand: [3, h, z], pole: [0.35, -0.2, 1], fingers: [-0.75, 0.2, 0.5], palm: [0, 1, 0], grip: 0.08 });
+P.b_carry = { ...P.f_stand, pelvis: [0, 92], torso: 3, flex: -6, gaze: -2, arms: { both: tray(189, 37) } };
+P.b_dip = { ...P.f_stand, pelvis: [-9, 76], torso: 14, flex: -4, gaze: -4, legs: { both: { at: [0, 18], yaw: 18, pole: [1, 0.3, 0.4] } }, arms: { both: tray(166, 38) } };
+P.b_pick = { pelvis: [-19, 62], torso: 46, flex: -6, gaze: 14, legs: { both: { at: [0, 15], yaw: 14, pole: [1, 0.3, 0.35] } }, arms: { both: { hand: [8, 54, 37], pole: [-1, 0.1, 0.5], fingers: [0, -1, 0], palm: [0, 0, -1], grip: 1.15 } } };
+P.b_bags = { ...P.f_stand, pelvis: [0, 93], torso: 0, flex: -6, legs: { both: { at: [0, 11], yaw: 8 } }, arms: { both: { sh: 1, el: 9, out: 19, outF: 9, fingers: [0, -1, 0.05], palm: [0, 0, -1], grip: 1.15 } } };
+P.b_knock = { ...P.f_stand, torso: -3, flex: -6, gaze: -2, arms: { near: { hand: [21, 129, 8], pole: [-0.2, -0.7, 1], fingers: [-0.3, 0.2, -1], palm: [-1, 0, 0.2], grip: 1.2 }, far: hip } };
+P.b_knock2 = { ...P.b_knock, arms: { near: { ...P.b_knock.arms.near, hand: [30, 128, 12] }, far: hip } };
+P.b_shrug = { ...P.f_stand, torso: -2, shrug: 4, gaze: -4, tilt: 7, arms: { both: { hand: [20, 118, 52], pole: [-0.5, -1, 0.1], fingers: [0.5, 0.2, 0.9], palm: [0, 1, 0], grip: 0.1 } } };
+// ---- street interview (episode 7): microphone in the near hand, at his own mouth or held out to the guest
+const mc = (x, h, z = 10) => ({ hand: [x, h, z], pole: [-0.1, -1, 0.7], fingers: [0.6, 0.12, -0.8], palm: [-0.75, 0.1, -0.6], grip: 1.15 }), loose = { sh: 6, el: 24, out: 14 };
+P.s_ask = { ...P.f_stand, torso: 3, flex: 2, gaze: 2, arms: { near: mc(21, 125), far: loose } };
+P.s_give = { ...P.f_stand, torso: 7, flex: 2, gaze: 4, arms: { near: mc(44, 130, 14), far: loose } };
+P.s_give_low = { ...P.s_give, torso: 13, gaze: 12, arms: { near: mc(46, 117, 14), far: loose } };
+P.s_wow = { ...P.f_stand, torso: -8, flex: -6, gaze: -4, arms: { near: mc(21, 124), far: { hand: [10, 168, 24], pole: [0, 0.1, 1], fingers: [-0.5, 0.7, -0.5], palm: [-0.3, 0, -1], grip: 0.3 } } };
+P.s_open = { ...P.f_stand, torso: 0, flex: -4, gaze: -2, arms: { near: mc(21, 125), far: { hand: [20, 114, 50], pole: [-0.4, -1, 0.4], fingers: [0.6, 0.2, 0.75], palm: [0, 1, 0.1], grip: 0.12 } } };
+P.s_leap = { pelvis: [6, 88], torso: 15, flex: 2, gaze: 6, legs: { near: { at: [22, 16], yaw: 10 }, far: { at: [-22, 14], yaw: 12, raise: 18 } }, arms: { near: mc(44, 138, 12), far: { sh: -30, el: 40, out: 24 } } };
+P.s_low = { ...P.k_low, arms: { near: mc(20, 96, 12), far: { sh: 84, el: 6, out: 4, grip: 0.1 } } };
+P.b_deep = { ...P.k_low, pelvis: [-13, 31], torso: 34 };
+P.d_stand = { ...P.f_stand, legs: { both: { at: [0, 11], yaw: 10 } }, arms: { both: { sh: 6, el: 16, out: 9, grip: 0.4 } } };
+P.d_back = { ...P.d_stand, pelvis: [-5, 92], torso: -8, flex: -2, gaze: -4, arms: { both: { sh: 48, el: 92, out: 10, grip: 0.1 } } };
+P.d_think = { ...P.d_stand, shrug: 2.5, gaze: -5, tilt: 7, arms: { both: { hand: [24, 114, 33], pole: [-0.5, -1, 0.4], fingers: [0.75, 0.1, 0.6], palm: [0, 1, 0.1], grip: 0.12 } } };
+P.d_point = { ...P.d_stand, torso: 1, arms: { near: loose, far: { hand: [26, 128, 34], pole: [-0.2, -1, 0.4], fingers: [0.8, 0.45, 0.4], palm: [0, -0.3, -1], grip: 1.1, point: 1 } } };
+P.d_hips = { ...P.d_stand, pelvis: [0, 93.5], torso: -2, flex: -4, arms: { near: loose, far: { hand: [2, 99, 21], pole: [-0.5, -0.1, 1], fingers: [0.75, -0.45, -0.35], palm: [-0.1, 0, -1], grip: 1.1 } } };
+P.d_flex = { ...P.d_stand, arms: { both: { hand: [6, 164, 38], pole: [0, -0.2, 1], fingers: [0.1, 0.8, -0.5], palm: [-0.6, 0, -0.7], grip: 1.2 } } };
 // ---- carved relief at the end of a reel: "frieze": ["j_quad", "j_hinge", "j_calf"] (figure3d.js places the three on their panels). dx = shift to the middle, col/block = x of the prop in pose coordinates
 P.RELIEF = {
   f_lunge: { dx: 4, focus: ['near:quad'] }, g_lunge: { dx: 14, focus: ['near:quad'] }, g_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_side: { dx: 0, ry: -62, focus: { 'near:lats': 1, 'near:obliques': 0.8 } },

@@ -49,7 +49,27 @@ function jack(e) {
   const all = [['skin', base], ['eye', eyeball], ['hair', beard], ['hair', tash], ['hair', brow], ['hair', hairb], ['hat', beanie], ['pom', pom]];
   return { d: (x, y, z) => { let d = 9; for (const [, f] of all) d = mn(d, f(x, y, z)); return d; }, mat: (x, y, z) => { let b = 9, m = 'skin'; for (const [n, f] of all) { const v = f(x, y, z); if (v < b) { b = v; m = n; } } if (m === 'hat' && Math.abs(y - 13.5 - x * 0.02) < 1.75) return 'brim'; if (m === 'skin' && inMouth(x, y, z, e)) return 'mouth'; return m; } };
 }
-const TYPES = { flexus, jack };
+// the runner from episode 4 stays anonymous: a hood with nothing but shadow inside
+function runner() {
+  const shell = (x, y, z) => { let d = smin(ell(x, y, z, [-1.6, 9.6, 0], [11.4, 11.6, 9.6]), ell(x, y, z, [-5.0, 0.5, 0], [8.5, 8, 10]), 4); const hole = ell(x, y, z, [10.0, 7.6, 0], [9.6, 9.0, 6.6]); d = smax(d, -hole, 1.2); return d + 0.12 * S(y * 1.3 + z * 0.8 + x); };
+  const inside = (x, y, z) => ell(x, y, z, [0.2, 8.0, 0], [7.4, 9.0, 7.0]); return { d: (x, y, z) => mn(shell(x, y, z), inside(x, y, z)), mat: (x, y, z) => inside(x, y, z) < shell(x, y, z) || ell(x, y, z, [9.0, 7.6, 0], [9.6, 8.6, 6.2]) < 0 ? 'dark' : 'hood' };
+}
+// everyday people for the interviews. o: hair 'short' | 'pony' | 'bun', soft = narrower jaw, thin brows and lashes, glasses
+const human = o => e => {
+  const jw = y => o.soft ? 1 + 0.17 * mx(0, mn(1, (7 - y) / 7)) : 1 + 0.06 * mx(0, mn(1, (6 - y) / 7)), G = (v, m, w) => Math.exp(-(((v - m) / w) ** 2)), sx = (x, y, z) => o.soft ? x + 0.95 * G(y, 2.3, 2.4) * G(z, 0, 3.6) + 0.9 * G(y, 5.8, 1.9) * G(z, 0, 1.9) + 0.75 * G(y, 11.0, 1.5) * mx(0, mn(1, (x - 2) / 3.5)) : x, base = (x, y, z) => smin(face(sx(x, y, z), y, z * jw(y), e), lids(x, y, z, e.lid, -(e.grief || 0)), 0.12), wv = (x, y, z, f) => 0.15 * S(z * f * 0.7 + S(y * 0.5) * 1.5 + x * 0.35);
+  const cut = (x, y, z) => { const a = Math.abs(z), q = mx(0, mn(1, (a - 4.6) / 2)); return smin(15.4 - 0.10 * a - mx(0, 7 - x) * 0.25 - y, x - (5.4 - 3.0 * q) + mx(0, 6 - y) * 0.9, 1.2); };      // < 0: hair grows here
+  const cap_ = (x, y, z, r) => smax(ell(x, y, z, [-1.1, 12.3, 0], [10.2 + r, 9.0 + r, 8.3 + r]) + wv(x, y, z, 2.6), cut(x, y, z), 0.45);
+  const hair = (x, y, z) => { if (o.hair === 'short') { let d = cap_(x, y, z, 0.85); return smin(d, cap(x, y, z, [5.6, 17.8, -3.5], [6.0, 18.6, 4.2], 2.1, 2.5) + wv(x, y, z, 3), 1.6); }
+    if (o.hair === 'pony') { let d = cap_(x, y, z, 0.8); d = smin(d, sph(x, y, z, [-10.6, 16.6, 0], 2.2), 1.0); d = mn(d, smin(cap(x, y, z, [-10.8, 16.4, 0], [-11.2, 8.5, 0], 2.0, 2.3), cap(x, y, z, [-11.2, 8.5, 0], [-10.0, -1.5, 0], 2.3, 0.8), 1) + 0.12 * S(z * 6)); return d; }
+    const b = 0.42 * S(x * 1.9 + 0.5) * S(y * 1.9) * S(z * 1.9 + 1); let d = smax(ell(x, y, z, [-1.3, 12.0, 0], [11.4, 9.9, 9.4]), cut(x, y, z), 1.0) + b; return smin(d, sph(x, y, z, [-3.4, 22.2, 0], 4.0) + b, 0.6); };
+  const brow = (x, y, z0) => { const z = Math.abs(z0), b = e.brow, r = o.soft ? 0.7 : 1; const f = o.soft ? -0.35 : 0.25; return cap(x, y, z, [9.25 + f, 11.1 + b * 0.75, 1.6], [7.15 + f, 11.7 + b * 0.55, 5.2], 0.62 * r, 0.42 * r); };
+  const lash = (x, y, z0) => { const z = Math.abs(z0), t = 9.2 - e.lid * 1.15; return smax(sph(x, y, z, [6.75, 8.7, 3.25], 2.36), Math.abs(y - t - (x - 6.7) * 0.06 - 0.02) - 0.16, 0.05); };
+  const lip = (x0, y, z0) => { const x = sx(x0, y, z0), z = Math.abs(z0), jaw = e.open * 1.5, sm = e.smile, cu = sm * 0.75; return mn(cap(x, y, z, [9.6, 3.2, 0], [8.05, 2.9 + cu, 2.5 + sm * 0.3], 0.56, 0.3), cap(x, y, z, [9.38, 1.75 - jaw * 0.75, 0], [7.95, 2.4 + cu - jaw * 0.3, 2.3 + sm * 0.3], 0.62, 0.3)); };
+  const glass = (x, y, z0) => { const z = Math.abs(z0), q = H((y - 8.6) * 1.05, z - 3.5) - 2.75; return mn(mn(H(q, x - 9.9 + z * 0.22) - 0.3, cap(x, y, z, [9.9, 9.1, 0], [9.6, 9.0, 0.9], 0.26, 0.26)), cap(x, y, z, [8.5, 9.4, 6.3], [-0.5, 9.4, 8.4], 0.27, 0.27)); };
+  const all = [['skin', base], ['eye', eyeball], ['hair', hair], ['brow', brow]]; if (o.soft) all.push(['dark', lash]); if (o.glasses) all.push(['rim', glass]); if (o.pearls) all.push(['pearl', (x, y, z) => sph(x, y, Math.abs(z), [-0.6, 3.9, 8.2], 0.85)]);
+  return { d: (x, y, z) => { let d = 9; for (const [, f] of all) d = mn(d, f(x, y, z)); return d; }, mat: (x, y, z) => { let b = 9, m = 'skin'; for (const [n, f] of all) { const v = f(x, y, z); if (v < b) { b = v; m = n; } } if (m === 'skin' && inMouth(sx(x, y, z), y, z * jw(y), e)) return 'mouth'; return m === 'skin' && o.soft && lip(x, y, z * jw(y)) < 0.42 ? 'lip' : m; } };
+};
+const TYPES = { flexus, jack, runner, dave: human({ hair: 'short', glasses: 1 }), mia: human({ hair: 'pony', soft: 1 }), rosa: human({ hair: 'bun', soft: 1, glasses: 1, pearls: 1 }) };
 const EXPR = { calm: { brow: 0.3, open: 0, smile: 0.5, lid: 0 }, talk1: { brow: 0.35, open: 0.4, smile: 0.4, lid: 0 }, talk2: { brow: 0.5, open: 0.85, smile: 0.45, lid: 0 }, strain: { brow: -1, open: 0.28, smile: -0.5, lid: 0.35 }, happy: { brow: 0.6, open: 0.45, smile: 1, lid: 0.12 }, blink: { brow: 0.3, open: 0, smile: 0.5, lid: 1 }, sleep: { brow: 0, open: 0, smile: 0, lid: 1 }, angry: { brow: -0.6, open: 0.06, smile: -1.2, lid: 0.2, fury: 1 }, growl: { brow: -0.6, open: 0.4, smile: -0.8, lid: 0.2, fury: 1 },
   sad: { brow: 0.2, open: 0.05, smile: -1.1, lid: 0.35, grief: 1 }, sadtalk1: { brow: 0.2, open: 0.4, smile: -0.9, lid: 0.3, grief: 1 }, sadtalk2: { brow: 0.3, open: 0.85, smile: -0.8, lid: 0.25, grief: 1 }, sadblink: { brow: 0.2, open: 0.05, smile: -1.1, lid: 1, grief: 1 },
   sob1: { brow: 0.2, open: 0.8, smile: -1.0, lid: 0.85, grief: 1 }, sob2: { brow: 0.4, open: 1.45, smile: -0.9, lid: 1, grief: 1 }, shock: { brow: 1.5, open: 0.8, smile: -0.2, lid: -0.25 } };

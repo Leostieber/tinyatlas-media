@@ -72,9 +72,9 @@ def quality(x, sr):           # how clean and pleasant the voice sounds (DNSMOS,
     r = dnsmos.run(y.astype(np.float32), sr=16000); return float(r['sig_mos']), float(r['bak_mos']), float(r['ovrl_mos'])
 def syllables(text): return sum(max(1, len(re.findall(r'[aeiouy]+', re.sub(r'(?<=[a-z]{2})e\b', '', w), re.I))) for w in re.findall(r"[A-Za-z']+", text))
 def main():
-    sc = json.load(open(sys.argv[1])); prefix = sys.argv[2]; raw = engine(sc['voice'], float(sc.get('speed', .95))); K = float(sc.get('depth', 1)); say = lambda *a: (lambda r: (warmer(deepen(r[0], K), r[1], float(sc.get('warm', 0))), r[1]))(raw(*a)); rec = listen.recogniser(); P = float((sc.get('pause') or {}).get('sentence', .5)); t = float(sc.get('lead_in', .12)); tail = float(sc.get('tail', 1)); parts = []; W_ = []; sr = None; rep = []
+    sc = json.load(open(sys.argv[1])); prefix = sys.argv[2]; eng = {}; voice_of = lambda v: eng.setdefault(v, engine(v, float(sc.get('speed', .95)))); raw = voice_of(sc['voice']); K = float(sc.get('depth', 1)); say = lambda text, *a: (lambda r: (warmer(deepen(r[0], K), r[1], float(sc.get('warm', 0)) if raw is eng[sc['voice']] else 0), r[1]))(raw(text, *a)); rec = listen.recogniser(); P = float((sc.get('pause') or {}).get('sentence', .5)); t = float(sc.get('lead_in', .12)); tail = float(sc.get('tail', 1)); parts = []; W_ = []; sr = None; rep = []
     for b in sc['beats']:
-        S = re.split(W, b['say'].strip())
+        S = re.split(W, b['say'].strip()); raw = voice_of(b.get('voice', sc['voice']))      # another person speaks in this beat: "voice": "kokoro:af_sarah"
         for si, s in enumerate(S):
             tts = clean(s); text = re.sub(r'\s*<[a-z]+>', '', tts).strip(); best = None; pace = float(b.get('pace', sc.get('pace', 4.2))); m = 1.0      # pace: syllables per second, the same calm speed for every sentence
             for _ in range(0 if '<' in tts else 3):      # a laugh has its own tempo

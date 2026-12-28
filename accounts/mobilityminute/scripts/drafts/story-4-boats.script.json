@@ -1,0 +1,955 @@
+{
+ "name": "story-4-boats",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 4.6,
+ "max_length": 48,
+ "listen_ok": [
+  "ha",
+  "boo",
+  "hoo",
+  "Flexus"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 140,
+  "gain": 2.3,
+  "drop": "iam",
+  "party": "smt"
+ },
+ "chip": "FLEXUS MAXIMUS",
+ "title": "Who carries\n*the boats?*",
+ "title_until": "iam-0.2",
+ "sfx": [
+  {
+   "at": "hook",
+   "fx": "boom",
+   "gain": 0.5
+  },
+  {
+   "at": "both",
+   "fx": "boom",
+   "gain": 0.6
+  },
+  {
+   "at": "gm",
+   "fx": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "at": "forgot",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "lk+0.12",
+   "fx": "boom",
+   "gain": 0.9
+  },
+  {
+   "at": "lk+0.3",
+   "fx": "drip",
+   "gain": 0.8
+  },
+  {
+   "at": "lk+0.5",
+   "fx": "bubble",
+   "gain": 0.7
+  },
+  {
+   "at": "dk+0.12",
+   "fx": "pop",
+   "gain": 0.9
+  },
+  {
+   "at": "bags",
+   "fx": "step",
+   "gain": 0.7
+  },
+  {
+   "at": "tall",
+   "fx": "step",
+   "gain": 0.6
+  },
+  {
+   "at": "times",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "marble+0.0",
+   "fx": "tick",
+   "gain": 1.0
+  },
+  {
+   "at": "marble+0.38",
+   "fx": "tick",
+   "gain": 1.0
+  },
+  {
+   "at": "choice",
+   "fx": "pop",
+   "gain": 0.6
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Who is gonna carry the {boats}boats?",
+   "emph": [
+    "Who",
+    "boats"
+   ],
+   "show": {
+    "pose": "b_carry",
+    "face": "angry",
+    "look": "cam",
+    "props": {
+     "road": {
+      "v": 430
+     },
+     "roadL": {},
+     "boat1": {
+      "carry": "near",
+      "off": [
+       0,
+       9,
+       0
+      ],
+      "sway": 1.6
+     },
+     "boat2": {
+      "carry": "far",
+      "off": [
+       0,
+       9,
+       0
+      ],
+      "sway": 1.6
+     }
+    },
+    "focus": {},
+    "run": {
+     "go": 0,
+     "until": "lake-0.15",
+     "kind": "run",
+     "arms": "keep"
+    },
+    "cam": {
+     "l": [
+      10,
+      168,
+      0
+     ],
+     "span": 280,
+     "az": 66,
+     "el": -7,
+     "cy": 900,
+     "drift": -8,
+     "push": 0.24,
+     "shake": 1.3
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "iam",
+   "say": "{i}I am gonna carry the boats! {both}Both of them!",
+   "emph": [
+    "I",
+    "Both"
+   ],
+   "show": {
+    "face": "angry",
+    "look": "cam",
+    "camcut": true,
+    "cam": {
+     "l": [
+      4,
+      168,
+      0
+     ],
+     "span": 92,
+     "az": 70,
+     "el": 0,
+     "cy": 960,
+     "drift": 4,
+     "push": 0.12,
+     "shake": 1.6
+    },
+    "cams": [
+     {
+      "l": [
+       14,
+       142,
+       0
+      ],
+      "span": 265,
+      "az": 12,
+      "el": -3,
+      "cy": 920,
+      "drift": 12,
+      "push": 0.08,
+      "go": "both-0.55",
+      "cut": true,
+      "shake": 1.0
+     }
+    ]
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "morning",
+   "say": "Good {gm}morning, little runner! You {forgot}forgot your boat!",
+   "emph": [
+    "morning",
+    "forgot",
+    "boat"
+   ],
+   "show": {
+    "face": "happy",
+    "faces": [
+     {
+      "go": "forgot",
+      "face": "shock"
+     }
+    ],
+    "look": "cam",
+    "props": {
+     "road": {
+      "v": 430
+     },
+     "roadL": {},
+     "boat1": {
+      "carry": "near",
+      "off": [
+       0,
+       9,
+       0
+      ],
+      "sway": 1.6
+     },
+     "boat2": {
+      "carry": "far",
+      "off": [
+       0,
+       9,
+       0
+      ],
+      "sway": 1.6
+     }
+    },
+    "camcut": true,
+    "crew": [
+     {
+      "look": "runner",
+      "x": 250,
+      "z": -112,
+      "run": {
+       "kind": "run",
+       "rate": 1.35
+      },
+      "path": [
+       {
+        "go": "morning-0.2",
+        "dur": 4.2,
+        "x": -240,
+        "lin": 1
+       }
+      ]
+     }
+    ],
+    "cam": {
+     "l": [
+      60,
+      140,
+      -50
+     ],
+     "span": 300,
+     "az": -58,
+     "el": 8,
+     "cy": 930,
+     "drift": 6,
+     "push": 0.05,
+     "shake": 1.0
+    },
+    "cams": [
+     {
+      "l": [
+       -20,
+       150,
+       -52
+      ],
+      "span": 285,
+      "az": 84,
+      "el": 2,
+      "cy": 930,
+      "drift": -4,
+      "push": 0.08,
+      "go": "forgot-0.75",
+      "cut": true,
+      "shake": 1.2
+     }
+    ]
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "lake",
+   "say": "And now, the {lk}lake!",
+   "emph": [
+    "lake"
+   ],
+   "show": {
+    "face": "angry",
+    "faces": [
+     {
+      "go": "lk+0.1",
+      "face": "strain"
+     }
+    ],
+    "look": "cam",
+    "props": {
+     "road": {
+      "v": 430
+     },
+     "roadL": {},
+     "boat1": {
+      "carry": "near",
+      "off": [
+       0,
+       9,
+       0
+      ],
+      "sway": 1.6
+     },
+     "boat2": {
+      "carry": "far",
+      "off": [
+       0,
+       9,
+       0
+      ],
+      "sway": 1.6
+     },
+     "lake": {
+      "carry": "both",
+      "off": [
+       0,
+       50,
+       0
+      ],
+      "drop": "lake-0.3"
+     },
+     "duck": {
+      "carry": "both",
+      "off": [
+       26,
+       72,
+       4
+      ],
+      "drop": "duck-0.3"
+     }
+    },
+    "steps": [
+     {
+      "to": "b_dip",
+      "go": "lk+0.1",
+      "dur": 0.22
+     },
+     {
+      "to": "b_carry",
+      "go": "lk+0.5",
+      "dur": 0.6
+     }
+    ],
+    "cam": {
+     "l": [
+      6,
+      176,
+      0
+     ],
+     "span": 290,
+     "az": 58,
+     "el": -5,
+     "cy": 930,
+     "drift": 6,
+     "push": 0.05,
+     "shake": 0.8,
+     "go": "lake-0.1",
+     "dur": 0.4
+    }
+   },
+   "pause_after": 1.0
+  },
+  {
+   "id": "duck",
+   "say": "And the {dk}duck.",
+   "emph": [
+    "duck"
+   ],
+   "show": {
+    "face": "strain",
+    "faces": [
+     {
+      "go": "dk+0.35",
+      "face": "shock"
+     }
+    ],
+    "look": "cam",
+    "props": {
+     "road": {
+      "v": 430
+     },
+     "roadL": {},
+     "boat1": {
+      "carry": "near",
+      "off": [
+       0,
+       9,
+       0
+      ],
+      "sway": 1.6
+     },
+     "boat2": {
+      "carry": "far",
+      "off": [
+       0,
+       9,
+       0
+      ],
+      "sway": 1.6
+     },
+     "lake": {
+      "carry": "both",
+      "off": [
+       0,
+       50,
+       0
+      ],
+      "drop": "lake-0.3"
+     },
+     "duck": {
+      "carry": "both",
+      "off": [
+       26,
+       72,
+       4
+      ],
+      "drop": "duck-0.3"
+     }
+    },
+    "steps": [
+     {
+      "to": "b_dip",
+      "go": "dk+0.12",
+      "dur": 0.2
+     },
+     {
+      "to": "b_carry",
+      "go": "dk+0.45",
+      "dur": 0.5
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      8,
+      226,
+      0
+     ],
+     "span": 205,
+     "az": 60,
+     "el": 4,
+     "cy": 860,
+     "drift": 4,
+     "push": 0.04
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       160,
+       0
+      ],
+      "span": 74,
+      "az": 66,
+      "el": 0,
+      "cy": 960,
+      "drift": 3,
+      "push": 0.08,
+      "go": "dk+0.55",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.75
+  },
+  {
+   "id": "turn",
+   "say": "Your {tn}turn, mortal! Grab two heavy {bags}bags.",
+   "emph": [
+    "turn",
+    "two",
+    "bags"
+   ],
+   "show": {
+    "cut": true,
+    "wipe": true,
+    "pose": "g_stand",
+    "steps": [
+     {
+      "to": "f_point",
+      "go": "tn-0.35",
+      "dur": 0.45
+     },
+     {
+      "to": "b_pick",
+      "go": "bags-0.75",
+      "dur": 0.8
+     }
+    ],
+    "face": "calm",
+    "look": "cam",
+    "props": {
+     "road": {
+      "v": 105
+     },
+     "roadL": {},
+     "bag1": {
+      "x": 8,
+      "y": 46,
+      "z": 37
+     },
+     "bag2": {
+      "x": 8,
+      "y": 46,
+      "z": -37
+     }
+    },
+    "cam": {
+     "l": [
+      4,
+      98,
+      0
+     ],
+     "span": 180,
+     "az": 52,
+     "el": 3,
+     "cy": 930,
+     "drift": 6,
+     "push": 0.1
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "walk",
+   "say": "Stand {tall}tall, and walk forty {steps}steps. Rest, then do it three {times}times.",
+   "emph": [
+    "tall",
+    "forty",
+    "steps",
+    "three",
+    "times"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "b_bags",
+      "go": "walk-0.15",
+      "dur": 0.75
+     }
+    ],
+    "run": {
+     "go": "tall+0.35",
+     "until": "stay-0.15",
+     "kind": "walk",
+     "arms": "keep"
+    },
+    "props": {
+     "road": {
+      "v": 105
+     },
+     "roadL": {},
+     "bag1": {
+      "carry": "near",
+      "off": [
+       0,
+       -8,
+       0
+      ],
+      "sway": 1.2
+     },
+     "bag2": {
+      "carry": "far",
+      "off": [
+       0,
+       -8,
+       0
+      ],
+      "sway": 1.2
+     }
+    },
+    "face": "calm",
+    "look": "cam",
+    "focus": {
+     "forearm": 1,
+     "trap": 1,
+     "deltoid": 0.5,
+     "abs": 0.7
+    },
+    "ramp": "tall",
+    "focus_off": "times+0.2",
+    "big": {
+     "text": "40 STEPS",
+     "go": "steps-0.3",
+     "until": "times-0.35",
+     "y": 330,
+     "size": 150,
+     "color": "#FFD24A"
+    },
+    "cue": {
+     "text": "3 ROUNDS",
+     "at": "chest",
+     "go": "times-0.3",
+     "y": 480,
+     "x": 790
+    },
+    "cam": {
+     "l": [
+      2,
+      96,
+      0
+     ],
+     "span": 200,
+     "az": 46,
+     "el": 1,
+     "cy": 930,
+     "drift": 8,
+     "push": 0.06
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       92,
+       0
+      ],
+      "span": 190,
+      "az": 14,
+      "el": 1,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.08,
+      "go": "steps-0.6",
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 130,
+      "az": 66,
+      "el": 0,
+      "cy": 950,
+      "drift": 6,
+      "push": 0.08,
+      "go": "times-0.8",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "stay",
+   "say": "They say, stay {hard}hard. I am made of {marble}marble. I have no {choice}choice!",
+   "emph": [
+    "hard",
+    "marble",
+    "no",
+    "choice"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "b_knock2",
+      "go": "marble-0.55",
+      "dur": 0.35
+     },
+     {
+      "to": "b_knock",
+      "go": "marble-0.1",
+      "dur": 0.14
+     },
+     {
+      "to": "b_knock2",
+      "go": "marble+0.1",
+      "dur": 0.14
+     },
+     {
+      "to": "b_knock",
+      "go": "marble+0.28",
+      "dur": 0.14
+     },
+     {
+      "to": "b_shrug",
+      "go": "choice-0.6",
+      "dur": 0.5
+     }
+    ],
+    "focus": {},
+    "props": {
+     "road": {},
+     "roadL": {},
+     "bag1": {
+      "x": -4,
+      "y": 45,
+      "z": 46
+     },
+     "bag2": {
+      "x": -4,
+      "y": 45,
+      "z": -46
+     }
+    },
+    "face": "calm",
+    "faces": [
+     {
+      "go": "choice-0.5",
+      "face": "shock"
+     },
+     {
+      "go": "choice+0.35",
+      "face": "happy"
+     }
+    ],
+    "look": "cam",
+    "cam": {
+     "l": [
+      6,
+      142,
+      0
+     ],
+     "span": 92,
+     "az": 62,
+     "el": 0,
+     "cy": 950,
+     "drift": 5,
+     "push": 0.12
+    },
+    "cams": [
+     {
+      "l": [
+       6,
+       148,
+       0
+      ],
+      "span": 66,
+      "az": 58,
+      "el": 0,
+      "cy": 960,
+      "drift": 3,
+      "push": 0.08,
+      "go": "choice-0.7",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Now go and carry {smt}something, mortal!",
+   "emph": [
+    "carry",
+    "something",
+    "mortal"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "f_hips",
+      "go": "cta-0.1",
+      "dur": 0.5
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "road": {},
+     "roadL": {},
+     "boat1": {
+      "x": -125,
+      "ry": 90,
+      "y": 0
+     },
+     "boat2": {
+      "x": -125,
+      "ry": 90,
+      "y": 43
+     },
+     "lake": {
+      "x": -125,
+      "ry": 90,
+      "y": 84
+     },
+     "duck": {
+      "x": -125,
+      "y": 106,
+      "z": 10
+     }
+    },
+    "crew": [
+     {
+      "look": "runner",
+      "x": -26,
+      "z": -84,
+      "ry": -14,
+      "dance": 1
+     }
+    ],
+    "cam": {
+     "l": [
+      -14,
+      120,
+      -26
+     ],
+     "span": 250,
+     "az": 54,
+     "el": 1,
+     "cy": 950,
+     "drift": 6,
+     "push": 0.08
+    },
+    "cams": [
+     {
+      "l": [
+       -14,
+       108,
+       -30
+      ],
+      "span": 205,
+      "az": 40,
+      "el": -5,
+      "cy": 930,
+      "drift": -12,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       122,
+       0
+      ],
+      "span": 165,
+      "az": 66,
+      "el": -8,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       -26,
+       140,
+       -84
+      ],
+      "span": 96,
+      "az": 58,
+      "el": 0,
+      "cy": 950,
+      "drift": 6,
+      "push": 0.08,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       131,
+       0
+      ],
+      "span": 72,
+      "az": 72,
+      "el": 1,
+      "cy": 900,
+      "drift": 6,
+      "push": 0.06,
+      "go": {
+       "beat": 8
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       -60,
+       140,
+       -20
+      ],
+      "span": 290,
+      "az": 60,
+      "el": 2,
+      "cy": 960,
+      "drift": 8,
+      "push": 0.12,
+      "go": {
+       "beat": 10
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "march",
+      "rave",
+      "headbang"
+     ],
+     "go": "smt",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "He carries two boats, a lake and a duck past an anonymous hooded runner; farmer's carry as the exercise. No real person is shown or named."
+}
