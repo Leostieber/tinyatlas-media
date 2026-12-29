@@ -1,0 +1,1244 @@
+{
+ "name": "story-5-shop",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 4.6,
+ "max_length": 52,
+ "listen_ok": [
+  "ha",
+  "drachmas",
+  "Do"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 132,
+  "gain": 2.0,
+  "drop": "eggs",
+  "party": "com"
+ },
+ "chip": "FLEXUS MAXIMUS",
+ "title": "Protein\n*shopping*",
+ "title_until": "eggs-0.2",
+ "sfx": [
+  {
+   "at": "al",
+   "fx": "boom",
+   "gain": 0.4
+  },
+  {
+   "at": "yog-0.1",
+   "fx": "pop",
+   "gain": 0.7
+  },
+  {
+   "at": "ob",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "lentils-0.1",
+   "fx": "pop",
+   "gain": 0.7
+  },
+  {
+   "at": "ck+0.4",
+   "fx": "pop",
+   "gain": 0.8
+  },
+  {
+   "at": "tu+0.4",
+   "fx": "pop",
+   "gain": 0.8
+  },
+  {
+   "at": "tf+0.4",
+   "fx": "pop",
+   "gain": 0.8
+  },
+  {
+   "at": "cu",
+   "fx": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "at": "ge+0.5",
+   "fx": "pop",
+   "gain": 0.8
+  },
+  {
+   "at": "ml",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "gy",
+   "fx": "boom",
+   "gain": 0.6
+  },
+  {
+   "at": "dr",
+   "fx": "chime",
+   "gain": 0.6
+  },
+  {
+   "at": "cd+0.3",
+   "fx": "boom",
+   "gain": 0.5
+  },
+  {
+   "at": "fc",
+   "fx": "drip",
+   "gain": 0.7
+  },
+  {
+   "at": "your",
+   "fx": "pop",
+   "gain": 0.6
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Never go shopping hungry. I am {al}always hungry!",
+   "emph": [
+    "Never",
+    "hungry",
+    "always"
+   ],
+   "show": {
+    "pose": "m_push",
+    "steps": [
+     {
+      "to": "m_drive",
+      "go": "al-0.2",
+      "dur": 0.5
+     }
+    ],
+    "face": "calm",
+    "faces": [
+     {
+      "go": "al-0.1",
+      "face": "angry"
+     }
+    ],
+    "look": "cam",
+    "props": {
+     "market": {},
+     "cart": {
+      "x": 95
+     }
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      40,
+      104,
+      0
+     ],
+     "span": 168,
+     "az": 50,
+     "el": 3,
+     "cy": 940,
+     "drift": 5,
+     "push": 0.08,
+     "shake": 0.5
+    },
+    "cams": [
+     {
+      "l": [
+       8,
+       146,
+       0
+      ],
+      "span": 72,
+      "az": 60,
+      "el": 0,
+      "cy": 950,
+      "drift": 4,
+      "push": 0.1,
+      "shake": 0.5,
+      "go": "al-0.25",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "eggs",
+   "say": "Eggs? {in1}In!",
+   "emph": [
+    "Eggs",
+    "In"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "m_hold",
+      "go": "eggs-0.35",
+      "dur": 0.45
+     },
+     {
+      "to": "m_put",
+      "go": "in1-0.3",
+      "dur": 0.35
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "market": {},
+     "cart": {
+      "x": 95
+     },
+     "eggs": {
+      "carry": "near",
+      "off": [
+       12,
+       3,
+       0
+      ]
+     }
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      34,
+      122,
+      0
+     ],
+     "span": 146,
+     "az": 52,
+     "el": 3,
+     "cy": 940,
+     "drift": 5,
+     "push": 0.08,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "yog",
+   "say": "Greek yogurt? {ob}Obviously.",
+   "emph": [
+    "Greek",
+    "yogurt",
+    "Obviously"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "m_hold",
+      "go": "yog-0.2",
+      "dur": 0.45
+     },
+     {
+      "to": "m_put",
+      "go": "ob+0.55",
+      "dur": 0.4
+     }
+    ],
+    "face": "calm",
+    "faces": [
+     {
+      "go": "ob",
+      "face": "happy"
+     }
+    ],
+    "look": "cam",
+    "props": {
+     "market": {},
+     "cart": {
+      "x": 95
+     },
+     "eggs": {
+      "x": 72,
+      "y": 51,
+      "z": -9,
+      "drop": "yog-0.35",
+      "h": 78
+     },
+     "yog": {
+      "carry": "near",
+      "off": [
+       9,
+       4,
+       -3
+      ]
+     }
+    },
+    "cam": {
+     "l": [
+      28,
+      126,
+      0
+     ],
+     "span": 132,
+     "az": 58,
+     "el": 3,
+     "cy": 940,
+     "drift": 5,
+     "push": 0.08,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "lentils",
+   "say": "Lentils. Small, but {wa}warriors.",
+   "emph": [
+    "Lentils",
+    "Small",
+    "warriors"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "m_hold",
+      "go": "lentils-0.15",
+      "dur": 0.45
+     },
+     {
+      "to": "m_put",
+      "go": "wa+0.4",
+      "dur": 0.4
+     }
+    ],
+    "face": "calm",
+    "faces": [
+     {
+      "go": "wa-0.1",
+      "face": "angry"
+     }
+    ],
+    "look": "cam",
+    "props": {
+     "market": {},
+     "cart": {
+      "x": 95
+     },
+     "eggs": {
+      "x": 72,
+      "y": 51,
+      "z": -9
+     },
+     "yog": {
+      "x": 104,
+      "y": 51,
+      "z": 11,
+      "drop": "lentils-0.35",
+      "h": 78
+     },
+     "lentil": {
+      "carry": "near",
+      "off": [
+       9,
+       4,
+       -3
+      ]
+     }
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      8,
+      146,
+      0
+     ],
+     "span": 84,
+     "az": 64,
+     "el": 0,
+     "cy": 950,
+     "drift": 4,
+     "push": 0.1,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "trio",
+   "say": "{ck}Chicken! {tu}Tuna! {tf}Tofu! You are all coming with me!",
+   "emph": [
+    "Chicken",
+    "Tuna",
+    "Tofu"
+   ],
+   "show": {
+    "talk": true,
+    "steps": [
+     {
+      "to": "m_push",
+      "go": "trio-0.2",
+      "dur": 0.4
+     }
+    ],
+    "face": "happy",
+    "look": 30,
+    "props": {
+     "market": {},
+     "cart": {
+      "x": 95
+     },
+     "eggs": {
+      "x": 72,
+      "y": 51,
+      "z": -9
+     },
+     "yog": {
+      "x": 104,
+      "y": 51,
+      "z": 11
+     },
+     "lentil": {
+      "x": 118,
+      "y": 51,
+      "z": -9,
+      "ry": 12,
+      "drop": "trio-0.45",
+      "h": 78
+     },
+     "chick": {
+      "x": 78,
+      "y": 60,
+      "z": 8,
+      "ry": 15,
+      "drop": "ck",
+      "h": 78
+     },
+     "tuna": {
+      "x": 122,
+      "y": 51,
+      "z": 12,
+      "drop": "tu",
+      "h": 78
+     },
+     "tofu": {
+      "x": 98,
+      "y": 51,
+      "z": -11,
+      "ry": -10,
+      "drop": "tf",
+      "h": 78
+     }
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      95,
+      74,
+      0
+     ],
+     "span": 118,
+     "az": 38,
+     "el": 20,
+     "cy": 1060,
+     "drift": 5,
+     "push": 0.08,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cuke",
+   "say": "A {cu}cucumber? That is water in a {cs}costume.",
+   "emph": [
+    "cucumber",
+    "water",
+    "costume"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "m_cuke",
+      "go": "cuke-0.2",
+      "dur": 0.4
+     }
+    ],
+    "face": "shock",
+    "faces": [
+     {
+      "go": "cu+0.5",
+      "face": "calm"
+     },
+     {
+      "go": "cs+0.35",
+      "face": "sad"
+     }
+    ],
+    "look": "cam",
+    "props": {
+     "market": {},
+     "cart": {
+      "x": 95
+     },
+     "eggs": {
+      "x": 72,
+      "y": 51,
+      "z": -9
+     },
+     "yog": {
+      "x": 104,
+      "y": 51,
+      "z": 11
+     },
+     "lentil": {
+      "x": 118,
+      "y": 51,
+      "z": -9,
+      "ry": 12
+     },
+     "chick": {
+      "x": 78,
+      "y": 60,
+      "z": 8,
+      "ry": 15
+     },
+     "tuna": {
+      "x": 122,
+      "y": 51,
+      "z": 12
+     },
+     "tofu": {
+      "x": 98,
+      "y": 51,
+      "z": -11,
+      "ry": -10
+     },
+     "cuke": {
+      "carry": "near",
+      "off": [
+       7,
+       4,
+       -8
+      ]
+     }
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      8,
+      146,
+      0
+     ],
+     "span": 78,
+     "az": 62,
+     "el": 0,
+     "cy": 950,
+     "drift": 4,
+     "push": 0.1,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.7
+  },
+  {
+   "id": "fine",
+   "say": "Fine. {ge}Get in, little one.",
+   "emph": [
+    "Fine",
+    "Get",
+    "in"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "m_put",
+      "go": "ge-0.3",
+      "dur": 0.4
+     }
+    ],
+    "face": "happy",
+    "look": 30,
+    "props": {
+     "market": {},
+     "cart": {
+      "x": 95
+     },
+     "eggs": {
+      "x": 72,
+      "y": 51,
+      "z": -9
+     },
+     "yog": {
+      "x": 104,
+      "y": 51,
+      "z": 11
+     },
+     "lentil": {
+      "x": 118,
+      "y": 51,
+      "z": -9,
+      "ry": 12
+     },
+     "chick": {
+      "x": 78,
+      "y": 60,
+      "z": 8,
+      "ry": 15
+     },
+     "tuna": {
+      "x": 122,
+      "y": 51,
+      "z": 12
+     },
+     "tofu": {
+      "x": 98,
+      "y": 51,
+      "z": -11,
+      "ry": -10
+     },
+     "cuke": {
+      "x": 92,
+      "y": 72,
+      "z": 2,
+      "rz": 74,
+      "drop": "ge+0.1",
+      "h": 78
+     }
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      95,
+      74,
+      0
+     ],
+     "span": 136,
+     "az": 52,
+     "el": 14,
+     "cy": 1060,
+     "drift": 5,
+     "push": 0.08,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "rule",
+   "say": "Here is the trick, mortal: some protein in every {ml}meal.",
+   "emph": [
+    "trick",
+    "protein",
+    "every",
+    "meal"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "m_push",
+      "go": "rule-0.1",
+      "dur": 0.45
+     }
+    ],
+    "face": "calm",
+    "look": "cam",
+    "props": {
+     "market": {},
+     "cart": {
+      "x": 95
+     },
+     "eggs": {
+      "x": 72,
+      "y": 51,
+      "z": -9
+     },
+     "yog": {
+      "x": 104,
+      "y": 51,
+      "z": 11
+     },
+     "lentil": {
+      "x": 118,
+      "y": 51,
+      "z": -9,
+      "ry": 12
+     },
+     "chick": {
+      "x": 78,
+      "y": 60,
+      "z": 8,
+      "ry": 15
+     },
+     "tuna": {
+      "x": 122,
+      "y": 51,
+      "z": 12
+     },
+     "tofu": {
+      "x": 98,
+      "y": 51,
+      "z": -11,
+      "ry": -10
+     },
+     "cuke": {
+      "x": 92,
+      "y": 72,
+      "z": 2,
+      "rz": 74
+     }
+    },
+    "big": {
+     "text": "EVERY MEAL",
+     "go": "ml-0.7",
+     "until": "gym-0.2",
+     "y": 330,
+     "size": 110,
+     "color": "#FFD24A"
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      30,
+      120,
+      0
+     ],
+     "span": 140,
+     "az": 56,
+     "el": 3,
+     "cy": 940,
+     "drift": 5,
+     "push": 0.08,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "gym",
+   "say": "And the trolley? That is a {gy}gym! Arms long, push with your {lg}legs!",
+   "emph": [
+    "gym",
+    "Arms",
+    "legs"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "m_drive",
+      "go": "gy-0.3",
+      "dur": 0.45
+     }
+    ],
+    "run": {
+     "go": "gy",
+     "until": "pay-0.2",
+     "kind": "run",
+     "arms": "keep"
+    },
+    "face": "happy",
+    "faces": [
+     {
+      "go": "gy",
+      "face": "angry"
+     }
+    ],
+    "look": "cam",
+    "props": {
+     "market": {
+      "v": 430
+     },
+     "cart": {
+      "x": 95
+     },
+     "eggs": {
+      "x": 72,
+      "y": 51,
+      "z": -9
+     },
+     "yog": {
+      "x": 104,
+      "y": 51,
+      "z": 11
+     },
+     "lentil": {
+      "x": 118,
+      "y": 51,
+      "z": -9,
+      "ry": 12
+     },
+     "chick": {
+      "x": 78,
+      "y": 60,
+      "z": 8,
+      "ry": 15
+     },
+     "tuna": {
+      "x": 122,
+      "y": 51,
+      "z": 12
+     },
+     "tofu": {
+      "x": 98,
+      "y": 51,
+      "z": -11,
+      "ry": -10
+     },
+     "cuke": {
+      "x": 92,
+      "y": 72,
+      "z": 2,
+      "rz": 74
+     }
+    },
+    "focus": {
+     "quad": 1,
+     "calf": 1,
+     "glute": 1
+    },
+    "ramp": "gy+0.1",
+    "camcut": true,
+    "cam": {
+     "l": [
+      44,
+      92,
+      0
+     ],
+     "span": 196,
+     "az": 30,
+     "el": 3,
+     "cy": 940,
+     "drift": 5,
+     "push": 0.08,
+     "shake": 1.0
+    },
+    "cams": [
+     {
+      "l": [
+       44,
+       100,
+       0
+      ],
+      "span": 205,
+      "az": 62,
+      "el": 1,
+      "cy": 940,
+      "drift": 5,
+      "push": 0.08,
+      "shake": 1.4,
+      "go": "gy+0.9",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "pay",
+   "say": "Hello, Dave! Do you take {dr}drachmas?",
+   "emph": [
+    "Dave",
+    "drachmas"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "m_coin",
+      "go": "dr-0.5",
+      "dur": 0.45
+     }
+    ],
+    "root": [
+     {
+      "go": "pay-0.05",
+      "dur": 0.01,
+      "x": -46
+     }
+    ],
+    "face": "happy",
+    "look": 16,
+    "focus": {},
+    "props": {
+     "market": {},
+     "till": {
+      "x": 6
+     },
+     "coin": {
+      "carry": "near",
+      "off": [
+       6,
+       13,
+       -3
+      ],
+      "ry": 20,
+      "s": 1.3
+     },
+     "eggs": {
+      "x": 4,
+      "y": 80,
+      "z": -30,
+      "ry": 80
+     },
+     "yog": {
+      "x": 8,
+      "y": 80,
+      "z": -62
+     },
+     "chick": {
+      "x": 4,
+      "y": 80,
+      "z": -92,
+      "ry": 60
+     },
+     "cuke": {
+      "x": 8,
+      "y": 85,
+      "z": -5,
+      "rx": 90
+     }
+    },
+    "crew": [
+     {
+      "look": "dave",
+      "x": 56,
+      "z": 0,
+      "ry": 180,
+      "pose": "d_stand",
+      "face": "calm"
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      4,
+      122,
+      0
+     ],
+     "span": 176,
+     "az": 14,
+     "el": 3,
+     "cy": 940,
+     "drift": 6,
+     "push": 0.08,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "card",
+   "say": "Card {cd}only.",
+   "emph": [
+    "Card",
+    "only"
+   ],
+   "show": {
+    "talk": false,
+    "face": "happy",
+    "faces": [
+     {
+      "go": "cd+0.35",
+      "face": "shock"
+     }
+    ],
+    "look": 14,
+    "crew": [
+     {
+      "look": "dave",
+      "x": 56,
+      "z": 0,
+      "ry": 180,
+      "pose": "d_stand",
+      "steps": [
+       {
+        "to": "d_hips",
+        "go": "card-0.2",
+        "dur": 0.4
+       }
+      ],
+      "face": "calm",
+      "talk": 1,
+      "look_at": -16
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      50,
+      146,
+      0
+     ],
+     "span": 84,
+     "az": -34,
+     "el": 0,
+     "cy": 950,
+     "drift": -4,
+     "push": 0.1,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.7,
+   "voice": "kokoro:am_michael"
+  },
+  {
+   "id": "face",
+   "say": "But it has my {fc}face on it!",
+   "emph": [
+    "my",
+    "face"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "m_hold",
+      "go": "face-0.1",
+      "dur": 0.45
+     }
+    ],
+    "face": "shock",
+    "faces": [
+     {
+      "go": "fc-0.2",
+      "face": "sad"
+     }
+    ],
+    "look": "cam",
+    "tears": {
+     "go": "fc+0.1",
+     "until": "cta-0.1",
+     "dry": "cta"
+    },
+    "crew": [
+     {
+      "look": "dave",
+      "x": 56,
+      "z": 0,
+      "ry": 180,
+      "pose": "d_hips",
+      "face": "calm"
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      -34,
+      146,
+      0
+     ],
+     "span": 76,
+     "az": 52,
+     "el": 0,
+     "cy": 950,
+     "drift": 4,
+     "push": 0.1,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.6
+  },
+  {
+   "id": "cta",
+   "say": "What is in {your}your trolley, mortal? Tell me in the {com}comments!",
+   "emph": [
+    "your",
+    "trolley",
+    "comments"
+   ],
+   "show": {
+    "camcut": true,
+    "root": [
+     {
+      "go": "cta-0.05",
+      "dur": 0.01,
+      "x": 0
+     }
+    ],
+    "steps": [
+     {
+      "to": "f_point",
+      "go": "your-0.4",
+      "dur": 0.45
+     },
+     {
+      "to": "f_hips",
+      "go": "com-0.7",
+      "dur": 0.5
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "market": {},
+     "cart": {
+      "x": 40,
+      "z": -84,
+      "ry": -20
+     }
+    },
+    "crew": [
+     {
+      "look": "dave",
+      "x": -66,
+      "z": 4,
+      "ry": -46,
+      "face": "happy",
+      "dance": 1
+     },
+     {
+      "look": "rosa",
+      "x": 34,
+      "z": -44,
+      "ry": -30,
+      "sc": 0.93,
+      "face": "happy",
+      "dance": 1
+     }
+    ],
+    "cam": {
+     "l": [
+      2,
+      132,
+      0
+     ],
+     "span": 120,
+     "az": 48,
+     "el": 0,
+     "cy": 940,
+     "drift": 6,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       -4,
+       108,
+       -20
+      ],
+      "span": 200,
+      "az": 40,
+      "el": 0,
+      "cy": 930,
+      "drift": 6,
+      "push": 0.08,
+      "go": "com-0.6",
+      "cut": true
+     },
+     {
+      "l": [
+       -8,
+       104,
+       -24
+      ],
+      "span": 180,
+      "az": 26,
+      "el": 1,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       34,
+       126,
+       -44
+      ],
+      "span": 96,
+      "az": 36,
+      "el": 0,
+      "cy": 940,
+      "drift": 8,
+      "push": 0.1,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       -10,
+       110,
+       -24
+      ],
+      "span": 196,
+      "az": 52,
+      "el": 1,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       131,
+       0
+      ],
+      "span": 76,
+      "az": 56,
+      "el": 1,
+      "cy": 900,
+      "drift": 6,
+      "push": 0.06,
+      "go": {
+       "beat": 8
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       -4,
+       112,
+       -24
+      ],
+      "span": 210,
+      "az": 38,
+      "el": 4,
+      "cy": 930,
+      "drift": 8,
+      "push": 0.12,
+      "go": {
+       "beat": 10
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "rave",
+      "disco",
+      "headbang"
+     ],
+     "go": "com",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "Protein shopping: eggs, Greek yoghurt, lentils, chicken, tuna, tofu; some protein in every meal. No brands."
+}

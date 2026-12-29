@@ -1,0 +1,1387 @@
+{
+ "name": "story-9-home",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 4.6,
+ "max_length": 54,
+ "listen_ok": [
+  "ha"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 126,
+  "gain": 2.0,
+  "drop": "sofa",
+  "party": "lk"
+ },
+ "chip": "FLEXUS MAXIMUS",
+ "title": "He broke in\n*for protein*",
+ "title_until": "sofa-0.3",
+ "sfx": [
+  {
+   "at": "hook+0.4",
+   "fx": "boom",
+   "gain": 0.9
+  },
+  {
+   "at": "sf-0.1",
+   "fx": "whoosh",
+   "gain": 0.8
+  },
+  {
+   "at": "sf+0.35",
+   "fx": "whoosh",
+   "gain": 0.8
+  },
+  {
+   "at": "pl",
+   "fx": "whoosh",
+   "gain": 0.8
+  },
+  {
+   "at": "door-0.15",
+   "fx": "boom",
+   "gain": 0.6
+  },
+  {
+   "at": "dd",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "sh",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "hm",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "ss",
+   "fx": "drip",
+   "gain": 0.5
+  },
+  {
+   "at": "ns",
+   "fx": "chime",
+   "gain": 0.3
+  },
+  {
+   "at": "dw",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "cl",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "tb",
+   "fx": "chime",
+   "gain": 0.6
+  },
+  {
+   "at": "gr",
+   "fx": "drip",
+   "gain": 0.6
+  },
+  {
+   "at": "s6",
+   "fx": "pop",
+   "gain": 0.5
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Knock, knock! Where is the {pw}protein?",
+   "emph": [
+    "Knock",
+    "Where",
+    "protein"
+   ],
+   "show": {
+    "pose": "i_burst",
+    "steps": [
+     {
+      "to": "f_hips",
+      "go": "pw-0.5",
+      "dur": 0.5
+     }
+    ],
+    "root": [
+     {
+      "go": 0,
+      "x": -262
+     },
+     {
+      "go": "hook+0.75",
+      "dur": 1.5,
+      "x": -8
+     }
+    ],
+    "run": {
+     "go": "hook+0.7",
+     "until": "pw+0.05",
+     "kind": "walk",
+     "arms": "keep"
+    },
+    "face": "happy",
+    "look": 20,
+    "props": {
+     "flat": {},
+     "frontdoor": {
+      "x": -240,
+      "fall": "hook-0.05"
+     }
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      -190,
+      122,
+      0
+     ],
+     "span": 250,
+     "az": 58,
+     "el": 3,
+     "cy": 960,
+     "drift": 6,
+     "push": 0.08,
+     "shake": 0.8,
+     "to": {
+      "l": [
+       -20,
+       118,
+       0
+      ],
+      "span": 190,
+      "go": "hook+0.8",
+      "dur": 1.4
+     }
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "sofa",
+   "say": "Not in the {sf}sofa. Not in the {pl}plant.",
+   "emph": [
+    "Not",
+    "sofa",
+    "plant"
+   ],
+   "show": {
+    "camcut": true,
+    "root": [
+     {
+      "go": "sofa-0.05",
+      "dur": 0.01,
+      "x": 92,
+      "z": -58,
+      "ry": 90
+     }
+    ],
+    "steps": [
+     {
+      "to": "r_dig",
+      "go": "sofa-0.6",
+      "dur": 0.4
+     },
+     {
+      "to": "r_dig2",
+      "go": "sf-0.15",
+      "dur": 0.3
+     },
+     {
+      "to": "r_dig",
+      "go": "sf+0.35",
+      "dur": 0.3
+     },
+     {
+      "to": "r_dig2",
+      "go": "pl-0.2",
+      "dur": 0.3
+     }
+    ],
+    "face": "calm",
+    "look": 0,
+    "props": {
+     "flat": {},
+     "frontdoor": {
+      "x": -240,
+      "rz": -90
+     },
+     "cush1": {
+      "x": 92,
+      "y": 74,
+      "z": -104,
+      "fling": "sf-0.1",
+      "floor": 11,
+      "v": [
+       -120,
+       330,
+       190
+      ],
+      "spin": [
+       444,
+       200,
+       0
+      ]
+     },
+     "cush2": {
+      "x": 120,
+      "y": 74,
+      "z": -104,
+      "fling": "sf+0.35",
+      "floor": 11,
+      "v": [
+       110,
+       380,
+       260
+      ],
+      "spin": [
+       -268,
+       160,
+       0
+      ]
+     },
+     "plant": {
+      "x": 70,
+      "y": 58,
+      "z": -104,
+      "fling": "pl-0.05",
+      "floor": 11,
+      "v": [
+       -70,
+       360,
+       280
+      ],
+      "spin": [
+       0,
+       120,
+       -276
+      ]
+     }
+    },
+    "cam": {
+     "l": [
+      88,
+      92,
+      -40
+     ],
+     "span": 235,
+     "az": 72,
+     "el": 6,
+     "cy": 950,
+     "drift": 6,
+     "push": 0.08,
+     "shake": 0.8
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "door",
+   "say": "Hey! You broke my {dd}door!",
+   "emph": [
+    "Hey",
+    "door"
+   ],
+   "show": {
+    "talk": false,
+    "root": [
+     {
+      "go": "door-0.05",
+      "dur": 0.01,
+      "x": -8,
+      "z": 0,
+      "ry": 0
+     }
+    ],
+    "steps": [
+     {
+      "to": "f_hips",
+      "go": "door-0.6",
+      "dur": 0.4
+     }
+    ],
+    "face": "calm",
+    "look": "cam",
+    "props": {
+     "flat": {},
+     "frontdoor": {
+      "x": -240,
+      "rz": -90
+     },
+     "cush1": {
+      "x": 40,
+      "y": 11,
+      "z": -20,
+      "rx": 84
+     },
+     "cush2": {
+      "x": 130,
+      "y": 11,
+      "z": 60,
+      "rx": 92
+     },
+     "plant": {
+      "x": 60,
+      "y": 12,
+      "z": 74,
+      "rz": 84
+     }
+    },
+    "crew": [
+     {
+      "look": "dave",
+      "x": 104,
+      "z": 6,
+      "ry": 180,
+      "pose": "d_stand",
+      "face": "angry",
+      "steps": [
+       {
+        "to": "d_scold",
+        "go": "door-0.1",
+        "dur": 0.35
+       }
+      ],
+      "talk": 1,
+      "look_at": -14
+     },
+     {
+      "look": "mia",
+      "x": 138,
+      "z": -52,
+      "ry": 200,
+      "pose": "d_hips",
+      "face": "angry"
+     },
+     {
+      "look": "rosa",
+      "x": 146,
+      "z": 52,
+      "ry": 168,
+      "sc": 0.93,
+      "pose": "d_stand",
+      "face": "happy"
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      58,
+      112,
+      0
+     ],
+     "span": 230,
+     "az": 24,
+     "el": 4,
+     "cy": 950,
+     "drift": 6,
+     "push": 0.08,
+     "shake": 0.5
+    },
+    "cams": [
+     {
+      "l": [
+       104,
+       146,
+       6
+      ],
+      "span": 84,
+      "az": -34,
+      "el": 0,
+      "cy": 950,
+      "drift": -4,
+      "push": 0.1,
+      "shake": 0.5,
+      "go": "dd-0.35",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.35,
+   "voice": "kokoro:am_michael"
+  },
+  {
+   "id": "shirt",
+   "say": "And where is your {sh}shirt?",
+   "emph": [
+    "where",
+    "shirt"
+   ],
+   "show": {
+    "talk": false,
+    "face": "calm",
+    "look": "cam",
+    "crew": [
+     {
+      "look": "dave",
+      "x": 104,
+      "z": 6,
+      "ry": 180,
+      "pose": "d_scold",
+      "face": "angry"
+     },
+     {
+      "look": "mia",
+      "x": 138,
+      "z": -52,
+      "ry": 200,
+      "pose": "d_hips",
+      "face": "angry",
+      "talk": 1,
+      "look_at": -14,
+      "steps": [
+       {
+        "to": "d_think",
+        "go": "shirt-0.1",
+        "dur": 0.4
+       }
+      ]
+     },
+     {
+      "look": "rosa",
+      "x": 146,
+      "z": 52,
+      "ry": 168,
+      "sc": 0.93,
+      "pose": "d_stand",
+      "face": "happy"
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      138,
+      140,
+      -52
+     ],
+     "span": 80,
+     "az": -30,
+     "el": 0,
+     "cy": 950,
+     "drift": -4,
+     "push": 0.1,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.4,
+   "voice": "kokoro:af_sarah"
+  },
+  {
+   "id": "like",
+   "say": "I like {hm}him.",
+   "emph": [
+    "like",
+    "him"
+   ],
+   "show": {
+    "talk": false,
+    "face": "calm",
+    "look": "cam",
+    "crew": [
+     {
+      "look": "dave",
+      "x": 104,
+      "z": 6,
+      "ry": 180,
+      "pose": "d_hips",
+      "face": "angry"
+     },
+     {
+      "look": "mia",
+      "x": 138,
+      "z": -52,
+      "ry": 200,
+      "pose": "d_hips",
+      "face": "shock"
+     },
+     {
+      "look": "rosa",
+      "x": 146,
+      "z": 52,
+      "ry": 168,
+      "sc": 0.93,
+      "pose": "d_stand",
+      "face": "happy",
+      "talk": 1,
+      "look_at": -14,
+      "steps": [
+       {
+        "to": "d_hips",
+        "go": "like-0.1",
+        "dur": 0.4
+       }
+      ]
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      146,
+      134,
+      52
+     ],
+     "span": 74,
+     "az": -20,
+     "el": 0,
+     "cy": 950,
+     "drift": -4,
+     "push": 0.1,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.6,
+   "voice": "kokoro:bf_emma"
+  },
+  {
+   "id": "stress",
+   "say": "So much {ss}stress in this house. Breathe with me, {mt}mortals!",
+   "emph": [
+    "much",
+    "stress",
+    "Breathe"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "b_shrug",
+      "go": "stress-0.1",
+      "dur": 0.45
+     },
+     {
+      "to": "f_point",
+      "go": "mt-0.5",
+      "dur": 0.45
+     },
+     {
+      "to": "g_stand",
+      "go": "mt+0.4",
+      "dur": 0.5
+     }
+    ],
+    "face": "sad",
+    "faces": [
+     {
+      "go": "ss+0.9",
+      "face": "happy"
+     }
+    ],
+    "look": "cam",
+    "crew": [
+     {
+      "look": "dave",
+      "x": 104,
+      "z": 6,
+      "ry": 180,
+      "pose": "d_hips",
+      "face": "angry"
+     },
+     {
+      "look": "mia",
+      "x": 138,
+      "z": -52,
+      "ry": 200,
+      "pose": "d_hips",
+      "face": "angry"
+     },
+     {
+      "look": "rosa",
+      "x": 146,
+      "z": 52,
+      "ry": 168,
+      "sc": 0.93,
+      "pose": "d_stand",
+      "face": "happy"
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      4,
+      146,
+      0
+     ],
+     "span": 88,
+     "az": 50,
+     "el": 0,
+     "cy": 950,
+     "drift": 4,
+     "push": 0.1,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "in",
+   "say": "In, through the {ns}nose. Two. Three. {fo}Four.",
+   "emph": [
+    "In",
+    "nose",
+    "Four"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "r_in",
+      "go": "in-0.1",
+      "dur": 3.2
+     }
+    ],
+    "face": "calm",
+    "look": "cam",
+    "focus": {
+     "chest": 0.7,
+     "abs": 0.6
+    },
+    "ramp": "in",
+    "crew": [
+     {
+      "look": "dave",
+      "x": 104,
+      "z": 6,
+      "ry": 180,
+      "pose": "d_hips",
+      "face": "shock",
+      "steps": [
+       {
+        "to": "r_in",
+        "go": "ns",
+        "dur": 2.4
+       }
+      ]
+     },
+     {
+      "look": "mia",
+      "x": 138,
+      "z": -52,
+      "ry": 200,
+      "pose": "d_hips",
+      "face": "shock",
+      "steps": [
+       {
+        "to": "r_in",
+        "go": "ns+0.3",
+        "dur": 2.2
+       }
+      ]
+     },
+     {
+      "look": "rosa",
+      "x": 146,
+      "z": 52,
+      "ry": 168,
+      "sc": 0.93,
+      "pose": "d_stand",
+      "face": "happy",
+      "steps": [
+       {
+        "to": "r_in",
+        "go": "in",
+        "dur": 3.0
+       }
+      ]
+     }
+    ],
+    "big": {
+     "text": "IN: 4",
+     "go": "in",
+     "until": "out-0.15",
+     "y": 330,
+     "size": 170,
+     "color": "#FFD24A"
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      58,
+      112,
+      0
+     ],
+     "span": 238,
+     "az": 40,
+     "el": 4,
+     "cy": 950,
+     "drift": 6,
+     "push": 0.14,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "out",
+   "say": "And {ou}out. Slowly, like a {dn}dragon.",
+   "emph": [
+    "out",
+    "Slowly",
+    "dragon"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "r_out",
+      "go": "ou-0.1",
+      "dur": 3.4
+     }
+    ],
+    "face": "calm",
+    "look": "cam",
+    "focus": {},
+    "crew": [
+     {
+      "look": "dave",
+      "x": 104,
+      "z": 6,
+      "ry": 180,
+      "pose": "r_in",
+      "face": "calm",
+      "steps": [
+       {
+        "to": "r_out",
+        "go": "ou",
+        "dur": 3.4
+       }
+      ]
+     },
+     {
+      "look": "mia",
+      "x": 138,
+      "z": -52,
+      "ry": 200,
+      "pose": "r_in",
+      "face": "calm",
+      "steps": [
+       {
+        "to": "r_out",
+        "go": "ou+0.1",
+        "dur": 3.4
+       }
+      ]
+     },
+     {
+      "look": "rosa",
+      "x": 146,
+      "z": 52,
+      "ry": 168,
+      "sc": 0.93,
+      "pose": "r_in",
+      "face": "calm",
+      "steps": [
+       {
+        "to": "r_out",
+        "go": "ou",
+        "dur": 3.2
+       }
+      ]
+     }
+    ],
+    "big": {
+     "text": "OUT: 6",
+     "go": "ou-0.05",
+     "until": "down-0.15",
+     "y": 330,
+     "size": 170,
+     "color": "#7FE0FF"
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      4,
+      132,
+      0
+     ],
+     "span": 104,
+     "az": 56,
+     "el": 0,
+     "cy": 950,
+     "drift": 4,
+     "push": 0.1,
+     "shake": 0.5
+    },
+    "cams": [
+     {
+      "l": [
+       58,
+       112,
+       0
+      ],
+      "span": 225,
+      "az": 44,
+      "el": 4,
+      "cy": 950,
+      "drift": 6,
+      "push": 0.08,
+      "shake": 0.5,
+      "go": "dn-0.3",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 1.5
+  },
+  {
+   "id": "down",
+   "say": "Shoulders {dw}down, Dave.",
+   "emph": [
+    "Shoulders",
+    "down",
+    "Dave"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "f_point",
+      "go": "down-0.1",
+      "dur": 0.4
+     }
+    ],
+    "face": "calm",
+    "look": 30,
+    "crew": [
+     {
+      "look": "dave",
+      "x": 104,
+      "z": 6,
+      "ry": 180,
+      "pose": "d_think",
+      "face": "calm",
+      "steps": [
+       {
+        "to": "r_out",
+        "go": "dw",
+        "dur": 0.8
+       }
+      ]
+     },
+     {
+      "look": "mia",
+      "x": 138,
+      "z": -52,
+      "ry": 200,
+      "pose": "r_out",
+      "face": "sleep"
+     },
+     {
+      "look": "rosa",
+      "x": 146,
+      "z": 52,
+      "ry": 168,
+      "sc": 0.93,
+      "pose": "r_out",
+      "face": "sleep"
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      92,
+      134,
+      6
+     ],
+     "span": 118,
+     "az": -24,
+     "el": 0,
+     "cy": 950,
+     "drift": -4,
+     "push": 0.1,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "calm",
+   "say": "I feel so {cl}calm.",
+   "emph": [
+    "so",
+    "calm"
+   ],
+   "show": {
+    "talk": false,
+    "face": "happy",
+    "look": 20,
+    "crew": [
+     {
+      "look": "dave",
+      "x": 104,
+      "z": 6,
+      "ry": 180,
+      "pose": "r_out",
+      "face": "sleep",
+      "talk": 1,
+      "look_at": 0
+     },
+     {
+      "look": "mia",
+      "x": 138,
+      "z": -52,
+      "ry": 200,
+      "pose": "r_out",
+      "face": "sleep"
+     },
+     {
+      "look": "rosa",
+      "x": 146,
+      "z": 52,
+      "ry": 168,
+      "sc": 0.93,
+      "pose": "r_out",
+      "face": "happy"
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      104,
+      146,
+      6
+     ],
+     "span": 76,
+     "az": -40,
+     "el": 0,
+     "cy": 950,
+     "drift": -4,
+     "push": 0.1,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.5,
+   "voice": "kokoro:am_michael",
+   "pace": 4.0
+  },
+  {
+   "id": "tub",
+   "say": "Is this your {tb}protein, sweetie?",
+   "emph": [
+    "this",
+    "protein"
+   ],
+   "show": {
+    "talk": false,
+    "face": "calm",
+    "faces": [
+     {
+      "go": "tb",
+      "face": "shock"
+     }
+    ],
+    "look": 26,
+    "props": {
+     "flat": {},
+     "frontdoor": {
+      "x": -240,
+      "rz": -90
+     },
+     "cush1": {
+      "x": 40,
+      "y": 11,
+      "z": -20,
+      "rx": 84
+     },
+     "cush2": {
+      "x": 130,
+      "y": 11,
+      "z": 60,
+      "rx": 92
+     },
+     "plant": {
+      "x": 60,
+      "y": 12,
+      "z": 74,
+      "rz": 84
+     },
+     "tub": {
+      "hold": 0,
+      "off": [
+       9,
+       -13,
+       0
+      ],
+      "turn": 0
+     }
+    },
+    "crew": [
+     {
+      "look": "rosa",
+      "x": 66,
+      "z": 4,
+      "ry": 180,
+      "sc": 0.93,
+      "pose": "d_offer",
+      "face": "happy",
+      "talk": 1,
+      "look_at": -14
+     },
+     {
+      "look": "dave",
+      "x": 128,
+      "z": -40,
+      "ry": 196,
+      "pose": "r_out",
+      "face": "sleep"
+     },
+     {
+      "look": "mia",
+      "x": 160,
+      "z": 20,
+      "ry": 180,
+      "pose": "r_out",
+      "face": "sleep"
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      34,
+      116,
+      0
+     ],
+     "span": 176,
+     "az": 14,
+     "el": 4,
+     "cy": 950,
+     "drift": 6,
+     "push": 0.08,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.35,
+   "voice": "kokoro:bf_emma"
+  },
+  {
+   "id": "gm",
+   "say": "{gr}Grandma!",
+   "emph": [
+    "Grandma"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "r_tub",
+      "go": "gm-0.3",
+      "dur": 0.4
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "tears": {
+     "go": "gm",
+     "until": "cta-0.2",
+     "dry": "cta-0.1"
+    },
+    "props": {
+     "flat": {},
+     "frontdoor": {
+      "x": -240,
+      "rz": -90
+     },
+     "cush1": {
+      "x": 40,
+      "y": 11,
+      "z": -20,
+      "rx": 84
+     },
+     "cush2": {
+      "x": 130,
+      "y": 11,
+      "z": 60,
+      "rx": 92
+     },
+     "plant": {
+      "x": 60,
+      "y": 12,
+      "z": 74,
+      "rz": 84
+     },
+     "tub": {
+      "carry": "both",
+      "off": [
+       9,
+       -11,
+       0
+      ]
+     }
+    },
+    "crew": [
+     {
+      "look": "rosa",
+      "x": 66,
+      "z": 4,
+      "ry": 180,
+      "sc": 0.93,
+      "pose": "d_hips",
+      "face": "happy"
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      4,
+      142,
+      0
+     ],
+     "span": 80,
+     "az": 58,
+     "el": 0,
+     "cy": 950,
+     "drift": 4,
+     "push": 0.1,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.7
+  },
+  {
+   "id": "cta",
+   "say": "In for {f4}four, out for {s6}six, for five minutes. And lock your {lk}door, mortal!",
+   "emph": [
+    "four",
+    "six",
+    "five",
+    "door"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "f_point",
+      "go": "lk-1.0",
+      "dur": 0.45
+     },
+     {
+      "to": "f_hips",
+      "go": "lk-0.2",
+      "dur": 0.5
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "flat": {},
+     "frontdoor": {
+      "x": -240,
+      "rz": -90
+     },
+     "cush1": {
+      "x": 40,
+      "y": 11,
+      "z": -20,
+      "rx": 84
+     },
+     "cush2": {
+      "x": 130,
+      "y": 11,
+      "z": 60,
+      "rx": 92
+     },
+     "plant": {
+      "x": 60,
+      "y": 12,
+      "z": 74,
+      "rz": 84
+     },
+     "tub": {
+      "x": 34,
+      "y": 0,
+      "z": 34,
+      "ry": -40
+     }
+    },
+    "big": {
+     "text": "5 MINUTES",
+     "go": "s6+0.3",
+     "until": "lk-0.7",
+     "y": 330,
+     "size": 130,
+     "color": "#FFD24A"
+    },
+    "crew": [
+     {
+      "look": "rosa",
+      "x": 40,
+      "z": -52,
+      "ry": -30,
+      "sc": 0.93,
+      "face": "happy",
+      "dance": 1
+     },
+     {
+      "look": "dave",
+      "x": -66,
+      "z": 2,
+      "ry": -46,
+      "face": "happy",
+      "dance": 1
+     },
+     {
+      "look": "mia",
+      "x": -30,
+      "z": -92,
+      "ry": -40,
+      "face": "happy",
+      "dance": 1
+     }
+    ],
+    "cam": {
+     "l": [
+      2,
+      128,
+      0
+     ],
+     "span": 134,
+     "az": 46,
+     "el": 0,
+     "cy": 940,
+     "drift": 6,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       -4,
+       108,
+       -24
+      ],
+      "span": 205,
+      "az": 40,
+      "el": 1,
+      "cy": 930,
+      "drift": 6,
+      "push": 0.08,
+      "go": "lk-0.3",
+      "cut": true
+     },
+     {
+      "l": [
+       -8,
+       104,
+       -26
+      ],
+      "span": 185,
+      "az": 28,
+      "el": 1,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       38,
+       126,
+       -50
+      ],
+      "span": 96,
+      "az": 36,
+      "el": 0,
+      "cy": 940,
+      "drift": 8,
+      "push": 0.1,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       -10,
+       110,
+       -30
+      ],
+      "span": 200,
+      "az": 50,
+      "el": 1,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       131,
+       0
+      ],
+      "span": 76,
+      "az": 54,
+      "el": 1,
+      "cy": 900,
+      "drift": 6,
+      "push": 0.06,
+      "go": {
+       "beat": 8
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       -4,
+       112,
+       -26
+      ],
+      "span": 215,
+      "az": 38,
+      "el": 4,
+      "cy": 930,
+      "drift": 8,
+      "push": 0.12,
+      "go": {
+       "beat": 10
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "headbang",
+      "disco",
+      "rave"
+     ],
+     "go": "lk",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "He looks for protein powder in Dave's living room, ignores the family and teaches them slow breathing: in 4, out 6, five minutes. Nobody is threatened or hurt."
+}

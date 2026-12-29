@@ -185,12 +185,28 @@ P.s_open = { ...P.f_stand, torso: 0, flex: -4, gaze: -2, arms: { near: mc(21, 12
 P.s_leap = { pelvis: [6, 88], torso: 15, flex: 2, gaze: 6, legs: { near: { at: [22, 16], yaw: 10 }, far: { at: [-22, 14], yaw: 12, raise: 18 } }, arms: { near: mc(44, 138, 12), far: { sh: -30, el: 40, out: 24 } } };
 P.s_low = { ...P.k_low, arms: { near: mc(20, 96, 12), far: { sh: 84, el: 6, out: 4, grip: 0.1 } } };
 P.b_deep = { ...P.k_low, pelvis: [-13, 31], torso: 34 };
+// supermarket: trolley at x 92 (its handle at x 42, height 101); m_push stands, m_drive pushes like a sled, m_hold shows something, m_put lets go over the basket
+const bar = (x = 37) => ({ hand: [x, 107.5, 17], pole: [-0.7, -0.6, 0.6], fingers: [0.75, -0.65, 0], palm: [-0.6, -0.75, 0], grip: 1.15 });
+P.m_push = { ...P.f_stand, torso: 4, arms: { both: bar() } };
+P.m_drive = { ...P.f_stand, pelvis: [-12, 88], torso: 30, flex: -4, gaze: -14, arms: { both: bar(37) } };
+P.m_hold = { ...P.f_stand, torso: 0, gaze: 2, arms: { near: { hand: [27, 126, 24], pole: [-0.2, -1, 0.5], fingers: [0.75, 0.35, 0.3], palm: [-0.2, 1, 0], grip: 0.5 }, far: bar() } };
+P.m_put = { ...P.f_stand, torso: 12, gaze: 22, arms: { near: { hand: [52, 122, 12], pole: [-0.4, -0.8, 0.6], fingers: [1, -0.1, 0], palm: [0, 1, 0], grip: 0.3 }, far: bar() } };
+P.m_cuke = { ...P.f_stand, torso: -3, flex: -2, gaze: 4, arms: { near: { hand: [28, 124, 20], pole: [-0.2, -1, 0.5], fingers: [0.1, 0.3, -1], palm: [-1, 0, 0], grip: 1.1 }, far: hip } };
+P.m_coin = { ...P.f_stand, torso: 6, flex: 2, gaze: 4, arms: { near: { hand: [42, 126, 14], pole: [-0.3, -1, 0.5], fingers: [0.4, 0.9, -0.2], palm: [-0.2, 0, -1], grip: 0.9 }, far: loose } };
 P.d_stand = { ...P.f_stand, legs: { both: { at: [0, 11], yaw: 10 } }, arms: { both: { sh: 6, el: 16, out: 9, grip: 0.4 } } };
 P.d_back = { ...P.d_stand, pelvis: [-5, 92], torso: -8, flex: -2, gaze: -4, arms: { both: { sh: 48, el: 92, out: 10, grip: 0.1 } } };
 P.d_think = { ...P.d_stand, shrug: 2.5, gaze: -5, tilt: 7, arms: { both: { hand: [24, 114, 33], pole: [-0.5, -1, 0.4], fingers: [0.75, 0.1, 0.6], palm: [0, 1, 0.1], grip: 0.12 } } };
 P.d_point = { ...P.d_stand, torso: 1, arms: { near: loose, far: { hand: [26, 128, 34], pole: [-0.2, -1, 0.4], fingers: [0.8, 0.45, 0.4], palm: [0, -0.3, -1], grip: 1.1, point: 1 } } };
 P.d_hips = { ...P.d_stand, pelvis: [0, 93.5], torso: -2, flex: -4, arms: { near: loose, far: { hand: [2, 99, 21], pole: [-0.5, -0.1, 1], fingers: [0.75, -0.45, -0.35], palm: [-0.1, 0, -1], grip: 1.1 } } };
 P.d_flex = { ...P.d_stand, arms: { both: { hand: [6, 164, 38], pole: [0, -0.2, 1], fingers: [0.1, 0.8, -0.5], palm: [-0.6, 0, -0.7], grip: 1.2 } } };
+// breathing: r_in chest open, arms float up · r_out everything sinks · d_offer hands something over · d_scold wags a finger · r_dig bends over the sofa
+P.r_in = { ...P.d_stand, pelvis: [0, 94], torso: -3, flex: -9, gaze: -6, shrug: 1.5, arms: { both: { hand: [16, 150, 60], pole: [-0.2, -1, 0.3], fingers: [0.35, 0.6, 0.75], palm: [0.2, 0.7, -0.3], grip: 0.05 } } };
+P.r_out = { ...P.d_stand, pelvis: [0, 92.6], torso: 3, flex: 7, gaze: 8, shrug: -2, arms: { both: { hand: [24, 96, 27], pole: [-0.6, -0.2, 1], fingers: [0.9, -0.1, -0.3], palm: [0, -1, 0], grip: 0.08 } } };
+P.d_offer = { ...P.d_stand, torso: 5, gaze: 2, arms: { both: { hand: [33, 113, 14], pole: [-0.5, -1, 0.5], fingers: [0.9, 0.1, -0.35], palm: [0, 0.35, -1], grip: 0.25 } } };
+P.d_scold = { ...P.d_stand, torso: 7, flex: 2, gaze: 2, arms: { near: loose, far: { hand: [36, 138, 15], pole: [-0.3, -1, 0.5], fingers: [0.55, 0.85, 0], palm: [0.4, 0, -1], grip: 1.1, point: 1 } } };
+P.r_dig = { ...P.d_stand, pelvis: [-12, 84], torso: 62, flex: 8, gaze: 40, arms: { near: { hand: [50, 62, 14], pole: [-0.4, 0.2, 1], fingers: [0.5, -0.9, 0], palm: [-0.4, -0.4, -1], grip: 0.5 }, far: { hand: [44, 84, 22], pole: [-0.4, 0.2, 1], fingers: [0.5, -0.8, 0], palm: [-0.4, -0.4, -1], grip: 0.5 } } };
+P.r_dig2 = { ...P.r_dig, torso: 50, arms: { near: { hand: [40, 96, 26], pole: [-0.4, 0.2, 1], fingers: [0.5, 0.5, 0], palm: [-0.4, 0.4, -1], grip: 0.5 }, far: { hand: [52, 62, 12], pole: [-0.4, 0.2, 1], fingers: [0.5, -0.9, 0], palm: [-0.4, -0.4, -1], grip: 0.5 } } };
+P.r_tub = { ...P.f_stand, torso: -3, flex: -4, gaze: -2, arms: { both: { hand: [30, 122, 17], pole: [-0.4, -1, 0.6], fingers: [0.7, 0.3, -0.6], palm: [0, 0.2, -1], grip: 0.3 } } };
 // ---- carved relief at the end of a reel: "frieze": ["j_quad", "j_hinge", "j_calf"] (figure3d.js places the three on their panels). dx = shift to the middle, col/block = x of the prop in pose coordinates
 P.RELIEF = {
   f_lunge: { dx: 4, focus: ['near:quad'] }, g_lunge: { dx: 14, focus: ['near:quad'] }, g_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_side: { dx: 0, ry: -62, focus: { 'near:lats': 1, 'near:obliques': 0.8 } },
