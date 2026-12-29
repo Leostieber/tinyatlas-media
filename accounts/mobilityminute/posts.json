@@ -655,5 +655,73 @@
   },
   "status": "scheduled",
   "note": "Voice with 0.7 s of silence added before 'Perfect' (voicecheck.py pause)."
+ },
+ {
+  "date": "2027-01-03",
+  "slug": "story-11-glass",
+  "format": "story",
+  "kind": "story",
+  "title": "Strong legs at home",
+  "file": "media/2027-01-03-flexus-story-11-glass.mp4",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/b68b81c82bdb2dfb2f2443adf5522d37fc81d953/media/2027-01-03-flexus-story-11-glass.mp4",
+  "script": "accounts/mobilityminute/scripts/drafts/story-11-glass.script.json",
+  "buffer_asset_id": "6b33a64303fc383deed11485",
+  "buffer_post_id": "6b33a64f20d34eac64852925",
+  "dueAt": "2027-01-03T09:00:00+01:00",
+  "hook": "Three moves for strong legs. Ignore the glass.",
+  "jokes": [
+   "ignore the glass",
+   "only the warm-up",
+   "that was my glass (grandma)"
+  ],
+  "poses": [
+   "f_squat",
+   "f_sidelunge",
+   "x_raise"
+  ],
+  "dance": [
+   "disco",
+   "headbang"
+  ],
+  "cliffhanger": "slow motion",
+  "qa": "PASS",
+  "length_s": 31.5,
+  "thumbnail_ms": 1330,
+  "style": "Flexus Maximus v5 story",
+  "approved": "Leo, 29 Dec 13:22 (decision card: \"Ja, beide\")",
+  "status": "scheduled"
+ },
+ {
+  "date": "2027-01-04",
+  "slug": "story-12-fist",
+  "format": "story",
+  "kind": "story",
+  "title": "Two seconds before impact",
+  "file": "media/2027-01-04-flexus-story-12-fist.mp4",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/b68b81c82bdb2dfb2f2443adf5522d37fc81d953/media/2027-01-04-flexus-story-12-fist.mp4",
+  "script": "accounts/mobilityminute/scripts/drafts/story-12-fist.script.json",
+  "buffer_asset_id": "6b33a6441503a7f086c65fc9",
+  "buffer_post_id": "6b33a6500b119a85eacad530",
+  "dueAt": "2027-01-04T09:00:00+01:00",
+  "hook": "Stop! In two seconds, Grandma's fist hits my face.",
+  "jokes": [
+   "I can smell the soap",
+   "nice reflexes, sweetie"
+  ],
+  "poses": [
+   "x_chin"
+  ],
+  "dance": [
+   "headbang",
+   "rave",
+   "disco"
+  ],
+  "cliffhanger": "frozen moment",
+  "qa": "PASS",
+  "length_s": 38.9,
+  "thumbnail_ms": 2700,
+  "style": "Flexus Maximus v5 story",
+  "approved": "Leo, 29 Dec 13:22 (decision card: \"Ja, beide\")",
+  "status": "scheduled"
  }
 ]
