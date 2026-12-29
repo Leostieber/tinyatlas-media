@@ -234,6 +234,7 @@ P.n_toss = { ...P.f_stand, torso: -4, gaze: -6, twist: 8, arms: { near: { hand: 
 const n4 = { legs: { both: { knee: [-30, 6.5, 11], shin: -90, toes: -176 } }, arms: { both: { hand: [17, 7, 21], pole: [-1, 0.1, 0.35], fingers: [1, -0.04, 0], palm: [0, -1, 0], grip: 0.04 } } };
 P.n_hands = { pelvis: [-26, 49], torso: 72, flex: 16, gaze: 60, legs: P.g_kneel.legs, arms: n4.arms };
 P.n_four = { pelvis: [-30, 50.4], torso: 76, flex: 4, gaze: 78, ...n4 };
+P.n_footback = { ...P.n_four, pelvis: [-28, 50], torso: 74, flex: 10, gaze: 68, legs: { near: n4.legs.both, far: { ankle: [-36, 23, 12], toes: -72, pole: [1, -0.1, 0.1] } } };      // the front foot travels back in the air
 P.n_cat = { pelvis: [-28, 50.3], torso: 80, flex: 104, gaze: 142, ...n4 };
 P.n_cow = { pelvis: [-31, 50.4], torso: 79, flex: -44, gaze: 22, ...n4 };
 P.n_child = { pelvis: [-69.3, 26.5], torso: 86, flex: 30, gaze: 106, legs: { both: { knee: [-30, 6.5, 16], shin: [-1, 0, -0.28], toes: -176 } }, arms: { both: { hand: [26, 6, 17], pole: [-0.3, 1, 0.5], fingers: [1, -0.04, 0], palm: [0, -1, 0], grip: 0.04 } } };

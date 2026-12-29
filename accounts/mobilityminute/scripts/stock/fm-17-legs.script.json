@@ -776,7 +776,11 @@
     },
     "props": {
      "temple": {},
-     "plinth": {}
+     "plinth": {},
+     "pillar": {
+      "x": 22,
+      "z": -56
+     }
     }
    }
   }

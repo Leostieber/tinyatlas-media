@@ -27,6 +27,11 @@ disappear: turn the figure so that they lie in the plane.
 **Leo's feedback on 28 Dec and what it taught:** he sees stutter and "spawning" that the technical check called PASS. Since then the renderer measures every joint from frame to frame. He likes: sky, relief, dance, dry
 jokes. He dislikes: orange backdrop, lists of keywords, sentences without a breath, starting inside the exercise.
 
+**Night of 29 Dec (first night shift, six reels):** the first Flexus reel (28 Dec, 42 s) was watched 8.7 s on average by 110 people, against 4.2–6.4 s for reels 1–5. That fits the hypothesis, but one reel with 110 reach is no proof, and 8.7 s are only 20 % of the length. No like, save or send yet: the call to
+action comes after 30 s, when most are gone. → From tonight on every reel opens a question in the first two seconds (Leo's cliffhanger rule); compare watch time of reels with and without it on 3 Jan.
+What the strict look at the drafts found, although every check said PASS: jokes in a floor position showed only the top of his head (now he raises it), a faded gold muscle lit up again for a quarter of a second at the next beat, the thrown phone and the cushion must lie where they fell, a leg folded through its own hip,
+labels lay on the timer. Good ideas to repeat: a prop gag that crosses the reel (phone over the shoulder, cushion in slow motion lands on him in the downward dog), sitting down on "Don't get up", the boss behind you in the twist.
+
 ## Backlog of upgrades
 - New dance moves (kick, air guitar, wave) · a prop gag per week (amphora as a weight, pigeon on the shoulder) · Flexus gets a visitor (second character) · Second body type (female) · floor drills that the flat figure could not show (90/90, thread the needle, figure four) · hands with a real grip for wrist drills
 - Office scene with window light · ghost of the wrong pose behind the right one · real-time follow-along version (30 s) as an experiment · on-beat cuts with the music

@@ -312,18 +312,23 @@
      },
      {
       "to": "g_kneel",
-      "go": "one+0.05",
+      "go": "one",
       "dur": 0.6
      },
      {
       "to": "n_hands",
-      "go": "one+0.55",
-      "dur": 0.65
+      "go": "one+0.45",
+      "dur": 0.7
+     },
+     {
+      "to": "n_footback",
+      "go": "one+1.1",
+      "dur": 0.5
      },
      {
       "to": "n_four",
-      "go": "one+1.15",
-      "dur": 0.6
+      "go": "one+1.5",
+      "dur": 0.5
      },
      {
       "to": "n_cat",
