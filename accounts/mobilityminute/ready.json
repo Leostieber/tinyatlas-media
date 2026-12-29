@@ -38,5 +38,45 @@
    "send": 4
   },
   "note": "Voice with extra breaths (voicecheck.py pause @She 0.5, cta 0.3, three 0.3). If it is ever rendered again, record, add the breaths, then run voicecheck."
+ },
+ {
+  "slug": "fm-17-legs",
+  "slot": "evening",
+  "script": "accounts/mobilityminute/scripts/stock/fm-17-legs.script.json",
+  "buffer_asset_id": "6b333a066955cd125532c920",
+  "built": "2026-12-29",
+  "length_s": 44.9,
+  "thumbnail_ms": 3300,
+  "title": "Tired legs? Loosen up. (quad, hamstring, calf)",
+  "caption": "\"My legs are two thousand years old, mortal. Why do yours feel older?\" 🦵🏛️\n\n3 moves for tired legs:\n1️⃣ Grab your ankle, point your knee down. Hold on to something 🦩\n2️⃣ Heel on a step, back flat, lean forward\n3️⃣ One foot back, press the heel down\n⏱️ 30 seconds each side\n\nThe answer? Watch till the end 👀\nSave this for tonight 📌\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#legstretch #stretching #eveningroutine #mobility #hamstringstretch",
+  "hook": "My legs are two thousand years old, mortal. Why do yours feel older?",
+  "jokes": [
+   "one floor and you take the elevator, little button pusher",
+   "a flamingo does this in its sleep",
+   "You own a sofa!"
+  ],
+  "poses": [
+   "n_flam",
+   "j_hinge",
+   "n_calf"
+  ],
+  "dance": [
+   "roof",
+   "headbang",
+   "pharaoh",
+   "pecs"
+  ],
+  "cliffhanger": "promise",
+  "cta": "save",
+  "qa": "PASS",
+  "score": {
+   "hook": 4,
+   "clarity": 4,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  },
+  "note": "Do not post right after fm-16-gym (same kind of cliffhanger). The timeline was cut by 0.12 s to stay under 45 s."
  }
 ]
