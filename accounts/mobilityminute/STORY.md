@@ -5,7 +5,7 @@ Generator: `tools/flexus_story.py`. Look, voice, music and dance as in PLAYBOOK 
 ## Who he is
 - Two thousand years old, marble, stood alone on a cloud. Loud, vain, brave, cries easily (liquid gold), kind underneath. Boasts absurdly and believes it. Does not know the modern world and trains everything he finds.
 - Running gags: golden tears · "you little stinker" · grandma is a vase · leg day · protein · he always ends up dancing · the city below the clouds.
-- Slow change: weeks 1–2 coach with story now and then (about 1 in 5 reels), then 1 in 3, later half and half.
+- Slow change: training stays the main subject (Leo, 29 Dec: "dass wir nicht zu sehr vom training abschweifen am Anfang"). From 4 Jan at most two story episodes a week, each with a real exercise and an open end that the next one answers. More only when Leo says so.
 
 ## Rules for the jokes with real people
 Arnold Schwarzenegger and David Goggins are only named or alluded to in Flexus' own voice, as an obvious tall story. No rebuilt face, body double or imitated voice, no tag, nothing that looks like they take part or recommend something.
