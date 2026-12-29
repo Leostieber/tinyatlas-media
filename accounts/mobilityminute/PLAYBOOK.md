@@ -33,6 +33,9 @@ Leo's second account, run by Claude. English. One character, three exercises a d
   film crew, tall stories (Arnold, carrying the boats), an introduction in which he apologises and cries. "es sollen sehr intensive videos sein welche einen mitreissen", "gern immer zwischenergebnisse liefern". → **`STORY.md`** holds the character, the rules, the episodes and scripts.
   Story reels are built one at a time in Leo's thread and shown to him first. The nightly task keeps making coach reels and may borrow his character (faces `sad`, `sob`, `shock`, `angry`, golden tears; keys at the top of `kit/figure3d.js`) sparingly.
 
+- 29 Dec, 01:24, for the days around New Year: "die videos sollten dann die tage auch etwas emotionaler werden und leute motivieren ihr neujahrsziele durchzuziehen". → **All reels with a date from 30 Dec to about 10 Jan**: besides the jokes one honest, warm moment (he believes in
+  the viewer, small steps, starting again after a bad day is allowed), and the last line encourages people to keep their New Year goal. Never shame, no weight or body talk, no promises. Reels for the stock stay timeless.
+
 ## Version 5 (since 28 Dec 2026, the valid style)
 - References: `scripts/drafts/draft-statue-sky.script.json`, `draft-pullup-sky.script.json`; generator `tools/flexus_v5.py` (functions `V5`, `pull`). One reel at a time, then Leo's feedback.
 - **Current references: `V6` (stretching, `draft-statue-temple`) and `pull6` (training, `draft-pullup-temple`) in `tools/flexus_v5.py`**. Profile picture: `avatar-flexus.png` (face `angry`; `growl` = with open mouth). `ramp: "cue"` lights the muscles from a word on, `focus_off` puts them out, `timer.until` ends the ring early: round temple (`props: {"temple": {}, "plinth": {}, "pillar": {…}}`), opening from wide to close (`cam.to`), no cut at all, no relief finale any more.

@@ -23,6 +23,7 @@ People in the interviews are invented characters, all adults. The women are stat
 | 7 | **Street interview: best exercise?** | street with shops, microphone, Dave, Mia, Rosa (own voices), pigeon | approved by Leo (29 Dec); scheduled for 1 Jan 9:00 (`story-7-street`) |
 | 8 | **Twenty push-ups on one finger for your number** | caryatids, one-finger push-up | script |
 | 9 | **He breaks in for protein powder** (Leo, 29 Dec: "wo du in eine wohnung einbrichst, nach proteinpulver suchst, und dann sich dort eine familie aufregt und du sie dann ignorierst und ihnen zeigst wie sie endlich etwas entspannter durch atmungsübungen werden") | living room, family, tub of powder, breathing | next after 5 |
+| 10 | **Last cigarette, New Year** (Leo, 29 Dec 01:24): his last cigarette, a beer and a nose of flour, then he says honestly how bad that is and stops together with us in 2027. Clearly flour from a bag marked FLOUR, ending in a huge sneeze; no line, no banknote. The turn has to be serious and warm | terrace at night, ashtray, beer mug, flour, sneeze cloud | next after 9, wanted for 1 Jan |
 
 ## Scripts (first versions)
 **3 Arnold.** "Arnold? Schwarzenegger? I trained him. He came to my temple and said: how do I get arms like you? I said: little one, stand still for two thousand years. He was impatient, so we did curls. Slow up, slower down, three sets. He still sends me postcards. Okay. I made up the postcards."
