@@ -11,20 +11,22 @@ Generator: `tools/flexus_story.py`. Look, voice, music and dance as in PLAYBOOK 
 Arnold Schwarzenegger and David Goggins are only named or alluded to in Flexus' own voice, as an obvious tall story. No rebuilt face, body double or imitated voice, no tag, nothing that looks like they take part or recommend something.
 People in the interviews are invented characters, all adults. The women are statues too (caryatids from the temple) and give their answer freely; he takes a no with grace.
 
+Since 29 Dec (Leo): the runner in the boats episode is addressed as "David", first name only; he stays an anonymous hooded figure.
+
 ## Episodes
 | # | Episode | Needs | State |
 |---|---|---|---|
 | 1 | **I owe you an apology** (introduction, breakdown, name) | sad / sob / shock faces, golden tears, seat | approved by Leo (28 Dec) ; scheduled for 29 Dec 9:00 ("machs früher") |
 | 2 | **He steals the camera**: grabs the lens, runs, turns it on the film crew | shaky selfie camera, crew of three (all called Kevin), film lamps | approved by Leo (29 Dec); scheduled for 30 Dec 9:00 (`story-2-camera`) |
 | 3 | **I trained Arnold** | dumbbells, second scene as a "memory" relief | script |
-| 4 | **I'm gonna carry the boats** | two boats, a lake, a duck, faceless hooded runner, marble road, real run and walk cycle | approved by Leo (29 Dec); scheduled for 31 Dec 9:00 (`story-4-boats`) |
+| 4 | **I'm gonna carry the boats** | two boats, a lake, a duck, faceless hooded runner, marble road, real run and walk cycle | approved by Leo (29 Dec); scheduled for 31 Dec 9:00 (`story-4-boats`), version with "Good morning, David!" since 29 Dec |
 | 5 | **Shopping for protein** | supermarket aisle, trolley, food | rendered, shown to Leo 29 Dec, waiting for his OK (`story-5-shop`) |
 | 6 | **What I take** (supplements) | shelf with jars | script, facts to be checked |
 | 7 | **Street interview: best exercise?** | street with shops, microphone, Dave, Mia, Rosa (own voices), pigeon | approved by Leo (29 Dec); scheduled for 1 Jan 9:00 (`story-7-street`) |
 | 8 | **Twenty push-ups on one finger for your number** | caryatids, one-finger push-up | script |
 | 9 | **He breaks in for protein powder** (Leo, 29 Dec: "wo du in eine wohnung einbrichst, nach proteinpulver suchst, und dann sich dort eine familie aufregt und du sie dann ignorierst und ihnen zeigst wie sie endlich etwas entspannter durch atmungsübungen werden") | living room, family, tub of powder, breathing | rendered, shown to Leo 29 Dec, waiting for his OK (`story-9-home`) |
 | 10 | **Last cigarette, New Year** (Leo, 29 Dec 01:24): his last cigarette, a beer and a nose of flour, then he says honestly how bad that is and stops together with us in 2027. Clearly flour from a bag marked FLOUR, ending in a huge sneeze; no line, no banknote. The turn has to be serious and warm | terrace at night, ashtray, beer mug, flour, sneeze cloud | approved by Leo (29 Dec); scheduled for 31 Dec 22:00 (`story-10-newyear`) |
-| 11 | **Before the glass lands** (cliffhanger, Leo 29 Dec 02:00): glass in slow motion during a squat lesson, breaks at the end, it was grandma's | `glass`, `fling` + `slow` + `breaks` | rendered, shown to Leo 29 Dec, waiting for his OK (`story-11-glass`) |
+| 11 | **Strong legs, ignore the glass** (Leo 29 Dec 10:44: glass only as a loop): squat, side lunge, calf raise; the glass falls beside him in slow motion and breaks after the last one | `glass`, `fling` + `slow` + `breaks`, pose `x_raise` | rebuilt 29 Dec, waiting for his OK (`story-11-glass`) |
 | 12 | **Two seconds before impact** (cliffhanger): grandma's fist frozen in front of his face, he teaches the chin tuck, which is why the fist misses | poses `d_punch`, `x_chin`, `x_catch` | rendered, shown to Leo 29 Dec, waiting for his OK, always after 11 (`story-12-fist`) |
 
 ## Scripts (first versions)

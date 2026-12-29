@@ -408,10 +408,10 @@
   "slug": "story-4-boats",
   "format": "story",
   "title": "Who carries the boats?",
-  "file": "media/2026-12-31-flexus-story-4-boats.mp4",
-  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/72a619022ab730fcd73aa35c02f24c71e7b3729f/media/2026-12-31-flexus-story-4-boats.mp4",
+  "file": "media/story-4-boats-david.mp4",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/7f1cb36eeeb4d655f0dda4715ce5d39995da96da/media/story-4-boats-david.mp4",
   "script": "accounts/mobilityminute/scripts/drafts/story-4-boats.script.json",
-  "buffer_asset_id": "6b32f6b1174c323f51e2ebb7",
+  "buffer_asset_id": "6b3385ab6955cd1255333751",
   "buffer_post_id": "6b32f6c57cf40506c85e9aef",
   "dueAt": "2026-12-31T09:00:00+01:00",
   "hook": "Who is gonna carry the boats?",
@@ -426,7 +426,7 @@
   "length_s": 32.0,
   "thumbnail_ms": 1000,
   "style": "Flexus Maximus v5 story",
-  "approved": "Leo, 29 Dec 00:52 (project chat: \"ja\")",
+  "approved": "Leo, 29 Dec 00:52 (project chat: \"ja\"); runner renamed David on his wish, 29 Dec 10:44",
   "status": "scheduled"
  },
  {

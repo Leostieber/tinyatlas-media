@@ -49,6 +49,11 @@ Leo's second account, run by Claude. English. One character, three exercises a d
   Story episodes: at most two a week from 4 Jan on, each with a real exercise in it, and an open end that the next one answers.
   Measure: average watch time ÷ length and sends ÷ reach, simple sessions against gag reels, first look 3 Jan, then every Sunday. The better kind gets more slots.
 
+- 29 Dec, 10:44, **the glass is a loop, never the subject**: "das mit dem glas sollte eigentlich so ein dopaminloop sein, ohne dass es hauptthema ist. es sollte immer um was sportliches gehen und nebenbei die jokes undso. und bitte david goggins zumindest david nennen".
+  → Every reel, stories included, is about something sporty; gag and cliffhanger run beside it. The hook names the exercise or its benefit, not the prop. The prop gets one throwaway line in the hook ("Ignore the glass."), at most one glance in the middle, and pays off after the last exercise.
+  It stays visible in the background but never covers the working muscle. Reference: `glass()` in `tools/flexus_story.py` (squat, side lunge, calf raise; the glass falls beside them).
+  The runner in the boats episode is called "David" (first name only). Still no likeness, imitated voice, tag or invented quote of a real person.
+
 ## Version 5 (since 28 Dec 2026, the valid style)
 - References: `scripts/drafts/draft-statue-sky.script.json`, `draft-pullup-sky.script.json`; generator `tools/flexus_v5.py` (functions `V5`, `pull`). One reel at a time, then Leo's feedback.
 - **Current references: `V6` (stretching, `draft-statue-temple`) and `pull6` (training, `draft-pullup-temple`) in `tools/flexus_v5.py`**. Profile picture: `avatar-flexus.png` (face `angry`; `growl` = with open mouth). `ramp: "cue"` lights the muscles from a word on, `focus_off` puts them out, `timer.until` ends the ring early: round temple (`props: {"temple": {}, "plinth": {}, "pillar": {…}}`), opening from wide to close (`cam.to`), no cut at all, no relief finale any more.
