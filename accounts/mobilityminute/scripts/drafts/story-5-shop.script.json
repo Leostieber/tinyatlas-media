@@ -36,7 +36,7 @@
  "music": {
   "style": "phalanx",
   "bpm": 132,
-  "gain": 2.0,
+  "gain": 1.7,
   "drop": "eggs",
   "party": "com"
  },
@@ -62,7 +62,7 @@
   {
    "at": "lentils-0.1",
    "fx": "pop",
-   "gain": 0.7
+   "gain": 0.4
   },
   {
    "at": "ck+0.4",
