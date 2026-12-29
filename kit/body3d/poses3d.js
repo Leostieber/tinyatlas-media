@@ -207,6 +207,17 @@ P.d_scold = { ...P.d_stand, torso: 7, flex: 2, gaze: 2, arms: { near: loose, far
 P.r_dig = { ...P.d_stand, pelvis: [-12, 84], torso: 62, flex: 8, gaze: 40, arms: { near: { hand: [50, 62, 14], pole: [-0.4, 0.2, 1], fingers: [0.5, -0.9, 0], palm: [-0.4, -0.4, -1], grip: 0.5 }, far: { hand: [44, 84, 22], pole: [-0.4, 0.2, 1], fingers: [0.5, -0.8, 0], palm: [-0.4, -0.4, -1], grip: 0.5 } } };
 P.r_dig2 = { ...P.r_dig, torso: 50, arms: { near: { hand: [40, 96, 26], pole: [-0.4, 0.2, 1], fingers: [0.5, 0.5, 0], palm: [-0.4, 0.4, -1], grip: 0.5 }, far: { hand: [52, 62, 12], pole: [-0.4, 0.2, 1], fingers: [0.5, -0.9, 0], palm: [-0.4, -0.4, -1], grip: 0.5 } } };
 P.r_tub = { ...P.f_stand, torso: -3, flex: -4, gaze: -2, arms: { both: { hand: [30, 122, 17], pole: [-0.4, -1, 0.6], fingers: [0.7, 0.3, -0.6], palm: [0, 0.2, -1], grip: 0.3 } } };
+// New Year's night, sitting on the block: n_low cigarette on the knee, beer in the far hand · n_drag cigarette at the mouth · n_beer cheers · n_sniff bag of flour at the nose · n_stub ashtray beside him · n_talk leans towards the viewer
+const lapF = { hand: [-2, 80, 17], pole: [-1, -0.4, 0.5], fingers: [0.75, 0.1, -0.6], palm: [0, 0.1, -1], grip: 1.05 }, cigH = (x, h, z) => ({ hand: [x, h, z], pole: [-0.4, -1, 0.7], fingers: [0.5, 0.35, -0.6], palm: [-0.8, 0, -0.5], grip: 0.7 });
+P.n_low = { ...P.i_sit, torso: 16, flex: 22, gaze: 14, arms: { near: cigH(2, 84, 22), far: lapF } };
+P.n_drag = { ...P.i_sit, torso: 8, flex: 10, gaze: 2, arms: { near: cigH(-9, 119, 13), far: lapF } };
+P.n_beer = { ...P.i_sit, torso: 2, flex: -4, gaze: -4, arms: { near: cigH(0, 82, 24), far: { hand: [8, 126, 25], pole: [-0.3, -1, 0.5], fingers: [0.7, 0.2, -0.6], palm: [0, 0.1, -1], grip: 1.05 } } };
+P.n_sniff = { ...P.i_sit, torso: 10, flex: 14, gaze: 12, arms: { both: { hand: [-3, 112, 13], pole: [-0.3, -0.9, 0.9], fingers: [0.6, 0.3, -0.5], palm: [0, 0, -1], grip: 0.35 } } };
+P.n_ah = { ...P.i_sit, torso: -8, flex: -16, gaze: -26, arms: { both: { hand: [0, 92, 24], pole: [-0.6, -0.6, 0.8], fingers: [0.8, 0.4, -0.3], palm: [0, 0, -1], grip: 0.3 } } };
+P.n_choo = { ...P.i_sit, torso: 44, flex: 34, gaze: 34, arms: { both: { hand: [-8, 72, 26], pole: [-0.8, 0.2, 0.7], fingers: [0.7, -0.5, -0.2], palm: [0, -0.4, -1], grip: 0.6 } } };
+P.n_stub = { ...P.i_sit, torso: 16, flex: 12, gaze: 24, arms: { near: { hand: [2, 72, 40], pole: [-0.5, 0.2, 1], fingers: [0.35, -0.85, 0.3], palm: [-0.7, -0.4, 0], grip: 0.7 }, far: P.i_sit.arms.both } };
+P.n_talk = { ...P.i_sit, torso: 20, flex: 10, gaze: 4, arms: { near: { hand: [4, 102, 24], pole: [-0.4, -1, 0.5], fingers: [0.8, 0.35, 0.2], palm: [0, 1, 0], grip: 0.15 }, far: P.i_sit.arms.both } };
+P.n_heart = { ...P.i_sit, torso: 12, flex: 8, gaze: 4, arms: { near: { hand: [-6, 104, 6], pole: [-0.3, -0.8, 1], fingers: [0.1, 0.25, -1], palm: [-1, 0, 0], grip: 0.12 }, far: P.i_sit.arms.both } };
 // ---- carved relief at the end of a reel: "frieze": ["j_quad", "j_hinge", "j_calf"] (figure3d.js places the three on their panels). dx = shift to the middle, col/block = x of the prop in pose coordinates
 P.RELIEF = {
   f_lunge: { dx: 4, focus: ['near:quad'] }, g_lunge: { dx: 14, focus: ['near:quad'] }, g_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_side: { dx: 0, ry: -62, focus: { 'near:lats': 1, 'near:obliques': 0.8 } },

@@ -644,7 +644,7 @@
   },
   {
    "id": "rule",
-   "say": "Here is the trick, mortal: some protein in every {ml}meal.",
+   "say": "Here is the trick, mortal: {so}some protein in every {ml}meal.",
    "emph": [
     "trick",
     "protein",
@@ -710,25 +710,43 @@
      "text": "EVERY MEAL",
      "go": "ml-0.7",
      "until": "gym-0.2",
-     "y": 330,
+     "y": 455,
      "size": 110,
      "color": "#FFD24A"
     },
     "camcut": true,
     "cam": {
      "l": [
-      30,
-      120,
+      8,
+      146,
       0
      ],
-     "span": 140,
-     "az": 56,
-     "el": 3,
-     "cy": 940,
-     "drift": 5,
-     "push": 0.08,
+     "span": 80,
+     "az": 54,
+     "el": 0,
+     "cy": 950,
+     "drift": 4,
+     "push": 0.1,
      "shake": 0.5
-    }
+    },
+    "cams": [
+     {
+      "l": [
+       30,
+       120,
+       0
+      ],
+      "span": 140,
+      "az": 56,
+      "el": 3,
+      "cy": 940,
+      "drift": 5,
+      "push": 0.08,
+      "shake": 0.5,
+      "go": "so-0.1",
+      "cut": true
+     }
+    ]
    },
    "pause_after": 0.45
   },

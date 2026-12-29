@@ -1,0 +1,1102 @@
+{
+ "name": "story-10-newyear",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 4.6,
+ "max_length": 58,
+ "listen_ok": [
+  "ha",
+  "Ah",
+  "CHOO",
+  "ah",
+  "choo",
+  "achoo",
+  "flour",
+  "nose",
+  "twenty-seven"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 126,
+  "gain": 1.7,
+  "drop": "out",
+  "party": "com"
+ },
+ "chip": "NEW YEAR 2027",
+ "title": "My last\n*cigarette*",
+ "title_until": "beer-0.2",
+ "sfx": [
+  {
+   "at": "br+0.1",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "fl",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "ch",
+   "fx": "boom",
+   "gain": 0.8
+  },
+  {
+   "at": "ch+0.05",
+   "fx": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "at": "wd",
+   "fx": "drip",
+   "gain": 0.5
+  },
+  {
+   "at": "ar",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "at": "sl",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "at": "pc",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "fe",
+   "fx": "drip",
+   "gain": 0.6
+  },
+  {
+   "at": "you",
+   "fx": "chime",
+   "gain": 0.6
+  },
+  {
+   "at": "out+0.3",
+   "fx": "tick",
+   "gain": 0.8
+  },
+  {
+   "at": "tg",
+   "fx": "boom",
+   "gain": 0.6
+  },
+  {
+   "at": "mo",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "cta",
+   "fx": "boom",
+   "gain": 0.8
+  },
+  {
+   "at": "qu",
+   "fx": "pop",
+   "gain": 0.6
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "This is my {lt}last cigarette.",
+   "emph": [
+    "last",
+    "cigarette"
+   ],
+   "show": {
+    "pose": "n_drag",
+    "steps": [
+     {
+      "to": "n_low",
+      "go": "hook-0.1",
+      "dur": 0.9
+     }
+    ],
+    "face": "calm",
+    "faces": [
+     {
+      "go": "lt+0.6",
+      "face": "sad"
+     }
+    ],
+    "look": "cam",
+    "props": {
+     "temple": {},
+     "night": {},
+     "block": {
+      "x": -38
+     },
+     "ashtray": {
+      "x": 14,
+      "z": 52
+     },
+     "cig": {
+      "carry": "near",
+      "off": [
+       7,
+       3,
+       -5
+      ],
+      "rz": 18
+     },
+     "mug": {
+      "carry": "far",
+      "off": [
+       7,
+       2,
+       -3
+      ],
+      "ry": 180
+     },
+     "breath": {
+      "x": -4,
+      "y": 121,
+      "z": 8,
+      "s": 0.4,
+      "burst": "hook+0.25",
+      "o": 0.26
+     }
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      -24,
+      122,
+      0
+     ],
+     "span": 70,
+     "az": 60,
+     "el": 0,
+     "cy": 955,
+     "drift": 4,
+     "push": 0.12,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.7
+  },
+  {
+   "id": "beer",
+   "say": "This is my last {br}beer.",
+   "emph": [
+    "last",
+    "beer"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "n_beer",
+      "go": "br-0.35",
+      "dur": 0.5
+     }
+    ],
+    "face": "calm",
+    "faces": [
+     {
+      "go": "br",
+      "face": "happy"
+     }
+    ],
+    "look": "cam",
+    "props": {
+     "temple": {},
+     "night": {},
+     "block": {
+      "x": -38
+     },
+     "ashtray": {
+      "x": 14,
+      "z": 52
+     },
+     "cig": {
+      "carry": "near",
+      "off": [
+       7,
+       3,
+       -5
+      ],
+      "rz": 18
+     },
+     "mug": {
+      "carry": "far",
+      "off": [
+       7,
+       2,
+       -3
+      ],
+      "ry": 180
+     }
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      -14,
+      106,
+      6
+     ],
+     "span": 118,
+     "az": 48,
+     "el": 2,
+     "cy": 945,
+     "drift": 7,
+     "push": 0.08,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "flour",
+   "say": "And this is my last nose of… {fl}flour?",
+   "emph": [
+    "last",
+    "nose",
+    "flour"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "n_sniff",
+      "go": "flour-0.4",
+      "dur": 0.6
+     }
+    ],
+    "face": "calm",
+    "faces": [
+     {
+      "go": "fl-0.05",
+      "face": "shock"
+     }
+    ],
+    "look": "cam",
+    "props": {
+     "temple": {},
+     "night": {},
+     "block": {
+      "x": -38
+     },
+     "ashtray": {
+      "x": 14,
+      "z": 52
+     },
+     "mug": {
+      "x": 26,
+      "y": 67,
+      "z": 44,
+      "ry": -60
+     },
+     "flour": {
+      "carry": "both",
+      "off": [
+       7,
+       -10,
+       0
+      ]
+     }
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      -14,
+      112,
+      6
+     ],
+     "span": 92,
+     "az": 58,
+     "el": 2,
+     "cy": 945,
+     "drift": 7,
+     "push": 0.08,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "choo",
+   "say": "Ah… ah… {ch}CHOO!",
+   "emph": [
+    "CHOO"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "n_ah",
+      "go": "choo-0.1",
+      "dur": 0.9
+     },
+     {
+      "to": "n_choo",
+      "go": "ch-0.12",
+      "dur": 0.32
+     },
+     {
+      "to": "i_sit",
+      "go": "ch+0.95",
+      "dur": 0.7
+     }
+    ],
+    "face": "shock",
+    "faces": [
+     {
+      "go": "ch+0.9",
+      "face": "sad"
+     }
+    ],
+    "look": "cam",
+    "props": {
+     "temple": {},
+     "night": {},
+     "block": {
+      "x": -38
+     },
+     "ashtray": {
+      "x": 14,
+      "z": 52
+     },
+     "mug": {
+      "x": 26,
+      "y": 67,
+      "z": 44,
+      "ry": -60
+     },
+     "flour": {
+      "x": 16,
+      "y": 70,
+      "z": 66,
+      "ry": 35
+     },
+     "puff": {
+      "x": 4,
+      "y": 108,
+      "z": 2,
+      "burst": "ch",
+      "o": 0.95
+     }
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      -14,
+      106,
+      6
+     ],
+     "span": 122,
+     "az": 54,
+     "el": 2,
+     "cy": 945,
+     "drift": 7,
+     "push": 0.08,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.9
+  },
+  {
+   "id": "why",
+   "say": "Why do I even {wd}do this?",
+   "emph": [
+    "Why"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "n_low",
+      "go": "why-0.1",
+      "dur": 0.8
+     }
+    ],
+    "face": "sad",
+    "look": 30,
+    "props": {
+     "temple": {},
+     "night": {},
+     "block": {
+      "x": -38
+     },
+     "ashtray": {
+      "x": 14,
+      "z": 52
+     },
+     "cig": {
+      "carry": "near",
+      "off": [
+       7,
+       3,
+       -5
+      ],
+      "rz": 18
+     },
+     "mug": {
+      "x": 26,
+      "y": 67,
+      "z": 44,
+      "ry": -60
+     },
+     "flour": {
+      "x": 16,
+      "y": 70,
+      "z": 66,
+      "ry": 35
+     }
+    },
+    "tears": {
+     "go": "wd",
+     "until": "steal-0.1",
+     "dry": "sleep"
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      -24,
+      120,
+      0
+     ],
+     "span": 62,
+     "az": 64,
+     "el": 0,
+     "cy": 955,
+     "drift": 4,
+     "push": 0.12,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.7
+  },
+  {
+   "id": "steal",
+   "say": "Listen, mortal. The smoke steals your {ar}air.",
+   "emph": [
+    "smoke",
+    "steals",
+    "air"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "n_talk",
+      "go": "steal-0.1",
+      "dur": 0.6
+     }
+    ],
+    "face": "calm",
+    "look": "cam",
+    "props": {
+     "temple": {},
+     "night": {},
+     "block": {
+      "x": -38
+     },
+     "ashtray": {
+      "x": 14,
+      "z": 52
+     },
+     "mug": {
+      "x": 26,
+      "y": 67,
+      "z": 44,
+      "ry": -60
+     },
+     "flour": {
+      "x": 16,
+      "y": 70,
+      "z": 66,
+      "ry": 35
+     },
+     "cig": {
+      "x": 4,
+      "y": 62,
+      "z": 64,
+      "ry": 40,
+      "rz": 14
+     }
+    },
+    "big": {
+     "text": "SMOKE = LESS AIR",
+     "go": "ar-0.4",
+     "until": "sleep-0.1",
+     "y": 330,
+     "size": 88,
+     "color": "#FFD24A"
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      -24,
+      118,
+      0
+     ],
+     "span": 76,
+     "az": 56,
+     "el": 0,
+     "cy": 955,
+     "drift": 4,
+     "push": 0.12,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "sleep",
+   "say": "The beer steals your {sl}sleep.",
+   "emph": [
+    "beer",
+    "steals",
+    "sleep"
+   ],
+   "show": {
+    "face": "calm",
+    "look": "cam",
+    "big": {
+     "text": "BEER = BAD SLEEP",
+     "go": "sl-0.4",
+     "until": "cake-0.1",
+     "y": 330,
+     "size": 88,
+     "color": "#FFD24A"
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      20,
+      84,
+      40
+     ],
+     "span": 84,
+     "az": 44,
+     "el": 8,
+     "cy": 950,
+     "drift": 5,
+     "push": 0.1,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "cake",
+   "say": "And the flour? That belongs in a {pc}pancake!",
+   "emph": [
+    "flour",
+    "pancake"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "i_sit",
+      "go": "cake",
+      "dur": 0.6
+     }
+    ],
+    "face": "shock",
+    "faces": [
+     {
+      "go": "pc",
+      "face": "happy"
+     }
+    ],
+    "look": "cam",
+    "camcut": true,
+    "cam": {
+     "l": [
+      -14,
+      108,
+      6
+     ],
+     "span": 104,
+     "az": 52,
+     "el": 2,
+     "cy": 945,
+     "drift": 7,
+     "push": 0.08,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "fell",
+   "say": "I tried to quit four hundred times. And I {fe}fell four hundred times.",
+   "emph": [
+    "four",
+    "hundred",
+    "fell"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "n_low",
+      "go": "fell-0.1",
+      "dur": 0.9
+     },
+     {
+      "to": "i_slump",
+      "go": "fe-0.2",
+      "dur": 1.0
+     }
+    ],
+    "face": "sad",
+    "look": "cam",
+    "props": {
+     "temple": {},
+     "night": {},
+     "block": {
+      "x": -38
+     },
+     "ashtray": {
+      "x": 14,
+      "z": 52
+     },
+     "mug": {
+      "x": 26,
+      "y": 67,
+      "z": 44,
+      "ry": -60
+     },
+     "cig": {
+      "carry": "near",
+      "off": [
+       7,
+       3,
+       -5
+      ],
+      "rz": 18
+     }
+    },
+    "tears": {
+     "go": "fe",
+     "until": "you",
+     "dry": "you+0.6"
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      -24,
+      112,
+      0
+     ],
+     "span": 84,
+     "az": 60,
+     "el": 0,
+     "cy": 955,
+     "drift": 4,
+     "push": 0.22,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.6
+  },
+  {
+   "id": "alone",
+   "say": "But this year, I am not alone. I have {you}you.",
+   "emph": [
+    "not",
+    "alone",
+    "you"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "n_heart",
+      "go": "you-0.5",
+      "dur": 0.6
+     }
+    ],
+    "face": "sad",
+    "faces": [
+     {
+      "go": "you-0.3",
+      "face": "happy"
+     }
+    ],
+    "look": "cam",
+    "props": {
+     "temple": {},
+     "night": {},
+     "block": {
+      "x": -38
+     },
+     "ashtray": {
+      "x": 14,
+      "z": 52
+     },
+     "mug": {
+      "x": 26,
+      "y": 67,
+      "z": 44,
+      "ry": -60
+     },
+     "cig": {
+      "x": 4,
+      "y": 62,
+      "z": 64,
+      "ry": 40,
+      "rz": 14
+     }
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      -24,
+      126,
+      0
+     ],
+     "span": 58,
+     "az": 66,
+     "el": 0,
+     "cy": 955,
+     "drift": 4,
+     "push": 0.1,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.8
+  },
+  {
+   "id": "out",
+   "say": "So we stop. {tg}Together. Right {nw}now.",
+   "emph": [
+    "stop",
+    "Together",
+    "now"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "n_stub",
+      "go": "out-0.1",
+      "dur": 0.6
+     },
+     {
+      "to": "i_rise",
+      "go": "tg-0.1",
+      "dur": 0.5
+     },
+     {
+      "to": "g_stand",
+      "go": "tg+0.35",
+      "dur": 0.7
+     }
+    ],
+    "face": "angry",
+    "look": "cam",
+    "props": {
+     "temple": {},
+     "night": {},
+     "block": {
+      "x": -38
+     },
+     "ashtray": {
+      "x": 14,
+      "z": 52
+     },
+     "mug": {
+      "x": 26,
+      "y": 67,
+      "z": 44,
+      "ry": -60
+     },
+     "cig": {
+      "x": 0,
+      "y": 63,
+      "z": 63,
+      "ry": 40,
+      "rz": 62
+     }
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      -14,
+      102,
+      6
+     ],
+     "span": 128,
+     "az": 46,
+     "el": 2,
+     "cy": 945,
+     "drift": 7,
+     "push": 0.08,
+     "shake": 0.4
+    },
+    "cams": [
+     {
+      "l": [
+       -2,
+       122,
+       0
+      ],
+      "span": 120,
+      "az": 58,
+      "el": -4,
+      "cy": 950,
+      "drift": 6,
+      "push": 0.1,
+      "go": "nw-0.4",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "again",
+   "say": "Bad day? Then we start {ag}again in the {mo}morning.",
+   "emph": [
+    "Bad",
+    "start",
+    "again",
+    "morning"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "i_heart",
+      "go": "again-0.1",
+      "dur": 0.6
+     },
+     {
+      "to": "f_flex",
+      "go": "mo-0.4",
+      "dur": 0.7
+     }
+    ],
+    "face": "calm",
+    "faces": [
+     {
+      "go": "ag",
+      "face": "happy"
+     }
+    ],
+    "look": "cam",
+    "focus": {
+     "biceps": 1,
+     "chest": 0.7
+    },
+    "ramp": "mo-0.2",
+    "camcut": true,
+    "cam": {
+     "l": [
+      4,
+      142,
+      0
+     ],
+     "span": 88,
+     "az": 62,
+     "el": 0,
+     "cy": 950,
+     "drift": 5,
+     "push": 0.12,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Twenty twenty-seven! What will {qu}you quit? Tell me in the {com}comments!",
+   "emph": [
+    "Twenty",
+    "twenty-seven",
+    "you",
+    "comments"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "i_burst",
+      "go": "cta-0.1",
+      "dur": 0.5
+     },
+     {
+      "to": "f_point",
+      "go": "qu-0.4",
+      "dur": 0.5
+     },
+     {
+      "to": "f_hips",
+      "go": "com-0.7",
+      "dur": 0.5
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "props": {
+     "temple": {},
+     "night": {},
+     "fireworks": {
+      "burst": "cta-0.4"
+     }
+    },
+    "big": {
+     "text": "2027",
+     "go": "cta",
+     "until": "qu-0.4",
+     "y": 330,
+     "size": 210,
+     "color": "#FFD24A"
+    },
+    "cam": {
+     "l": [
+      0,
+      124,
+      0
+     ],
+     "span": 190,
+     "az": 58,
+     "el": -3,
+     "cy": 1010,
+     "drift": 6,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       134,
+       0
+      ],
+      "span": 104,
+      "az": 60,
+      "el": 0,
+      "cy": 950,
+      "drift": 6,
+      "push": 0.1,
+      "go": "qu-0.4",
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       108,
+       0
+      ],
+      "span": 165,
+      "az": 46,
+      "el": -4,
+      "cy": 960,
+      "drift": 8,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       122,
+       0
+      ],
+      "span": 168,
+      "az": 66,
+      "el": -7,
+      "cy": 960,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       142,
+       0
+      ],
+      "span": 92,
+      "az": 40,
+      "el": -3,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       131,
+       0
+      ],
+      "span": 70,
+      "az": 72,
+      "el": 1,
+      "cy": 900,
+      "drift": 6,
+      "push": 0.06,
+      "go": {
+       "beat": 8
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       0,
+       122,
+       0
+      ],
+      "span": 200,
+      "az": 58,
+      "el": -5,
+      "cy": 980,
+      "drift": 8,
+      "push": 0.1,
+      "go": {
+       "beat": 10
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "rave",
+      "march",
+      "headbang"
+     ],
+     "go": "com",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "New Year: last cigarette, last beer, a sniff at a bag of FLOUR that ends in a sneeze. Then honest: smoke costs breath, alcohol costs sleep, relapse is allowed, we stop together. The bag is always readable as flour; no drug use is shown."
+}
