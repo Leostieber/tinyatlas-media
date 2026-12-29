@@ -33,8 +33,8 @@
  ],
  "caption_y": 1440,
  "music": {
-  "style": "olymp",
-  "bpm": 130,
+  "style": "phalanx",
+  "bpm": 131,
   "gain": 2.3,
   "drop": "one",
   "party": "flex"
@@ -87,6 +87,11 @@
    "at": "h3",
    "fx": "tick",
    "gain": 0.6
+  },
+  {
+   "at": "see",
+   "fx": "chime",
+   "gain": 0.4
   },
   {
    "at": "gup+0.5",
@@ -330,8 +335,8 @@
     "timer": {
      "secs": 30,
      "label": "EACH SIDE",
-     "x": 868,
-     "y": 590,
+     "x": 905,
+     "y": 560,
      "go": "h1"
     }
    },
@@ -456,13 +461,17 @@
   },
   {
    "id": "three",
-   "say": "And last, lock your {fingers}fingers, {push}push your hands to the sky, and {h3}hold for thirty seconds.",
+   "say": "And last, lock your {fingers}fingers, {push}push your hands to the sky, and {h3}hold for thirty seconds. {see}There you go. Every small step {count}counts.",
    "emph": [
     "fingers",
     "push",
     "sky",
     "hold",
-    "thirty"
+    "thirty",
+    "There",
+    "go",
+    "Every",
+    "counts"
    ],
    "show": {
     "camcut": true,
@@ -481,28 +490,57 @@
       "to": "n_sky",
       "go": "push-0.05",
       "dur": 1.0
+     },
+     {
+      "to": "n_sitheart",
+      "go": "see-0.45",
+      "dur": 1.0
      }
     ],
     "look": "cam",
     "face": "happy",
+    "faces": [
+     {
+      "go": "see-0.3",
+      "face": "calm"
+     }
+    ],
     "cam": {
      "l": [
-      -24,
-      100,
+      -26,
+      104,
       0
      ],
-     "span": 146,
+     "span": 130,
      "az": 54,
      "el": 3,
      "cy": 960,
      "drift": 10,
      "push": 0.08
     },
+    "cams": [
+     {
+      "l": [
+       -32,
+       108,
+       0
+      ],
+      "span": 66,
+      "az": 60,
+      "el": 1,
+      "cy": 950,
+      "drift": 5,
+      "push": 0.12,
+      "go": "see-0.1",
+      "cut": true
+     }
+    ],
     "focus": [
      "lats",
      "obliques"
     ],
     "ramp": "push+0.3",
+    "focus_off": "see-0.4",
     "cue": {
      "n": 3,
      "text": "PUSH TO THE SKY",
@@ -513,26 +551,28 @@
      ],
      "x": 760,
      "y": 470,
-     "go": "push+0.2"
+     "go": "push+0.2",
+     "until": "see-0.2"
     },
     "timer": {
      "secs": 30,
      "label": "HOLD",
      "x": 868,
      "y": 1090,
-     "go": "h3"
+     "go": "h3",
+     "until": "see-0.45"
     }
    },
    "pause_after": 0.55
   },
   {
    "id": "cta",
-   "say": "Now you may get {gup}up. I'm {name}Flexus Maximus. Stay {flex}flexible, mortal.",
+   "say": "Now you may {gup}get up. Next {year}year, we finish what we {fin}start. Stay {flex}flexible, mortal.",
    "emph": [
-    "Now",
     "up",
-    "Flexus",
-    "Maximus",
+    "Next",
+    "year",
+    "finish",
     "flexible"
    ],
    "show": {
@@ -540,18 +580,28 @@
     "steps": [
      {
       "to": "n_sit",
-      "go": "cta-0.35",
-      "dur": 0.6
+      "go": "cta-0.3",
+      "dur": 0.55
      },
      {
       "to": "i_rise",
-      "go": "gup-0.45",
+      "go": "gup-0.35",
       "dur": 0.6
      },
      {
+      "to": "g_stand",
+      "go": "gup+0.1",
+      "dur": 0.8
+     },
+     {
+      "to": "f_flex",
+      "go": "fin-0.7",
+      "dur": 0.8
+     },
+     {
       "to": "f_hips",
-      "go": "gup+0.05",
-      "dur": 0.9
+      "go": "fin+0.45",
+      "dur": 0.7
      }
     ],
     "face": "happy",
@@ -571,6 +621,21 @@
      "push": 0.1
     },
     "cams": [
+     {
+      "l": [
+       4,
+       146,
+       0
+      ],
+      "span": 96,
+      "az": 58,
+      "el": -2,
+      "cy": 990,
+      "drift": 6,
+      "push": 0.08,
+      "go": "year-0.45",
+      "cut": true
+     },
      {
       "l": [
        2,

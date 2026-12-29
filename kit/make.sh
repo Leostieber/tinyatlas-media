@@ -23,7 +23,7 @@ if [ "$(FLAG narration)" = 2 ] || [ "$(FLAG narration)" = 3 ]; then      # narra
     node render.js "$SCRIPT" render
   fi
   ./finish3.sh "$NAME" "$SCRIPT" >/dev/null
-  ffmpeg -y -loglevel error -i "out/$NAME.mp4" -vf "fps=2,scale=180:320,tile=11x7" -frames:v 1 "out/${NAME}_film.jpg"; echo "film strip: out/${NAME}_film.jpg (two pictures per second, look at it before posting)"
+  ffmpeg -y -loglevel error -i "out/$NAME.mp4" -vf "fps=2,scale=180:320,tile=11x9" -frames:v 1 "out/${NAME}_film.jpg"; echo "film strip: out/${NAME}_film.jpg (two pictures per second, look at it before posting)"
   python3 qa3.py "$NAME" "$SCRIPT" 2>/dev/null; exit $?
 fi
 # re-record the voice only when the spoken text changed

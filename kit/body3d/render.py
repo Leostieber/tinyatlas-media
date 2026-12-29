@@ -20,6 +20,11 @@ if __name__ == '__main__':
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1'], cwd=KIT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(0.7); t0 = time.time()
     try:
         ids = [int(x) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 else list(range(len(json.load(open(plan))['frames'])))
-        w = min(int(os.environ.get('WORKERS', os.cpu_count() or 2)), len(ids)); ps = [mp.Process(target=part, args=(k, ids[k::w])) for k in range(w)]; [q.start() for q in ps]; [q.join() for q in ps]
-        print(f'3D: {len(ids)} frames in {time.time() - t0:.0f} s'); sys.exit(1 if any(q.exitcode for q in ps) else 0)
+        todo = ids
+        for go in range(4):      # a worker that dies (memory) must not cost the whole reel: render what is still missing again, with one worker less
+            w = max(1, min(int(os.environ.get('WORKERS', os.cpu_count() or 2)) - (go > 1), len(todo))); ps = [mp.Process(target=part, args=(k, todo[k::w])) for k in range(w)]; [q.start() for q in ps]; [q.join() for q in ps]
+            done = lambda i: (lambda f: os.path.exists(f) and os.path.getmtime(f) >= t0 - 1 and os.path.getsize(f) > 2000)(os.path.join(out, f'{i:04d}.jpg')); todo = [i for i in todo if not done(i)]
+            if not todo: break
+            print(f'{len(todo)} frames are missing, once more', flush=True)
+        print(f'3D: {len(ids)} frames in {time.time() - t0:.0f} s'); sys.exit(1 if todo else 0)
     finally: srv.terminate()

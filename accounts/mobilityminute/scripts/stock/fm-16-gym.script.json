@@ -279,7 +279,7 @@
     "db": true,
     "steps": [
      {
-      "to": "t_dl_top",
+      "to": "n_dltop",
       "go": "one-0.05",
       "dur": 0.9
      },
@@ -289,7 +289,7 @@
       "dur": 1.15
      },
      {
-      "to": "t_dl_top",
+      "to": "n_dltop",
       "go": "tall-0.45",
       "dur": 0.9
      },
@@ -435,8 +435,8 @@
       "n": 2,
       "text": "ELBOWS TO YOUR HIPS",
       "at": "elbow",
-      "x": 640,
-      "y": 1130,
+      "x": 420,
+      "y": 500,
       "go": "elbows",
       "until": "again-0.45"
      },
@@ -444,8 +444,8 @@
       "n": 2,
       "text": "10 REPS",
       "at": "elbow",
-      "x": 760,
-      "y": 1130,
+      "x": 300,
+      "y": 500,
       "go": "again-0.4"
      }
     ]
@@ -469,7 +469,7 @@
     "db": true,
     "steps": [
      {
-      "to": "t_dl_top",
+      "to": "n_dltop",
       "go": "three-0.35",
       "dur": 0.7
      },

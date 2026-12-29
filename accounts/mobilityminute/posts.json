@@ -498,5 +498,47 @@
    "send": 4
   },
   "status": "scheduled"
+ },
+ {
+  "date": "2026-12-30",
+  "slug": "fm-14-seat",
+  "slot": "13:00 desk",
+  "format": "stretching",
+  "title": "Stay seated. Stretch anyway. (seated figure four, seated twist, overhead reach)",
+  "script": "accounts/mobilityminute/scripts/2026-12-30-fm-14-seat.script.json",
+  "buffer_asset_id": "6b3320cb174c323f51e32ee9",
+  "buffer_post_id": "6b3320dcf01cea63a0caeb2d",
+  "dueAt": "2026-12-30T13:00:00+01:00",
+  "poses": [
+   "n_figlean",
+   "n_twist",
+   "n_sky"
+  ],
+  "dance": [
+   "twist",
+   "pharaoh",
+   "disco",
+   "pecs"
+  ],
+  "qa": "PASS",
+  "cta": "send",
+  "length_s": 43.9,
+  "thumbnail_ms": 2200,
+  "style": "Flexus Maximus v5 (temple)",
+  "hook": "Don't get up, mortal. We both know you won't.",
+  "jokes": [
+   "little desk barnacle",
+   "Oh no. Is that your boss?"
+  ],
+  "warm": "There you go. Every small step counts. / Next year, we finish what we start.",
+  "score": {
+   "hook": 5,
+   "clarity": 4,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 5
+  },
+  "status": "scheduled"
  }
 ]

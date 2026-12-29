@@ -56,6 +56,13 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 - Dose: "… and hold for thirty seconds" ends every exercise, with the ring `timer` (30, EACH SIDE). The ring ends by itself 21 frames before he gets up. A joke during a hold: second close-up on the punch line, label gone (`cue … "until": "she"`). A laugh is its own sentence ("Haha! <laugh>") and gets a pause after it.
 - Length up to 43 s (`max_length` 45, 7 s of it dance), about 90 words, because of laugh and holds. If watch time drops, shorten the text, not the pauses.
 
+### Night tools (since 29 Dec 2026)
+- **`tools/flexus_night.py`** = one function per reel in the approved template (`python3 tools/flexus_night.py NAME` writes the script); shared: `party()` (sign-off, 16 beats, three camera sets `a` `b` `c`, `pre` = close-up for a warm line), `ring`, `cue`, `cut`, `write`. Start a new reel by copying the function that is closest.
+- **`kit/body3d/sheetf.js`** = pose sheet with Flexus in the temple; also ways between two poses: `"g_kneel>n_hands@0.5|props|muscles|az|span|x,h|el"`. Look at every new transition at 0.25 / 0.5 / 0.75. A foot must not travel through its own hip and a knee not under the floor (an extra pose in between fixes both).
+- **`make.sh SCRIPT at:1.2,3.5`** = contact sheet of exactly these seconds. Look at all transitions before the long render. **`python3 voicecheck.py NAME SCRIPT`** = the voice part of the quality check before the render (pace limit 2.85!); `… pause BEAT 0.4` adds a breath without a new recording.
+- Changing only the picture no longer records the voice again. A worker that dies is replaced; `node takeover.js SCRIPT 960-980` takes over finished frames after an interruption. Never start two renders and a voice at the same time (8 GB of memory).
+- New places and poses: on the block behind him (`props {block:{x:-38}}`, poses `n_sit…`), floor flow (`n_four … n_dog … n_fold`), home training (`n_lunge`, `n_pdown → n_pstep → t_push`), dumbbells that lie on the floor and are picked up (`DBF`, `n_dbpick`, beat `db: true`), legs at the pillar (`n_pil`, `n_flam`, `n_calf`). For a joke on the floor use the raised head (`n_peek`, `n_plankup`), otherwise only the top of the head is seen.
+
 ## Who he is
 A marble statue that woke up after two thousand years: gold laurel, gold eyes, imperial purple shorts. Dry, proud, kind. Speaks in the first person, calls the viewer "mortal", jokes about
 being made of stone. Signs off with "Stay flexible, mortal." (stretching) or "Stay strong, mortal." (training). Never insults bodies, never shames. No copied character, no known dance choreography.

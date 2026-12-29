@@ -242,6 +242,7 @@ P.n_plop = { ...sit38, torso: 14, flex: 24, gaze: 6, headFwd: 3, arms: { both: {
 P.n_sitpoint = { ...sit38, torso: 6, gaze: 2, arms: { near: { hand: [10, 105, 48], pole: [0, -1, 0.3], fingers: [0.84, -0.02, 0.5], palm: [0.1, -1, 0], grip: 1.15, point: 1 }, far: lap38 } };
 P.n_sitlaugh = { ...sit38, torso: -8, flex: -4, gaze: -14, arms: { both: { hand: [-23, 77, 9], pole: [-0.4, -0.3, 1], fingers: [0.15, 0.1, -1], palm: [-1, 0, 0], grip: 0.2 } } };
 P.n_sitopen = { ...sit38, torso: 4, gaze: 2, arms: { both: { hand: [-6, 80, 38], pole: [-0.4, -1, 0.5], fingers: [0.8, 0.15, 0.55], palm: [0, 1, 0.1], grip: 0.12 } } };
+P.n_sitheart = { ...sit38, torso: 5, flex: 4, gaze: 4, arms: { near: { hand: [-20, 91, 4], pole: [-0.3, -0.8, 1], fingers: [0.1, 0.25, -1], palm: [-1, 0, 0], grip: 0.12 }, far: lap38 } };
 const figLeg = (x, h, z, t = -8) => ({ near: { ankle: [x, h, z], toes: t, yaw: -74, pole: [0.25, 0.25, 1] }, far: { at: [0, 13], yaw: 6 } });
 P.n_figup = { ...sit38, torso: -4, legs: figLeg(10, 77, 4), arms: { near: { hand: [-14, 80, 34], pole: [-1, -0.2, 0.8], fingers: [0.7, -0.5, 0], palm: [0, -1, 0], grip: 0.3 }, far: { hand: [0, 82, 6], pole: [-0.6, -0.6, 1], fingers: [0.6, -0.4, -0.6], palm: [0, -1, 0], grip: 0.6 } } };
 P.n_fig = { ...sit38, torso: 2, flex: -4, legs: figLeg(7, 65, -5), arms: { near: { hand: [-13, 75, 36], pole: [-1, -0.2, 0.8], fingers: [0.7, -0.5, 0], palm: [0, -1, 0], grip: 0.3 }, far: { hand: [1, 74, 4], pole: [-0.6, -0.6, 1], fingers: [0.6, -0.4, -0.6], palm: [0, -1, 0], grip: 0.6 } } };
@@ -255,12 +256,13 @@ P.n_pdown = { pelvis: [-9, 54], torso: 84, flex: 24, gaze: 70, legs: { both: { a
 P.n_pstep = { pelvis: [-4, 52], torso: 77, flex: 10, gaze: 66, legs: { near: { at: [-92, 8], yaw: 0, raise: 70 }, far: { at: [4, 13], yaw: 6, raise: 30, pole: [1, 0.2, 0.3] } }, arms: P.n_pdown.arms };
 // push-up with the knees on the floor · dumbbells lying beside his feet (DB_FLOOR in tools/flexus_night.py) · legs in the evening (pillar x 22 z -56, block x 78)
 P.n_kpush = { pelvis: [11, 34.5], torso: 53, flex: 2, gaze: 46, legs: { both: { knee: [-23, 6.5, 10], shin: [-1, 0.28, 0], toes: -150 } }, arms: P.t_push.arms };
-P.n_dbpick = { pelvis: [-19, 49], torso: 66, flex: -4, gaze: 40, legs: { both: { at: [0, 13], yaw: 12, pole: [1, 0.3, 0.35] } }, arms: { both: { hand: [14, 16, 32], pole: [-1, 0.1, 0.4], fingers: [0, -1, 0], palm: [0, 0, -1], grip: 1.15 } } };
-P.t_dl_top2 = { ...P.t_dl_top, arms: { both: { sh: 6, el: 8, out: 17, fingers: [0, -1, 0], palm: [0, 0, -1], grip: 1.15 } } };
+P.n_plankup = { ...P.t_plank, torso: 76, flex: -6, gaze: 6, headFwd: 3 };
+P.n_dbpick = { pelvis: [-18, 47.5], torso: 66, flex: -4, gaze: 40, legs: { both: { at: [0, 13], yaw: 12, pole: [1, 0.3, 0.35] } }, arms: { both: { hand: [14, 16, 32], pole: [-1, 0.1, 0.4], fingers: [0, -1, 0], palm: [0, 0, -1], grip: 1.15 } } };
+P.n_dltop = { ...P.t_dl_top, arms: dbh(13, 87, 26) };
 const pil = { hand: [3.5, 130, 55], pole: [-0.3, -1, 0.5], fingers: [0.1, 1, 0], palm: [1, 0, 0], grip: 0.12 };
 P.n_pil = { pelvis: [-2, 94], torso: 0, flex: -2, legs: hf(), arms: { near: { sh: 5, el: 20, out: 14 }, far: pil } };
 P.n_flam = { pelvis: [1, 94], torso: 0, flex: -2, legs: { near: { knee: [-5, 50, 12], shin: 206, toes: -235 }, far: { at: [0, 11], yaw: 6 } }, arms: { near: P.j_quad.arms.near, far: pil } };
-P.n_flamup = { pelvis: [1, 94], torso: 4, flex: 0, legs: { near: { knee: [14, 56, 12], shin: 196, toes: -225 }, far: { at: [0, 11], yaw: 6 } }, arms: { near: { hand: [-8, 100, 17], pole: [-1, 0.1, 0.5], fingers: [-0.25, -1, -0.1], palm: [0.9, -0.1, -0.35], grip: 0.6 }, far: pil } };
+P.n_flamup = { pelvis: [1, 94], torso: 4, flex: 0, legs: { near: { knee: [9, 53, 12], shin: 230, toes: -210 }, far: { at: [0, 11], yaw: 6 } }, arms: { near: { hand: [-30, 91, 17], pole: [-1, 0.1, 0.5], fingers: [-0.25, -1, -0.1], palm: [0.9, -0.1, -0.35], grip: 0.7 }, far: pil } };
 P.n_kneeup = { pelvis: [0, 94], torso: 0, flex: 0, legs: { near: { knee: [30, 92, 12], shin: 2, toes: 4 }, far: { at: [0, 13], yaw: 8 } }, arms: { both: hip } };
 P.n_calf = { pelvis: [-8, 84], torso: 8, flex: -4, gaze: 2, legs: { near: { at: [-60, 12], yaw: 2 }, far: { at: [14, 13], yaw: 6 } }, arms: { both: { ...hip, hand: [-2, 92, 25] } } };
 P.n_calf0 = { ...P.n_calf, pelvis: [-14, 87], legs: { near: { at: [-60, 12], yaw: 2, raise: 34 }, far: { at: [14, 13], yaw: 6 } }, arms: { both: { ...hip, hand: [-8, 95, 25] } } };
