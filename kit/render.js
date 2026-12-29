@@ -31,9 +31,10 @@ const reel = mod.makeReel(scriptFile, tlFile);
     return;
   }
   // review stills: cover, every beat shortly after it starts, mid-beat, last frame
-  const picks = [['cover', 0]];
+  const at = mode.startsWith('at:') ? mode.slice(3).split(',').map(x => ['at', Math.min(reel.frames - 1, Math.round(+x * 30))]) : null;      // at:1.2,3.5 = only these seconds
+  let picks = [['cover', 0]];
   reel.tl.beats.forEach(b => { picks.push([`${b.id}-a`, Math.min(reel.frames - 1, b.s + 6)]); picks.push([`${b.id}-b`, Math.min(reel.frames - 1, Math.round((b.s + b.next) / 2))]); if (reel.dir) picks.push([`${b.id}-c`, Math.min(reel.frames - 1, b.next - 4)]); });
-  picks.push(['last', reel.frames - 1]);
+  picks.push(['last', reel.frames - 1]); if (at) picks = at;
   const canvas = createCanvas(L.W, L.H), ctx = canvas.getContext('2d');
   const files = [];
   for (const [label, f] of picks) {
@@ -43,7 +44,7 @@ const reel = mod.makeReel(scriptFile, tlFile);
   }
   // contact sheet, 6 per row
   const tw = 270, th = 480, cols = 6, rows = Math.ceil(files.length / cols);
-  const sheet = createCanvas(tw * cols, (th + 34) * rows), sx = sheet.getContext('2d');
+  const sheet = createCanvas(tw * Math.min(cols, files.length), (th + 34) * rows), sx = sheet.getContext('2d');
   sx.fillStyle = '#000'; sx.fillRect(0, 0, sheet.width, sheet.height);
   for (let i = 0; i < files.length; i++) {
     const [label, f, file] = files[i]; const im = await loadImage(file);

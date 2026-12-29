@@ -1,0 +1,714 @@
+{
+ "name": "fm-17-legs",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 6.5,
+ "max_length": 45,
+ "listen_ok": [
+  "ha",
+  "Flexus"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 130,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 MOVES · 30 SECONDS EACH",
+ "title": "Tired legs?\n*Loosen up.*",
+ "title_until": "you-0.25",
+ "sfx": [
+  {
+   "at": "yours",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "at": "lift",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "ankle",
+   "fx": "step",
+   "gain": 0.5
+  },
+  {
+   "at": "h1",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "wob-0.1",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "heel+0.5",
+   "fx": "step",
+   "gain": 0.6
+  },
+  {
+   "at": "h2",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "back+0.3",
+   "fx": "step",
+   "gain": 0.6
+  },
+  {
+   "at": "hdown+0.3",
+   "fx": "step",
+   "gain": 0.5
+  },
+  {
+   "at": "h3",
+   "fx": "tick",
+   "gain": 0.6
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "My legs are two {thousand}thousand years old, mortal. Why do {yours}yours feel older?",
+   "emph": [
+    "two",
+    "thousand",
+    "yours",
+    "older"
+   ],
+   "show": {
+    "pose": "f_hips",
+    "steps": [
+     {
+      "to": "i_down",
+      "go": "yours-0.4",
+      "dur": 0.7
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "props": {
+     "temple": {},
+     "plinth": {},
+     "pillar": {
+      "x": 22,
+      "z": -56
+     },
+     "block": {
+      "x": 78
+     }
+    },
+    "cam": {
+     "l": [
+      2,
+      104,
+      0
+     ],
+     "span": 186,
+     "az": 46,
+     "el": 0,
+     "cy": 1040,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       6,
+       112,
+       0
+      ],
+      "span": 134,
+      "az": 54,
+      "el": 2,
+      "cy": 1000,
+      "go": "hook",
+      "dur": 3.0
+     }
+    },
+    "focus": {
+     "quad": 0.7
+    },
+    "ramp": "hook+0.3",
+    "focus_off": "you-0.3"
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "you",
+   "say": "One floor, and you take the {lift}elevator, you little {button}button pusher! {ha}Ha ha ha! <laugh> But don't {worry}worry, I'll {help}help you.",
+   "emph": [
+    "One",
+    "elevator",
+    "button",
+    "pusher",
+    "help"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "f_point",
+      "go": "you-0.05",
+      "dur": 0.6
+     },
+     {
+      "to": "g_laugh",
+      "go": "ha-0.35",
+      "dur": 0.6
+     },
+     {
+      "to": "g_open",
+      "go": "worry-0.35",
+      "dur": 0.7
+     },
+     {
+      "to": "g_stand",
+      "go": "help+0.3",
+      "dur": 0.7
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "laugh": "ha-0.05",
+    "cam": {
+     "l": [
+      6,
+      126,
+      4
+     ],
+     "span": 114,
+     "az": 58,
+     "el": 2,
+     "cy": 910,
+     "drift": 6,
+     "push": 0.08,
+     "dur": 0.7
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       152,
+       0
+      ],
+      "span": 54,
+      "az": 62,
+      "el": 1,
+      "cy": 960,
+      "drift": 6,
+      "push": 0.08,
+      "go": "button-0.5",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       126,
+       0
+      ],
+      "span": 106,
+      "az": 48,
+      "el": 2,
+      "cy": 910,
+      "drift": 6,
+      "push": 0.08,
+      "go": "ha-0.1",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.55
+  },
+  {
+   "id": "one",
+   "say": "First, grab your {ankle}ankle, and point your {knee}knee at the floor. {h1}Hold for thirty seconds. Stop {wob}wobbling! A {flam}flamingo does this in its {sleep}sleep! {haha}Ha ha ha! <laugh>",
+   "emph": [
+    "ankle",
+    "knee",
+    "Hold",
+    "thirty",
+    "wobbling",
+    "flamingo",
+    "sleep"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "n_pil",
+      "go": "one-0.15",
+      "dur": 0.8
+     },
+     {
+      "to": "n_flamup",
+      "go": "ankle-0.35",
+      "dur": 0.75
+     },
+     {
+      "to": "n_flam",
+      "go": "knee-0.4",
+      "dur": 0.9
+     }
+    ],
+    "look": "cam",
+    "look_go": "wob-0.3",
+    "face": "happy",
+    "laugh": "haha-0.05",
+    "cam": {
+     "l": [
+      4,
+      96,
+      0
+     ],
+     "span": 166,
+     "az": 34,
+     "el": 3,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.35",
+     "dur": 1.1
+    },
+    "cams": [
+     {
+      "l": [
+       0,
+       78,
+       0
+      ],
+      "span": 124,
+      "az": 22,
+      "el": 3,
+      "cy": 950,
+      "drift": 8,
+      "push": 0.08,
+      "go": "knee-0.35",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       134,
+       0
+      ],
+      "span": 84,
+      "az": 56,
+      "el": 1,
+      "cy": 940,
+      "drift": 6,
+      "push": 0.08,
+      "go": "wob-0.15",
+      "cut": true
+     },
+     {
+      "l": [
+       5,
+       152,
+       0
+      ],
+      "span": 48,
+      "az": 62,
+      "el": 0,
+      "cy": 960,
+      "drift": 4,
+      "push": 0.08,
+      "go": "sleep-0.6",
+      "cut": true
+     }
+    ],
+    "focus": [
+     "near:quad"
+    ],
+    "ramp": "knee-0.1",
+    "cue": {
+     "n": 1,
+     "text": "KNEE TO THE FLOOR",
+     "at": "knee",
+     "x": 700,
+     "y": 1230,
+     "go": "knee",
+     "until": "wob-0.2"
+    },
+    "timer": {
+     "secs": 30,
+     "label": "EACH SIDE",
+     "x": 868,
+     "y": 640,
+     "go": "h1"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "two",
+   "say": "Next, put your {heel}heel on a step. Keep your back {flat}flat, lean {lean}forward, and {h2}hold for thirty seconds.",
+   "emph": [
+    "heel",
+    "step",
+    "flat",
+    "forward",
+    "hold",
+    "thirty"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "n_flamup",
+      "go": "two-0.45",
+      "dur": 0.55
+     },
+     {
+      "to": "n_pil",
+      "go": "two-0.05",
+      "dur": 0.55
+     },
+     {
+      "to": "n_kneeup",
+      "go": "heel-0.35",
+      "dur": 0.6
+     },
+     {
+      "to": "j_heel",
+      "go": "heel+0.2",
+      "dur": 0.65
+     },
+     {
+      "to": "j_hinge",
+      "go": "flat+0.1",
+      "dur": 1.05
+     }
+    ],
+    "look": 0,
+    "cam": {
+     "l": [
+      22,
+      86,
+      0
+     ],
+     "span": 176,
+     "az": 24,
+     "el": 4,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.05,
+     "go": "two-0.4",
+     "dur": 1.1
+    },
+    "focus": [
+     "near:hamstring"
+    ],
+    "ramp": "lean-0.3",
+    "cue": {
+     "n": 2,
+     "text": "FLAT BACK",
+     "at": [
+      16,
+      122,
+      8
+     ],
+     "x": 300,
+     "y": 540,
+     "go": "flat"
+    },
+    "timer": {
+     "secs": 30,
+     "label": "EACH SIDE",
+     "x": 868,
+     "y": 640,
+     "go": "h2"
+    }
+   },
+   "pause_after": 0.55
+  },
+  {
+   "id": "three",
+   "say": "And last, take one foot {back}back, press the {hdown}heel down, and {h3}hold for thirty seconds.",
+   "emph": [
+    "back",
+    "heel",
+    "down",
+    "hold",
+    "thirty"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "j_heel",
+      "go": "three-0.45",
+      "dur": 0.6
+     },
+     {
+      "to": "n_kneeup",
+      "go": "three",
+      "dur": 0.45
+     },
+     {
+      "to": "g_stand",
+      "go": "three+0.35",
+      "dur": 0.55
+     },
+     {
+      "to": "n_calf0",
+      "go": "back-0.25",
+      "dur": 0.75
+     },
+     {
+      "to": "n_calf",
+      "go": "hdown-0.15",
+      "dur": 0.75
+     }
+    ],
+    "look": "cam",
+    "look_go": "h3",
+    "cam": {
+     "l": [
+      -6,
+      84,
+      0
+     ],
+     "span": 164,
+     "az": 20,
+     "el": 4,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.05,
+     "go": "three-0.2",
+     "dur": 1.1,
+     "to": {
+      "l": [
+       -18,
+       66,
+       0
+      ],
+      "span": 134,
+      "az": 14,
+      "go": "back+0.2",
+      "dur": 1.2
+     }
+    },
+    "focus": [
+     "near:calf"
+    ],
+    "ramp": "hdown",
+    "cue": {
+     "n": 3,
+     "text": "HEEL DOWN",
+     "at": "heel",
+     "x": 300,
+     "y": 1180,
+     "go": "hdown"
+    },
+    "timer": {
+     "secs": 30,
+     "label": "EACH SIDE",
+     "x": 868,
+     "y": 640,
+     "go": "h3"
+    }
+   },
+   "pause_after": 0.55
+  },
+  {
+   "id": "cta",
+   "say": "I'm {name}Flexus Maximus. Stay {flex}flexible, mortal.",
+   "emph": [
+    "Flexus",
+    "Maximus",
+    "flexible"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "g_stand",
+      "go": "cta-0.35",
+      "dur": 0.7
+     },
+     {
+      "to": "f_hips",
+      "go": "cta+0.3",
+      "dur": 0.8
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      2,
+      118,
+      0
+     ],
+     "span": 150,
+     "az": 54,
+     "el": 1,
+     "cy": 960,
+     "drift": 8,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       104,
+       0
+      ],
+      "span": 116,
+      "az": 18,
+      "el": -5,
+      "cy": 900,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       122,
+       0
+      ],
+      "span": 168,
+      "az": 66,
+      "el": -9,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       142,
+       0
+      ],
+      "span": 92,
+      "az": 32,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       6,
+       128,
+       0
+      ],
+      "span": 104,
+      "az": 22,
+      "el": 2,
+      "cy": 900,
+      "drift": 8,
+      "push": 0.06,
+      "go": {
+       "beat": 8
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       116,
+       0
+      ],
+      "span": 150,
+      "az": 74,
+      "el": 12,
+      "cy": 930,
+      "drift": -12,
+      "push": 0.1,
+      "go": {
+       "beat": 10
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       131,
+       0
+      ],
+      "span": 66,
+      "az": 74,
+      "el": 1,
+      "cy": 900,
+      "drift": 6,
+      "push": 0.06,
+      "go": {
+       "beat": 12
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       3,
+       152,
+       0
+      ],
+      "span": 50,
+      "az": 50,
+      "el": -3,
+      "cy": 940,
+      "drift": 10,
+      "push": 0.1,
+      "go": {
+       "beat": 14
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "roof",
+      "headbang",
+      "pharaoh",
+      "pecs"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    },
+    "props": {
+     "temple": {},
+     "plinth": {}
+    }
+   }
+  }
+ ],
+ "notes": "Standing quadriceps stretch with support, standing hamstring stretch with the heel on a step and a flat back, standing calf stretch: 30 s per leg each."
+}

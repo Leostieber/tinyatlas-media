@@ -1,0 +1,789 @@
+{
+ "name": "fm-16-gym",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 6.5,
+ "max_length": 45,
+ "listen_ok": [
+  "ha",
+  "Flexus"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 136,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "GYM · 3 SETS OF 10",
+ "title": "3 lifts.\n*1 cue each.*",
+ "title_until": "you-0.25",
+ "sfx": [
+  {
+   "at": "wipe-0.2",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "phil-0.4",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "one-0.1",
+   "fx": "step",
+   "gain": 0.6
+  },
+  {
+   "at": "back",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "ten",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "elbows",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "again",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "over",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "aunt-0.1",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "sets-0.2",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "cta",
+   "fx": "step",
+   "gain": 0.7
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "The gym is a {temple}temple, mortal. So {wipe}wipe your bench!",
+   "emph": [
+    "temple",
+    "wipe",
+    "bench"
+   ],
+   "show": {
+    "pose": "f_hips",
+    "steps": [
+     {
+      "to": "d_scold",
+      "go": "wipe-0.45",
+      "dur": 0.6
+     }
+    ],
+    "look": "cam",
+    "face": "angry",
+    "faces": [
+     {
+      "go": "you-0.3",
+      "face": "happy"
+     }
+    ],
+    "props": {
+     "temple": {},
+     "plinth": {},
+     "db1": {
+      "x": 14,
+      "y": 8.4,
+      "z": 29.4,
+      "ax": [
+       1,
+       0,
+       0
+      ],
+      "s": 1
+     },
+     "db2": {
+      "x": 14,
+      "y": 8.4,
+      "z": -29.4,
+      "ax": [
+       -1,
+       0,
+       0
+      ],
+      "s": 1
+     }
+    },
+    "cam": {
+     "l": [
+      4,
+      122,
+      0
+     ],
+     "span": 184,
+     "az": 48,
+     "el": 0,
+     "cy": 1060,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       4,
+       126,
+       0
+      ],
+      "span": 118,
+      "az": 57,
+      "el": 1,
+      "cy": 1000,
+      "go": "hook",
+      "dur": 2.4
+     }
+    },
+    "focus": {}
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "you",
+   "say": "And talk {less}less, you little locker room {phil}philosopher! {ha}Ha ha ha! <laugh> But don't {worry}worry, I'll {help}help you.",
+   "emph": [
+    "less",
+    "locker",
+    "philosopher",
+    "help"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "f_point",
+      "go": "less-0.5",
+      "dur": 0.6
+     },
+     {
+      "to": "g_laugh",
+      "go": "ha-0.35",
+      "dur": 0.6
+     },
+     {
+      "to": "g_open",
+      "go": "worry-0.35",
+      "dur": 0.7
+     },
+     {
+      "to": "n_dbpick",
+      "go": "help+0.1",
+      "dur": 0.95
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "laugh": "ha-0.05",
+    "cam": {
+     "l": [
+      6,
+      126,
+      4
+     ],
+     "span": 112,
+     "az": 58,
+     "el": 2,
+     "cy": 910,
+     "drift": 6,
+     "push": 0.08,
+     "dur": 0.7
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       152,
+       0
+      ],
+      "span": 54,
+      "az": 62,
+      "el": 1,
+      "cy": 960,
+      "drift": 6,
+      "push": 0.08,
+      "go": "phil-0.6",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       104,
+       0
+      ],
+      "span": 138,
+      "az": 46,
+      "el": 3,
+      "cy": 930,
+      "drift": 6,
+      "push": 0.08,
+      "go": "ha-0.1",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.75
+  },
+  {
+   "id": "one",
+   "say": "First, push your hips {back}back, keep your back {flat}flat, and stand up {tall}tall. Do {ten}ten.",
+   "emph": [
+    "hips",
+    "back",
+    "flat",
+    "tall",
+    "ten"
+   ],
+   "show": {
+    "db": true,
+    "steps": [
+     {
+      "to": "t_dl_top",
+      "go": "one-0.05",
+      "dur": 0.9
+     },
+     {
+      "to": "t_dl_low",
+      "go": "back-0.35",
+      "dur": 1.15
+     },
+     {
+      "to": "t_dl_top",
+      "go": "tall-0.45",
+      "dur": 0.9
+     },
+     {
+      "to": "t_dl_low",
+      "go": "ten-0.05",
+      "dur": 0.95
+     }
+    ],
+    "look": 0,
+    "cam": {
+     "l": [
+      -2,
+      84,
+      0
+     ],
+     "span": 158,
+     "az": 22,
+     "el": 4,
+     "cy": 940,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 1.1
+    },
+    "focus": [
+     "hamstring",
+     "lowerBack",
+     "glute"
+    ],
+    "ramp": "back-0.1",
+    "cue": [
+     {
+      "n": 1,
+      "text": "HIPS BACK",
+      "at": "glute",
+      "x": 300,
+      "y": 1130,
+      "go": "back",
+      "until": "flat+0.55"
+     },
+     {
+      "n": 1,
+      "text": "10 REPS",
+      "at": "hamstring",
+      "x": 300,
+      "y": 1130,
+      "go": "ten-0.05"
+     }
+    ],
+    "arrow": {
+     "pts": [
+      [
+       4,
+       96,
+       14
+      ],
+      [
+       -34,
+       96,
+       14
+      ]
+     ],
+     "go": "back-0.2",
+     "until": "back+1.0"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "two",
+   "say": "Next, stay {low}low, and pull your {elbows}elbows to your hips. Ten {again}again.",
+   "emph": [
+    "low",
+    "elbows",
+    "hips",
+    "Ten"
+   ],
+   "show": {
+    "db": true,
+    "steps": [
+     {
+      "to": "t_row",
+      "go": "two-0.1",
+      "dur": 0.7
+     },
+     {
+      "to": "t_row_up",
+      "go": "elbows-0.25",
+      "dur": 0.7
+     },
+     {
+      "to": "t_row",
+      "go": "elbows+0.65",
+      "dur": 0.65
+     },
+     {
+      "to": "t_row_up",
+      "go": "again-0.4",
+      "dur": 0.7
+     }
+    ],
+    "look": 0,
+    "cam": {
+     "l": [
+      0,
+      88,
+      0
+     ],
+     "span": 134,
+     "az": 30,
+     "el": 6,
+     "cy": 940,
+     "drift": 10,
+     "push": 0.06,
+     "go": "two-0.3",
+     "dur": 1.0
+    },
+    "cams": [
+     {
+      "l": [
+       -2,
+       92,
+       0
+      ],
+      "span": 112,
+      "az": 40,
+      "el": 14,
+      "cy": 940,
+      "drift": 8,
+      "push": 0.08,
+      "go": "elbows-0.35",
+      "cut": true
+     }
+    ],
+    "focus": [
+     "lats",
+     "upperBack"
+    ],
+    "ramp": "elbows-0.1",
+    "cue": [
+     {
+      "n": 2,
+      "text": "ELBOWS TO YOUR HIPS",
+      "at": "elbow",
+      "x": 640,
+      "y": 1130,
+      "go": "elbows",
+      "until": "again-0.45"
+     },
+     {
+      "n": 2,
+      "text": "10 REPS",
+      "at": "elbow",
+      "x": 760,
+      "y": 1130,
+      "go": "again-0.4"
+     }
+    ]
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "three",
+   "say": "And last, press the weights {over}over your head. Ribs {down}down. My {aunt}aunt has held up a roof for two thousand {years}years. And she talks less than {yoo}you! {haha}Ha ha ha! <laugh>",
+   "emph": [
+    "press",
+    "over",
+    "Ribs",
+    "down",
+    "aunt",
+    "roof",
+    "less",
+    "you"
+   ],
+   "show": {
+    "db": true,
+    "steps": [
+     {
+      "to": "t_dl_top",
+      "go": "three-0.35",
+      "dur": 0.7
+     },
+     {
+      "to": "t_press",
+      "go": "three+0.2",
+      "dur": 0.7
+     },
+     {
+      "to": "t_press_up",
+      "go": "over-0.25",
+      "dur": 0.8
+     },
+     {
+      "to": "t_press",
+      "go": "down-0.1",
+      "dur": 0.7
+     },
+     {
+      "to": "t_press_up",
+      "go": "aunt-0.1",
+      "dur": 0.8
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "laugh": "haha-0.05",
+    "cam": {
+     "l": [
+      2,
+      122,
+      0
+     ],
+     "span": 156,
+     "az": 46,
+     "el": 2,
+     "cy": 960,
+     "drift": 8,
+     "push": 0.06,
+     "go": "three-0.3",
+     "dur": 1.1
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       142,
+       0
+      ],
+      "span": 108,
+      "az": 60,
+      "el": 0,
+      "cy": 960,
+      "drift": 6,
+      "push": 0.08,
+      "go": "aunt-0.15",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       154,
+       0
+      ],
+      "span": 60,
+      "az": 64,
+      "el": 0,
+      "cy": 960,
+      "drift": 4,
+      "push": 0.08,
+      "go": "years+0.35",
+      "cut": true
+     }
+    ],
+    "focus": [
+     "deltoid",
+     "triceps"
+    ],
+    "ramp": "over-0.1",
+    "cue": [
+     {
+      "n": 3,
+      "text": "RIBS DOWN",
+      "at": "ribs",
+      "x": 780,
+      "y": 1090,
+      "go": "down",
+      "until": "aunt-0.15"
+     },
+     {
+      "n": 3,
+      "text": "PRESS UP",
+      "at": [
+       4,
+       176,
+       28
+      ],
+      "x": 300,
+      "y": 520,
+      "go": "over",
+      "until": "down-0.1"
+     }
+    ]
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "cta",
+   "say": "Three {sets}sets of ten. I'm {name}Flexus Maximus. Stay {flex}strong, mortal.",
+   "emph": [
+    "Three",
+    "sets",
+    "ten",
+    "Flexus",
+    "Maximus",
+    "strong"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "t_rack",
+      "go": "cta-0.4",
+      "dur": 0.6
+     },
+     {
+      "to": "f_hips",
+      "go": "cta+0.1",
+      "dur": 0.8
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      2,
+      118,
+      0
+     ],
+     "span": 150,
+     "az": 54,
+     "el": 1,
+     "cy": 960,
+     "drift": 8,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       144,
+       0
+      ],
+      "span": 84,
+      "az": 66,
+      "el": -6,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       110,
+       0
+      ],
+      "span": 150,
+      "az": 26,
+      "el": 10,
+      "cy": 920,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 176,
+      "az": 58,
+      "el": -10,
+      "cy": 940,
+      "drift": 10,
+      "push": 0.14,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       130,
+       0
+      ],
+      "span": 100,
+      "az": 78,
+      "el": 3,
+      "cy": 910,
+      "drift": -8,
+      "push": 0.08,
+      "go": {
+       "beat": 8
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       104,
+       0
+      ],
+      "span": 120,
+      "az": 20,
+      "el": -6,
+      "cy": 900,
+      "drift": 14,
+      "push": 0.1,
+      "go": {
+       "beat": 10
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       131,
+       0
+      ],
+      "span": 66,
+      "az": 70,
+      "el": 2,
+      "cy": 900,
+      "drift": 6,
+      "push": 0.06,
+      "go": {
+       "beat": 12
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       3,
+       152,
+       0
+      ],
+      "span": 50,
+      "az": 46,
+      "el": -2,
+      "cy": 940,
+      "drift": -8,
+      "push": 0.1,
+      "go": {
+       "beat": 14
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "rave",
+      "twist",
+      "march",
+      "pecs"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    },
+    "props": {
+     "temple": {},
+     "plinth": {},
+     "db1": {
+      "x": 14,
+      "y": 8.4,
+      "z": 29.4,
+      "ax": [
+       1,
+       0,
+       0
+      ],
+      "s": 1
+     },
+     "db2": {
+      "x": 14,
+      "y": 8.4,
+      "z": -29.4,
+      "ax": [
+       -1,
+       0,
+       0
+      ],
+      "s": 1
+     }
+    },
+    "big": {
+     "text": "3 × 10",
+     "go": "cta-0.05",
+     "until": "name-0.1",
+     "y": 470,
+     "size": 160
+    }
+   }
+  }
+ ],
+ "notes": "Dumbbell Romanian deadlift (hinge), bent-over row, overhead press: 2-3 sets of 10, light start, two or more days a week (ACSM position stand 2026, PMC12965823)."
+}

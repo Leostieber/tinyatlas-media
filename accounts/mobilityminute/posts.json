@@ -20,14 +20,14 @@
   ],
   "note": "First reel. Anatomical figure v2 approved by Leo on 2026-12-17. jsDelivr URL was rejected by Buffer, raw.githubusercontent URL worked.",
   "metrics": {
-   "as_of": "2026-12-27",
-   "views": 119,
-   "reach": 101,
+   "as_of": "2026-12-28",
+   "views": 121,
+   "reach": 102,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "saves": 1,
-   "avg_watch_s": 5.68
+   "avg_watch_s": 5.69
   }
  },
  {
@@ -50,14 +50,14 @@
    "quad_nod_up"
   ],
   "metrics": {
-   "as_of": "2026-12-27",
-   "views": 124,
-   "reach": 107,
+   "as_of": "2026-12-28",
+   "views": 126,
+   "reach": 108,
    "likes": 2,
    "comments": 0,
    "shares": 0,
    "saves": 0,
-   "avg_watch_s": 4.21
+   "avg_watch_s": 4.2
   },
   "note": "Logged retroactively on 2026-12-27 (missing from the 20 Dec run)."
  },
@@ -81,14 +81,14 @@
    "seat_ham_round"
   ],
   "metrics": {
-   "as_of": "2026-12-27",
-   "views": 123,
-   "reach": 117,
+   "as_of": "2026-12-28",
+   "views": 124,
+   "reach": 118,
    "likes": 3,
    "comments": 0,
    "shares": 2,
    "saves": 1,
-   "avg_watch_s": 6.28
+   "avg_watch_s": 6.4
   },
   "note": "Logged retroactively on 2026-12-27. Best reel of the first week (most likes, shares, longest watch time)."
  },
@@ -111,14 +111,14 @@
    "door_step_head"
   ],
   "metrics": {
-   "as_of": "2026-12-27",
-   "views": 114,
-   "reach": 105,
+   "as_of": "2026-12-28",
+   "views": 116,
+   "reach": 106,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "saves": 1,
-   "avg_watch_s": 4.14
+   "avg_watch_s": 4.25
   },
   "note": "Logged retroactively on 2026-12-27."
  },
@@ -144,7 +144,18 @@
    "calf_heel_up"
   ],
   "qa": "PASS",
-  "note": "Weekly run 27 Dec. 20.1 s, 3.08 words/s."
+  "note": "Weekly run 27 Dec. 20.1 s, 3.08 words/s.",
+  "metrics": {
+   "as_of": "2026-12-28",
+   "views": 119,
+   "reach": 105,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": 1,
+   "avg_watch_s": 4.85
+  },
+  "status": "sent"
  },
  {
   "date": "2026-12-28",
@@ -181,7 +192,17 @@
    "little desk-sitting stinker",
    "No column? Use a door, peasant",
    "My grandma is a vase. And she's not as stiff as you"
-  ]
+  ],
+  "metrics": {
+   "as_of": "2026-12-28",
+   "views": 120,
+   "reach": 110,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "avg_watch_s": 8.7
+  }
  },
  {
   "date": "2026-12-29",
@@ -433,6 +454,49 @@
   "thumbnail_ms": 667,
   "style": "Flexus Maximus v5 story",
   "approved": "Leo, 29 Dec 00:52 (project chat: \"ja\")",
+  "status": "scheduled"
+ },
+ {
+  "date": "2026-12-29",
+  "slug": "fm-12-neck",
+  "slot": "13:00 desk",
+  "format": "stretching",
+  "title": "Phone neck? Look up. (chin tuck, ear to shoulder, hands behind the back)",
+  "script": "accounts/mobilityminute/scripts/2026-12-29-fm-12-neck.script.json",
+  "buffer_asset_id": "6b3309a3174c323f51e30ad0",
+  "buffer_post_id": "6b3309b85a6ad1030a0f6d0d",
+  "dueAt": "2026-12-29T13:00:00+01:00",
+  "poses": [
+   "f_tuck",
+   "f_ear",
+   "f_behind"
+  ],
+  "dance": [
+   "pharaoh",
+   "rave",
+   "roof",
+   "pecs"
+  ],
+  "qa": "PASS",
+  "cta": "send",
+  "length_s": 40.5,
+  "thumbnail_ms": 2200,
+  "style": "Flexus Maximus v5 (temple)",
+  "hook": "I can see you, mortal. Head down, phone in hand.",
+  "jokes": [
+   "little phone goblin",
+   "like a shy turtle",
+   "my uncle is a bust, he's only a head, less tense than you",
+   "throws the phone over his shoulder"
+  ],
+  "score": {
+   "hook": 5,
+   "clarity": 4,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  },
   "status": "scheduled"
  }
 ]

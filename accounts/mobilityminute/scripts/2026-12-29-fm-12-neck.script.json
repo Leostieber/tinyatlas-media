@@ -1,0 +1,778 @@
+{
+ "name": "2026-12-29-fm-12-neck",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 6.5,
+ "max_length": 45,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 130,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 MOVES · PHONE NECK",
+ "title": "Phone neck?\n*Look up.*",
+ "title_until": "you-0.25",
+ "sfx": [
+  {
+   "at": "see",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "chin+0.1",
+   "fx": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "at": "little",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "gob+0.2",
+   "fx": "tick",
+   "gain": 0.5
+  },
+  {
+   "at": "back",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "turtle",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "ten",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "h2",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "h3",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "uncle",
+   "fx": "pop",
+   "gain": 0.5
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "I can {see}see you, mortal. Head {down}down, phone in hand.",
+   "emph": [
+    "see",
+    "down",
+    "phone"
+   ],
+   "show": {
+    "pose": "f_text",
+    "steps": [
+     {
+      "to": "f_text_up",
+      "go": "see-0.1",
+      "dur": 0.7
+     }
+    ],
+    "look": "cam",
+    "look_go": "see-0.1",
+    "props": {
+     "temple": {},
+     "plinth": {},
+     "phone": {
+      "hands": [
+       9,
+       13,
+       0
+      ]
+     }
+    },
+    "cam": {
+     "l": [
+      4,
+      132,
+      0
+     ],
+     "span": 170,
+     "az": 56,
+     "el": 0,
+     "cy": 1060,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       6,
+       132,
+       0
+      ],
+      "span": 104,
+      "az": 58,
+      "el": 2,
+      "cy": 985,
+      "go": "hook",
+      "dur": 2.4
+     }
+    },
+    "focus": {}
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "you",
+   "say": "{chin}Chin up, you {little}little phone {gob}goblin! {ha}Ha ha ha! <laugh> But don't {worry}worry, I'll {help}help you.",
+   "emph": [
+    "Chin",
+    "up",
+    "goblin",
+    "help"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "n_toss",
+      "go": "chin-0.05",
+      "dur": 0.42
+     },
+     {
+      "to": "f_point",
+      "go": "little-0.05",
+      "dur": 0.6
+     },
+     {
+      "to": "g_laugh",
+      "go": "ha-0.35",
+      "dur": 0.6
+     },
+     {
+      "to": "g_open",
+      "go": "worry-0.35",
+      "dur": 0.7
+     },
+     {
+      "to": "g_stand",
+      "go": "help+0.35",
+      "dur": 0.8
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "laugh": "ha-0.05",
+    "props": {
+     "temple": {},
+     "plinth": {},
+     "phone": {
+      "x": 36,
+      "y": 131,
+      "z": 0,
+      "fling": "chin+0.12",
+      "v": [
+       -190,
+       430,
+       -60
+      ],
+      "spin": [
+       420,
+       260,
+       700
+      ],
+      "floor": -21
+     }
+    },
+    "cam": {
+     "l": [
+      4,
+      128,
+      0
+     ],
+     "span": 132,
+     "az": 54,
+     "el": 2,
+     "cy": 930,
+     "drift": 6,
+     "push": 0.08,
+     "dur": 0.6
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       152,
+       0
+      ],
+      "span": 54,
+      "az": 62,
+      "el": 1,
+      "cy": 960,
+      "drift": 6,
+      "push": 0.08,
+      "go": "gob-0.35",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       126,
+       0
+      ],
+      "span": 104,
+      "az": 48,
+      "el": 2,
+      "cy": 910,
+      "drift": 6,
+      "push": 0.08,
+      "go": "ha-0.1",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "one",
+   "say": "First, slide your head straight {back}back. Like a shy {turtle}turtle. Do {ten}ten slow ones.",
+   "emph": [
+    "straight",
+    "back",
+    "turtle",
+    "ten",
+    "slow"
+   ],
+   "show": {
+    "props": {
+     "temple": {},
+     "plinth": {}
+    },
+    "steps": [
+     {
+      "to": "f_headfwd",
+      "go": "one-0.1",
+      "dur": 0.7
+     },
+     {
+      "to": "f_tuck",
+      "go": "back-0.15",
+      "dur": 0.75
+     },
+     {
+      "to": "f_headfwd",
+      "go": "turtle-0.35",
+      "dur": 0.65
+     },
+     {
+      "to": "f_tuck",
+      "go": "turtle+0.35",
+      "dur": 0.65
+     },
+     {
+      "to": "f_headfwd",
+      "go": "ten+0.25",
+      "dur": 0.6
+     },
+     {
+      "to": "f_tuck",
+      "go": "ten+0.95",
+      "dur": 0.7
+     }
+    ],
+    "look": 0,
+    "cam": {
+     "l": [
+      4,
+      148,
+      0
+     ],
+     "span": 74,
+     "az": 12,
+     "el": 2,
+     "cy": 930,
+     "drift": 8,
+     "push": 0.06,
+     "go": "one-0.35",
+     "dur": 1.1
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       156,
+       0
+      ],
+      "span": 56,
+      "az": 30,
+      "el": 1,
+      "cy": 940,
+      "drift": 6,
+      "push": 0.08,
+      "go": "turtle-0.4",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       148,
+       0
+      ],
+      "span": 72,
+      "az": 8,
+      "el": 2,
+      "cy": 930,
+      "drift": 6,
+      "push": 0.08,
+      "go": "ten-0.1",
+      "cut": true
+     }
+    ],
+    "focus": [
+     "neck"
+    ],
+    "ramp": "back-0.1",
+    "cue": [
+     {
+      "n": 1,
+      "text": "HEAD STRAIGHT BACK",
+      "at": "chin",
+      "x": 700,
+      "y": 1130,
+      "go": "back",
+      "until": "turtle-0.45"
+     },
+     {
+      "n": 1,
+      "text": "10 SLOW REPS",
+      "at": "chin",
+      "x": 760,
+      "y": 1130,
+      "go": "ten"
+     }
+    ],
+    "arrow": {
+     "pts": [
+      [
+       44,
+       163,
+       0
+      ],
+      [
+       25,
+       163,
+       0
+      ]
+     ],
+     "go": "back-0.1",
+     "until": "back+1.1"
+    }
+   },
+   "pause_after": 0.55
+  },
+  {
+   "id": "two",
+   "say": "Next, drop your {ear}ear to your shoulder. Don't {pull}pull, and {h2}hold for thirty seconds.",
+   "emph": [
+    "ear",
+    "shoulder",
+    "Don't",
+    "pull",
+    "hold",
+    "thirty"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "f_neck",
+      "go": "two-0.3",
+      "dur": 0.6
+     },
+     {
+      "to": "f_ear",
+      "go": "ear-0.05",
+      "dur": 1.0
+     }
+    ],
+    "look": "cam",
+    "look_go": "two-0.1",
+    "cam": {
+     "l": [
+      2,
+      140,
+      0
+     ],
+     "span": 96,
+     "az": 68,
+     "el": 2,
+     "cy": 900,
+     "drift": 8,
+     "push": 0.08,
+     "go": "two-0.4",
+     "dur": 1.0
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       148,
+       0
+      ],
+      "span": 72,
+      "az": 74,
+      "el": 2,
+      "cy": 900,
+      "drift": 6,
+      "push": 0.08,
+      "go": "h2-0.15",
+      "cut": true
+     }
+    ],
+    "focus": [
+     "near:neck",
+     "near:trap"
+    ],
+    "ramp": "ear+0.2",
+    "cue": {
+     "n": 2,
+     "text": "EAR TO SHOULDER",
+     "at": [
+      0,
+      150,
+      13
+     ],
+     "x": 330,
+     "y": 1130,
+     "go": "ear+0.35"
+    },
+    "timer": {
+     "secs": 30,
+     "label": "EACH SIDE",
+     "x": 868,
+     "y": 1120,
+     "go": "h2"
+    }
+   },
+   "pause_after": 0.55
+  },
+  {
+   "id": "three",
+   "say": "And last, clasp your hands {behind}behind you. Lift your {chest}chest, and {h3}hold for thirty seconds. My {uncle}uncle is a bust. He's only a {head}head! And {even}even he is less tense than {yoo}you! {haha}Ha ha ha! <laugh>",
+   "emph": [
+    "behind",
+    "chest",
+    "hold",
+    "thirty",
+    "uncle",
+    "head",
+    "you"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "f_back",
+      "go": "three-0.15",
+      "dur": 0.6
+     },
+     {
+      "to": "f_behind",
+      "go": "behind-0.15",
+      "dur": 1.1
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "laugh": "haha-0.05",
+    "cam": {
+     "l": [
+      0,
+      122,
+      0
+     ],
+     "span": 118,
+     "az": 24,
+     "el": 3,
+     "cy": 910,
+     "drift": 10,
+     "push": 0.08,
+     "go": "three-0.35",
+     "dur": 1.1
+    },
+    "cams": [
+     {
+      "l": [
+       0,
+       122,
+       0
+      ],
+      "span": 104,
+      "az": 48,
+      "el": 3,
+      "cy": 900,
+      "drift": 10,
+      "push": 0.08,
+      "go": "chest-0.15",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 78,
+      "az": 64,
+      "el": 1,
+      "cy": 930,
+      "drift": 6,
+      "push": 0.08,
+      "go": "uncle-0.1",
+      "cut": true
+     },
+     {
+      "l": [
+       5,
+       152,
+       0
+      ],
+      "span": 46,
+      "az": 66,
+      "el": 0,
+      "cy": 950,
+      "drift": 4,
+      "push": 0.08,
+      "go": "even-0.05",
+      "cut": true
+     }
+    ],
+    "focus": [
+     "chest"
+    ],
+    "ramp": "chest-0.1",
+    "cue": {
+     "n": 3,
+     "text": "LIFT YOUR CHEST",
+     "at": "chest",
+     "x": 720,
+     "y": 1000,
+     "go": "chest",
+     "until": "uncle-0.1"
+    },
+    "timer": {
+     "secs": 30,
+     "label": "HOLD",
+     "x": 868,
+     "y": 1185,
+     "go": "h3"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "cta",
+   "say": "I'm {name}Flexus Maximus. Stay {flex}flexible, mortal.",
+   "emph": [
+    "Flexus",
+    "Maximus",
+    "flexible"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "g_stand",
+      "go": "cta-0.3",
+      "dur": 0.6
+     },
+     {
+      "to": "f_hips",
+      "go": "cta+0.2",
+      "dur": 0.9
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      2,
+      118,
+      0
+     ],
+     "span": 150,
+     "az": 54,
+     "el": 1,
+     "cy": 960,
+     "drift": 8,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 170,
+      "az": 70,
+      "el": -8,
+      "cy": 930,
+      "drift": 12,
+      "push": 0.12,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 88,
+      "az": 44,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       108,
+       0
+      ],
+      "span": 122,
+      "az": 24,
+      "el": 8,
+      "cy": 910,
+      "drift": 12,
+      "push": 0.1,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 110,
+      "az": 62,
+      "el": -6,
+      "cy": 910,
+      "drift": -10,
+      "push": 0.1,
+      "go": {
+       "beat": 8
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       114,
+       0
+      ],
+      "span": 158,
+      "az": 34,
+      "el": 14,
+      "cy": 930,
+      "drift": 12,
+      "push": 0.1,
+      "go": {
+       "beat": 10
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       131,
+       0
+      ],
+      "span": 68,
+      "az": 72,
+      "el": 1,
+      "cy": 900,
+      "drift": -6,
+      "push": 0.06,
+      "go": {
+       "beat": 12
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       3,
+       153,
+       0
+      ],
+      "span": 48,
+      "az": 60,
+      "el": -4,
+      "cy": 940,
+      "drift": 8,
+      "push": 0.1,
+      "go": {
+       "beat": 14
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "pharaoh",
+      "rave",
+      "roof",
+      "pecs"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "Chin tucks (cervical retraction, 10 slow repetitions), gentle side bend of the neck without pulling (30 s per side), hands clasped behind the back with the chest lifted (30 s). Usual beginner doses for desk and phone breaks."
+}

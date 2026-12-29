@@ -1,0 +1,795 @@
+{
+ "name": "2026-12-30-fm-15-home",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 6.5,
+ "max_length": 45,
+ "listen_ok": [
+  "ha",
+  "Flexus"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 134,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "HOME WORKOUT · 3 ROUNDS",
+ "title": "No gym?\n*No problem.*",
+ "title_until": "you-0.25",
+ "sfx": [
+  {
+   "at": "me-0.4",
+   "fx": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "at": "you",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "remote",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "back+0.5",
+   "fx": "step",
+   "gain": 0.7
+  },
+  {
+   "at": "up+0.4",
+   "fx": "step",
+   "gain": 0.5
+  },
+  {
+   "at": "ten",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "two+0.1",
+   "fx": "step",
+   "gain": 0.7
+  },
+  {
+   "at": "two+0.5",
+   "fx": "step",
+   "gain": 0.6
+  },
+  {
+   "at": "push",
+   "fx": "tick",
+   "gain": 0.5
+  },
+  {
+   "at": "knees",
+   "fx": "step",
+   "gain": 0.5
+  },
+  {
+   "at": "h3",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "rounds-0.2",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "cta+0.3",
+   "fx": "step",
+   "gain": 0.6
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "I have never {paid}paid for a gym, mortal. Look at {me}me.",
+   "emph": [
+    "never",
+    "paid",
+    "Look",
+    "me"
+   ],
+   "show": {
+    "pose": "f_hips",
+    "steps": [
+     {
+      "to": "f_flex",
+      "go": "me-0.55",
+      "dur": 0.7
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "props": {
+     "temple": {},
+     "plinth": {}
+    },
+    "cam": {
+     "l": [
+      2,
+      128,
+      0
+     ],
+     "span": 178,
+     "az": 48,
+     "el": -1,
+     "cy": 1075,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       2,
+       128,
+       0
+      ],
+      "span": 122,
+      "az": 56,
+      "el": 0,
+      "cy": 1010,
+      "go": "hook",
+      "dur": 2.6
+     }
+    },
+    "focus": {
+     "biceps": 1,
+     "deltoid": 0.8
+    },
+    "ramp": "me-0.3",
+    "focus_off": "you-0.2"
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "you",
+   "say": "And you? You lift the {remote}remote control, you little pajama {hero}hero! {ha}Ha ha ha! <laugh> But don't {worry}worry, I'll {help}help you.",
+   "emph": [
+    "you",
+    "remote",
+    "pajama",
+    "hero",
+    "help"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "f_point",
+      "go": "you-0.05",
+      "dur": 0.6
+     },
+     {
+      "to": "g_laugh",
+      "go": "ha-0.35",
+      "dur": 0.6
+     },
+     {
+      "to": "g_open",
+      "go": "worry-0.35",
+      "dur": 0.7
+     },
+     {
+      "to": "g_stand",
+      "go": "help+0.3",
+      "dur": 0.7
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "laugh": "ha-0.05",
+    "cam": {
+     "l": [
+      6,
+      126,
+      4
+     ],
+     "span": 112,
+     "az": 58,
+     "el": 2,
+     "cy": 910,
+     "drift": 6,
+     "push": 0.08,
+     "dur": 0.7
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       152,
+       0
+      ],
+      "span": 54,
+      "az": 62,
+      "el": 1,
+      "cy": 960,
+      "drift": 6,
+      "push": 0.08,
+      "go": "remote-0.1",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       126,
+       0
+      ],
+      "span": 106,
+      "az": 48,
+      "el": 2,
+      "cy": 910,
+      "drift": 6,
+      "push": 0.08,
+      "go": "ha-0.1",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "one",
+   "say": "First, step {back}back, and sink into a {lunge}lunge. Push {up}up again. Do {ten}ten on each leg.",
+   "emph": [
+    "back",
+    "lunge",
+    "up",
+    "ten",
+    "each"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "n_lunge",
+      "go": "back-0.15",
+      "dur": 1.15
+     },
+     {
+      "to": "g_stand",
+      "go": "up-0.2",
+      "dur": 0.85
+     },
+     {
+      "to": "n_lunge",
+      "go": "ten-0.05",
+      "dur": 0.95
+     },
+     {
+      "to": "g_stand",
+      "go": "ten+0.95",
+      "dur": 0.85
+     }
+    ],
+    "look": "cam",
+    "cam": {
+     "l": [
+      -14,
+      82,
+      0
+     ],
+     "span": 164,
+     "az": 36,
+     "el": 4,
+     "cy": 940,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.35",
+     "dur": 1.1,
+     "to": {
+      "l": [
+       -22,
+       66,
+       0
+      ],
+      "span": 142,
+      "az": 26,
+      "go": "back",
+      "dur": 1.4
+     }
+    },
+    "focus": [
+     "quad",
+     "glute"
+    ],
+    "ramp": "lunge-0.3",
+    "cue": [
+     {
+      "n": 1,
+      "text": "STEP BACK, SINK DOWN",
+      "at": [
+       4,
+       52,
+       -12
+      ],
+      "x": 640,
+      "y": 1190,
+      "go": "lunge-0.2",
+      "until": "ten-0.1"
+     },
+     {
+      "n": 1,
+      "text": "10 EACH LEG",
+      "at": [
+       4,
+       52,
+       -12
+      ],
+      "x": 760,
+      "y": 1190,
+      "go": "ten-0.05"
+     }
+    ]
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "two",
+   "say": "Next, do ten {push}push-ups. Body {straight}straight, like a column. Too {hard}hard? Put your {knees}knees down.",
+   "emph": [
+    "ten",
+    "push-ups",
+    "straight",
+    "hard",
+    "knees"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "n_pdown",
+      "go": "two-0.35",
+      "dur": 0.65
+     },
+     {
+      "to": "n_pstep",
+      "go": "two+0.2",
+      "dur": 0.5
+     },
+     {
+      "to": "t_push",
+      "go": "two+0.6",
+      "dur": 0.5
+     },
+     {
+      "to": "t_push_low",
+      "go": "push+0.35",
+      "dur": 0.75
+     },
+     {
+      "to": "t_push",
+      "go": "straight-0.1",
+      "dur": 0.7
+     },
+     {
+      "to": "t_push_low",
+      "go": "straight+0.65",
+      "dur": 0.7
+     },
+     {
+      "to": "t_push",
+      "go": "straight+1.35",
+      "dur": 0.6
+     },
+     {
+      "to": "n_kpush",
+      "go": "knees-0.35",
+      "dur": 0.7
+     }
+    ],
+    "look": 0,
+    "cam": {
+     "l": [
+      -16,
+      46,
+      0
+     ],
+     "span": 172,
+     "az": 36,
+     "el": 7,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.05,
+     "go": "two-0.3",
+     "dur": 1.0
+    },
+    "cams": [
+     {
+      "l": [
+       10,
+       38,
+       0
+      ],
+      "span": 112,
+      "az": 60,
+      "el": 3,
+      "cy": 950,
+      "drift": 8,
+      "push": 0.08,
+      "go": "straight-0.25",
+      "cut": true
+     },
+     {
+      "l": [
+       -4,
+       42,
+       0
+      ],
+      "span": 156,
+      "az": 30,
+      "el": 7,
+      "cy": 950,
+      "drift": 8,
+      "push": 0.08,
+      "go": "hard-0.1",
+      "cut": true
+     }
+    ],
+    "focus": [
+     "chest",
+     "triceps",
+     "deltoid"
+    ],
+    "ramp": "push+0.2",
+    "cue": [
+     {
+      "n": 2,
+      "text": "10 PUSH-UPS",
+      "at": [
+       30,
+       48,
+       10
+      ],
+      "x": 300,
+      "y": 590,
+      "go": "push+0.1",
+      "until": "straight-0.3"
+     },
+     {
+      "n": 2,
+      "text": "BODY STRAIGHT",
+      "at": [
+       -10,
+       44,
+       8
+      ],
+      "x": 330,
+      "y": 590,
+      "go": "straight-0.2",
+      "until": "hard-0.15"
+     },
+     {
+      "n": 2,
+      "text": "EASIER: KNEES DOWN",
+      "at": [
+       -23,
+       10,
+       11
+      ],
+      "x": 640,
+      "y": 590,
+      "go": "knees-0.1"
+     }
+    ]
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "three",
+   "say": "And last, the {plank}plank. Squeeze {ev}everything, and {h3}hold for thirty seconds. The ruins next {door}door are more stable than {yoo}you! {haha}Ha ha ha! <laugh>",
+   "emph": [
+    "plank",
+    "everything",
+    "hold",
+    "thirty",
+    "ruins",
+    "stable",
+    "you"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "t_plank",
+      "go": "plank-0.6",
+      "dur": 0.95
+     }
+    ],
+    "look": "cam",
+    "look_go": "door-0.7",
+    "face": "happy",
+    "laugh": "haha-0.05",
+    "cam": {
+     "l": [
+      -10,
+      40,
+      0
+     ],
+     "span": 172,
+     "az": 24,
+     "el": 6,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.05,
+     "go": "three-0.2",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       22,
+       36,
+       0
+      ],
+      "span": 92,
+      "az": 56,
+      "el": 3,
+      "cy": 960,
+      "drift": 6,
+      "push": 0.08,
+      "go": "h3+0.9",
+      "cut": true
+     },
+     {
+      "l": [
+       44,
+       38,
+       0
+      ],
+      "span": 54,
+      "az": 62,
+      "el": 2,
+      "cy": 960,
+      "drift": 4,
+      "push": 0.08,
+      "go": "door-0.35",
+      "cut": true
+     }
+    ],
+    "focus": [
+     "abs",
+     "obliques",
+     "triceps"
+    ],
+    "ramp": "ev-0.2",
+    "cue": {
+     "n": 3,
+     "text": "SQUEEZE EVERYTHING",
+     "at": [
+      6,
+      34,
+      13
+     ],
+     "x": 640,
+     "y": 590,
+     "go": "ev",
+     "until": "h3+0.85"
+    },
+    "timer": {
+     "secs": 30,
+     "label": "HOLD",
+     "x": 868,
+     "y": 590,
+     "go": "h3"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "cta",
+   "say": "Three {rounds}rounds. I'm {name}Flexus Maximus. Stay {flex}strong, mortal.",
+   "emph": [
+    "Three",
+    "rounds",
+    "Flexus",
+    "Maximus",
+    "strong"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "n_pstep",
+      "go": "cta-0.45",
+      "dur": 0.6
+     },
+     {
+      "to": "n_pdown",
+      "go": "cta+0.05",
+      "dur": 0.5
+     },
+     {
+      "to": "g_stand",
+      "go": "cta+0.45",
+      "dur": 0.85
+     },
+     {
+      "to": "f_hips",
+      "go": "cta+1.3",
+      "dur": 0.6
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      -10,
+      96,
+      0
+     ],
+     "span": 178,
+     "az": 50,
+     "el": 2,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 170,
+      "az": 70,
+      "el": -8,
+      "cy": 930,
+      "drift": 12,
+      "push": 0.12,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 88,
+      "az": 44,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       108,
+       0
+      ],
+      "span": 122,
+      "az": 24,
+      "el": 8,
+      "cy": 910,
+      "drift": 12,
+      "push": 0.1,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 110,
+      "az": 62,
+      "el": -6,
+      "cy": 910,
+      "drift": -10,
+      "push": 0.1,
+      "go": {
+       "beat": 8
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       114,
+       0
+      ],
+      "span": 158,
+      "az": 34,
+      "el": 14,
+      "cy": 930,
+      "drift": 12,
+      "push": 0.1,
+      "go": {
+       "beat": 10
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       131,
+       0
+      ],
+      "span": 68,
+      "az": 72,
+      "el": 1,
+      "cy": 900,
+      "drift": -6,
+      "push": 0.06,
+      "go": {
+       "beat": 12
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       3,
+       153,
+       0
+      ],
+      "span": 48,
+      "az": 60,
+      "el": -4,
+      "cy": 940,
+      "drift": 8,
+      "push": 0.1,
+      "go": {
+       "beat": 14
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "headbang",
+      "march",
+      "rave",
+      "pecs"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    },
+    "big": {
+     "text": "3 ROUNDS",
+     "go": "cta-0.05",
+     "until": "name-0.1",
+     "y": 470,
+     "size": 150
+    }
+   }
+  }
+ ],
+ "notes": "Home workout for beginners: reverse lunges (10 per leg), push-ups (10, on the knees if too hard), forearm plank (30 s), 3 rounds, two or more days a week. ACSM position stand 2026 (PMC12965823): 2-3 sets, no training to failure needed."
+}
