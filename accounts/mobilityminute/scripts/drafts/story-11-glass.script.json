@@ -1,0 +1,787 @@
+{
+ "name": "story-11-glass",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 4.6,
+ "max_length": 52,
+ "listen_ok": [
+  "ha",
+  "Oops",
+  "oops"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 128,
+  "gain": 2.0,
+  "drop": "feet",
+  "party": "com"
+ },
+ "chip": "FLEXUS MAXIMUS",
+ "title": "Before the glass\n*lands*",
+ "title_until": "slow-0.2",
+ "sfx": [
+  {
+   "at": "gl-0.45",
+   "fx": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "at": "gl+0.1",
+   "fx": "boom",
+   "gain": 0.5
+  },
+  {
+   "at": "tm",
+   "fx": "tick",
+   "gain": 0.5
+  },
+  {
+   "at": "wd",
+   "fx": "tick",
+   "gain": 0.5
+  },
+  {
+   "at": "bk",
+   "fx": "tick",
+   "gain": 0.5
+  },
+  {
+   "at": "hv",
+   "fx": "tick",
+   "gain": 0.5
+  },
+  {
+   "at": "fy",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "dn",
+   "fx": "tick",
+   "gain": 0.5
+  },
+  {
+   "at": "up",
+   "fx": "tick",
+   "gain": 0.5
+  },
+  {
+   "at": "ct",
+   "fx": "whoosh",
+   "gain": 0.8
+  },
+  {
+   "at": "ct+0.47",
+   "fx": "shatter",
+   "gain": 1.0
+  },
+  {
+   "at": "op",
+   "fx": "drip",
+   "gain": 0.6
+  },
+  {
+   "at": "my",
+   "fx": "boom",
+   "gain": 0.5
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Before this glass {gl}lands, I will fix your {sq}squat!",
+   "emph": [
+    "Before",
+    "lands",
+    "squat"
+   ],
+   "show": {
+    "pose": "x_glass",
+    "steps": [
+     {
+      "to": "x_toss",
+      "go": "gl-0.75",
+      "dur": 0.4
+     },
+     {
+      "to": "f_point",
+      "go": "sq-0.45",
+      "dur": 0.45
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "props": {
+     "temple": {},
+     "glass": {
+      "x": 30,
+      "y": 128,
+      "z": 22,
+      "fling": "gl-0.45",
+      "v": [
+       90,
+       430,
+       6
+      ],
+      "s": 1.8,
+      "spin": [
+       60,
+       0,
+       -230
+      ],
+      "floor": 9.5,
+      "breaks": 1,
+      "slow": {
+       "go": "gl-0.03",
+       "until": "ct+0.1",
+       "rate": 0.019
+      }
+     }
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      24,
+      136,
+      0
+     ],
+     "span": 134,
+     "az": 46,
+     "el": -2,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.08,
+     "shake": 0.4,
+     "to": {
+      "l": [
+       44,
+       154,
+       0
+      ],
+      "span": 156,
+      "go": "gl-0.5",
+      "dur": 0.5
+     }
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "slow",
+   "say": "Slow motion, mortal. We have {tm}time.",
+   "emph": [
+    "Slow",
+    "time"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "x_up",
+      "go": "slow-0.1",
+      "dur": 0.5
+     },
+     {
+      "to": "f_hips",
+      "go": "tm-0.2",
+      "dur": 0.5
+     }
+    ],
+    "face": "calm",
+    "faces": [
+     {
+      "go": "tm",
+      "face": "happy"
+     }
+    ],
+    "look": "cam",
+    "camcut": true,
+    "cam": {
+     "l": [
+      72,
+      226,
+      22
+     ],
+     "span": 74,
+     "az": 24,
+     "el": -3,
+     "cy": 950,
+     "drift": 26,
+     "push": 0.1,
+     "shake": 0.2
+    },
+    "cams": [
+     {
+      "l": [
+       40,
+       150,
+       0
+      ],
+      "span": 146,
+      "az": 58,
+      "el": -2,
+      "cy": 950,
+      "drift": 8,
+      "push": 0.08,
+      "shake": 0.4,
+      "go": "tm-0.35",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "feet",
+   "say": "Feet as {wd}wide as your shoulders.",
+   "emph": [
+    "Feet",
+    "wide",
+    "shoulders"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "f_wide",
+      "go": "feet-0.1",
+      "dur": 0.7
+     }
+    ],
+    "face": "calm",
+    "look": "cam",
+    "camcut": true,
+    "cam": {
+     "l": [
+      42,
+      132,
+      0
+     ],
+     "span": 170,
+     "az": 60,
+     "el": -2,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.08,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "back",
+   "say": "Push your hips {bk}back, like there is a chair.",
+   "emph": [
+    "hips",
+    "back",
+    "chair"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "f_squat",
+      "go": "back+0.3",
+      "dur": 2.0
+     }
+    ],
+    "face": "calm",
+    "look": 26,
+    "focus": {
+     "glute": 1,
+     "quad": 0.8
+    },
+    "ramp": "bk",
+    "camcut": true,
+    "cam": {
+     "l": [
+      48,
+      126,
+      0
+     ],
+     "span": 176,
+     "az": 14,
+     "el": 1,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.08,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "knees",
+   "say": "Knees follow your toes. Heels stay {hv}heavy.",
+   "emph": [
+    "Knees",
+    "toes",
+    "Heels",
+    "heavy"
+   ],
+   "show": {
+    "face": "strain",
+    "look": "cam",
+    "focus": {
+     "quad": 1,
+     "glute": 0.8
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      8,
+      62,
+      0
+     ],
+     "span": 118,
+     "az": 48,
+     "el": 5,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.1,
+     "shake": 0.4
+    },
+    "cams": [
+     {
+      "l": [
+       10,
+       26,
+       0
+      ],
+      "span": 84,
+      "az": 28,
+      "el": 8,
+      "cy": 950,
+      "drift": 5,
+      "push": 0.1,
+      "go": "hv-0.8",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "check",
+   "say": "Is it still {fy}flying? Good.",
+   "emph": [
+    "still",
+    "flying",
+    "Good"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "x_up",
+      "go": "check-0.25",
+      "dur": 0.7
+     }
+    ],
+    "face": "shock",
+    "faces": [
+     {
+      "go": "fy+0.35",
+      "face": "happy"
+     }
+    ],
+    "look": 24,
+    "focus": {},
+    "camcut": true,
+    "cam": {
+     "l": [
+      50,
+      172,
+      10
+     ],
+     "span": 116,
+     "az": 40,
+     "el": -3,
+     "cy": 950,
+     "drift": 12,
+     "push": 0.12,
+     "shake": 0.3
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "dose",
+   "say": "Three seconds {dn}down. One second {up}up. Ten times.",
+   "emph": [
+    "Three",
+    "down",
+    "One",
+    "up",
+    "Ten"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "f_wide",
+      "go": "dose-0.2",
+      "dur": 0.5
+     },
+     {
+      "to": "f_squat",
+      "go": "dose+0.35",
+      "dur": 1.5
+     },
+     {
+      "to": "f_wide",
+      "go": "up-0.2",
+      "dur": 0.7
+     }
+    ],
+    "face": "strain",
+    "look": "cam",
+    "focus": {
+     "quad": 1,
+     "glute": 1
+    },
+    "big": {
+     "text": "3 DOWN, 1 UP, x10",
+     "go": "dn-0.3",
+     "until": "done-0.1",
+     "y": 330,
+     "size": 88,
+     "color": "#FFD24A"
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      44,
+      128,
+      0
+     ],
+     "span": 172,
+     "az": 50,
+     "el": -2,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.08,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "done",
+   "say": "We are done! And now, I {ct}catch it.",
+   "emph": [
+    "done",
+    "catch"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "f_hips",
+      "go": "done-0.1",
+      "dur": 0.45
+     },
+     {
+      "to": "x_toss",
+      "go": "ct-0.15",
+      "dur": 0.35
+     }
+    ],
+    "face": "happy",
+    "faces": [
+     {
+      "go": "ct+0.5",
+      "face": "shock"
+     }
+    ],
+    "look": 20,
+    "focus": {},
+    "camcut": true,
+    "cam": {
+     "l": [
+      60,
+      122,
+      0
+     ],
+     "span": 196,
+     "az": 32,
+     "el": 1,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.08,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 1.3
+  },
+  {
+   "id": "oops",
+   "say": "{op}Oops.",
+   "emph": [
+    "Oops"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "d_hips",
+      "go": "op-0.1",
+      "dur": 0.5
+     }
+    ],
+    "face": "shock",
+    "look": "cam",
+    "props": {
+     "temple": {}
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      2,
+      148,
+      0
+     ],
+     "span": 66,
+     "az": 62,
+     "el": 0,
+     "cy": 955,
+     "drift": 3,
+     "push": 0.12,
+     "shake": 0.4
+    }
+   },
+   "pause_after": 0.6
+  },
+  {
+   "id": "rosa",
+   "say": "That was {my}my glass.",
+   "emph": [
+    "my",
+    "glass"
+   ],
+   "show": {
+    "talk": false,
+    "steps": [
+     {
+      "to": "x_shock",
+      "go": "my+0.1",
+      "dur": 0.35
+     }
+    ],
+    "face": "shock",
+    "look": -40,
+    "crew": [
+     {
+      "look": "rosa",
+      "x": -78,
+      "z": 10,
+      "ry": 0,
+      "sc": 0.93,
+      "pose": "d_hips",
+      "face": "angry",
+      "talk": 1,
+      "look_at": 20
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      -38,
+      134,
+      0
+     ],
+     "span": 128,
+     "az": 34,
+     "el": 0,
+     "cy": 950,
+     "drift": 4,
+     "push": 0.12,
+     "shake": 0.5
+    }
+   },
+   "pause_after": 0.7,
+   "voice": "kokoro:bf_emma"
+  },
+  {
+   "id": "cta",
+   "say": "How many squats did you {dd}do before it broke? Tell me in the {com}comments!",
+   "emph": [
+    "squats",
+    "you",
+    "broke",
+    "comments"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "f_point",
+      "go": "cta+0.3",
+      "dur": 0.45
+     },
+     {
+      "to": "f_hips",
+      "go": "com-0.7",
+      "dur": 0.5
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "crew": [
+     {
+      "look": "rosa",
+      "x": -80,
+      "z": 14,
+      "ry": 14,
+      "sc": 0.93,
+      "pose": "d_hips",
+      "face": "angry"
+     }
+    ],
+    "cam": {
+     "l": [
+      -30,
+      126,
+      0
+     ],
+     "span": 158,
+     "az": 44,
+     "el": 0,
+     "cy": 940,
+     "drift": 6,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       -32,
+       112,
+       0
+      ],
+      "span": 204,
+      "az": 40,
+      "el": -2,
+      "cy": 930,
+      "drift": 6,
+      "push": 0.08,
+      "go": "com-0.6",
+      "cut": true
+     },
+     {
+      "l": [
+       -34,
+       110,
+       0
+      ],
+      "span": 190,
+      "az": 26,
+      "el": -3,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       -60,
+       132,
+       8
+      ],
+      "span": 92,
+      "az": 44,
+      "el": 0,
+      "cy": 940,
+      "drift": 6,
+      "push": 0.1,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       -30,
+       112,
+       0
+      ],
+      "span": 196,
+      "az": 54,
+      "el": -3,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       131,
+       0
+      ],
+      "span": 76,
+      "az": 56,
+      "el": 1,
+      "cy": 900,
+      "drift": 6,
+      "push": 0.06,
+      "go": {
+       "beat": 8
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       -32,
+       114,
+       0
+      ],
+      "span": 208,
+      "az": 40,
+      "el": -4,
+      "cy": 930,
+      "drift": 8,
+      "push": 0.12,
+      "go": {
+       "beat": 10
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "disco",
+      "headbang",
+      "march"
+     ],
+     "go": "com",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "Cliffhanger in slow motion: a glass of water stays in the air during a squat lesson and breaks at the end, far from his feet. Nobody is asked to copy it."
+}

@@ -540,5 +540,30 @@
    "send": 5
   },
   "status": "scheduled"
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "story-10-newyear",
+  "format": "story",
+  "title": "My last cigarette (New Year)",
+  "file": "media/2026-12-31-flexus-story-10-newyear.mp4",
+  "media_url": "https://raw.githubusercontent.com/Leostieber/tinyatlas-media/2828248285c42ba2ae8e4812c1db5f96d72b5163/media/2026-12-31-flexus-story-10-newyear.mp4",
+  "script": "accounts/mobilityminute/scripts/drafts/story-10-newyear.script.json",
+  "buffer_asset_id": "6b330ce14fa709dd83885375",
+  "buffer_post_id": "6b330ce858dd65f8ebfa26fc",
+  "dueAt": "2026-12-31T22:00:00+01:00",
+  "hook": "This is my last cigarette.",
+  "jokes": [
+   "last nose of flour, giant sneeze",
+   "the flour belongs in a pancake",
+   "quit four hundred times"
+  ],
+  "poses": [],
+  "qa": "PASS",
+  "length_s": 43.5,
+  "thumbnail_ms": 600,
+  "style": "Flexus Maximus v5 story",
+  "approved": "Leo, 29 Dec 02:24 (decision card: 31 Dec 22:00)",
+  "status": "scheduled"
  }
 ]

@@ -1,0 +1,836 @@
+{
+ "name": "story-12-fist",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 4.6,
+ "max_length": 56,
+ "listen_ok": [
+  "ha"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 130,
+  "gain": 2.0,
+  "drop": "chin",
+  "party": "com"
+ },
+ "chip": "FLEXUS MAXIMUS",
+ "title": "Two seconds\n*before impact*",
+ "title_until": "why-0.2",
+ "sfx": [
+  {
+   "at": "hook",
+   "fx": "whoosh",
+   "gain": 1.0
+  },
+  {
+   "at": "sp+0.3",
+   "fx": "boom",
+   "gain": 0.7
+  },
+  {
+   "at": "gs",
+   "fx": "drip",
+   "gain": 0.5
+  },
+  {
+   "at": "nk",
+   "fx": "tick",
+   "gain": 0.5
+  },
+  {
+   "at": "ch",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "se",
+   "fx": "tick",
+   "gain": 0.5
+  },
+  {
+   "at": "ds",
+   "fx": "tick",
+   "gain": 0.4
+  },
+  {
+   "at": "cl",
+   "fx": "drip",
+   "gain": 0.6
+  },
+  {
+   "at": "wy-0.1",
+   "fx": "whoosh",
+   "gain": 1.0
+  },
+  {
+   "at": "wy+0.15",
+   "fx": "boom",
+   "gain": 0.9
+  },
+  {
+   "at": "gr",
+   "fx": "drip",
+   "gain": 0.6
+  },
+  {
+   "at": "rf",
+   "fx": "chime",
+   "gain": 0.6
+  },
+  {
+   "at": "td",
+   "fx": "pop",
+   "gain": 0.6
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "{sp}Stop! In two seconds, Grandma's fist hits my {fc}face.",
+   "emph": [
+    "Stop",
+    "Grandma's",
+    "face"
+   ],
+   "show": {
+    "pose": "x_shock",
+    "face": "shock",
+    "faces": [
+     {
+      "go": "fc",
+      "face": "sad"
+     }
+    ],
+    "look": 20,
+    "props": {
+     "temple": {}
+    },
+    "focus": {},
+    "crew": [
+     {
+      "look": "rosa",
+      "x": 86,
+      "z": -3,
+      "ry": 180,
+      "sc": 0.93,
+      "pose": "d_wind",
+      "face": "angry",
+      "steps": [
+       {
+        "to": "d_punch",
+        "go": "hook-0.1",
+        "dur": 0.45
+       }
+      ]
+     }
+    ],
+    "cam": {
+     "l": [
+      38,
+      142,
+      0
+     ],
+     "span": 172,
+     "az": 14,
+     "el": 0,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.1,
+     "shake": 0.3
+    },
+    "cams": [
+     {
+      "l": [
+       14,
+       160,
+       0
+      ],
+      "span": 62,
+      "az": 36,
+      "el": 0,
+      "cy": 955,
+      "drift": 6,
+      "push": 0.12,
+      "shake": 0.3,
+      "go": "fc-0.9",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "why",
+   "say": "I broke her {gs}glass. Long story.",
+   "emph": [
+    "broke",
+    "glass",
+    "Long"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "b_shrug",
+      "go": "gs-0.2",
+      "dur": 0.5
+     }
+    ],
+    "face": "sad",
+    "faces": [
+     {
+      "go": "gs+0.6",
+      "face": "calm"
+     }
+    ],
+    "look": "cam",
+    "crew": [
+     {
+      "look": "rosa",
+      "x": 86,
+      "z": -3,
+      "ry": 180,
+      "sc": 0.93,
+      "pose": "d_punch",
+      "face": "angry"
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      38,
+      142,
+      0
+     ],
+     "span": 140,
+     "az": 40,
+     "el": 0,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.1,
+     "shake": 0.3
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "time",
+   "say": "But this is slow motion. So we have time for your {nk}neck.",
+   "emph": [
+    "slow",
+    "time",
+    "neck"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "g_stand",
+      "go": "time-0.3",
+      "dur": 0.4
+     },
+     {
+      "to": "f_point",
+      "go": "nk-0.6",
+      "dur": 0.45
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "crew": [
+     {
+      "look": "rosa",
+      "x": 86,
+      "z": -3,
+      "ry": 180,
+      "sc": 0.93,
+      "pose": "d_punch",
+      "face": "angry"
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      44,
+      156,
+      0
+     ],
+     "span": 84,
+     "az": -14,
+     "el": 0,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.08,
+     "shake": 0.3
+    },
+    "cams": [
+     {
+      "l": [
+       26,
+       142,
+       0
+      ],
+      "span": 134,
+      "az": 46,
+      "el": 0,
+      "cy": 950,
+      "drift": 8,
+      "push": 0.1,
+      "shake": 0.3,
+      "go": "nk-1.0",
+      "cut": true
+     }
+    ]
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "chin",
+   "say": "Stand tall. Pull your chin straight {ch}back, like a drawer.",
+   "emph": [
+    "tall",
+    "chin",
+    "back",
+    "drawer"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "g_stand",
+      "go": "chin-0.1",
+      "dur": 0.5
+     },
+     {
+      "to": "x_chin",
+      "go": "ch-0.4",
+      "dur": 0.9
+     }
+    ],
+    "face": "calm",
+    "look": 0,
+    "focus": {
+     "neck": 1
+    },
+    "ramp": "ch",
+    "crew": [
+     {
+      "look": "rosa",
+      "x": 86,
+      "z": -3,
+      "ry": 180,
+      "sc": 0.93,
+      "pose": "d_punch",
+      "face": "angry"
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      16,
+      160,
+      0
+     ],
+     "span": 78,
+     "az": 8,
+     "el": 0,
+     "cy": 955,
+     "drift": 6,
+     "push": 0.12,
+     "shake": 0.3
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "hold",
+   "say": "Hold for five {se}seconds. Ten times. Your {ds}desk neck will thank you.",
+   "emph": [
+    "five",
+    "Ten",
+    "desk"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "g_stand",
+      "go": "se+0.3",
+      "dur": 0.6
+     },
+     {
+      "to": "x_chin",
+      "go": "se+1.1",
+      "dur": 0.7
+     }
+    ],
+    "face": "strain",
+    "look": "cam",
+    "crew": [
+     {
+      "look": "rosa",
+      "x": 86,
+      "z": -3,
+      "ry": 180,
+      "sc": 0.93,
+      "pose": "d_punch",
+      "face": "angry"
+     }
+    ],
+    "big": {
+     "text": "5 SECONDS x 10",
+     "go": "se-0.4",
+     "until": "near-0.1",
+     "y": 330,
+     "size": 100,
+     "color": "#FFD24A"
+    },
+    "camcut": true,
+    "cam": {
+     "l": [
+      28,
+      142,
+      0
+     ],
+     "span": 138,
+     "az": 34,
+     "el": 0,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.1,
+     "shake": 0.3
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "near",
+   "say": "Is the fist {cl}closer? Yes. I can smell the {so}soap.",
+   "emph": [
+    "closer",
+    "soap"
+   ],
+   "show": {
+    "face": "shock",
+    "look": "cam",
+    "focus": {},
+    "crew": [
+     {
+      "look": "rosa",
+      "x": 86,
+      "z": -3,
+      "ry": 180,
+      "sc": 0.93,
+      "pose": "d_punch",
+      "face": "angry",
+      "path": [
+       {
+        "go": "near-0.1",
+        "dur": 2.6,
+        "x": 83,
+        "z": -3
+       }
+      ]
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      22,
+      160,
+      0
+     ],
+     "span": 58,
+     "az": 24,
+     "el": 0,
+     "cy": 955,
+     "drift": 6,
+     "push": 0.12,
+     "shake": 0.3
+    },
+    "cams": [
+     {
+      "l": [
+       19,
+       156,
+       0
+      ],
+      "span": 40,
+      "az": 10,
+      "el": 0,
+      "cy": 950,
+      "drift": 4,
+      "push": 0.14,
+      "go": "so-0.9",
+      "cut": true,
+      "shake": 0.3
+     }
+    ]
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "now",
+   "say": "And now you see {wy}why we pull it back!",
+   "emph": [
+    "now",
+    "why",
+    "back"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "x_chin",
+      "go": "wy-0.6",
+      "dur": 0.3
+     },
+     {
+      "to": "x_catch",
+      "go": "wy+0.1",
+      "dur": 0.25
+     }
+    ],
+    "face": "strain",
+    "faces": [
+     {
+      "go": "wy+0.4",
+      "face": "happy"
+     }
+    ],
+    "look": 16,
+    "crew": [
+     {
+      "look": "rosa",
+      "x": 83,
+      "z": -3,
+      "ry": 180,
+      "sc": 0.93,
+      "pose": "d_punch",
+      "face": "angry",
+      "path": [
+       {
+        "go": "wy-0.1",
+        "dur": 0.12,
+        "x": 80,
+        "z": -3
+       },
+       {
+        "go": "wy+0.14",
+        "dur": 0.3,
+        "x": 94,
+        "z": -3
+       }
+      ],
+      "faces": [
+       {
+        "go": "wy+0.3",
+        "face": "shock"
+       }
+      ]
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      38,
+      142,
+      0
+     ],
+     "span": 146,
+     "az": 16,
+     "el": 0,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.1,
+     "shake": 0.3
+    }
+   },
+   "pause_after": 0.7
+  },
+  {
+   "id": "sorry",
+   "say": "I am sorry, {gr}Grandma.",
+   "emph": [
+    "sorry",
+    "Grandma"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "d_hips",
+      "go": "sorry-0.1",
+      "dur": 0.5
+     }
+    ],
+    "face": "sad",
+    "look": "cam",
+    "tears": {
+     "go": "sorry",
+     "until": "cta-0.2",
+     "dry": "cta-0.1"
+    },
+    "crew": [
+     {
+      "look": "rosa",
+      "x": 92,
+      "z": -3,
+      "ry": 180,
+      "sc": 0.93,
+      "pose": "d_hips",
+      "face": "calm"
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      6,
+      154,
+      0
+     ],
+     "span": 70,
+     "az": 56,
+     "el": 0,
+     "cy": 955,
+     "drift": 6,
+     "push": 0.12,
+     "shake": 0.3
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "nice",
+   "say": "Nice {rf}reflexes, sweetie.",
+   "emph": [
+    "reflexes",
+    "sweetie"
+   ],
+   "show": {
+    "talk": false,
+    "face": "sad",
+    "faces": [
+     {
+      "go": "rf+0.2",
+      "face": "happy"
+     }
+    ],
+    "look": 20,
+    "crew": [
+     {
+      "look": "rosa",
+      "x": 70,
+      "z": -3,
+      "ry": 180,
+      "sc": 0.93,
+      "pose": "d_hips",
+      "face": "happy",
+      "talk": 1,
+      "look_at": -14
+     }
+    ],
+    "camcut": true,
+    "cam": {
+     "l": [
+      34,
+      138,
+      0
+     ],
+     "span": 128,
+     "az": 18,
+     "el": 0,
+     "cy": 950,
+     "drift": 8,
+     "push": 0.1,
+     "shake": 0.3
+    }
+   },
+   "pause_after": 0.5,
+   "voice": "kokoro:bf_emma"
+  },
+  {
+   "id": "cta",
+   "say": "Ten chin tucks, every day. Start {td}today, mortal! Write {dn}done in the {com}comments!",
+   "emph": [
+    "Ten",
+    "today",
+    "done",
+    "comments"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "f_point",
+      "go": "td-0.5",
+      "dur": 0.45
+     },
+     {
+      "to": "f_hips",
+      "go": "com-0.7",
+      "dur": 0.5
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "crew": [
+     {
+      "look": "rosa",
+      "x": 62,
+      "z": -44,
+      "ry": -30,
+      "sc": 0.93,
+      "face": "happy",
+      "dance": 1
+     }
+    ],
+    "cam": {
+     "l": [
+      36,
+      126,
+      -10
+     ],
+     "span": 156,
+     "az": 44,
+     "el": 0,
+     "cy": 940,
+     "drift": 6,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       20,
+       110,
+       -16
+      ],
+      "span": 196,
+      "az": 40,
+      "el": -2,
+      "cy": 930,
+      "drift": 6,
+      "push": 0.08,
+      "go": "com-0.6",
+      "cut": true
+     },
+     {
+      "l": [
+       18,
+       106,
+       -16
+      ],
+      "span": 178,
+      "az": 26,
+      "el": -3,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       62,
+       124,
+       -44
+      ],
+      "span": 92,
+      "az": 36,
+      "el": 0,
+      "cy": 940,
+      "drift": 8,
+      "push": 0.1,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       18,
+       110,
+       -16
+      ],
+      "span": 190,
+      "az": 54,
+      "el": -3,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       131,
+       0
+      ],
+      "span": 76,
+      "az": 56,
+      "el": 1,
+      "cy": 900,
+      "drift": 6,
+      "push": 0.06,
+      "go": {
+       "beat": 8
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       18,
+       112,
+       -16
+      ],
+      "span": 205,
+      "az": 40,
+      "el": -4,
+      "cy": 930,
+      "drift": 8,
+      "push": 0.12,
+      "go": {
+       "beat": 10
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "headbang",
+      "rave",
+      "disco"
+     ],
+     "go": "com",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "Cliffhanger, frozen moment: grandma's fist stops in front of his face, he teaches the chin tuck and that is how the fist misses. He is never hit. Follows the glass episode."
+}
