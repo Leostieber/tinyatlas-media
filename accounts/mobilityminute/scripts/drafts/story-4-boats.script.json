@@ -224,9 +224,10 @@
   },
   {
    "id": "morning",
-   "say": "Good {gm}morning, little runner! You {forgot}forgot your boat!",
+   "say": "Good {gm}morning, David! You {forgot}forgot your boat!",
    "emph": [
     "morning",
+    "David",
     "forgot",
     "boat"
    ],
@@ -951,5 +952,5 @@
    }
   }
  ],
- "notes": "He carries two boats, a lake and a duck past an anonymous hooded runner; farmer's carry as the exercise. No real person is shown or named."
+ "notes": "He carries two boats, a lake and a duck past an anonymous hooded runner whom he calls David (Leo, 29 Dec: first name at least); farmer's carry as the exercise. No real likeness or voice."
 }

@@ -213,6 +213,7 @@ P.x_catch = { ...P.g_stand, torso: -3, gaze: 0, arms: { near: { hand: [21, 146, 
 P.x_glass = { ...P.g_stand, arms: { near: { hand: [28, 118, 22], pole: [-0.3, -1, 0.4], fingers: [0.8, 0.1, -0.3], palm: [0, 0, -1], grip: 0.9 }, far: hip } };
 P.x_dip = { ...P.x_glass, torso: 6, arms: { near: { hand: [24, 96, 22], pole: [-0.6, -1, 0.3], fingers: [0.9, 0, -0.2], palm: [0, 0.6, -1], grip: 0.8 }, far: hip } };
 P.x_toss = { ...P.g_stand, pelvis: [0, 94], torso: -4, gaze: -34, arms: { near: { hand: [30, 172, 20], pole: [0.3, -1, 0.6], fingers: [0.3, 1, 0], palm: [0.3, 0.8, -0.3], grip: 0.05 }, far: hip } };
+P.x_raise = { ...P.f_hips, pelvis: [7, 102], legs: { both: { at: [0, 13], yaw: 6, raise: 42 } } };   // calf raise
 P.x_up = { ...P.g_stand, gaze: -36, flex: -6 };
 P.r_dig = { ...P.d_stand, pelvis: [-12, 84], torso: 62, flex: 8, gaze: 40, arms: { near: { hand: [50, 62, 14], pole: [-0.4, 0.2, 1], fingers: [0.5, -0.9, 0], palm: [-0.4, -0.4, -1], grip: 0.5 }, far: { hand: [44, 84, 22], pole: [-0.4, 0.2, 1], fingers: [0.5, -0.8, 0], palm: [-0.4, -0.4, -1], grip: 0.5 } } };
 P.r_dig2 = { ...P.r_dig, torso: 50, arms: { near: { hand: [40, 96, 26], pole: [-0.4, 0.2, 1], fingers: [0.5, 0.5, 0], palm: [-0.4, 0.4, -1], grip: 0.5 }, far: { hand: [52, 62, 12], pole: [-0.4, 0.2, 1], fingers: [0.5, -0.9, 0], palm: [-0.4, -0.4, -1], grip: 0.5 } } };
