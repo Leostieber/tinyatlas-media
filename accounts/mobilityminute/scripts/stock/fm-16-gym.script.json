@@ -527,6 +527,16 @@
       "to": "t_press_up",
       "go": "aunt-0.3",
       "dur": 0.8
+     },
+     {
+      "to": "t_press",
+      "go": "years-2.0",
+      "dur": 0.8
+     },
+     {
+      "to": "t_press_up",
+      "go": "years-1.1",
+      "dur": 0.9
      }
     ],
     "look": "cam",

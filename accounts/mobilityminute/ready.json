@@ -1,1 +1,42 @@
-[]
+[
+ {
+  "slug": "fm-16-gym",
+  "slot": "training (gym)",
+  "script": "accounts/mobilityminute/scripts/stock/fm-16-gym.script.json",
+  "buffer_asset_id": "6b33358cb9f28b2a7144b718",
+  "built": "2026-12-29",
+  "length_s": 43.3,
+  "thumbnail_ms": 1700,
+  "title": "3 lifts. 1 cue each. (hinge, row, press)",
+  "caption": "\"I am only the second strongest in my family, mortal.\" 💪🏛️\n\n3 lifts, one cue each:\n1️⃣ Hinge: push your hips back, back flat, stand up tall\n2️⃣ Row: stay low, elbows to your hips\n3️⃣ Press: weights over your head, ribs down\n⏱️ 3 sets of 10, start light, two or more days a week\n\nSo who is the strongest? Watch till the end 👀\nSend this to your favourite locker room philosopher 📩\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#gymtips #dumbbellworkout #strengthtraining #beginnerfitness #romaniandeadlift",
+  "hook": "I am only the second strongest in my family, mortal.",
+  "jokes": [
+   "never wipe your bench, little locker room philosopher",
+   "no, it's not my grandma",
+   "my aunt has held up a roof for two thousand years, and she talks less than you"
+  ],
+  "poses": [
+   "t_dl_low",
+   "t_row_up",
+   "t_press_up"
+  ],
+  "dance": [
+   "rave",
+   "twist",
+   "march",
+   "pecs"
+  ],
+  "cliffhanger": "promise",
+  "cta": "send",
+  "qa": "PASS",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  },
+  "note": "Voice with extra breaths (voicecheck.py pause @She 0.5, cta 0.3, three 0.3). If it is ever rendered again, record, add the breaths, then run voicecheck."
+ }
+]
