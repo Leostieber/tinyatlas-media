@@ -1,7 +1,7 @@
 """Sound for the 3D reels (narration v2): calm cinematic bed + effects that sit exactly on the picture. Everything is synthesised.
 usage: python3 sound3.py TIMELINE SCRIPT MUSIC_OUT SFX_OUT
 script: "music": {"bpm": 92, "key": 50, "mood": "wonder"|"deep"|"playful", "drop": "here"}      drop = cue where the full arrangement starts
-        "sfx": [{"at": "dot", "fx": "drip", "gain": 1.0}, …]       fx: drip, bubble, whoosh, swell, boom, tick, pop, chime, drain, rise, step
+        "sfx": [{"at": "dot", "fx": "drip", "gain": 1.0}, …]       fx: drip, bubble, whoosh, swell, boom, tick, pop, chime, drain, rise, step, shatter
 Camera moves ("shot" keys) get a soft whoosh by themselves, big numbers and measures a small tick."""
 import json, re, sys
 import numpy as np
@@ -81,6 +81,7 @@ def fx(name):
     if name == 'tick': t = T(.05); return np.sin(2 * np.pi * 2100 * t) * env(len(t), .0008, .008) * .35
     if name == 'pop': t = T(.12); return np.sin(2 * np.pi * np.cumsum(320 + 420 * t / .12) / SR) * env(len(t), .003, .03) * .5
     if name == 'step': t = T(.10); return (np.sin(2 * np.pi * np.cumsum(170 - 500 * t) / SR) * env(len(t), .002, .025) + flt(rng.standard_normal(len(t)), 1500) * env(len(t), .001, .01) * .3) * .6
+    if name == 'shatter': t = T(1.3); n = flt(rng.standard_normal(len(t)), [2500, 9000], 'band') * env(len(t), .001, .06) * .9; return n + sum(np.sin(2 * np.pi * f * np.maximum(0, t - d)) * (t >= d) * np.exp(-np.maximum(0, t - d) / .07) * .10 for f, d in zip(rng.uniform(2600, 7200, 26), np.sort(rng.exponential(.16, 26))))      # glass on marble
     if name == 'chime': t = T(1.8); return sum(np.sin(2 * np.pi * hz(m) * t) * env(len(t), .004 + k * .03, .5) for k, m in enumerate((84, 88, 91, 96))) * .10
     if name == 'rise': t = T(1.4); return flt(rng.standard_normal(len(t)), [500, 5000], 'band') * (t / 1.4) ** 2.5 * .4
     raise SystemExit(f'unknown sound effect: {name}')
