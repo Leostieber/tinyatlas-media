@@ -236,6 +236,9 @@ P.n_dog = { pelvis: [-50, 77], torso: 129, flex: -10, gaze: 158, legs: { both: {
 P.n_dogstep = { pelvis: [-30, 74], torso: 116, flex: 18, gaze: 120, legs: { near: { at: [-6, 15], yaw: 8, raise: 6 }, far: { at: [-101, 13], yaw: 4, raise: 34 } }, arms: P.n_dog.arms };
 P.n_fold = { pelvis: [-9, 88], torso: 104, flex: 52, gaze: 120, legs: hf(), arms: { both: { hand: [26, 30, 16], pole: [-0.6, 0.2, 0.8], fingers: [0.3, -1, 0], palm: [-0.6, 0, -0.6], grip: 0.1 } } };
 // on the block behind him (props {block:{x:-38}}): sit, point, laugh, offer, ankle on the knee, twist, reach
+P.n_cush = { ...P.g_stand, torso: -2, gaze: 2, arms: { both: { hand: [33, 118, 25], pole: [-0.4, -1, 0.6], fingers: [0.8, 0.25, -0.35], palm: [-0.1, 0.1, -1], grip: 0.25 } } };
+P.n_throw = { ...P.g_stand, pelvis: [1, 94], torso: -5, flex: -8, gaze: -30, arms: { both: { hand: [22, 176, 27], pole: [0.2, -1, 0.7], fingers: [0.1, 1, 0.05], palm: [0, 0.3, -1], grip: 0.05 } } };
+P.n_thumb = { ...P.g_stand, torso: 2, gaze: 2, arms: { near: { hand: [-6, 142, 42], pole: [0.3, -1, 0.6], fingers: [-0.85, 0.45, 0.1], palm: [0, -0.3, -1], grip: 1.1, point: 1 }, far: hip } };
 const sit38 = { pelvis: [-38, 57.3], torso: 0, flex: 0, legs: bseat }, lap38 = { hand: [-12, 68.5, 16], pole: [-1, -0.2, 0.6], fingers: [1, -0.25, 0], palm: [0, -1, 0], grip: 0.25 };
 P.n_sit = { ...sit38, torso: 2, arms: { both: lap38 } };
 P.n_plop = { ...sit38, torso: 14, flex: 24, gaze: 6, headFwd: 3, arms: { both: { ...lap38, hand: [-6, 67, 15] } } };

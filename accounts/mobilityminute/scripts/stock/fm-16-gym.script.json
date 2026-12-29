@@ -44,9 +44,14 @@
  "title_until": "you-0.25",
  "sfx": [
   {
-   "at": "wipe-0.2",
+   "at": "second",
    "fx": "pop",
    "gain": 0.5
+  },
+  {
+   "at": "bench",
+   "fx": "pop",
+   "gain": 0.4
   },
   {
    "at": "phil-0.4",
@@ -79,13 +84,18 @@
    "gain": 0.6
   },
   {
+   "at": "gran",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
    "at": "over",
    "fx": "whoosh",
    "gain": 0.3
   },
   {
    "at": "aunt-0.1",
-   "fx": "pop",
+   "fx": "chime",
    "gain": 0.5
   },
   {
@@ -102,29 +112,24 @@
  "beats": [
   {
    "id": "hook",
-   "say": "The gym is a {temple}temple, mortal. So {wipe}wipe your bench!",
+   "say": "I am only the {second}second strongest in my family, mortal.",
    "emph": [
-    "temple",
-    "wipe",
-    "bench"
+    "only",
+    "second",
+    "strongest",
+    "family"
    ],
    "show": {
-    "pose": "f_hips",
+    "pose": "f_flex",
     "steps": [
      {
-      "to": "d_scold",
-      "go": "wipe-0.45",
-      "dur": 0.6
+      "to": "b_shrug",
+      "go": "second+0.2",
+      "dur": 0.7
      }
     ],
     "look": "cam",
-    "face": "angry",
-    "faces": [
-     {
-      "go": "you-0.3",
-      "face": "happy"
-     }
-    ],
+    "face": "happy",
     "props": {
      "temple": {},
      "plinth": {},
@@ -169,7 +174,7 @@
        126,
        0
       ],
-      "span": 118,
+      "span": 122,
       "az": 57,
       "el": 1,
       "cy": 1000,
@@ -183,9 +188,11 @@
   },
   {
    "id": "you",
-   "say": "And talk {less}less, you little locker room {phil}philosopher! {ha}Ha ha ha! <laugh> But don't {worry}worry, I'll {help}help you.",
+   "say": "And you never wipe your {bench}bench, you little locker room {phil}philosopher! {ha}Ha ha ha! <laugh> But don't {worry}worry, I'll {help}help you.",
    "emph": [
-    "less",
+    "never",
+    "wipe",
+    "bench",
     "locker",
     "philosopher",
     "help"
@@ -193,8 +200,13 @@
    "show": {
     "steps": [
      {
+      "to": "d_scold",
+      "go": "you-0.1",
+      "dur": 0.65
+     },
+     {
       "to": "f_point",
-      "go": "less-0.5",
+      "go": "bench+0.2",
       "dur": 0.6
      },
      {
@@ -361,12 +373,14 @@
   },
   {
    "id": "two",
-   "say": "Next, stay {low}low, and pull your {elbows}elbows to your hips. Ten {again}again.",
+   "say": "Next, stay {low}low, and pull your {elbows}elbows to your hips. Ten {again}again. And no, it's not my {gran}grandma.",
    "emph": [
     "low",
     "elbows",
     "hips",
-    "Ten"
+    "Ten",
+    "not",
+    "grandma"
    ],
    "show": {
     "db": true,
@@ -390,9 +404,16 @@
       "to": "t_row_up",
       "go": "again-0.4",
       "dur": 0.7
+     },
+     {
+      "to": "n_dltop",
+      "go": "gran-1.0",
+      "dur": 0.9
      }
     ],
-    "look": 0,
+    "look": "cam",
+    "look_go": "gran-1.0",
+    "face": "happy",
     "cam": {
      "l": [
       0,
@@ -423,6 +444,21 @@
       "push": 0.08,
       "go": "elbows-0.35",
       "cut": true
+     },
+     {
+      "l": [
+       4,
+       138,
+       0
+      ],
+      "span": 80,
+      "az": 58,
+      "el": 1,
+      "cy": 950,
+      "drift": 5,
+      "push": 0.08,
+      "go": "gran-0.7",
+      "cut": true
      }
     ],
     "focus": [
@@ -430,6 +466,7 @@
      "upperBack"
     ],
     "ramp": "elbows-0.1",
+    "focus_off": "gran-1.0",
     "cue": [
      {
       "n": 2,
@@ -446,7 +483,8 @@
       "at": "elbow",
       "x": 300,
       "y": 500,
-      "go": "again-0.4"
+      "go": "again-0.4",
+      "until": "gran-0.75"
      }
     ]
    },
@@ -454,12 +492,13 @@
   },
   {
    "id": "three",
-   "say": "And last, press the weights {over}over your head. Ribs {down}down. My {aunt}aunt has held up a roof for two thousand {years}years. And she talks less than {yoo}you! {haha}Ha ha ha! <laugh>",
+   "say": "And last, press the weights {over}over your head. Ribs {down}down. The strongest is my {aunt}aunt. She has held up a roof for two thousand {years}years. And she talks less than {yoo}you! {haha}Ha ha ha! <laugh>",
    "emph": [
     "press",
     "over",
     "Ribs",
     "down",
+    "strongest",
     "aunt",
     "roof",
     "less",
@@ -467,16 +506,12 @@
    ],
    "show": {
     "db": true,
+    "camcut": true,
     "steps": [
      {
-      "to": "n_dltop",
-      "go": "three-0.35",
-      "dur": 0.7
-     },
-     {
       "to": "t_press",
-      "go": "three+0.2",
-      "dur": 0.7
+      "go": "three+0.1",
+      "dur": 0.8
      },
      {
       "to": "t_press_up",
@@ -490,7 +525,7 @@
      },
      {
       "to": "t_press_up",
-      "go": "aunt-0.1",
+      "go": "aunt-0.3",
       "dur": 0.8
      }
     ],
@@ -508,9 +543,7 @@
      "el": 2,
      "cy": 960,
      "drift": 8,
-     "push": 0.06,
-     "go": "three-0.3",
-     "dur": 1.1
+     "push": 0.06
     },
     "cams": [
      {
@@ -525,7 +558,7 @@
       "cy": 960,
       "drift": 6,
       "push": 0.08,
-      "go": "aunt-0.15",
+      "go": "aunt-0.5",
       "cut": true
      },
      {
@@ -552,15 +585,6 @@
     "cue": [
      {
       "n": 3,
-      "text": "RIBS DOWN",
-      "at": "ribs",
-      "x": 780,
-      "y": 1090,
-      "go": "down",
-      "until": "aunt-0.15"
-     },
-     {
-      "n": 3,
       "text": "PRESS UP",
       "at": [
        4,
@@ -571,6 +595,15 @@
       "y": 520,
       "go": "over",
       "until": "down-0.1"
+     },
+     {
+      "n": 3,
+      "text": "RIBS DOWN",
+      "at": "ribs",
+      "x": 780,
+      "y": 1090,
+      "go": "down",
+      "until": "aunt-0.55"
      }
     ]
    },
@@ -578,13 +611,11 @@
   },
   {
    "id": "cta",
-   "say": "Three {sets}sets of ten. I'm {name}Flexus Maximus. Stay {flex}strong, mortal.",
+   "say": "Three {sets}sets of ten. Stay {flex}strong, mortal.",
    "emph": [
     "Three",
     "sets",
     "ten",
-    "Flexus",
-    "Maximus",
     "strong"
    ],
    "show": {
@@ -778,12 +809,12 @@
     "big": {
      "text": "3 × 10",
      "go": "cta-0.05",
-     "until": "name-0.1",
+     "until": "flex-0.3",
      "y": 470,
      "size": 160
     }
    }
   }
  ],
- "notes": "Dumbbell Romanian deadlift (hinge), bent-over row, overhead press: 2-3 sets of 10, light start, two or more days a week (ACSM position stand 2026, PMC12965823)."
+ "notes": "Dumbbell Romanian deadlift (hinge), bent-over row, overhead press: 2-3 sets of 10, light start, two or more days a week (ACSM position stand 2026, PMC12965823). Cliffhanger (c), promise."
 }

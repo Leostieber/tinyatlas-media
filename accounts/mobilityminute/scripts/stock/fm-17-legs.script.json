@@ -64,9 +64,9 @@
    "gain": 0.6
   },
   {
-   "at": "wob-0.1",
+   "at": "flam",
    "fx": "pop",
-   "gain": 0.6
+   "gain": 0.5
   },
   {
    "at": "heel+0.5",
@@ -77,6 +77,11 @@
    "at": "h2",
    "fx": "tick",
    "gain": 0.6
+  },
+  {
+   "at": "answer",
+   "fx": "chime",
+   "gain": 0.4
   },
   {
    "at": "back+0.3",
@@ -91,6 +96,11 @@
   {
    "at": "h3",
    "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "sofa-0.05",
+   "fx": "pop",
    "gain": 0.6
   }
  ],
@@ -171,6 +181,7 @@
     "help"
    ],
    "show": {
+    "focus": {},
     "steps": [
      {
       "to": "f_point",
@@ -193,7 +204,6 @@
       "dur": 0.7
      }
     ],
-    "focus": {},
     "look": "cam",
     "face": "happy",
     "laugh": "ha-0.05",
@@ -248,13 +258,12 @@
   },
   {
    "id": "one",
-   "say": "First, grab your {ankle}ankle, and point your {knee}knee at the floor. {h1}Hold for thirty seconds. Stop {wob}wobbling! A {flam}flamingo does this in its {sleep}sleep! {haha}Ha ha ha! <laugh>",
+   "say": "First, grab your {ankle}ankle, and point your {knee}knee down. {h1}Hold for thirty seconds. A {flam}flamingo does this in its {sleep}sleep!",
    "emph": [
     "ankle",
     "knee",
     "Hold",
     "thirty",
-    "wobbling",
     "flamingo",
     "sleep"
    ],
@@ -277,9 +286,9 @@
      }
     ],
     "look": "cam",
-    "look_go": "wob-0.3",
+    "look_go": "flam-0.4",
     "face": "happy",
-    "laugh": "haha-0.05",
+    "laugh": "sleep+0.35",
     "cam": {
      "l": [
       4,
@@ -314,16 +323,16 @@
      {
       "l": [
        4,
-       134,
+       128,
        0
       ],
-      "span": 84,
-      "az": 56,
+      "span": 96,
+      "az": 54,
       "el": 1,
       "cy": 940,
       "drift": 6,
       "push": 0.08,
-      "go": "wob-0.15",
+      "go": "flam-0.25",
       "cut": true
      },
      {
@@ -338,7 +347,7 @@
       "cy": 960,
       "drift": 4,
       "push": 0.08,
-      "go": "sleep-0.6",
+      "go": "sleep-0.5",
       "cut": true
      }
     ],
@@ -353,7 +362,7 @@
      "x": 700,
      "y": 1230,
      "go": "knee",
-     "until": "wob-0.2"
+     "until": "flam-0.3"
     },
     "timer": {
      "secs": 30,
@@ -363,18 +372,20 @@
      "go": "h1"
     }
    },
-   "pause_after": 0.45
+   "pause_after": 0.75
   },
   {
    "id": "two",
-   "say": "Next, put your {heel}heel on a step. Keep your back {flat}flat, lean {lean}forward, and {h2}hold for thirty seconds.",
+   "say": "Next, put your {heel}heel on a step. Back {flat}flat, lean {lean}forward, and {h2}hold for thirty seconds. The {answer}answer? Soon.",
    "emph": [
     "heel",
     "step",
     "flat",
     "forward",
     "hold",
-    "thirty"
+    "thirty",
+    "answer",
+    "Soon"
    ],
    "show": {
     "steps": [
@@ -404,7 +415,9 @@
       "dur": 1.05
      }
     ],
-    "look": 0,
+    "look": "cam",
+    "look_go": "answer-0.35",
+    "face": "happy",
     "cam": {
      "l": [
       24,
@@ -420,6 +433,23 @@
      "go": "two-0.4",
      "dur": 1.1
     },
+    "cams": [
+     {
+      "l": [
+       20,
+       128,
+       0
+      ],
+      "span": 78,
+      "az": 44,
+      "el": 1,
+      "cy": 950,
+      "drift": 5,
+      "push": 0.08,
+      "go": "answer-0.2",
+      "cut": true
+     }
+    ],
     "focus": [
      "near:hamstring"
     ],
@@ -434,29 +464,36 @@
      ],
      "x": 300,
      "y": 540,
-     "go": "flat"
+     "go": "flat",
+     "until": "answer-0.25"
     },
     "timer": {
      "secs": 30,
      "label": "EACH SIDE",
      "x": 868,
      "y": 640,
-     "go": "h2"
+     "go": "h2",
+     "until": "answer-0.4"
     }
    },
    "pause_after": 0.55
   },
   {
    "id": "three",
-   "say": "And last, take one foot {back}back, press the {hdown}heel down, and {h3}hold for thirty seconds.",
+   "say": "And last, take one foot {back}back, press the {hdown}heel down, and {h3}hold for thirty seconds. Why do {yo}yours feel older? You own a {sofa}sofa! {haha}Ha ha ha! <laugh>",
    "emph": [
     "back",
     "heel",
     "down",
     "hold",
-    "thirty"
+    "thirty",
+    "Why",
+    "yours",
+    "older",
+    "sofa"
    ],
    "show": {
+    "camcut": true,
     "steps": [
      {
       "to": "j_heel",
@@ -486,6 +523,8 @@
     ],
     "look": "cam",
     "look_go": "h3",
+    "face": "happy",
+    "laugh": "haha-0.05",
     "cam": {
      "l": [
       -6,
@@ -498,8 +537,6 @@
      "cy": 950,
      "drift": 8,
      "push": 0.05,
-     "go": "three-0.2",
-     "dur": 1.1,
      "to": {
       "l": [
        -18,
@@ -512,6 +549,38 @@
       "dur": 1.2
      }
     },
+    "cams": [
+     {
+      "l": [
+       4,
+       128,
+       0
+      ],
+      "span": 90,
+      "az": 50,
+      "el": 1,
+      "cy": 950,
+      "drift": 6,
+      "push": 0.08,
+      "go": "yo-0.75",
+      "cut": true
+     },
+     {
+      "l": [
+       6,
+       142,
+       0
+      ],
+      "span": 54,
+      "az": 58,
+      "el": 0,
+      "cy": 960,
+      "drift": 4,
+      "push": 0.08,
+      "go": "sofa-0.55",
+      "cut": true
+     }
+    ],
     "focus": [
      "near:calf"
     ],
@@ -522,7 +591,8 @@
      "at": "heel",
      "x": 300,
      "y": 1180,
-     "go": "hdown"
+     "go": "hdown",
+     "until": "yo-0.8"
     },
     "timer": {
      "secs": 30,
@@ -532,14 +602,14 @@
      "go": "h3"
     }
    },
-   "pause_after": 0.55
+   "pause_after": 0.45
   },
   {
    "id": "cta",
-   "say": "I'm {name}Flexus Maximus. Stay {flex}flexible, mortal.",
+   "say": "Now you {kn}know. Stay {flex}flexible, mortal.",
    "emph": [
-    "Flexus",
-    "Maximus",
+    "Now",
+    "know",
     "flexible"
    ],
    "show": {
@@ -711,5 +781,5 @@
    }
   }
  ],
- "notes": "Standing quadriceps stretch with support, standing hamstring stretch with the heel on a step and a flat back, standing calf stretch: 30 s per leg each."
+ "notes": "Standing quadriceps stretch with support, standing hamstring stretch with the heel on a step and a flat back, standing calf stretch: 30 s per leg each. Cliffhanger (c), question answered at the end."
 }
