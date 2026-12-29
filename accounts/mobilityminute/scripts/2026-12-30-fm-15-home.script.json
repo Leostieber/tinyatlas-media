@@ -64,11 +64,6 @@
    "gain": 0.7
   },
   {
-   "at": "up+0.4",
-   "fx": "step",
-   "gain": 0.5
-  },
-  {
    "at": "ten",
    "fx": "tick",
    "gain": 0.6

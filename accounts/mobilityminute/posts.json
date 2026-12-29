@@ -565,5 +565,48 @@
   "style": "Flexus Maximus v5 story",
   "approved": "Leo, 29 Dec 02:24 (decision card: 31 Dec 22:00)",
   "status": "scheduled"
+ },
+ {
+  "date": "2026-12-30",
+  "slug": "fm-15-home",
+  "slot": "17:30 training",
+  "format": "home training",
+  "title": "No gym? No problem. (reverse lunge, push-up, plank)",
+  "script": "accounts/mobilityminute/scripts/2026-12-30-fm-15-home.script.json",
+  "buffer_asset_id": "6b33280e38c905d7d84a5da8",
+  "buffer_post_id": "6b3328277cf40506c8709f36",
+  "dueAt": "2026-12-30T17:30:00+01:00",
+  "poses": [
+   "n_lunge",
+   "t_push_low",
+   "t_plank"
+  ],
+  "dance": [
+   "headbang",
+   "march",
+   "rave",
+   "pecs"
+  ],
+  "qa": "PASS",
+  "cta": "save",
+  "length_s": 44.6,
+  "thumbnail_ms": 3500,
+  "style": "Flexus Maximus v5 (temple)",
+  "hook": "I have never paid for a gym, mortal. Look at me.",
+  "jokes": [
+   "you only lift the remote, little pajama hero",
+   "the ruins next door are more stable than you",
+   "I'll wait. I'm a statue"
+  ],
+  "warm": "Keep your New Year goal! Missed a day? Start again.",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  },
+  "status": "scheduled"
  }
 ]
