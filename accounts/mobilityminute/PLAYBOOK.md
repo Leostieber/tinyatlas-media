@@ -85,6 +85,16 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 - `ready.json` and `posts.json` have the field `cliffhanger` (slow | frozen | promise | none): never the same kind twice in a row.
 - New places and poses: on the block behind him (`props {block:{x:-38}}`, poses `n_sit…`), floor flow (`n_four … n_dog … n_fold`), home training (`n_lunge`, `n_pdown → n_pstep → t_push`), dumbbells that lie on the floor and are picked up (`DBF`, `n_dbpick`, beat `db: true`), legs at the pillar (`n_pil`, `n_flam`, `n_calf`). For a joke on the floor use the raised head (`n_peek`, `n_plankup`), otherwise only the top of the head is seen.
 
+### Simple sessions (since the night of 30 Dec 2026): the normal case
+- **`tools/flexus_simple.py`** = one function per reel (`python3 tools/flexus_simple.py NAME`; shared parts from `flexus_night.py`). References: `rug` (floor, evening), `mouse` (desk, standing), `curls` (gym), `core` (home, on the back).
+- **Header** `move: {n, name, dose, dose_go}`: three progress bars, name of the exercise and its dose, big at the top for the whole beat. The reel must be copyable without sound from the header, one short `tip` at the body and the ring alone. The title ends at `one-0.4`, otherwise it lies on top of the header for some frames.
+- **Text about 70 words, 28–30 s**: hook ≤ 9 words (he is already moving into the exercise) → one + small question → two + small question → three + one short joke → one warm or useful line, dance (8 beats, two moves, `tail` 3.1). Titles form a series: "Long day? *Sit down.*" · "Strong core? *Lie down.*" · "Stiff upper back? *Stand up.*"
+- **Nobody stands around while he talks**: start the movement for the next exercise on the bridging sentence, not on its cue word.
+- **Pictures**: exercise large in the frame (standing `span` 108–125, floor 115–150), camera where the gold muscle is really visible (butterfly az 75, hamstring and glute of a lying figure az 10–20, triceps az 55–75). The shorts hide glute and inner thigh: add the hamstring or turn the camera.
+- **Floor**: `TF` = wider base (plinth `sv` 1.3), because the head of the lying figure is at x −95. Way down and up: `q_squat → q_sit → q_half → q_lie` and `q_rock → q_squat → g_stand`. Lying beats need `look: 0`. Feet can roll inwards (`roll: 82`, soles together).
+- New poses `q_…`: butterfly, forward fold, knee hug, bridge, dead bug, hollow hold, leg up, pretzel (figure four), one knee, arm across, elbow behind the head, wrist, curl, side raise, overhead triceps, hug the air, chest up, arms wide and turn.
+- A cue word must not have the name of a beat (`{two}`): it silently replaces the time of that beat.
+
 ## Who he is
 A marble statue that woke up after two thousand years: gold laurel, gold eyes, imperial purple shorts. Dry, proud, kind. Speaks in the first person, calls the viewer "mortal", jokes about
 being made of stone. Signs off with "Stay flexible, mortal." (stretching) or "Stay strong, mortal." (training). Never insults bodies, never shames. No copied character, no known dance choreography.
@@ -143,6 +153,8 @@ Only if that host is blocked: make a small copy (`ffmpeg -i IN -c:v libx264 -pre
 - Store it at once: script to `scripts/stock/`, video by direct upload to Buffer (`upload_asset` with `file`), **no post, no draft**. Entry in `ready.json`: slug, slot kind (desk / training / evening), script, buffer_asset_id, built, length_s, thumbnail_ms, caption, hook,
   jokes, poses, dance, qa. Push after every reel. The repetition rules count from the planned day, so check `ready.json` as well as `posts.json`.
 - Use it: `list_assets` must say `ready`, then `create_post` with the asset, move the entry to `posts.json`, push. Is the asset gone, render the script again (`make.sh`, the voice is deterministic, so the result is the same) and upload it again.
+- `planned_for` in an entry = finished for exactly this slot, but it could not be scheduled yet (channel disconnected or 10 posts already planned). These come first: schedule them as soon as it works. Is the slot over, use the reel for the next free slot of the same kind.
+- **Check the connection first** (`get_channel` → `isDisconnected`). While the channel is disconnected Buffer refuses new posts and planned ones fail with "lost the authorization": tell Leo at once (push), go on building, upload the videos anyway. Only he can reconnect it (Buffer → channel → Reconnect). Happened on 29 Dec 2026 in the evening, a day after the reconnect.
 - New feedback from Leo also counts for the stock: rebuild or throw out what no longer fits before it is scheduled.
 
 ## Nightly routine (scheduled task "Flexus Maximus Nachtschicht", every night)

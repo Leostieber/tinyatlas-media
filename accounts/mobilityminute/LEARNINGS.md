@@ -32,6 +32,10 @@ action comes after 30 s, when most are gone. → From tonight on every reel open
 What the strict look at the drafts found, although every check said PASS: jokes in a floor position showed only the top of his head (now he raises it), a faded gold muscle lit up again for a quarter of a second at the next beat, the thrown phone and the cushion must lie where they fell, a leg folded through its own hip,
 labels lay on the timer. Good ideas to repeat: a prop gag that crosses the reel (phone over the shoulder, cushion in slow motion lands on him in the downward dog), sitting down on "Don't get up", the boss behind you in the twist.
 
+**Night of 30 Dec (first simple sessions):** Leo's new direction (training first, small loops) became its own template: 28–30 s instead of 43 s, 70 words instead of 100, header with name, dose and progress. The Flexus reel of 28 Dec is now at 9.3 s average watch time (112 reach, 42 s long = 22 %), still no like, save or send.
+**Hypothesis for the simple sessions:** at 29 s they reach 9 s or more, that is over 30 % of the length, and the first saves appear, because the dose can be read. Compare from 3 Jan on: `kind: simple` against `gag` and `story` (watch time ÷ length, saves and sends ÷ reach). Under 500 reach per reel this is a hint, not proof.
+What the strict look found this time: in a long shot of a floor exercise he is tiny (camera closer), gold hidden under the shorts (camera angle), labels pointing into thin air after the arm had moved on, two seconds of standing around on a bridging sentence. The reel of 29 Dec 22:00 was never published: Buffer had lost the connection.
+
 ## Backlog of upgrades
 - New dance moves (kick, air guitar, wave) · a prop gag per week (amphora as a weight, pigeon on the shoulder) · Flexus gets a visitor (second character) · Second body type (female) · floor drills that the flat figure could not show (90/90, thread the needle, figure four) · hands with a real grip for wrist drills
 - Office scene with window light · ghost of the wrong pose behind the right one · real-time follow-along version (30 s) as an experiment · on-beat cuts with the music
