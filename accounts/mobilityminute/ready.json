@@ -271,5 +271,75 @@
   "built": "2026-12-30",
   "caption": "\"Lie down, mortal. That was the warm-up.\" 😴🏛️\n\n3 stretches lying down, no equipment:\n1️⃣ Leg up: hold it behind your thigh, a soft knee is fine\n2️⃣ The pretzel: ankle on your knee, pull it close 🥨\n3️⃣ One knee hug: the other leg stays long\n⏱️ 30 seconds each side\n\nSave this for your sofa evening 📌\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#stretching #eveningroutine #hipstretch #hamstringstretch #mobility",
   "qa": "PASS"
+ },
+ {
+  "slug": "fm-22-upperback",
+  "slot": "desk",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/stock/fm-22-upperback.script.json",
+  "buffer_asset_id": "6b347265b7bc0dfc3103fa83",
+  "length_s": 26.3,
+  "thumbnail_ms": 1000,
+  "title": "Stiff upper back? Stand up. (hug the air, chest up, arms wide and turn)",
+  "hook": "Your back looks like a question mark, mortal.",
+  "jokes": [
+   "Your back looks like a question mark",
+   "Mind your coffee!"
+  ],
+  "poses": [
+   "q_hugself",
+   "q_sky",
+   "q_tee"
+  ],
+  "dance": [
+   "rave",
+   "twist"
+  ],
+  "cliffhanger": "small loops",
+  "cta": "send",
+  "score": {
+   "hook": 5,
+   "clarity": 4,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 5
+  },
+  "built": "2026-12-30",
+  "caption": "\"Your back looks like a question mark, mortal.\" ❓🏛️\n\n3 moves for a stiff upper back, right next to your desk:\n1️⃣ Hug the air: arms forward, round your back. 30 seconds\n2️⃣ Chest up: hands behind your head, elbows wide. 30 seconds\n3️⃣ Arms wide, turn left and right, hips stay still. 10 slow turns\n\nAnd mind your coffee ☕\nSend this to a question mark 📩\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#deskstretch #upperback #posture #officestretch #mobility",
+  "qa": "PASS"
+ },
+ {
+  "slug": "fm-13-floor",
+  "slot": "evening",
+  "kind": "gag",
+  "script": "accounts/mobilityminute/scripts/2026-12-29-fm-13-floor.script.json",
+  "buffer_asset_id": "6b33303b38c905d7d84a6924",
+  "built": "2026-12-29",
+  "length_s": 43.4,
+  "thumbnail_ms": 2100,
+  "title": "Floor first, sofa later (cat-cow, child's pose, downward dog)",
+  "hook": "You have until this cushion lands, mortal.",
+  "jokes": [
+   "little cushion hugger",
+   "From here I can see under your sofa. When did you last clean it?",
+   "Perfect landing (cushion lands on him)"
+  ],
+  "poses": [
+   "n_cat",
+   "n_child",
+   "n_dog"
+  ],
+  "dance": [
+   "march",
+   "disco",
+   "headbang",
+   "pecs"
+  ],
+  "cliffhanger": "slow",
+  "cta": "comment",
+  "qa": "PASS",
+  "caption": "see Buffer post 6b33304ff01cea63a0d05dc5",
+  "note": "Was planned for 29 Dec 22:00, never published (channel disconnected). The failed post 6b33304ff01cea63a0d05dc5 still holds video and caption: give it a new time with edit_post (customScheduled) instead of creating another one. Gag reel: only on an evening without a story."
  }
 ]

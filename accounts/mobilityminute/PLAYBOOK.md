@@ -93,6 +93,8 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 - **Pictures**: exercise large in the frame (standing `span` 108–125, floor 115–150), camera where the gold muscle is really visible (butterfly az 75, hamstring and glute of a lying figure az 10–20, triceps az 55–75). The shorts hide glute and inner thigh: add the hamstring or turn the camera.
 - **Floor**: `TF` = wider base (plinth `sv` 1.3), because the head of the lying figure is at x −95. Way down and up: `q_squat → q_sit → q_half → q_lie` and `q_rock → q_squat → g_stand`. Lying beats need `look: 0`. Feet can roll inwards (`roll: 82`, soles together).
 - New poses `q_…`: butterfly, forward fold, knee hug, bridge, dead bug, hollow hold, leg up, pretzel (figure four), one knee, arm across, elbow behind the head, wrist, curl, side raise, overhead triceps, hug the air, chest up, arms wide and turn.
+- Arms that sweep in a circle (arms wide and turn): give angles (`sh`, `out`), not hand positions, otherwise the elbows fold on the way.
+- A night on 2 cores: about 15–20 minutes per simple reel. Corrections are cheap: only changed frames are rendered again (`make.sh … all`), so look strictly and fix it.
 - A cue word must not have the name of a beat (`{two}`): it silently replaces the time of that beat.
 
 ## Who he is

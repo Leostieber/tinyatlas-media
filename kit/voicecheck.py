@@ -11,7 +11,7 @@ if len(sys.argv) > 4 and sys.argv[3] == 'pause':
             if isinstance(o.get(q), (int, float)) and o[q] > at: o[q] = round(o[q] + d, 3)
     for b in tl['beats']:
         sh(b); [sh(w) for w in b['words']]
-    tl['cues'] = {c: round(t + d, 3) if t > at else t for c, t in tl['cues'].items()}; tl['duration'] = round(tl['duration'] + d, 3); tl['frames'] = int(round(tl['duration'] * tl['fps'])) + 1 if tl['frames'] > round((tl['duration'] - d) * tl['fps']) else int(round(tl['duration'] * tl['fps'])); json.dump(tl, open(p + '.timeline.json', 'w'), indent=1, ensure_ascii=False); print(f'{d} s of silence in front of {beat}, now {tl["duration"]} s')
+    tl['cues'] = {c: round(t + d, 3) if t > at else t for c, t in tl['cues'].items()}; tl['duration'] = round(tl['duration'] + d, 3); tl['frames'] = int(round(tl['duration'] * tl['fps'])); json.dump(tl, open(p + '.timeline.json', 'w'), indent=1, ensure_ascii=False); print(f'{d} s of silence in front of {beat}, now {tl["duration"]} s')
 src = open(os.path.join(KIT, 'qa3.py')).read().split('\n'); out = []
 for l in src:
     if l.startswith('dur = float('): out.append("dur = tl['duration']; top = sc.get('max_length') or 38; check(14 <= dur <= top, f'length {dur:.1f} s (14–{top})')"); continue

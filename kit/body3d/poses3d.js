@@ -321,8 +321,8 @@ P.q_ohl = { ...P.f_stand, torso: 0, flex: -2, gaze: 4, arms: { both: { hand: [-2
 // upper back at the desk: hug and round · hands behind the head, chest to the sky · hands on the shoulders, turn
 P.q_hugself = { ...P.g_stand, pelvis: [-3, 93], torso: 8, flex: 46, headFwd: 3, gaze: 40, protract: 5, arms: { near: { hand: [33, 122, -4], pole: [0, 0.1, 1], fingers: [0.2, 0.1, -1], palm: [-1, 0, 0], grip: 0.5 }, far: { hand: [36, 121, -2], pole: [0, 0.1, 1], fingers: [0.2, 0.1, -1], palm: [-1, 0, 0], grip: 0.5 } } };
 P.q_sky = { ...P.g_stand, torso: -5, flex: -30, protract: -3, gaze: -26, arms: { both: { hand: [-14, 157, 10], pole: [-0.35, 0.15, 1], fingers: [-0.2, 0.35, -1], palm: [1, 0.1, 0], grip: 0.3 } } };
-const tee = d => { const a = d * Math.PI / 180, x = 78 * Math.sin(a), z = 78 * Math.cos(a), f = k => ({ hand: [k * x, 139, z], pole: [-0.3 * k, -1, 0], fingers: [k * Math.sin(a), 0, Math.cos(a)], palm: [0, -1, 0], grip: 0.05 }); return { ...P.g_stand, twist: d, gaze: 0, arms: { near: f(1), far: f(-1) } }; };
-P.q_tee = tee(0); P.q_teeL = tee(48); P.q_teeR = tee(-48);
+const tee = d => { const a = d * Math.PI / 180, o = 90 - Math.abs(d), f = k => ({ sh: 90 * (k * d >= 0 ? 1 : -1), el: 0, out: o, outF: o, fingers: [k * Math.sin(a), 0.02, Math.cos(a)], palm: [0, -1, 0], grip: 0.05 }); return { ...P.g_stand, twist: d, gaze: 0, arms: { near: f(1), far: f(-1) } }; };      // angles, not hand positions: the arms sweep like a propeller and stay straight
+P.q_tee = tee(0); P.q_teeL = tee(52); P.q_teeR = tee(-52);
 // ---- carved relief at the end of a reel: "frieze": ["j_quad", "j_hinge", "j_calf"] (figure3d.js places the three on their panels). dx = shift to the middle, col/block = x of the prop in pose coordinates
 P.RELIEF = {
   f_lunge: { dx: 4, focus: ['near:quad'] }, g_lunge: { dx: 14, focus: ['near:quad'] }, g_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_side: { dx: 0, ry: -62, focus: { 'near:lats': 1, 'near:obliques': 0.8 } },
