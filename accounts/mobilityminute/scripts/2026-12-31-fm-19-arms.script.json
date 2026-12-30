@@ -378,12 +378,17 @@
      {
       "to": "g_stand",
       "go": "three-0.35",
-      "dur": 0.7
+      "dur": 0.6
+     },
+     {
+      "to": "i_down",
+      "go": "mouse-0.5",
+      "dur": 0.6
      },
      {
       "to": "q_arm",
       "go": "straight-0.45",
-      "dur": 0.7
+      "dur": 0.75
      },
      {
       "to": "q_wrist",

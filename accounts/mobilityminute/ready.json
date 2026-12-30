@@ -39,6 +39,45 @@
   "note": "Finished for 30 Dec 22:00, but Buffer refused the post (channel disconnected since 29 Dec evening). Schedule it as soon as the channel is connected again."
  },
  {
+  "slug": "fm-19-arms",
+  "slot": "desk",
+  "kind": "simple",
+  "planned_for": "2026-12-31T13:00:00+01:00",
+  "script": "accounts/mobilityminute/scripts/2026-12-31-fm-19-arms.script.json",
+  "buffer_asset_id": "6b34602dc0386f9d132e111a",
+  "length_s": 28.1,
+  "thumbnail_ms": 5200,
+  "title": "Desk arms? Stretch these. (arm across, elbow up, fingers back)",
+  "hook": "Your arms typed all day, mortal. Pay them back.",
+  "jokes": [
+   "Now that hand can like this video."
+  ],
+  "warm": "Keep this up next year.",
+  "poses": [
+   "q_cross",
+   "q_tri",
+   "q_wrist"
+  ],
+  "dance": [
+   "roof",
+   "march"
+  ],
+  "cliffhanger": "small loops",
+  "cta": "send",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  },
+  "note": "Finished for 31 Dec 13:00, waiting for the channel to be connected again.",
+  "built": "2026-12-30",
+  "caption": "\"Your arms typed all day, mortal. Pay them back.\" ⌨️🏛️\n\n3 stretches for desk arms, no equipment:\n1️⃣ Arm across: pull it over your chest, shoulder down\n2️⃣ Elbow up: hand behind your head, gentle push back\n3️⃣ Fingers back: arm straight, palm forward, pull gently\n⏱️ 30 seconds each side\n\nKeep this up next year 🤍\nSend this to someone who types all day 📩\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#deskstretch #officestretch #stretching #mobility #wriststretch",
+  "qa": "PASS"
+ },
+ {
   "slug": "fm-16-gym",
   "slot": "training (gym)",
   "script": "accounts/mobilityminute/scripts/stock/fm-16-gym.script.json",
@@ -76,7 +115,8 @@
    "sound": 4,
    "send": 4
   },
-  "note": "Voice with extra breaths (voicecheck.py pause @She 0.5, cta 0.3, three 0.3). If it is ever rendered again, record, add the breaths, then run voicecheck."
+  "note": "Voice with extra breaths (voicecheck.py pause @She 0.5, cta 0.3, three 0.3). If it is ever rendered again, record, add the breaths, then run voicecheck.",
+  "kind": "gag"
  },
  {
   "slug": "fm-17-legs",
@@ -116,6 +156,7 @@
    "sound": 4,
    "send": 4
   },
-  "note": "Do not post right after fm-16-gym (same kind of cliffhanger). The timeline was cut by 0.12 s to stay under 45 s."
+  "note": "Do not post right after fm-16-gym (same kind of cliffhanger). The timeline was cut by 0.12 s to stay under 45 s.",
+  "kind": "gag"
  }
 ]
