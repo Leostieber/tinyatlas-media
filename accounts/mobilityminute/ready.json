@@ -197,5 +197,41 @@
   },
   "note": "Do not post right after fm-16-gym (same kind of cliffhanger). The timeline was cut by 0.12 s to stay under 45 s.",
   "kind": "gag"
+ },
+ {
+  "slug": "fm-21-core",
+  "slot": "training (home)",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/stock/fm-21-core.script.json",
+  "buffer_asset_id": "6b346932b7bc0dfc3103ec95",
+  "length_s": 30.5,
+  "thumbnail_ms": 1300,
+  "title": "Strong core? Lie down. (hips up, dead bug, hollow hold)",
+  "hook": "Train your core lying down, mortal. I'm serious.",
+  "jokes": [
+   "You look like a beetle. Perfect."
+  ],
+  "poses": [
+   "q_bridge",
+   "q_bug1",
+   "q_hollow"
+  ],
+  "dance": [
+   "march",
+   "disco"
+  ],
+  "cliffhanger": "small loops",
+  "cta": "save",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  },
+  "built": "2026-12-30",
+  "caption": "\"Train your core lying down, mortal. I'm serious.\" 🪲🏛️\n\n3 moves on your back, no equipment:\n1️⃣ Hips up: feet flat, squeeze at the top. 10 reps\n2️⃣ Dead bug: one arm and the other leg down, back stays on the floor. 5 each side, slowly\n3️⃣ Hollow hold: shoulders up, legs long. 20 seconds (too hard? Bend your knees)\n⏱️ 3 rounds, two or more days a week\n\nSave this for a lazy day 📌\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#coreworkout #homeworkout #deadbug #glutebridge #beginnerfitness",
+  "qa": "PASS"
  }
 ]

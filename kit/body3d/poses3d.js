@@ -305,7 +305,7 @@ P.q_four = { ...P.q_lie, pelvis: [-36, 14.6], flex: 12, gaze: -74, legs: { far: 
 P.q_one = { ...P.q_lie, pelvis: [-36, 14.5], flex: 10, gaze: -74, legs: { near: P.q_hug.legs.both, far: { ankle: [48, 10.5, 10.5], toes: 78, yaw: 4, pole: [0.1, 1, 0] } }, arms: P.q_hug.arms };
 P.q_ham0 = { ...P.q_lie, legs: { near: { knee: [-52, 54, 11], shin: 84, toes: 80 }, far: P.q_ham.legs.far }, gaze: -76, arms: { both: { hand: [-51, 48, 8], pole: [-0.3, 0, 1], fingers: [0.5, 0.2, -1], palm: [-1, 0, -0.2], grip: 0.8 } } };
 P.q_four0 = { ...P.q_lie, legs: { far: { at: [8, 13], yaw: 8, pole: [1, 0.35, 0.2] }, near: { ankle: [-7, 58, -8], toes: 40, yaw: -60, pole: [0.25, 0.3, 1] } }, arms: { both: { hand: [-34, 24, 24], pole: [-0.4, 0.2, 1], fingers: [1, 0.2, -0.2], palm: [0, -1, 0], grip: 0.1 } } };
-P.q_hollow2 = { ...P.q_hollow, legs: { both: { knee: [-6, 47, 9], shin: 88, toes: 70 } } };
+P.q_hollow2 = { ...P.q_hollow, legs: { both: { knee: [-22, 56, 9], shin: 62, toes: 40 } } };
 // desk: arm across the chest · elbow behind the head · wrist
 P.q_cross = { ...P.g_stand, torso: -1, flex: -4, twist: -4, arms: { near: { hand: [27, 133, -25], pole: [0.4, -0.6, 0.6], fingers: [0.35, 0, -1], palm: [-0.3, -1, 0], grip: 0.1 }, far: { hand: [25, 124, -5], pole: [0.1, -1, 0.7], fingers: [-0.05, 1, -0.15], palm: [-1, 0.1, 0], grip: 0.35 } } };
 P.q_tri = { ...P.g_stand, torso: -1, flex: -6, gaze: 2, arms: { near: { hand: [-15, 146, 8], pole: [0.25, 1, 0.45], fingers: [-0.1, -1, -0.15], palm: [1, 0, 0], grip: 0.1 }, far: { hand: [-2, 171, -11], pole: [-0.3, 0.6, 1], fingers: [-0.2, 0.2, -1], palm: [0, -1, 0], grip: 0.7 } } };

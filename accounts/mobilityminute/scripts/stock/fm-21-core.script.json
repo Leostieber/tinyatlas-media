@@ -325,17 +325,17 @@
      },
      {
       "to": "q_table",
-      "go": "leg+0.4",
-      "dur": 0.6
+      "go": "leg+0.3",
+      "dur": 0.55
      },
      {
       "to": "q_bug2",
-      "go": "slow-0.1",
+      "go": "slow-0.3",
       "dur": 0.9
      },
      {
       "to": "q_table",
-      "go": "beetle-0.6",
+      "go": "beetle-0.35",
       "dur": 0.7
      }
     ],
