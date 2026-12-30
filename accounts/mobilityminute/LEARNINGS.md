@@ -36,6 +36,9 @@ labels lay on the timer. Good ideas to repeat: a prop gag that crosses the reel 
 **Hypothesis for the simple sessions:** at 29 s they reach 9 s or more, that is over 30 % of the length, and the first saves appear, because the dose can be read. Compare from 3 Jan on: `kind: simple` against `gag` and `story` (watch time ÷ length, saves and sends ÷ reach). Under 500 reach per reel this is a hint, not proof.
 What the strict look found this time: in a long shot of a floor exercise he is tiny (camera closer), gold hidden under the shorts (camera angle), labels pointing into thin air after the arm had moved on, two seconds of standing around on a bridging sentence. The reel of 29 Dec 22:00 was never published: Buffer had lost the connection.
 
+**Numbers of 29 Dec (read on 30 Dec 12:30, less than a day old):** pull-up reel (17:30, training) 1193 reach, 11.5 s watched = 30 % of 38 s, 50 likes, 21 sends, 8 saves; phone neck (13:00) 215 reach, 12.2 s = 30 % of 40 s, 10 likes, 1 send, 3 saves; introduction story (9:00) 132 reach, 8.9 s = 22 % of 41 s, 4 likes, no send or save.
+Both exercise reels were watched longer than the story, and the training reel is the first one that travelled. One day and one reel each, so a hint, not proof, but it points the same way as Leo's "more training, less story". The bar for the simple sessions (28–30 s) is therefore 30 % and more, not 9 s.
+
 ## Backlog of upgrades
 - New dance moves (kick, air guitar, wave) · a prop gag per week (amphora as a weight, pigeon on the shoulder) · Flexus gets a visitor (second character) · Second body type (female) · floor drills that the flat figure could not show (90/90, thread the needle, figure four) · hands with a real grip for wrist drills
 - Office scene with window light · ghost of the wrong pose behind the right one · real-time follow-along version (30 s) as an experiment · on-beat cuts with the music

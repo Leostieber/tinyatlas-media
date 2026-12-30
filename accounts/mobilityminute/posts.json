@@ -238,7 +238,16 @@
    "A potato falls slower than you"
   ],
   "status": "sent",
-  "metrics_note": "No numbers from Instagram yet on 30 Dec 01:21 (Buffer refreshes once a day)."
+  "metrics": {
+   "as_of": "2026-12-30",
+   "views": 1338,
+   "reach": 1193,
+   "likes": 50,
+   "comments": 1,
+   "shares": 21,
+   "saves": 8,
+   "avg_watch_s": 11.54
+  }
  },
  {
   "date": "2026-12-30",
@@ -378,8 +387,17 @@
   "style": "Flexus Maximus v5 story",
   "approved": "Leo, 28 Dec 22:57 (decision card)",
   "status": "sent",
-  "metrics_note": "No numbers from Instagram yet on 30 Dec 01:21 (Buffer refreshes once a day).",
-  "kind": "story"
+  "kind": "story",
+  "metrics": {
+   "as_of": "2026-12-30",
+   "views": 146,
+   "reach": 132,
+   "likes": 4,
+   "comments": 1,
+   "shares": 0,
+   "saves": 0,
+   "avg_watch_s": 8.89
+  }
  },
  {
   "date": "2026-12-30",
@@ -506,7 +524,16 @@
   },
   "status": "sent",
   "cliffhanger": "none",
-  "metrics_note": "No numbers from Instagram yet on 30 Dec 01:21 (Buffer refreshes once a day)."
+  "metrics": {
+   "as_of": "2026-12-30",
+   "views": 247,
+   "reach": 215,
+   "likes": 10,
+   "comments": 1,
+   "shares": 1,
+   "saves": 3,
+   "avg_watch_s": 12.17
+  }
  },
  {
   "date": "2026-12-30",
