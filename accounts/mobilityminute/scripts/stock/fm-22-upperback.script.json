@@ -1,0 +1,595 @@
+{
+ "name": "fm-22-upperback",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 34,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 131,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 MOVES · STAND UP",
+ "title": "Stiff upper back?\n*Do this.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "question",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "air",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h1",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "way",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "at": "sky",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h2",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "waits",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "left",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "right",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "slow",
+   "fx": "tick",
+   "gain": 0.5
+  },
+  {
+   "at": "coffee",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "cta",
+   "fx": "pop",
+   "gain": 0.4
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Your back looks like a {question}question mark, mortal.",
+   "emph": [
+    "back",
+    "question",
+    "mark"
+   ],
+   "show": {
+    "pose": "g_stand",
+    "steps": [
+     {
+      "to": "f_text",
+      "go": "hook+0.05",
+      "dur": 0.7
+     },
+     {
+      "to": "g_stand",
+      "go": "question+0.35",
+      "dur": 0.7
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "props": {
+     "temple": {},
+     "plinth": {}
+    },
+    "focus": {
+     "upperBack": 1
+    },
+    "ramp": "hook+0.2",
+    "focus_off": "one-0.2",
+    "cam": {
+     "l": [
+      2,
+      122,
+      0
+     ],
+     "span": 172,
+     "az": 22,
+     "el": 1,
+     "cy": 1050,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       2,
+       128,
+       0
+      ],
+      "span": 126,
+      "az": 34,
+      "el": 1,
+      "cy": 1010,
+      "go": "hook",
+      "dur": 2.2
+     }
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "one",
+   "say": "Hug the {air}air, round your {back}back, and {h1}hold for thirty seconds. Now the other {way}way.",
+   "emph": [
+    "Hug",
+    "air,",
+    "round",
+    "back,",
+    "hold",
+    "thirty",
+    "other",
+    "way."
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "q_hugself",
+      "go": "air-0.35",
+      "dur": 1.1
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "focus": [
+     "upperBack"
+    ],
+    "ramp": "back-0.3",
+    "cam": {
+     "l": [
+      6,
+      124,
+      0
+     ],
+     "span": 124,
+     "az": 14,
+     "el": 2,
+     "cy": 970,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       124,
+       0
+      ],
+      "span": 118,
+      "az": -128,
+      "el": 5,
+      "cy": 970,
+      "drift": 8,
+      "push": 0.08,
+      "go": "h1-0.1",
+      "cut": true
+     }
+    ],
+    "props": {
+     "temple": {},
+     "plinth": {}
+    },
+    "move": {
+     "n": 1,
+     "name": "HUG THE AIR",
+     "dose": "30 SECONDS",
+     "dose_go": "h1"
+    },
+    "cue": {
+     "text": "ROUND YOUR BACK",
+     "at": "upperBack",
+     "x": 330,
+     "y": 1230,
+     "go": "back-0.1",
+     "size": 46,
+     "until": "h1-0.15"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 1210,
+     "go": "h1"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Hands behind your {head}head, chest to the {sky}sky, and {h2}hold for thirty seconds.",
+   "emph": [
+    "Hands",
+    "behind",
+    "head",
+    "chest",
+    "sky",
+    "hold",
+    "thirty"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "g_stand",
+      "go": "two-0.45",
+      "dur": 0.6
+     },
+     {
+      "to": "q_sky",
+      "go": "head-0.4",
+      "dur": 1.1
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "focus": [
+     "chest"
+    ],
+    "ramp": "sky-0.3",
+    "cam": {
+     "l": [
+      0,
+      130,
+      0
+     ],
+     "span": 128,
+     "az": 46,
+     "el": 1,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       -2,
+       134,
+       0
+      ],
+      "span": 104,
+      "az": 18,
+      "el": 2,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "h2-0.12",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "CHEST UP",
+     "dose": "30 SECONDS",
+     "dose_go": "h2"
+    },
+    "cue": {
+     "text": "ELBOWS WIDE",
+     "at": [
+      -10,
+      156,
+      46
+     ],
+     "x": 330,
+     "y": 1230,
+     "go": "sky-0.2",
+     "size": 46,
+     "until": "h2-0.15"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 1210,
+     "go": "h2"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "And the one your back {waits}waits for. Arms {wide}wide, turn {left}left, turn {right}right. Ten {slow}slow ones. Mind your {coffee}coffee!",
+   "emph": [
+    "back",
+    "waits",
+    "Arms",
+    "wide",
+    "left",
+    "right.",
+    "Ten",
+    "slow",
+    "coffee!"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "g_stand",
+      "go": "three-0.4",
+      "dur": 0.6
+     },
+     {
+      "to": "q_tee",
+      "go": "wide-0.5",
+      "dur": 0.7
+     },
+     {
+      "to": "q_teeL",
+      "go": "left-0.25",
+      "dur": 0.7
+     },
+     {
+      "to": "q_tee",
+      "go": "right-0.4",
+      "dur": 0.4
+     },
+     {
+      "to": "q_teeR",
+      "go": "right-0.05",
+      "dur": 0.7
+     },
+     {
+      "to": "q_tee",
+      "go": "slow-0.4",
+      "dur": 0.45
+     },
+     {
+      "to": "q_teeL",
+      "go": "slow",
+      "dur": 0.75
+     },
+     {
+      "to": "q_tee",
+      "go": "coffee-0.45",
+      "dur": 0.5
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "coffee-0.4",
+      "face": "shock"
+     },
+     {
+      "go": "coffee+0.6",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "obliques",
+     "upperBack"
+    ],
+    "ramp": "left-0.2",
+    "cam": {
+     "l": [
+      2,
+      112,
+      0
+     ],
+     "span": 196,
+     "az": 62,
+     "el": 10,
+     "cy": 970,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 182,
+      "az": 40,
+      "el": 14,
+      "cy": 970,
+      "drift": 8,
+      "push": 0.08,
+      "go": "slow-0.35",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       146,
+       0
+      ],
+      "span": 88,
+      "az": 62,
+      "el": 1,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.08,
+      "go": "coffee-0.45",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "ARMS WIDE, TURN",
+     "dose": "10 SLOW TURNS",
+     "dose_go": "slow"
+    },
+    "cue": {
+     "text": "HIPS STAY STILL",
+     "at": [
+      2,
+      96,
+      12
+     ],
+     "x": 640,
+     "y": 1240,
+     "go": "left",
+     "size": 46,
+     "until": "coffee-0.5"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Send this to a {qm}question mark. Stay {flex}flexible, mortal.",
+   "emph": [
+    "Send",
+    "question",
+    "mark.",
+    "flexible"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "f_point",
+      "go": "cta-0.1",
+      "dur": 0.6
+     },
+     {
+      "to": "f_hips",
+      "go": "qm+0.3",
+      "dur": 0.7
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      2,
+      118,
+      0
+     ],
+     "span": 150,
+     "az": 54,
+     "el": 1,
+     "cy": 960,
+     "drift": 8,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 170,
+      "az": 70,
+      "el": -8,
+      "cy": 930,
+      "drift": 12,
+      "push": 0.12,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 88,
+      "az": 44,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       108,
+       0
+      ],
+      "span": 122,
+      "az": 24,
+      "el": 8,
+      "cy": 910,
+      "drift": 12,
+      "push": 0.1,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "rave",
+      "twist"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "Upper back rounding with the arms in front (30 s), hands behind the head with the chest lifted (30 s), standing rotation with wide arms (10 slow turns). Usual desk-break mobility, low risk."
+}

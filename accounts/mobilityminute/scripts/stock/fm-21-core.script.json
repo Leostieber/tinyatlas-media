@@ -1,0 +1,669 @@
+{
+ "name": "fm-21-core",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 34,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 134,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "NO EQUIPMENT · 3 ROUNDS",
+ "title": "Strong core?\n*Lie down.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "down",
+   "fx": "step",
+   "gain": 0.5
+  },
+  {
+   "at": "up",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "ten",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "easy",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "arm",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "slow",
+   "fx": "tick",
+   "gain": 0.5
+  },
+  {
+   "at": "beetle",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "hard",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "h3",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "bend",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "at": "rounds-0.2",
+   "fx": "pop",
+   "gain": 0.6
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Train your core lying {down}down, mortal. I'm {serious}serious.",
+   "emph": [
+    "core",
+    "lying",
+    "down",
+    "serious"
+   ],
+   "show": {
+    "pose": "g_stand",
+    "steps": [
+     {
+      "to": "q_squat",
+      "go": "hook-0.05",
+      "dur": 0.65
+     },
+     {
+      "to": "q_sit",
+      "go": "down-0.5",
+      "dur": 0.65
+     },
+     {
+      "to": "q_half",
+      "go": "down+0.1",
+      "dur": 0.6
+     },
+     {
+      "to": "q_lie",
+      "go": "down+0.65",
+      "dur": 0.7
+     },
+     {
+      "to": "q_bridge",
+      "go": "serious+0.1",
+      "dur": 0.75
+     },
+     {
+      "to": "q_lie",
+      "go": "one-0.05",
+      "dur": 0.75
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     }
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      2,
+      112,
+      0
+     ],
+     "span": 190,
+     "az": 42,
+     "el": 1,
+     "cy": 1060,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       -30,
+       42,
+       0
+      ],
+      "span": 172,
+      "az": 34,
+      "el": 7,
+      "cy": 1010,
+      "go": "hook+0.3",
+      "dur": 2.0
+     }
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "one",
+   "say": "Feet flat, and push your hips {up}up. Do {ten}ten. That was the {easy}easy one.",
+   "emph": [
+    "Feet",
+    "flat,",
+    "hips",
+    "up.",
+    "ten.",
+    "easy"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "q_bridge",
+      "go": "up-0.45",
+      "dur": 0.8
+     },
+     {
+      "to": "q_lie",
+      "go": "up+0.55",
+      "dur": 0.7
+     },
+     {
+      "to": "q_bridge",
+      "go": "ten-0.05",
+      "dur": 0.75
+     },
+     {
+      "to": "q_lie",
+      "go": "easy-0.5",
+      "dur": 0.8
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "focus": [
+     "glute",
+     "hamstring",
+     "abs"
+    ],
+    "ramp": "up-0.2",
+    "focus_off": "easy",
+    "cam": {
+     "l": [
+      -34,
+      36,
+      0
+     ],
+     "span": 158,
+     "az": 26,
+     "el": 6,
+     "cy": 970,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       -36,
+       34,
+       0
+      ],
+      "span": 128,
+      "az": 12,
+      "el": 4,
+      "cy": 970,
+      "drift": 8,
+      "push": 0.08,
+      "go": "ten-0.2",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "HIPS UP",
+     "dose": "10 REPS",
+     "dose_go": "ten"
+    },
+    "cue": {
+     "text": "SQUEEZE AT THE TOP",
+     "at": "glute",
+     "x": 640,
+     "y": 1200,
+     "go": "up",
+     "size": 46,
+     "until": "easy-0.4"
+    },
+    "arrow": {
+     "pts": [
+      [
+       -40,
+       52,
+       14
+      ],
+      [
+       -40,
+       82,
+       14
+      ]
+     ],
+     "go": "up-0.35",
+     "until": "up+0.7"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Arms and knees up. Now lower one {arm}arm, and the other {leg}leg. Ten {slow}slow ones. You look like a {beetle}beetle. Perfect.",
+   "emph": [
+    "Arms",
+    "knees",
+    "lower",
+    "arm",
+    "other",
+    "leg.",
+    "Ten",
+    "slow",
+    "beetle.",
+    "Perfect"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "q_table",
+      "go": "two-0.35",
+      "dur": 0.8
+     },
+     {
+      "to": "q_bug1",
+      "go": "arm-0.45",
+      "dur": 1.0
+     },
+     {
+      "to": "q_table",
+      "go": "leg+0.4",
+      "dur": 0.6
+     },
+     {
+      "to": "q_bug2",
+      "go": "slow-0.1",
+      "dur": 0.9
+     },
+     {
+      "to": "q_table",
+      "go": "beetle-0.6",
+      "dur": 0.7
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "faces": [
+     {
+      "go": "beetle-0.4",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "abs",
+     "obliques"
+    ],
+    "ramp": "arm-0.4",
+    "cam": {
+     "l": [
+      -28,
+      44,
+      0
+     ],
+     "span": 186,
+     "az": 28,
+     "el": 9,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       -26,
+       42,
+       0
+      ],
+      "span": 166,
+      "az": 14,
+      "el": 7,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "slow-0.5",
+      "cut": true
+     },
+     {
+      "l": [
+       -64,
+       44,
+       0
+      ],
+      "span": 116,
+      "az": 38,
+      "el": 16,
+      "cy": 990,
+      "drift": 6,
+      "push": 0.08,
+      "go": "beetle-0.7",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "DEAD BUG",
+     "dose": "5 EACH SIDE",
+     "dose_go": "slow"
+    },
+    "cue": {
+     "text": "BACK STAYS DOWN",
+     "at": [
+      -54,
+      6,
+      10
+     ],
+     "x": 640,
+     "y": 1230,
+     "go": "leg-0.3",
+     "size": 46,
+     "until": "beetle-0.75"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "And the {hard}hard one. Shoulders {sh}up, legs {long}long, and {h3}hold for twenty seconds. Too hard? {bend}Bend your knees.",
+   "emph": [
+    "hard",
+    "Shoulders",
+    "up",
+    "legs",
+    "long",
+    "hold",
+    "twenty",
+    "Bend",
+    "knees."
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "q_hollow",
+      "go": "sh-0.3",
+      "dur": 1.2
+     },
+     {
+      "to": "q_hollow2",
+      "go": "bend-0.2",
+      "dur": 0.7
+     }
+    ],
+    "look": 20,
+    "face": "strain",
+    "faces": [
+     {
+      "go": "bend-0.6",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "abs"
+    ],
+    "ramp": "sh",
+    "cam": {
+     "l": [
+      -18,
+      34,
+      0
+     ],
+     "span": 168,
+     "az": 24,
+     "el": 6,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       -44,
+       40,
+       0
+      ],
+      "span": 112,
+      "az": 40,
+      "el": 9,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "h3+0.6",
+      "cut": true
+     },
+     {
+      "l": [
+       -20,
+       36,
+       0
+      ],
+      "span": 158,
+      "az": 20,
+      "el": 6,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "bend-0.35",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "HOLLOW HOLD",
+     "dose": "20 SECONDS",
+     "dose_go": "h3"
+    },
+    "cue": [
+     {
+      "text": "LOWER BACK DOWN",
+      "at": [
+       -46,
+       6,
+       10
+      ],
+      "x": 640,
+      "y": 1210,
+      "go": "long",
+      "size": 46,
+      "until": "h3+0.5"
+     },
+     {
+      "text": "EASIER: KNEES BENT",
+      "at": "knee",
+      "x": 640,
+      "y": 1210,
+      "go": "bend",
+      "size": 46
+     }
+    ],
+    "timer": {
+     "secs": 20,
+     "x": 205,
+     "y": 640,
+     "go": "h3",
+     "until": "bend-0.5"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Three {rounds}rounds. Save this for a {lazy}lazy day. Stay {flex}strong, mortal.",
+   "emph": [
+    "Three",
+    "rounds.",
+    "Save",
+    "lazy",
+    "strong"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "q_rock",
+      "go": "cta-0.45",
+      "dur": 0.7
+     },
+     {
+      "to": "q_squat",
+      "go": "cta+0.15",
+      "dur": 0.6
+     },
+     {
+      "to": "g_stand",
+      "go": "cta+0.6",
+      "dur": 0.85
+     },
+     {
+      "to": "f_hips",
+      "go": "lazy",
+      "dur": 0.7
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      -10,
+      84,
+      0
+     ],
+     "span": 186,
+     "az": 46,
+     "el": 2,
+     "cy": 960,
+     "drift": 8,
+     "push": 0.08
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       104,
+       0
+      ],
+      "span": 116,
+      "az": 18,
+      "el": -5,
+      "cy": 900,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       122,
+       0
+      ],
+      "span": 168,
+      "az": 66,
+      "el": -9,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       142,
+       0
+      ],
+      "span": 92,
+      "az": 32,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "march",
+      "disco"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    },
+    "big": {
+     "text": "3 ROUNDS",
+     "go": "cta-0.05",
+     "until": "lazy-0.3",
+     "y": 440,
+     "size": 150
+    }
+   }
+  }
+ ],
+ "notes": "Glute bridge (10), dead bug (5 per side), hollow hold (20 s, easier with bent knees), 3 rounds, two or more days a week. ACSM position stand 2026 (PMC12965823)."
+}

@@ -281,6 +281,48 @@ P.n_flamup = { pelvis: [1, 94], torso: 4, flex: 0, legs: { near: { knee: [9, 53,
 P.n_kneeup = { pelvis: [0, 94], torso: 0, flex: 0, legs: { near: { knee: [30, 92, 12], shin: 2, toes: 4 }, far: { at: [0, 13], yaw: 8 } }, arms: { both: hip } };
 P.n_calf = { pelvis: [-8, 84], torso: 8, flex: -4, gaze: 2, legs: { near: { at: [-60, 12], yaw: 2 }, far: { at: [14, 13], yaw: 6 } }, arms: { both: { ...hip, hand: [-2, 92, 25] } } };
 P.n_calf0 = { ...P.n_calf, pelvis: [-14, 87], legs: { near: { at: [-60, 12], yaw: 2, raise: 34 }, far: { at: [14, 13], yaw: 6 } }, arms: { both: { ...hip, hand: [-8, 95, 25] } } };
+// ---- night of 30 Dec 2026 (q_): simple sessions. Floor: stand → q_squat → q_sit → butterfly / long legs → lying (torso -90, head at -x, look: 0) → q_rock → q_squat → stand
+const qf = { both: { at: [8, 15], yaw: 12, pole: [1, 0.35, 0.4] } }, prop = { both: { hand: [-62, 7, 27], pole: [-1, 0.15, 0.6], fingers: [-0.9, -0.04, 0.35], palm: [0, -1, 0], grip: 0.05 } };
+P.q_squat = { pelvis: [-17, 34], torso: 36, flex: 8, gaze: 8, legs: qf, arms: { both: { sh: 62, el: 14, out: 8, grip: 0.1 } } };
+P.q_sit = { pelvis: [-36, 11.8], torso: -8, flex: 6, gaze: 0, legs: qf, arms: prop };
+P.q_knees = { ...P.q_sit, torso: 6, flex: 14, arms: { both: { hand: [-4, 44, 20], pole: [-0.4, -0.3, 1], fingers: [0.8, -0.5, 0], palm: [0, -1, 0], grip: 0.3 } } };      // hands over the knees: the way between the hands on the floor and the next exercise
+P.q_bfly = { pelvis: [-36, 12.8], torso: 4, flex: -4, gaze: 0, legs: { both: { ankle: [-1, 9.6, 8.5], toes: -4, yaw: -10, roll: 82, pole: [0.15, 0.12, 1] } }, arms: { both: { hand: [-3, 14, 15], pole: [-0.5, -0.1, 1], fingers: [0.75, -0.3, -0.6], palm: [-0.2, -0.7, -0.6], grip: 0.75 } } };
+P.q_long = { pelvis: [-36, 11.8], torso: 2, flex: 2, gaze: 0, legs: { both: { ankle: [48.5, 7.5, 10.5], toes: 80, yaw: 4, pole: [0.1, 1, 0] } }, arms: { both: { hand: [-14, 26, 17], pole: [-1, -0.2, 0.6], fingers: [1, -0.25, 0], palm: [0, -1, 0], grip: 0.2 } } };
+P.q_fold = { ...P.q_long, pelvis: [-35.5, 12], torso: 44, flex: 30, gaze: 46, arms: { both: { hand: [34, 21, 14], pole: [-0.4, 0.5, 1], fingers: [0.95, -0.2, -0.1], palm: [0, -1, -0.2], grip: 0.35 } } };
+const lieArms = { both: { hand: [-27, 6.5, 26], pole: [-0.2, 0.4, 1], fingers: [1, -0.04, 0.05], palm: [0, -1, 0], grip: 0.05 } };
+P.q_half = { ...P.q_sit, torso: -48, flex: 26, gaze: -22, arms: { both: { hand: [-68, 7, 30], pole: [-1, 0.2, 0.7], fingers: [0.9, -0.04, 0.35], palm: [0, -1, 0], grip: 0.05 } } };
+P.q_lie = { pelvis: [-36, 13.6], torso: -90, flex: 4, gaze: -84, headFwd: 1, legs: qf, arms: lieArms };
+P.q_hug = { pelvis: [-36, 14.5], torso: -87, flex: 26, gaze: -74, headFwd: 2, legs: { both: { knee: [-59, 52, 12], shin: 74, toes: 66 } }, arms: { both: { hand: [-47.5, 60, 11], pole: [-0.2, 0.1, 1], fingers: [0.2, 0.1, -1], palm: [-0.7, -0.7, 0], grip: 0.8 } } };
+P.q_rock = { pelvis: [-34, 13], torso: -20, flex: 46, gaze: 4, legs: { both: { at: [6, 14], yaw: 10, pole: [1, 0.4, 0.2] } }, arms: { both: { sh: 78, el: 20, out: 8, grip: 0.2 } } };
+P.q_bridge = { pelvis: [-42, 37], torso: -122, flex: -10, gaze: -80, headFwd: 1, legs: qf, arms: lieArms };
+const tab = { knee: [-37, 56, 10.5], shin: 90, toes: 84 }, armUp = { sh: 181, el: 2, out: 3, grip: 0.1 }, armBack = { sh: 255, el: 3, out: 6, grip: 0.05 }, legOut = { ankle: [47, 17, 10.5], toes: 62, pole: [0.1, 1, 0] };
+P.q_table = { pelvis: [-36, 13.6], torso: -90, flex: 4, gaze: -80, headFwd: 1, legs: { both: tab }, arms: { both: armUp } };
+P.q_bug1 = { ...P.q_table, legs: { near: legOut, far: tab }, arms: { near: armUp, far: armBack } };
+P.q_bug2 = { ...P.q_table, legs: { near: tab, far: legOut }, arms: { near: armBack, far: armUp } };
+P.q_hollow = { pelvis: [-36, 14.6], torso: -66, flex: 44, gaze: -34, headFwd: 2, legs: { both: { ankle: [44, 36, 9], toes: -2, pole: [0.1, 1, 0] } }, arms: { both: { sh: 104, el: 2, out: 4, grip: 0.05 } } };
+P.q_ham = { ...P.q_lie, legs: { near: { ankle: [-52, 95, 10.5], toes: 172, pole: [-1, 0.3, 0] }, far: { at: [8, 13], yaw: 8, pole: [1, 0.35, 0.2] } }, gaze: -76, arms: { both: { hand: [-49, 54, 8], pole: [-0.3, 0, 1], fingers: [0.5, 0.2, -1], palm: [-1, 0, -0.2], grip: 0.8 } } };
+P.q_four = { ...P.q_lie, pelvis: [-36, 14.6], flex: 12, gaze: -74, legs: { far: { knee: [-50, 53, 11], shin: 84, toes: 78 }, near: { ankle: [-38, 63, -9], toes: 74, yaw: -60, pole: [0.25, 0.3, 1] } }, arms: { near: { hand: [-51, 42, -4], pole: [-0.4, 0.1, 1], fingers: [0.8, 0.2, -0.6], palm: [-0.4, 0.6, -0.4], grip: 0.8 }, far: { hand: [-51, 42, 17], pole: [-0.4, 0.1, 1], fingers: [0.8, 0.2, -0.6], palm: [-0.4, 0.6, -0.4], grip: 0.8 } } };
+P.q_one = { ...P.q_lie, pelvis: [-36, 14.5], flex: 10, gaze: -74, legs: { near: P.q_hug.legs.both, far: { ankle: [48, 10.5, 10.5], toes: 78, yaw: 4, pole: [0.1, 1, 0] } }, arms: P.q_hug.arms };
+P.q_ham0 = { ...P.q_lie, legs: { near: { knee: [-52, 54, 11], shin: 84, toes: 80 }, far: P.q_ham.legs.far }, gaze: -76, arms: { both: { hand: [-51, 48, 8], pole: [-0.3, 0, 1], fingers: [0.5, 0.2, -1], palm: [-1, 0, -0.2], grip: 0.8 } } };
+P.q_four0 = { ...P.q_lie, legs: { far: { at: [8, 13], yaw: 8, pole: [1, 0.35, 0.2] }, near: { ankle: [-7, 58, -8], toes: 40, yaw: -60, pole: [0.25, 0.3, 1] } }, arms: { both: { hand: [-34, 24, 24], pole: [-0.4, 0.2, 1], fingers: [1, 0.2, -0.2], palm: [0, -1, 0], grip: 0.1 } } };
+P.q_hollow2 = { ...P.q_hollow, legs: { both: { knee: [-6, 47, 9], shin: 88, toes: 70 } } };
+// desk: arm across the chest · elbow behind the head · wrist
+P.q_cross = { ...P.g_stand, torso: -1, flex: -4, twist: -4, arms: { near: { hand: [27, 133, -25], pole: [0.4, -0.6, 0.6], fingers: [0.35, 0, -1], palm: [-0.3, -1, 0], grip: 0.1 }, far: { hand: [25, 124, -5], pole: [0.1, -1, 0.7], fingers: [-0.05, 1, -0.15], palm: [-1, 0.1, 0], grip: 0.35 } } };
+P.q_tri = { ...P.g_stand, torso: -1, flex: -6, gaze: 2, arms: { near: { hand: [-15, 146, 8], pole: [0.25, 1, 0.45], fingers: [-0.1, -1, -0.15], palm: [1, 0, 0], grip: 0.1 }, far: { hand: [-2, 171, -11], pole: [-0.3, 0.6, 1], fingers: [-0.2, 0.2, -1], palm: [0, -1, 0], grip: 0.7 } } };
+P.q_arm = { ...P.g_stand, arms: { near: { hand: [52, 132, 17], pole: [0, -1, 0.3], fingers: [1, 0, 0], palm: [0, 1, 0], grip: 0.05 }, far: { sh: 14, el: 60, out: 12 } } };
+P.q_wrist = { ...P.g_stand, twist: -14, arms: { near: { hand: [48, 130, 11], pole: [0, -1, 0.3], fingers: [0.2, -1, 0], palm: [1, 0.15, 0], grip: 0.05 }, far: { hand: [45, 109, -2], pole: [-0.2, -1, 0.5], fingers: [0.75, 0.45, -0.75], palm: [-0.4, 0.5, -0.6], grip: 0.5 } } };
+// dumbbells ("db": true): curl, lateral raise, overhead triceps
+P.q_curl0 = { ...P.f_stand, arms: { both: { sh: 2, el: 10, out: 12, outF: 10, fingers: [0.1, -1, 0.05], palm: [1, 0.1, 0], grip: 1.15 } } };
+P.q_curl = { ...P.f_stand, torso: -2, arms: { both: { sh: 9, el: 134, out: 12, outF: 4, fingers: [-0.25, 1, 0], palm: [-1, -0.3, 0], grip: 1.15 } } };
+P.q_lat0 = { ...P.f_stand, arms: { both: { sh: 4, el: 12, out: 14, outF: 12, fingers: [0.1, -1, 0.05], palm: [0, 0, -1], grip: 1.15 } } };
+P.q_lat = { ...P.f_stand, torso: 1, arms: { both: { sh: 14, el: 10, out: 84, outF: 86, fingers: [0.12, -0.05, 1], palm: [0, -1, 0], grip: 1.15 } } };
+P.q_ohu = { ...P.f_stand, torso: 0, flex: -2, arms: { both: { hand: [2, 190, 21], pole: [0.8, 0.2, 0.6], fingers: [0, 1, 0], palm: [0, 0, -1], grip: 1.15 } } };
+P.q_ohl = { ...P.f_stand, torso: 0, flex: -2, gaze: 4, arms: { both: { hand: [-20, 157, 20], pole: [0.7, 1, 0.35], fingers: [-0.35, -1, 0], palm: [0, 0, -1], grip: 1.15 } } };
+// upper back at the desk: hug and round · hands behind the head, chest to the sky · hands on the shoulders, turn
+P.q_hugself = { ...P.g_stand, pelvis: [-3, 93], torso: 8, flex: 46, headFwd: 3, gaze: 40, protract: 5, arms: { near: { hand: [33, 122, -4], pole: [0, 0.1, 1], fingers: [0.2, 0.1, -1], palm: [-1, 0, 0], grip: 0.5 }, far: { hand: [36, 121, -2], pole: [0, 0.1, 1], fingers: [0.2, 0.1, -1], palm: [-1, 0, 0], grip: 0.5 } } };
+P.q_sky = { ...P.g_stand, torso: -5, flex: -30, protract: -3, gaze: -26, arms: { both: { hand: [-14, 157, 10], pole: [-0.35, 0.15, 1], fingers: [-0.2, 0.35, -1], palm: [1, 0.1, 0], grip: 0.3 } } };
+const tee = d => { const a = d * Math.PI / 180, x = 78 * Math.sin(a), z = 78 * Math.cos(a), f = k => ({ hand: [k * x, 139, z], pole: [-0.3 * k, -1, 0], fingers: [k * Math.sin(a), 0, Math.cos(a)], palm: [0, -1, 0], grip: 0.05 }); return { ...P.g_stand, twist: d, gaze: 0, arms: { near: f(1), far: f(-1) } }; };
+P.q_tee = tee(0); P.q_teeL = tee(48); P.q_teeR = tee(-48);
 // ---- carved relief at the end of a reel: "frieze": ["j_quad", "j_hinge", "j_calf"] (figure3d.js places the three on their panels). dx = shift to the middle, col/block = x of the prop in pose coordinates
 P.RELIEF = {
   f_lunge: { dx: 4, focus: ['near:quad'] }, g_lunge: { dx: 14, focus: ['near:quad'] }, g_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_side: { dx: 0, ry: -62, focus: { 'near:lats': 1, 'near:obliques': 0.8 } },

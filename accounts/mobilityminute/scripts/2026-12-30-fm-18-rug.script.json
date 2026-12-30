@@ -1,0 +1,628 @@
+{
+ "name": "2026-12-30-fm-18-rug",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 34,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal",
+  "Soles"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 128,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 STRETCHES · 90 SECONDS",
+ "title": "Long day?\n*Sit down.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "sit+0.25",
+   "fx": "step",
+   "gain": 0.5
+  },
+  {
+   "at": "soles+0.5",
+   "fx": "tick",
+   "gain": 0.4
+  },
+  {
+   "at": "h1",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "easy",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "h2",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "best",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "h3",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "asleep",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "cta+0.4",
+   "fx": "step",
+   "gain": 0.5
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Long day, mortal? {sit}Sit down with me.",
+   "emph": [
+    "Long",
+    "day",
+    "Sit",
+    "down"
+   ],
+   "show": {
+    "pose": "g_stand",
+    "steps": [
+     {
+      "to": "q_squat",
+      "go": "hook+0.25",
+      "dur": 0.8
+     },
+     {
+      "to": "q_sit",
+      "go": "sit-0.25",
+      "dur": 0.8
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     }
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      2,
+      116,
+      0
+     ],
+     "span": 176,
+     "az": 50,
+     "el": 1,
+     "cy": 1070,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       -16,
+       48,
+       0
+      ],
+      "span": 128,
+      "az": 62,
+      "el": 8,
+      "cy": 1010,
+      "go": "hook+0.3",
+      "dur": 1.9
+     }
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "one",
+   "say": "{soles}Soles together, sit {tall}tall, and {h1}hold for thirty seconds. {easy}Easy? Wait for the next one.",
+   "emph": [
+    "Soles",
+    "together",
+    "tall",
+    "hold",
+    "thirty",
+    "Easy?",
+    "next"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "q_knees",
+      "go": "one-0.25",
+      "dur": 0.5
+     },
+     {
+      "to": "q_bfly",
+      "go": "soles+0.25",
+      "dur": 0.9
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "cam": {
+     "l": [
+      -14,
+      42,
+      0
+     ],
+     "span": 118,
+     "az": 77,
+     "el": 12,
+     "cy": 960,
+     "drift": 6,
+     "push": 0.06,
+     "go": "one-0.3",
+     "dur": 1.0
+    },
+    "cams": [
+     {
+      "l": [
+       -30,
+       64,
+       0
+      ],
+      "span": 68,
+      "az": 64,
+      "el": 4,
+      "cy": 960,
+      "drift": 6,
+      "push": 0.08,
+      "go": "easy-0.12",
+      "cut": true
+     }
+    ],
+    "focus": [
+     "adductor"
+    ],
+    "ramp": "soles+0.6",
+    "focus_off": "easy",
+    "move": {
+     "n": 1,
+     "name": "BUTTERFLY",
+     "dose": "30 SECONDS",
+     "dose_go": "h1"
+    },
+    "cue": {
+     "text": "SOLES TOGETHER",
+     "at": [
+      0,
+      9,
+      4
+     ],
+     "x": 540,
+     "y": 1240,
+     "go": "soles+0.4",
+     "size": 46,
+     "until": "h1-0.1"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 1210,
+     "go": "h1",
+     "until": "easy-0.5"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Now legs {long}long, reach for your {toes}toes, and {h2}hold for thirty seconds. {soft}Soft knees are fine.",
+   "emph": [
+    "legs",
+    "long",
+    "toes",
+    "hold",
+    "thirty",
+    "Soft",
+    "fine"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "q_long",
+      "go": "two-0.35",
+      "dur": 0.8
+     },
+     {
+      "to": "q_fold",
+      "go": "toes-0.45",
+      "dur": 1.2
+     }
+    ],
+    "look": 20,
+    "face": "calm",
+    "focus": [
+     "hamstring",
+     "calf"
+    ],
+    "ramp": "toes-0.1",
+    "cam": {
+     "l": [
+      6,
+      38,
+      0
+     ],
+     "span": 124,
+     "az": 20,
+     "el": 8,
+     "cy": 970,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       14,
+       36,
+       0
+      ],
+      "span": 98,
+      "az": 38,
+      "el": 11,
+      "cy": 970,
+      "drift": 8,
+      "push": 0.08,
+      "go": "soft-0.15",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "FORWARD FOLD",
+     "dose": "30 SECONDS",
+     "dose_go": "h2"
+    },
+    "cue": {
+     "text": "REACH FORWARD",
+     "at": [
+      36,
+      24,
+      14
+     ],
+     "x": 650,
+     "y": 1200,
+     "go": "toes",
+     "size": 46,
+     "until": "h2-0.1"
+    },
+    "arrow": {
+     "pts": [
+      [
+       -2,
+       74,
+       0
+      ],
+      [
+       30,
+       62,
+       0
+      ]
+     ],
+     "go": "toes-0.2",
+     "until": "h2-0.1"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 205,
+     "y": 640,
+     "go": "h2",
+     "until": "soft-0.5"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "And the {best}best one. Lie {back}back, hug your {knees}knees, and {h3}hold for thirty seconds. Don't fall {asleep}asleep! We still have to {dance}dance.",
+   "emph": [
+    "best",
+    "Lie",
+    "back",
+    "hug",
+    "knees",
+    "hold",
+    "thirty",
+    "asleep!",
+    "dance"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "q_long",
+      "go": "three-0.35",
+      "dur": 0.6
+     },
+     {
+      "to": "q_half",
+      "go": "best+0.15",
+      "dur": 0.7
+     },
+     {
+      "to": "q_hug",
+      "go": "back+0.1",
+      "dur": 1.1
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "faces": [
+     {
+      "go": "h3+0.5",
+      "face": "sleep"
+     },
+     {
+      "go": "asleep-0.1",
+      "face": "shock"
+     },
+     {
+      "go": "dance-0.7",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "l": [
+      -34,
+      40,
+      0
+     ],
+     "span": 142,
+     "az": 26,
+     "el": 9,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.05,
+     "to": {
+      "l": [
+       -48,
+       38,
+       0
+      ],
+      "span": 118,
+      "az": 17,
+      "go": "back",
+      "dur": 1.2
+     }
+    },
+    "cams": [
+     {
+      "l": [
+       -74,
+       34,
+       0
+      ],
+      "span": 76,
+      "az": 12,
+      "el": 18,
+      "cy": 980,
+      "drift": 8,
+      "push": 0.08,
+      "go": "asleep-0.75",
+      "cut": true
+     }
+    ],
+    "focus": [
+     "lowerBack",
+     "glute",
+     "hamstring"
+    ],
+    "ramp": "knees",
+    "focus_off": "asleep-0.6",
+    "move": {
+     "n": 3,
+     "name": "KNEE HUG",
+     "dose": "30 SECONDS",
+     "dose_go": "h3"
+    },
+    "cue": {
+     "text": "PULL THEM CLOSE",
+     "at": [
+      -50,
+      58,
+      11
+     ],
+     "x": 660,
+     "y": 1240,
+     "go": "knees+0.1",
+     "size": 46,
+     "until": "asleep-0.8"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 205,
+     "y": 640,
+     "go": "h3",
+     "until": "asleep-1.1"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "One small {step}step today. That {counts}counts. Stay {flex}flexible, mortal.",
+   "emph": [
+    "One",
+    "small",
+    "step",
+    "counts.",
+    "flexible"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "q_rock",
+      "go": "cta-0.45",
+      "dur": 0.7
+     },
+     {
+      "to": "q_squat",
+      "go": "cta+0.15",
+      "dur": 0.6
+     },
+     {
+      "to": "g_stand",
+      "go": "cta+0.6",
+      "dur": 0.85
+     },
+     {
+      "to": "f_hips",
+      "go": "counts+0.35",
+      "dur": 0.7
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      -14,
+      62,
+      0
+     ],
+     "span": 146,
+     "az": 46,
+     "el": 3,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.04,
+     "to": {
+      "l": [
+       0,
+       116,
+       0
+      ],
+      "span": 150,
+      "go": "cta+0.4",
+      "dur": 1.1
+     }
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       146,
+       0
+      ],
+      "span": 80,
+      "az": 60,
+      "el": 1,
+      "cy": 950,
+      "drift": 5,
+      "push": 0.12,
+      "go": "counts-0.3",
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 170,
+      "az": 70,
+      "el": -8,
+      "cy": 930,
+      "drift": 12,
+      "push": 0.12,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 88,
+      "az": 44,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       108,
+       0
+      ],
+      "span": 122,
+      "az": 24,
+      "el": 8,
+      "cy": 910,
+      "drift": 12,
+      "push": 0.1,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "twist",
+      "pecs"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "Evening floor stretches: butterfly, seated forward fold with soft knees, both knees to the chest, 30 s each. Common beginner stretches, low risk."
+}

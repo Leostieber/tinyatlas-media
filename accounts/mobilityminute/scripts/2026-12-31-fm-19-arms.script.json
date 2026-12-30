@@ -1,0 +1,588 @@
+{
+ "name": "2026-12-31-fm-19-arms",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.6,
+ "pause": {
+  "sentence": 0.45
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 34,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 130,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 STRETCHES · DESK ARMS",
+ "title": "Desk arms?\n*Stretch these.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "hook+0.4",
+   "fx": "tick",
+   "gain": 0.3
+  },
+  {
+   "at": "pay",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "at": "across",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h1",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "never",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "at": "head",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h2",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "mouse",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "back",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h3",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "like",
+   "fx": "pop",
+   "gain": 0.6
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Your arms typed all {day}day, mortal. {pay}Pay them back.",
+   "emph": [
+    "arms",
+    "typed",
+    "day",
+    "Pay",
+    "back"
+   ],
+   "show": {
+    "pose": "f_hips",
+    "steps": [
+     {
+      "to": "i_down",
+      "go": "hook+0.15",
+      "dur": 0.6
+     },
+     {
+      "to": "q_arm",
+      "go": "pay",
+      "dur": 0.75
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "props": {
+     "temple": {},
+     "plinth": {}
+    },
+    "focus": {
+     "near:forearm": 1,
+     "near:triceps": 0.8
+    },
+    "ramp": "hook+0.3",
+    "focus_off": "pay+0.3",
+    "cam": {
+     "l": [
+      4,
+      124,
+      0
+     ],
+     "span": 156,
+     "az": 50,
+     "el": 0,
+     "cy": 1050,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       4,
+       128,
+       0
+      ],
+      "span": 116,
+      "az": 56,
+      "el": 1,
+      "cy": 1010,
+      "go": "hook",
+      "dur": 2.4
+     }
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "one",
+   "say": "Pull one arm {across}across your chest, and {h1}hold for thirty seconds. Now the spot you {never}never stretch.",
+   "emph": [
+    "one",
+    "arm",
+    "across",
+    "hold",
+    "thirty",
+    "spot",
+    "never"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "q_cross",
+      "go": "across-0.45",
+      "dur": 0.85
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "focus": [
+     "near:deltoid",
+     "near:triceps"
+    ],
+    "ramp": "across",
+    "focus_off": "never-0.8",
+    "cam": {
+     "l": [
+      4,
+      128,
+      0
+     ],
+     "span": 118,
+     "az": 62,
+     "el": 2,
+     "cy": 960,
+     "drift": 8,
+     "push": 0.06,
+     "go": "one-0.3",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       134,
+       0
+      ],
+      "span": 96,
+      "az": 44,
+      "el": 1,
+      "cy": 960,
+      "drift": 8,
+      "push": 0.08,
+      "go": "h1-0.15",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       146,
+       0
+      ],
+      "span": 72,
+      "az": 60,
+      "el": 0,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.08,
+      "go": "never-0.9",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "ARM ACROSS",
+     "dose": "30 SEC EACH SIDE",
+     "dose_go": "h1"
+    },
+    "cue": {
+     "text": "SHOULDER DOWN",
+     "at": [
+      2,
+      142,
+      25
+     ],
+     "x": 330,
+     "y": 1200,
+     "go": "across+0.25",
+     "size": 46,
+     "until": "h1-0.2"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 1210,
+     "go": "h1",
+     "until": "never-0.95"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Elbow {up}up, hand behind your {head}head, and {h2}hold for thirty seconds.",
+   "emph": [
+    "Elbow",
+    "up",
+    "behind",
+    "head",
+    "hold",
+    "thirty"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "f_reach",
+      "go": "two-0.3",
+      "dur": 0.7
+     },
+     {
+      "to": "q_tri",
+      "go": "head-0.45",
+      "dur": 0.8
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "focus": [
+     "near:triceps",
+     "near:lats"
+    ],
+    "ramp": "head-0.2",
+    "cam": {
+     "l": [
+      0,
+      142,
+      0
+     ],
+     "span": 124,
+     "az": 58,
+     "el": 0,
+     "cy": 1010,
+     "drift": 8,
+     "push": 0.06
+    },
+    "cams": [
+     {
+      "l": [
+       -2,
+       150,
+       0
+      ],
+      "span": 88,
+      "az": 40,
+      "el": 2,
+      "cy": 1010,
+      "drift": 8,
+      "push": 0.08,
+      "go": "h2-0.12",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "ELBOW UP",
+     "dose": "30 SEC EACH SIDE",
+     "dose_go": "h2"
+    },
+    "cue": {
+     "text": "GENTLE PUSH BACK",
+     "at": [
+      0,
+      172,
+      14
+     ],
+     "x": 330,
+     "y": 1230,
+     "go": "head",
+     "size": 46,
+     "until": "h2-0.15"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 1210,
+     "go": "h2"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "three",
+   "say": "And the one for your {mouse}mouse hand. Arm {straight}straight, pull your fingers {back}back, and {h3}hold for thirty seconds. Now that hand can {like}like this video.",
+   "emph": [
+    "mouse",
+    "hand",
+    "straight",
+    "fingers",
+    "back",
+    "hold",
+    "thirty",
+    "like"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "g_stand",
+      "go": "three-0.35",
+      "dur": 0.7
+     },
+     {
+      "to": "q_arm",
+      "go": "straight-0.45",
+      "dur": 0.7
+     },
+     {
+      "to": "q_wrist",
+      "go": "back-0.45",
+      "dur": 0.8
+     },
+     {
+      "to": "f_point",
+      "go": "like-0.55",
+      "dur": 0.7
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "like-0.7",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "near:forearm"
+    ],
+    "ramp": "back-0.1",
+    "focus_off": "like-0.7",
+    "cam": {
+     "l": [
+      14,
+      128,
+      0
+     ],
+     "span": 110,
+     "az": 46,
+     "el": 2,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.06,
+     "go": "three-0.3",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       30,
+       122,
+       4
+      ],
+      "span": 78,
+      "az": 34,
+      "el": 2,
+      "cy": 980,
+      "drift": 8,
+      "push": 0.08,
+      "go": "back-0.3",
+      "cut": true
+     },
+     {
+      "l": [
+       8,
+       140,
+       0
+      ],
+      "span": 88,
+      "az": 62,
+      "el": 0,
+      "cy": 970,
+      "drift": 5,
+      "push": 0.08,
+      "go": "like-0.75",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "FINGERS BACK",
+     "dose": "30 SEC EACH SIDE",
+     "dose_go": "h3"
+    },
+    "cue": {
+     "text": "PALM FORWARD",
+     "at": [
+      50,
+      116,
+      10
+     ],
+     "x": 640,
+     "y": 1250,
+     "go": "back+0.1",
+     "size": 46,
+     "until": "h3-0.1"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 1210,
+     "go": "h3",
+     "until": "like-0.8"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Keep this up next {year}year. Stay {flex}flexible, mortal.",
+   "emph": [
+    "Keep",
+    "next",
+    "year",
+    "flexible"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "f_hips",
+      "go": "cta-0.1",
+      "dur": 0.7
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      2,
+      118,
+      0
+     ],
+     "span": 150,
+     "az": 54,
+     "el": 1,
+     "cy": 960,
+     "drift": 8,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       104,
+       0
+      ],
+      "span": 116,
+      "az": 18,
+      "el": -5,
+      "cy": 900,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       122,
+       0
+      ],
+      "span": 168,
+      "az": 66,
+      "el": -9,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       142,
+       0
+      ],
+      "span": 92,
+      "az": 32,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "roof",
+      "march"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "Cross-body shoulder stretch, overhead triceps stretch, wrist flexor stretch: 30 s per side each. Usual desk-break stretches, low risk."
+}

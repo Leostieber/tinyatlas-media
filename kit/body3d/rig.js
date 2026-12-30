@@ -47,6 +47,7 @@ function solve(p) {
     if (a.hand) { A.W = [a.hand[0], a.hand[1], z * (a.hand[2] ?? SEG.shW)]; A.world = 1; A.pole = zf(a.pole || [-0.6, -0.8, 0.35]); }
     else { const sh = a.sh ?? 4, out = Math.max(a.out ?? SEG.out, a.free ? -90 : (a.sh ?? 4) < 60 ? SEG.out : -90) * D, el = a.el ?? SEG.el, up = norm(add(mul(sag(sh), Math.cos(out)), [0, 0, z], Math.sin(out))), of = (a.outF ?? (a.out ?? SEG.out) * 0.3) * D, fo = norm(add(mul(sag(sh + el), Math.cos(of)), [0, 0, z], Math.sin(of)));
       const e = add(so, up, SEG.upper), w = add(e, fo, SEG.fore), u = norm(sub(w, so)), q = sub(e, so), pp = add(q, u, -dot(q, u)); A.W = w; A.world = 0; A.pole = len(pp) > 0.8 ? norm(pp) : norm(add(sag(sh - 90), [0, 0, z], 0.3)); }
+    if (l.roll) c.legs[s].roll = l.roll;      // sole turns inwards (butterfly: 80)
     A.rel = sub(A.W, so); if (a.fingers) A.fingers = zf(a.fingers); if (a.palm) A.palm = zf(a.palm); c.arms[s] = A;
   }
   return c;
@@ -56,7 +57,7 @@ function blend(a, b, t) {   // both canonical. Planted feet stay planted, hands 
   const o = { legs: {}, arms: {} }; for (const k of ['pelvis', 'torso', 'flex', 'side', 'twist', 'gaze', 'headFwd', 'shrug', 'look', 'tilt', 'protract']) o[k] = Array.isArray(a[k]) ? lerpV(a[k], b[k], t) : lerp(a[k], b[k], t);
   const so = {}; const sp = spine(o); for (const s in SIDES) so[s] = shoulderOf(sp, SIDES[s], o);
   for (const s in SIDES) {
-    const A = a.legs[s], B = b.legs[s], L = { toes: lerp(A.toes, B.toes, t), yaw: lerp(A.yaw, B.yaw, t), raise: lerp(A.raise, B.raise, t), pole: norm(slerp(A.pole, B.pole, t)) };
+    const A = a.legs[s], B = b.legs[s], L = { toes: lerp(A.toes, B.toes, t), yaw: lerp(A.yaw, B.yaw, t), raise: lerp(A.raise, B.raise, t), pole: norm(slerp(A.pole, B.pole, t)) }; if (A.roll || B.roll) L.roll = lerp(A.roll || 0, B.roll || 0, t);
     if (A.plant && B.plant) { const d = Math.hypot(A.plant[0] - B.plant[0], A.plant[1] - B.plant[1]); L.plant = lerpV(A.plant, B.plant, t); L.lift = lerp(A.lift || 0, B.lift || 0, t) + (d > 3 ? 7 * Math.sin(Math.PI * t) * Math.min(1, d / 18) : 0); L.ankle = ankleOf(L); }
     else { L.ankle = lerpV(A.ankle, B.ankle, t); const d = Math.hypot(A.ankle[0] - B.ankle[0], A.ankle[2] - B.ankle[2]); if (d > 12) L.ankle[1] += Math.min(6, d * 0.12) * Math.sin(Math.PI * t); }
     o.legs[s] = L;
@@ -77,7 +78,7 @@ function joints(c) {
   if (c.look) { const w = -c.look * D; J.head.f = rot(J.head.f, [0, 1, 0], w); J.head.r = rot(J.head.r, [0, 1, 0], w); J.head.u = rot(J.head.u, [0, 1, 0], w); }   // look > 0: turns the face to the viewer
   for (const s in SIDES) {
     const z = SIDES[s], hip = add(sp.pel.o, sp.pel.r, z * SEG.hipW), L = c.legs[s], k = ik(hip, L.ankle, SEG.thigh, SEG.shin, L.pole);
-    const y = (L.yaw || 0) * D, fd0 = footDir(L.toes), fd = [fd0[0] * Math.cos(y), fd0[1], fd0[0] * Math.sin(y)], up0 = footDir(L.toes + 90), up = [up0[0] * Math.cos(y), up0[1], up0[0] * Math.sin(y)];
+    const y = (L.yaw || 0) * D, fd0 = footDir(L.toes), fd = [fd0[0] * Math.cos(y), fd0[1], fd0[0] * Math.sin(y)], up0 = footDir(L.toes + 90), up_ = [up0[0] * Math.cos(y), up0[1], up0[0] * Math.sin(y)], up = L.roll ? rot(up_, fd, z * L.roll * D) : up_;
     J.L[s] = { hip, knee: k.mid, ankle: k.end, front: k.q, fd, fu: up }; if ((L.raise || 0) > 1) J.L[s].td = [Math.cos(y), 0, Math.sin(y)];   // toes stay flat when the heel lifts J.miss['leg ' + s] = k.miss;
     const A = c.arms[s]; let so = shoulderOf(sp, z, c); const ch = sp.at(0.85), dirA = norm(sub(A.W, so)), elev = clamp((dot(dirA, ch.u) + 0.25) / 1.25);   // the shoulder blade follows a raised arm
     so = add(add(so, ch.u, 4.5 * elev), ch.r, -z * 2.2 * elev); const m = ik(so, A.W, SEG.upper, SEG.fore, A.pole), fo = norm(sub(m.end, m.mid)), fg = A.fingers || fo; let pm = A.palm || [0, 0, -z]; pm = norm(add(pm, fg, -dot(pm, fg)));

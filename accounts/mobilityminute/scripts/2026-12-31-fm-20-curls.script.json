@@ -1,0 +1,650 @@
+{
+ "name": "2026-12-31-fm-20-curls",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 34,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 136,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "2 DUMBBELLS · 3 ROUNDS",
+ "title": "Stronger arms?\n*2 dumbbells.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "hook+0.3",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "pair",
+   "fx": "tick",
+   "gain": 0.4
+  },
+  {
+   "at": "up",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "ten",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "harder",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "side",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "t2",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "skips",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "behind",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "t3",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "mine",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "rounds-0.2",
+   "fx": "pop",
+   "gain": 0.6
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Strong arms need only {pair}two dumbbells, mortal.",
+   "emph": [
+    "Strong",
+    "arms",
+    "only",
+    "two",
+    "dumbbells"
+   ],
+   "show": {
+    "db": true,
+    "pose": "q_curl0",
+    "steps": [
+     {
+      "to": "q_curl",
+      "go": "hook+0.1",
+      "dur": 0.8
+     },
+     {
+      "to": "q_curl0",
+      "go": "pair+0.25",
+      "dur": 0.8
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "props": {
+     "temple": {},
+     "plinth": {}
+    },
+    "focus": {
+     "biceps": 1,
+     "deltoid": 0.8,
+     "triceps": 0.8
+    },
+    "ramp": "hook+0.2",
+    "focus_off": "one",
+    "cam": {
+     "l": [
+      4,
+      112,
+      0
+     ],
+     "span": 178,
+     "az": 50,
+     "el": 0,
+     "cy": 1070,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       4,
+       120,
+       0
+      ],
+      "span": 140,
+      "az": 56,
+      "el": 1,
+      "cy": 1020,
+      "go": "hook",
+      "dur": 2.4
+     }
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "one",
+   "say": "Curl them {up}up, but keep your {elbows}elbows still. Do {ten}ten. Now it gets {harder}harder.",
+   "emph": [
+    "Curl",
+    "up",
+    "elbows",
+    "still.",
+    "ten.",
+    "harder"
+   ],
+   "show": {
+    "db": true,
+    "steps": [
+     {
+      "to": "q_curl",
+      "go": "up-0.45",
+      "dur": 0.8
+     },
+     {
+      "to": "q_curl0",
+      "go": "elbows-0.15",
+      "dur": 0.9
+     },
+     {
+      "to": "q_curl",
+      "go": "ten-0.35",
+      "dur": 0.75
+     },
+     {
+      "to": "q_curl0",
+      "go": "ten+0.55",
+      "dur": 0.8
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "focus": [
+     "biceps"
+    ],
+    "ramp": "up-0.3",
+    "focus_off": "harder",
+    "cam": {
+     "l": [
+      4,
+      116,
+      0
+     ],
+     "span": 136,
+     "az": 40,
+     "el": 1,
+     "cy": 960,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       120,
+       0
+      ],
+      "span": 104,
+      "az": 24,
+      "el": 2,
+      "cy": 960,
+      "drift": 8,
+      "push": 0.08,
+      "go": "elbows-0.3",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       134,
+       0
+      ],
+      "span": 104,
+      "az": 58,
+      "el": 0,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.08,
+      "go": "harder-0.55",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "CURL",
+     "dose": "10 REPS",
+     "dose_go": "ten"
+    },
+    "cue": {
+     "text": "ELBOWS STAY STILL",
+     "at": "elbow",
+     "x": 640,
+     "y": 1240,
+     "go": "elbows-0.1",
+     "size": 46,
+     "until": "harder-0.6"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Lift them to the {side}side, no higher than your {sh}shoulders. Do {t2}ten. The next one, almost everybody {skips}skips.",
+   "emph": [
+    "side",
+    "no",
+    "higher",
+    "shoulders.",
+    "ten.",
+    "everybody",
+    "skips"
+   ],
+   "show": {
+    "db": true,
+    "steps": [
+     {
+      "to": "q_lat0",
+      "go": "two-0.35",
+      "dur": 0.6
+     },
+     {
+      "to": "q_lat",
+      "go": "side-0.4",
+      "dur": 0.9
+     },
+     {
+      "to": "q_lat0",
+      "go": "sh+0.1",
+      "dur": 0.8
+     },
+     {
+      "to": "q_lat",
+      "go": "t2-0.1",
+      "dur": 0.8
+     },
+     {
+      "to": "q_lat0",
+      "go": "t2+0.8",
+      "dur": 0.9
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "focus": [
+     "deltoid"
+    ],
+    "ramp": "side-0.2",
+    "focus_off": "skips-0.8",
+    "cam": {
+     "l": [
+      4,
+      114,
+      0
+     ],
+     "span": 186,
+     "az": 72,
+     "el": 1,
+     "cy": 960,
+     "drift": 8,
+     "push": 0.05,
+     "go": "two-0.35",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       134,
+       0
+      ],
+      "span": 92,
+      "az": 60,
+      "el": 0,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.08,
+      "go": "skips-0.95",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "SIDE RAISE",
+     "dose": "10 REPS",
+     "dose_go": "t2"
+    },
+    "cue": {
+     "text": "SHOULDER HEIGHT",
+     "at": [
+      4,
+      141,
+      60
+     ],
+     "x": 330,
+     "y": 1230,
+     "go": "sh-0.2",
+     "size": 46,
+     "until": "skips-1.0"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "Lower them {behind}behind your head, and push them {over}up. Do {t3}ten. And mind your {head}head. {mine}Mine is marble.",
+   "emph": [
+    "Lower",
+    "behind",
+    "head",
+    "push",
+    "up.",
+    "ten.",
+    "mind",
+    "Mine",
+    "marble"
+   ],
+   "show": {
+    "db": true,
+    "camcut": true,
+    "steps": [
+     {
+      "to": "t_press",
+      "go": "three-0.6",
+      "dur": 0.6
+     },
+     {
+      "to": "q_ohu",
+      "go": "three-0.1",
+      "dur": 0.6
+     },
+     {
+      "to": "q_ohl",
+      "go": "behind-0.15",
+      "dur": 0.9
+     },
+     {
+      "to": "q_ohu",
+      "go": "over-0.35",
+      "dur": 0.8
+     },
+     {
+      "to": "q_ohl",
+      "go": "t3-0.05",
+      "dur": 0.8
+     },
+     {
+      "to": "q_ohu",
+      "go": "head-0.35",
+      "dur": 0.8
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "head-0.5",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "triceps"
+    ],
+    "ramp": "behind-0.2",
+    "focus_off": "mine",
+    "cam": {
+     "l": [
+      -2,
+      140,
+      0
+     ],
+     "span": 148,
+     "az": 38,
+     "el": 1,
+     "cy": 1010,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       -4,
+       152,
+       0
+      ],
+      "span": 112,
+      "az": 20,
+      "el": 1,
+      "cy": 1010,
+      "drift": 8,
+      "push": 0.08,
+      "go": "over-0.55",
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       156,
+       0
+      ],
+      "span": 78,
+      "az": 60,
+      "el": 0,
+      "cy": 1000,
+      "drift": 5,
+      "push": 0.08,
+      "go": "head-0.55",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "OVERHEAD PUSH",
+     "dose": "10 REPS",
+     "dose_go": "t3"
+    },
+    "cue": {
+     "text": "ELBOWS FORWARD",
+     "at": "elbow",
+     "x": 330,
+     "y": 1240,
+     "go": "behind+0.2",
+     "size": 46,
+     "until": "head-0.6"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Three {rounds}rounds. Start light, and keep coming {back}back. Stay {flex}strong, mortal.",
+   "emph": [
+    "Three",
+    "rounds.",
+    "light",
+    "coming",
+    "back.",
+    "strong"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "t_press",
+      "go": "cta-0.35",
+      "dur": 0.6
+     },
+     {
+      "to": "f_hips",
+      "go": "cta+0.25",
+      "dur": 0.8
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      2,
+      118,
+      0
+     ],
+     "span": 150,
+     "az": 54,
+     "el": 1,
+     "cy": 960,
+     "drift": 8,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       144,
+       0
+      ],
+      "span": 84,
+      "az": 66,
+      "el": -6,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       110,
+       0
+      ],
+      "span": 150,
+      "az": 26,
+      "el": 10,
+      "cy": 920,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 176,
+      "az": 58,
+      "el": -10,
+      "cy": 940,
+      "drift": 10,
+      "push": 0.14,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "headbang",
+      "pecs"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    },
+    "props": {
+     "temple": {},
+     "plinth": {},
+     "db1": {
+      "x": 14,
+      "y": 8.4,
+      "z": 29.4,
+      "ax": [
+       1,
+       0,
+       0
+      ],
+      "s": 1
+     },
+     "db2": {
+      "x": 14,
+      "y": 8.4,
+      "z": -29.4,
+      "ax": [
+       -1,
+       0,
+       0
+      ],
+      "s": 1
+     }
+    },
+    "big": {
+     "text": "3 ROUNDS",
+     "go": "cta-0.05",
+     "until": "flex-0.3",
+     "y": 440,
+     "size": 150
+    }
+   }
+  }
+ ],
+ "notes": "Dumbbell curl, lateral raise to shoulder height, overhead triceps extension: 10 repetitions, 3 rounds, light weights, two or more days a week (ACSM position stand 2026, PMC12965823)."
+}

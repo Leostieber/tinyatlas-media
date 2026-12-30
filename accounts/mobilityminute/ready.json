@@ -1,5 +1,44 @@
 [
  {
+  "slug": "fm-18-rug",
+  "slot": "evening",
+  "kind": "simple",
+  "planned_for": "2026-12-30T22:00:00+01:00",
+  "script": "accounts/mobilityminute/scripts/2026-12-30-fm-18-rug.script.json",
+  "buffer_asset_id": "6b345bd3a2a17f8d0a80d6d4",
+  "built": "2026-12-30",
+  "length_s": 29.0,
+  "thumbnail_ms": 2400,
+  "title": "Long day? Sit down. (butterfly, forward fold, knee hug)",
+  "caption": "\"Long day, mortal? Sit down with me.\" 🏛️\n\n3 easy floor stretches, no equipment:\n1️⃣ Butterfly: soles together, sit tall\n2️⃣ Forward fold: legs long, reach for your toes (soft knees are fine)\n3️⃣ Knee hug: lie back, hug both knees\n⏱️ 30 seconds each\n\nOne small step today. That counts 🤍\nSave this for your next long day 📌\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#stretching #eveningroutine #mobility #flexibility #beginnerfitness",
+  "hook": "Long day, mortal? Sit down with me.",
+  "jokes": [
+   "Don't fall asleep! We still have to dance."
+  ],
+  "warm": "One small step today. That counts.",
+  "poses": [
+   "q_bfly",
+   "q_fold",
+   "q_hug"
+  ],
+  "dance": [
+   "twist",
+   "pecs"
+  ],
+  "cliffhanger": "small loops",
+  "cta": "save",
+  "qa": "PASS",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 5,
+   "sound": 4,
+   "send": 4
+  },
+  "note": "Finished for 30 Dec 22:00, but Buffer refused the post (channel disconnected since 29 Dec evening). Schedule it as soon as the channel is connected again."
+ },
+ {
   "slug": "fm-16-gym",
   "slot": "training (gym)",
   "script": "accounts/mobilityminute/scripts/stock/fm-16-gym.script.json",
