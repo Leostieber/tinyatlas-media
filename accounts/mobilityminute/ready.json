@@ -78,6 +78,45 @@
   "qa": "PASS"
  },
  {
+  "slug": "fm-20-curls",
+  "slot": "training (gym)",
+  "kind": "simple",
+  "planned_for": "2026-12-31T17:30:00+01:00",
+  "script": "accounts/mobilityminute/scripts/2026-12-31-fm-20-curls.script.json",
+  "buffer_asset_id": "6b3462dce91b07b2f62e60d8",
+  "length_s": 28.9,
+  "thumbnail_ms": 1000,
+  "title": "Stronger arms? 2 dumbbells. (curl, side raise, overhead push)",
+  "hook": "Strong arms need only two dumbbells, mortal.",
+  "jokes": [
+   "And mind your head. Mine is marble."
+  ],
+  "warm": "Start light, and keep coming back.",
+  "poses": [
+   "q_curl",
+   "q_lat",
+   "q_ohl"
+  ],
+  "dance": [
+   "headbang",
+   "pecs"
+  ],
+  "cliffhanger": "small loops",
+  "cta": "save",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  },
+  "note": "Finished for 31 Dec 17:30, waiting for the channel to be connected again (and for a free place under the limit of 10 scheduled posts).",
+  "built": "2026-12-30",
+  "caption": "\"Strong arms need only two dumbbells, mortal.\" 💪🏛️\n\n3 moves for your arms and shoulders:\n1️⃣ Curl: elbows stay still\n2️⃣ Side raise: no higher than your shoulders\n3️⃣ Overhead push: lower them behind your head, elbows forward\n⏱️ 10 reps each, 3 rounds, two or more days a week. Start light\n\nMissed a day? Just come back 🤍\nSave this for your next workout 📌\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#dumbbellworkout #armworkout #strengthtraining #beginnerfitness #gymtips",
+  "qa": "PASS"
+ },
+ {
   "slug": "fm-16-gym",
   "slot": "training (gym)",
   "script": "accounts/mobilityminute/scripts/stock/fm-16-gym.script.json",

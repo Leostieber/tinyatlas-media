@@ -40,8 +40,8 @@
   "drop": "one",
   "party": "flex"
  },
- "chip": "3 MOVES · STAND UP",
- "title": "Stiff upper back?\n*Do this.*",
+ "chip": "3 MOVES · DESK BREAK",
+ "title": "Stiff upper back?\n*Stand up.*",
  "title_until": "one-0.4",
  "sfx": [
   {
@@ -142,10 +142,10 @@
     "cam": {
      "l": [
       2,
-      122,
+      124,
       0
      ],
-     "span": 172,
+     "span": 156,
      "az": 22,
      "el": 1,
      "cy": 1050,
@@ -369,8 +369,18 @@
      },
      {
       "to": "q_tee",
-      "go": "wide-0.5",
+      "go": "waits-0.35",
+      "dur": 0.8
+     },
+     {
+      "to": "q_teeR",
+      "go": "waits+0.5",
       "dur": 0.7
+     },
+     {
+      "to": "q_tee",
+      "go": "wide-0.2",
+      "dur": 0.6
      },
      {
       "to": "q_teeL",
@@ -419,15 +429,15 @@
      "obliques",
      "upperBack"
     ],
-    "ramp": "left-0.2",
+    "ramp": "wide",
     "cam": {
      "l": [
       2,
-      112,
+      116,
       0
      ],
-     "span": 196,
-     "az": 62,
+     "span": 182,
+     "az": 60,
      "el": 10,
      "cy": 970,
      "drift": 8,
@@ -440,8 +450,8 @@
        118,
        0
       ],
-      "span": 182,
-      "az": 40,
+      "span": 168,
+      "az": 42,
       "el": 14,
       "cy": 970,
       "drift": 8,

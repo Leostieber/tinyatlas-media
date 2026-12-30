@@ -155,16 +155,16 @@
      "push": 0,
      "to": {
       "l": [
-       -30,
-       42,
+       -32,
+       36,
        0
       ],
-      "span": 172,
-      "az": 34,
+      "span": 146,
+      "az": 32,
       "el": 7,
-      "cy": 1010,
-      "go": "hook+0.2",
-      "dur": 2.0
+      "cy": 960,
+      "go": "hook",
+      "dur": 1.4
      }
     }
    },
@@ -308,15 +308,15 @@
     "cams": [
      {
       "l": [
-       -40,
-       44,
+       -44,
+       42,
        0
       ],
       "span": 122,
-      "az": 26,
-      "el": 14,
+      "az": 12,
+      "el": 10,
       "cy": 980,
-      "drift": 8,
+      "drift": 6,
       "push": 0.08,
       "go": "h2-0.1",
       "cut": true
@@ -374,8 +374,8 @@
      },
      {
       "to": "q_one",
-      "go": "knee-0.6",
-      "dur": 1.1
+      "go": "best+0.1",
+      "dur": 1.25
      }
     ],
     "look": 0,
@@ -396,18 +396,19 @@
     ],
     "focus": [
      "near:glute",
+     "near:hamstring",
      "lowerBack"
     ],
-    "ramp": "knee-0.2",
+    "ramp": "knee-0.3",
     "cam": {
      "l": [
       -26,
-      38,
+      34,
       0
      ],
-     "span": 176,
-     "az": 30,
-     "el": 8,
+     "span": 156,
+     "az": 22,
+     "el": 7,
      "cy": 980,
      "drift": 8,
      "push": 0.05
@@ -431,7 +432,7 @@
     ],
     "move": {
      "n": 3,
-     "name": "KNEE HUG",
+     "name": "ONE KNEE HUG",
      "dose": "30 SEC EACH SIDE",
      "dose_go": "h3"
     },
