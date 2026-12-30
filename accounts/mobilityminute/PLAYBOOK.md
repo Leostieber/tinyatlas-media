@@ -46,7 +46,7 @@ Leo's second account, run by Claude. English. One character, three exercises a d
   1. **Simple session (the normal case, at least two of three reels a day):** 20–32 s including a short dance (3–4 s). Stretching, mobility or training that a beginner can copy at once, without equipment or with something every home has. Two or three common exercises, one plain sentence of cue each plus the dose, large on the picture as well. The first exercise is already moving within 3 seconds. At most one short joke. No props, guests or story needed. Test: could someone copy it with the sound off?
   2. **Gag reel (at most one of three):** as before, up to about 42 s, with prop gag and dance.
   **Small loops in both kinds:** every 5–8 seconds a small question opens before the last one is closed ("The second one is harder than it looks", "Now the side everybody forgets", "One more, and it is the best one"), each answered by the next exercise. The big cliffhanger is one of them and may be tiny in a simple session ("Most people do number three wrong"). Only promise what the reel really shows; no invented numbers, no fear. The end flows into the start.
-  Story episodes: at most two a week from 4 Jan on, each with a real exercise in it, and an open end that the next one answers.
+  Story episodes: at most one a week from 5 Jan on, each with a real exercise in it, and an open end that the next one answers.
   Measure: average watch time ÷ length and sends ÷ reach, simple sessions against gag reels, first look 3 Jan, then every Sunday. The better kind gets more slots.
 
 - 29 Dec, 10:44, **the glass is a loop, never the subject**: "das mit dem glas sollte eigentlich so ein dopaminloop sein, ohne dass es hauptthema ist. es sollte immer um was sportliches gehen und nebenbei die jokes undso. und bitte david goggins zumindest david nennen".
@@ -56,6 +56,9 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 
 - 30 Dec, 11:42, **fill the profile fast**: "ich würd die zwei heute nachholen, am anfang ist es wichtig ganz viel zu posten, damit wir glich mal ein gutes profil haben".
   → A missed reel is caught up the same day in an extra slot (not days later), at least 1.5 hours from the next one. Never leave a slot empty while there is stock. The Buffer plan allows 10 scheduled posts: near dates come first. Quality rules stay.
+
+- 30 Dec, 11:44, **even more training, less story** (for the future, nothing to rebuild now): "und für die zukunft (nicht gleich jetzt erstellen) mehr trainingsfokus wenigrer story".
+  → Stricter than the mix of 29 Dec, this one counts: **simple sessions are the rule, at most one gag reel every two days, at most one story episode a week from 5 Jan on** (only with Leo's OK, always with a real exercise at the centre). What is already scheduled or in stock stays; use the gag reels in stock spread out.
 
 ## Version 5 (since 28 Dec 2026, the valid style)
 - References: `scripts/drafts/draft-statue-sky.script.json`, `draft-pullup-sky.script.json`; generator `tools/flexus_v5.py` (functions `V5`, `pull`). One reel at a time, then Leo's feedback.
@@ -126,7 +129,7 @@ Story and training alternate (Leo, 29 Dec: "ja, und gern noch ein paar wirkliche
 | 13:00 | London noon, New York 7:00 | **Desk and phone**: stretching for people who sit (neck, chest, wrists, hips, hamstrings) |
 | 17:30 | New York 11:30, London 16:30 | **Training**: home, gym or calisthenics in turn |
 | 22:00 | New York 16:00, Los Angeles 13:00, London 21:00 | **Evening**: loosen up after the day (hips, back, shoulders, calves), on the sofa rug or before bed; no sleep or health promises |
-- **Mix (Leo, 29 Dec 10:42): at least two of three reels a day are simple sessions, at most one is a gag reel or story.** Mark every reel in `posts.json` / `ready.json` with `"kind": "simple" | "gag" | "story"`.
+- **Mix (Leo, 30 Dec 11:44): simple sessions are the rule; at most one gag reel every two days and one story a week.** Mark every reel in `posts.json` / `ready.json` with `"kind": "simple" | "gag" | "story"`.
 - 21 reels a week need variety: never the same three exercises again within 14 days, a single exercise at the earliest after 3 days, a joke or comparison only once in 30 days, hook and title never twice, dance order different from the last 6 reels.
   Look at `posts.json` first (fields `poses`, `dance`, `hook`, `jokes`; fill them for every reel).
 - Rather two good reels than three mediocre ones: what does not pass is not posted, the slot stays empty and Leo is told.
