@@ -649,7 +649,7 @@
   "cliffhanger": "none"
  },
  {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "slug": "fm-13-floor",
   "slot": "22:00 evening",
   "format": "stretching",
@@ -657,7 +657,7 @@
   "script": "accounts/mobilityminute/scripts/2026-12-29-fm-13-floor.script.json",
   "buffer_asset_id": "6b33303b38c905d7d84a6924",
   "buffer_post_id": "6b33304ff01cea63a0d05dc5",
-  "dueAt": "2026-12-29T22:00:00+01:00",
+  "dueAt": "2026-12-30T19:45:00+01:00",
   "poses": [
    "n_cat",
    "n_child",
@@ -689,8 +689,7 @@
    "sound": 4,
    "send": 5
   },
-  "status": "FAILED on 29 Dec 22:00: Buffer had lost the authorisation (channel disconnected). Never published. Post 6b33304ff01cea63a0d05dc5 is in status error, asset 6b33303b38c905d7d84a6924 is still there: may be used for a later evening slot as the one gag reel of that day.",
-  "note": "Voice with 0.7 s of silence added before 'Perfect' (voicecheck.py pause).",
+  "status": "scheduled",
   "kind": "gag"
  },
  {
