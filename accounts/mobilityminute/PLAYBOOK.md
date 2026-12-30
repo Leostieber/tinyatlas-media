@@ -54,6 +54,9 @@ Leo's second account, run by Claude. English. One character, three exercises a d
   It stays visible in the background but never covers the working muscle. Reference: `glass()` in `tools/flexus_story.py` (squat, side lunge, calf raise; the glass falls beside them).
   The runner in the boats episode is called "David" (first name only). Still no likeness, imitated voice, tag or invented quote of a real person.
 
+- 30 Dec, 11:42, **fill the profile fast**: "ich würd die zwei heute nachholen, am anfang ist es wichtig ganz viel zu posten, damit wir glich mal ein gutes profil haben".
+  → A missed reel is caught up the same day in an extra slot (not days later), at least 1.5 hours from the next one. Never leave a slot empty while there is stock. The Buffer plan allows 10 scheduled posts: near dates come first. Quality rules stay.
+
 ## Version 5 (since 28 Dec 2026, the valid style)
 - References: `scripts/drafts/draft-statue-sky.script.json`, `draft-pullup-sky.script.json`; generator `tools/flexus_v5.py` (functions `V5`, `pull`). One reel at a time, then Leo's feedback.
 - **Current references: `V6` (stretching, `draft-statue-temple`) and `pull6` (training, `draft-pullup-temple`) in `tools/flexus_v5.py`**. Profile picture: `avatar-flexus.png` (face `angry`; `growl` = with open mouth). `ramp: "cue"` lights the muscles from a word on, `focus_off` puts them out, `timer.until` ends the ring early: round temple (`props: {"temple": {}, "plinth": {}, "pillar": {…}}`), opening from wide to close (`cam.to`), no cut at all, no relief finale any more.

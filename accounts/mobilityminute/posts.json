@@ -391,7 +391,7 @@
   "script": "accounts/mobilityminute/scripts/drafts/story-2-camera.script.json",
   "buffer_asset_id": "6b32f6af6955cd12553262ea",
   "buffer_post_id": "6b32f6c57cf40506c85e9ad9",
-  "dueAt": "2026-12-30T09:00:00+01:00",
+  "dueAt": "2026-12-30T11:43:00+01:00",
   "hook": "Give me that camera!",
   "jokes": [
    "Kevin, Kevin and Kevin",
@@ -405,7 +405,7 @@
   "thumbnail_ms": 2170,
   "style": "Flexus Maximus v5 story",
   "approved": "Leo, 29 Dec 00:52 (project chat: \"ja\")",
-  "status": "not published: channel was disconnected on 30 Dec 9:00; move this post to 2 Jan 9:00",
+  "status": "published now on 30 Dec 11:43 instead of 9:00 (channel was disconnected)",
   "kind": "story"
  },
  {
