@@ -233,5 +233,43 @@
   "built": "2026-12-30",
   "caption": "\"Train your core lying down, mortal. I'm serious.\" 🪲🏛️\n\n3 moves on your back, no equipment:\n1️⃣ Hips up: feet flat, squeeze at the top. 10 reps\n2️⃣ Dead bug: one arm and the other leg down, back stays on the floor. 5 each side, slowly\n3️⃣ Hollow hold: shoulders up, legs long. 20 seconds (too hard? Bend your knees)\n⏱️ 3 rounds, two or more days a week\n\nSave this for a lazy day 📌\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#coreworkout #homeworkout #deadbug #glutebridge #beginnerfitness",
   "qa": "PASS"
+ },
+ {
+  "slug": "fm-23-lying",
+  "slot": "evening",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/stock/fm-23-lying.script.json",
+  "buffer_asset_id": "6b346df8b7bc0dfc3103f404",
+  "length_s": 28.2,
+  "thumbnail_ms": 1500,
+  "title": "Too tired? Lie down. (leg up, pretzel, one knee hug)",
+  "hook": "Lie down, mortal. That was the warm-up.",
+  "jokes": [
+   "That was the warm-up.",
+   "No snoring!"
+  ],
+  "poses": [
+   "q_ham",
+   "q_four",
+   "q_one"
+  ],
+  "dance": [
+   "disco",
+   "pecs"
+  ],
+  "cliffhanger": "small loops",
+  "cta": "save",
+  "score": {
+   "hook": 5,
+   "clarity": 4,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  },
+  "note": "Not within 14 days of fm-18-rug on the same slot if possible (both on the floor, knee hug in both).",
+  "built": "2026-12-30",
+  "caption": "\"Lie down, mortal. That was the warm-up.\" 😴🏛️\n\n3 stretches lying down, no equipment:\n1️⃣ Leg up: hold it behind your thigh, a soft knee is fine\n2️⃣ The pretzel: ankle on your knee, pull it close 🥨\n3️⃣ One knee hug: the other leg stays long\n⏱️ 30 seconds each side\n\nSave this for your sofa evening 📌\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#stretching #eveningroutine #hipstretch #hamstringstretch #mobility",
+  "qa": "PASS"
  }
 ]

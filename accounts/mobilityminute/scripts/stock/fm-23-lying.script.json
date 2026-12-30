@@ -196,6 +196,12 @@
     ],
     "look": 0,
     "face": "calm",
+    "faces": [
+     {
+      "go": "pretzel-0.9",
+      "face": "happy"
+     }
+    ],
     "focus": [
      "near:hamstring"
     ],
@@ -230,6 +236,21 @@
       "push": 0.08,
       "go": "h1-0.1",
       "cut": true
+     },
+     {
+      "l": [
+       -70,
+       40,
+       0
+      ],
+      "span": 86,
+      "az": 12,
+      "el": 15,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "pretzel-0.95",
+      "cut": true
      }
     ],
     "move": {
@@ -251,7 +272,8 @@
      "secs": 30,
      "x": 880,
      "y": 640,
-     "go": "h1"
+     "go": "h1",
+     "until": "pretzel-1.25"
     }
    },
    "pause_after": 0.4
@@ -416,13 +438,13 @@
     "cams": [
      {
       "l": [
-       -62,
-       38,
+       -72,
+       34,
        0
       ],
-      "span": 104,
-      "az": 40,
-      "el": 16,
+      "span": 82,
+      "az": 12,
+      "el": 17,
       "cy": 980,
       "drift": 6,
       "push": 0.08,
