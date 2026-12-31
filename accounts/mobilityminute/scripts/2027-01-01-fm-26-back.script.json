@@ -429,6 +429,26 @@
       "to": "w_baby",
       "go": "feet-0.6",
       "dur": 1.1
+     },
+     {
+      "to": "w_babyN",
+      "go": "baby-0.6",
+      "dur": 0.8
+     },
+     {
+      "to": "w_babyF",
+      "go": "baby+0.3",
+      "dur": 0.95
+     },
+     {
+      "to": "w_babyN",
+      "go": "baby+1.25",
+      "dur": 0.95
+     },
+     {
+      "to": "w_babyF",
+      "go": "baby+2.15",
+      "dur": 0.9
      }
     ],
     "look": 0,
@@ -486,6 +506,21 @@
       "drift": 5,
       "push": 0.08,
       "go": "baby-0.75",
+      "cut": true
+     },
+     {
+      "l": [
+       -68,
+       46,
+       -6
+      ],
+      "span": 90,
+      "az": 78,
+      "el": 11,
+      "cy": 980,
+      "drift": 4,
+      "push": 0.08,
+      "go": "years-1.0",
       "cut": true
      }
     ],

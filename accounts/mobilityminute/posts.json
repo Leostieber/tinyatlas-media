@@ -969,5 +969,47 @@
   "dueAt": "2027-01-01T17:30:00+01:00",
   "style": "Flexus Maximus v5 simple",
   "status": "scheduled"
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "fm-26-back",
+  "slot": "evening",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/2027-01-01-fm-26-back.script.json",
+  "buffer_asset_id": "6b35b8e2b7bc0dfc31065db0",
+  "built": "2026-12-31",
+  "cliffhanger": "small loops",
+  "qa": "PASS",
+  "length_s": 31.9,
+  "thumbnail_ms": 1500,
+  "title": "Stiff back? Roll over. (knee drops, open book, happy baby)",
+  "caption": "\"My back is solid rock, mortal. Yours shouldn't be.\" 🪨🏛️\n\n3 moves lying down, no equipment:\n1️⃣ Knee drops: arms wide, knees to one side, then the other. 10 slow ones\n2️⃣ Open book: lie on your side, open your arm, look after it. 30 seconds each side\n3️⃣ Happy baby: grab your feet, knees wide. 30 seconds 👶\n\nDay one is over. Tomorrow, one more 🤍\nSave this for tonight 📌\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#stretching #eveningroutine #backstretch #openbook #mobility",
+  "hook": "My back is solid rock, mortal. Yours shouldn't be.",
+  "jokes": [
+   "It's called happy baby. This baby is two thousand years old."
+  ],
+  "warm": "Day one is over. Tomorrow, one more.",
+  "poses": [
+   "w_dropN",
+   "w_book",
+   "w_baby"
+  ],
+  "dance": [
+   "twist",
+   "disco"
+  ],
+  "cta": "save",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 5
+  },
+  "buffer_post_id": "6b35b8ee066df54c82d4117d",
+  "dueAt": "2027-01-01T22:00:00+01:00",
+  "style": "Flexus Maximus v5 simple",
+  "status": "scheduled"
  }
 ]
