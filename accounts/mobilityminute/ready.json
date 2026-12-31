@@ -268,5 +268,44 @@
    "sound": 4,
    "send": 4
   }
+ },
+ {
+  "slug": "fm-29-secret",
+  "slot": "desk",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/stock/fm-29-secret.script.json",
+  "buffer_asset_id": "6b35c3fa35c3e8495655c22e",
+  "built": "2026-12-31",
+  "cliffhanger": "small loops",
+  "qa": "PASS",
+  "length_s": 28.7,
+  "thumbnail_ms": 2900,
+  "title": "Secret workout. At your desk. (one leg out, heels up, hands vs. knees)",
+  "caption": "\"Train at your desk, mortal. Nobody will notice.\" 🤫🏛️\n\n3 quiet moves on your chair:\n1️⃣ One leg out, toes back. 10 seconds each leg\n2️⃣ Heels up, slowly down. 20 reps\n3️⃣ Hands push down, knees push up. 10 seconds, 5 times\n\nYou just look busy 😌\nSend this to a colleague. Very quietly 📩\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#deskworkout #officeworkout #deskexercises #sittingallday #beginnerfitness",
+  "hook": "Train at your desk, mortal. Nobody will notice.",
+  "jokes": [
+   "Keep a serious face.",
+   "The next one looks like thinking.",
+   "You just look busy.",
+   "See? Nobody noticed. (dances)"
+  ],
+  "poses": [
+   "w_legout",
+   "w_heels",
+   "w_press"
+  ],
+  "dance": [
+   "disco",
+   "roof"
+  ],
+  "cta": "send",
+  "score": {
+   "hook": 5,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 5
+  }
  }
 ]
