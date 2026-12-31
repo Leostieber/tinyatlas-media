@@ -511,8 +511,8 @@
      },
      {
       "to": "w_roll1",
-      "go": "best-0.1",
-      "dur": 1.3
+      "go": "three+0.3",
+      "dur": 2.0
      },
      {
       "to": "w_roll2",

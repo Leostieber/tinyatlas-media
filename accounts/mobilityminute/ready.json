@@ -191,5 +191,45 @@
   "built": "2026-12-30",
   "caption": "\"Your back looks like a question mark, mortal.\" ❓🏛️\n\n3 moves for a stiff upper back, right next to your desk:\n1️⃣ Hug the air: arms forward, round your back. 30 seconds\n2️⃣ Chest up: hands behind your head, elbows wide. 30 seconds\n3️⃣ Arms wide, turn left and right, hips stay still. 10 slow turns\n\nAnd mind your coffee ☕\nSend this to a question mark 📩\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#deskstretch #upperback #posture #officestretch #mobility",
   "qa": "PASS"
+ },
+ {
+  "slug": "fm-27-wakeup",
+  "slot": "wake up",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/2027-01-02-fm-27-wakeup.script.json",
+  "buffer_asset_id": "6b35bb95a48f01aa3e224e54",
+  "built": "2026-12-31",
+  "cliffhanger": "small loops",
+  "qa": "PASS",
+  "length_s": 31.4,
+  "thumbnail_ms": 1000,
+  "title": "Still sleepy? Reach up. (reach up, hip circles, roll down)",
+  "caption": "\"Three moves before your coffee, mortal. Stand up.\" ☕🏛️\n\nYour 90-second wake-up, no equipment:\n1️⃣ Reach up: hands to the sky, up on your toes. 3 deep breaths\n2️⃣ Hip circles: big ones, 5 each way\n3️⃣ Roll down: chin first, soft knees, arms hang, slowly back up. 5 times\n\nDay two, and you came back. I'm proud of you 🤍\nTell me in the comments: coffee first or stretch first? 👇\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#morningroutine #morningstretch #wakeup #mobility #stretching",
+  "hook": "Three moves before your coffee, mortal. Stand up.",
+  "jokes": [
+   "Wobbling? Good, you're awake.",
+   "Like a hula hoop nobody can see."
+  ],
+  "warm": "Day two, and you came back. I'm proud of you.",
+  "poses": [
+   "w_tall",
+   "w_hoopF",
+   "w_roll3"
+  ],
+  "dance": [
+   "march",
+   "twist"
+  ],
+  "cta": "comment",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  },
+  "note": "Finished for 2 Jan 9:00. Buffer already held 10 scheduled posts in the night of 31 Dec; schedule it first in the next night (the caption is final). It names \"day two\", so use it on 2 Jan only.",
+  "planned_for": "2027-01-02T09:00:00+01:00"
  }
 ]
