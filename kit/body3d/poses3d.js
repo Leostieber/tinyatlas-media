@@ -384,7 +384,8 @@ P.w_spk = { ...P.w_sp, pelvis: [-35, 39.2, 0], torso: -66, gaze: -64, legs: { ne
 // secret desk workout on the block (props {block:{x:-38}}): one leg out · heels up · hands push down on the knees
 P.w_legout = { ...sit38, torso: -2, gaze: 2, legs: { near: { ankle: [46, 60, 11], toes: 82, pole: [0.1, 1, 0] }, far: { at: [0, 13], yaw: 6 } }, arms: { both: { hand: [-36, 52, 26], pole: [-1, 0.2, 0.6], fingers: [0.8, -0.5, 0.1], palm: [0, -1, 0], grip: 0.4 } } };
 P.w_think = { ...sit38, torso: 12, flex: 12, gaze: 10, arms: { near: { hand: [-13, 107, 9], pole: [0.1, -1, 0.5], fingers: [-0.5, 0.8, -0.35], palm: [-1, 0, 0], grip: 0.9 }, far: { hand: [-14, 77, -2], pole: [-0.2, -0.6, 1], fingers: [0.2, 0, -1], palm: [0, 1, 0], grip: 0.4 } } };
-P.w_heels = { ...sit38, torso: 0, legs: { both: { at: [0, 13], yaw: 8, raise: 46 } }, arms: { both: { ...lap38, hand: [-12, 75, 16] } } };
+P.w_legoutF = { ...P.w_legout, legs: { near: P.w_legout.legs.far, far: P.w_legout.legs.near } };
+P.w_heels = { ...sit38, torso: 0, legs: { both: { at: [0, 13], yaw: 8, raise: 54 } }, arms: { both: { ...lap38, hand: [-12, 75, 16] } } };
 P.w_press = { ...sit38, torso: 6, flex: 10, gaze: 6, legs: { both: { at: [2, 11], yaw: 6 } }, arms: { both: { hand: [-6, 71, 13], pole: [-1, 0.3, 0.9], fingers: [0.95, -0.3, 0], palm: [0, -1, 0], grip: 0.25 } } };
 // ---- carved relief at the end of a reel: "frieze": ["j_quad", "j_hinge", "j_calf"] (figure3d.js places the three on their panels). dx = shift to the middle, col/block = x of the prop in pose coordinates
 P.RELIEF = {

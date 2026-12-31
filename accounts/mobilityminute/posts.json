@@ -927,5 +927,47 @@
   "dueAt": "2027-01-01T13:00:00+01:00",
   "style": "Flexus Maximus v5 simple",
   "status": "scheduled"
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "fm-25-dayone",
+  "slot": "training (calisthenics)",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/2027-01-01-fm-25-dayone.script.json",
+  "buffer_asset_id": "6b35b035b7bc0dfc310650a0",
+  "built": "2026-12-31",
+  "cliffhanger": "small loops",
+  "qa": "PASS",
+  "length_s": 30.0,
+  "thumbnail_ms": 1200,
+  "title": "Calisthenics? Day one. (knee raise, bench dip, bear hold)",
+  "caption": "\"Day one, mortal. The playground is your gym.\" 💪🏛️\n\nCalisthenics for beginners. All you need is a bar and a bench:\n1️⃣ Knee raise: hang, pull your knees up, no swinging. 8 reps\n2️⃣ Bench dip: elbows point back, only as low as it feels good. 8 reps\n3️⃣ Bear hold: hands and toes on the floor, knees just off it. 20 seconds\n⏱️ 3 rounds, two or more days a week\n\nDay one is done. See you on day two 🤍\nSave this for your next trip to the park 📌\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#calisthenics #calisthenicsbeginner #bodyweighttraining #outdoorworkout #beginnerfitness",
+  "hook": "Day one, mortal. The playground is your gym.",
+  "jokes": [
+   "Now sit down. Not to rest."
+  ],
+  "warm": "Day one is done. See you on day two.",
+  "poses": [
+   "w_kneeup",
+   "w_dip1",
+   "w_bear"
+  ],
+  "dance": [
+   "pharaoh",
+   "headbang"
+  ],
+  "cta": "save",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  },
+  "buffer_post_id": "6b35b0415871fb99d59c3b51",
+  "dueAt": "2027-01-01T17:30:00+01:00",
+  "style": "Flexus Maximus v5 simple",
+  "status": "scheduled"
  }
 ]

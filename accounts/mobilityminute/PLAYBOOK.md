@@ -103,6 +103,16 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 - A night on 2 cores: about 15–20 minutes per simple reel. Corrections are cheap: only changed frames are rendered again (`make.sh … all`), so look strictly and fix it.
 - A cue word must not have the name of a beat (`{two}`): it silently replaces the time of that beat.
 
+### Side position and other news (night of 31 Dec 2026)
+- **`roll`** in a pose (rig.js) turns the whole body around its long axis: he can lie on his side, roll over, do a side plank. Head at -x (`torso` about -75), `roll: -88` = chest towards the viewer, near side on the floor. `headRoll` turns the head separately. The far (upper) arm sweeps with angles (`sh: 180, out: …, free: 1`), never with a hand position; for more than a half circle put a pose in between (`w_bookup`).
+- The shorts lie down on the floor instead of sinking into it (`layCloth` in scene.js), so sitting and lying on the side gives no false `POSE WARNING`.
+- New poses `w_…`: shoulder roll, blades together, nose to the armpit; knee raise on the bar, dip on the block (`block:{x:-50}`), bear hold; knee drops, open book, happy baby; tall on the toes, hip circles, roll down; clam, leg lift, side plank (also on the knee), leaning on his hand; one leg out, heels up, hands against knees.
+- Reels in `tools/flexus_simple.py`: `shoulders`, `dayone`, `rollover`, `wakeup`, `onside`, `secret`.
+- The columns of the pull-up bar stand in front of every side view: when he leaves the bar, take it out of `props` at the next camera cut (`camcut: True`).
+- A hand that goes to the head: way beside the head (`w_pitup`), otherwise the forearm wipes through the face.
+- Before the long render, check a whole chain of poses for limbs below the floor: `node body3d/way.js pose1 pose2 pose3 …` prints every step between two poses where something is too low or a hand misses.
+- Two renders at the same time cost more than they save (3.5 s per frame instead of 2.6). Put the finished scripts in a queue, one after the other, and look at the next preview meanwhile with `WORKERS=1`.
+
 ## Who he is
 A marble statue that woke up after two thousand years: gold laurel, gold eyes, imperial purple shorts. Dry, proud, kind. Speaks in the first person, calls the viewer "mortal", jokes about
 being made of stone. Signs off with "Stay flexible, mortal." (stretching) or "Stay strong, mortal." (training). Never insults bodies, never shames. No copied character, no known dance choreography.
