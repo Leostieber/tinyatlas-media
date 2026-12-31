@@ -231,5 +231,42 @@
   },
   "note": "Finished for 2 Jan 9:00. Buffer already held 10 scheduled posts in the night of 31 Dec; schedule it first in the next night (the caption is final). It names \"day two\", so use it on 2 Jan only.",
   "planned_for": "2027-01-02T09:00:00+01:00"
+ },
+ {
+  "slug": "fm-28-side",
+  "slot": "training (home)",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/stock/fm-28-side.script.json",
+  "buffer_asset_id": "6b35c1a2d4a4df948b054ce2",
+  "built": "2026-12-31",
+  "cliffhanger": "small loops",
+  "qa": "PASS",
+  "length_s": 31.5,
+  "thumbnail_ms": 2400,
+  "title": "Strong hips? Lie on your side. (the clam, leg lift, side plank)",
+  "caption": "\"This is not a nap, mortal. This is training.\" 😴🏛️\n\n3 moves lying on your side, no equipment:\n1️⃣ The clam: feet together, open your knee, close it slowly. 12 reps\n2️⃣ Leg lift: top leg long, up and slowly down. 12 reps\n3️⃣ Side plank: elbow under your shoulder, hips up. 20 seconds (too hard? Bend your knees)\n⏱️ Both sides, 3 rounds, two or more days a week\n\nSave this for your next \"nap\" 📌\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#hipstrength #homeworkout #sideplank #glutes #beginnerfitness",
+  "hook": "This is not a nap, mortal. This is training.",
+  "jokes": [
+   "It's called the clam. Don't ask me.",
+   "Now you may nap."
+  ],
+  "poses": [
+   "w_clam1",
+   "w_leg1",
+   "w_sp"
+  ],
+  "dance": [
+   "headbang",
+   "rave"
+  ],
+  "cta": "save",
+  "score": {
+   "hook": 5,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  }
  }
 ]

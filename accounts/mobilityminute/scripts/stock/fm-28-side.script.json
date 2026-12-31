@@ -414,11 +414,7 @@
     },
     "cue": {
      "text": "TOES FORWARD",
-     "at": [
-      36,
-      34,
-      8
-     ],
+     "at": "farHeel",
      "x": 760,
      "y": 1230,
      "go": "up",
@@ -588,9 +584,9 @@
       "dur": 0.6
      },
      {
-      "to": "q_rock",
+      "to": "q_knees",
       "go": "rounds-0.5",
-      "dur": 0.55
+      "dur": 0.5
      },
      {
       "to": "q_squat",
