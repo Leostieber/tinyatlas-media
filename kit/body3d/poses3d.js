@@ -323,6 +323,69 @@ P.q_hugself = { ...P.g_stand, pelvis: [-3, 93], torso: 8, flex: 46, headFwd: 3, 
 P.q_sky = { ...P.g_stand, torso: -5, flex: -30, protract: -3, gaze: -26, arms: { both: { hand: [-14, 157, 10], pole: [-0.35, 0.15, 1], fingers: [-0.2, 0.35, -1], palm: [1, 0.1, 0], grip: 0.3 } } };
 const tee = d => { const a = d * Math.PI / 180, o = 90 - Math.abs(d), f = k => ({ sh: 90 * (k * d >= 0 ? 1 : -1), el: 0, out: o, outF: o, fingers: [k * Math.sin(a), 0.02, Math.cos(a)], palm: [0, -1, 0], grip: 0.05 }); return { ...P.g_stand, twist: d, gaze: 0, arms: { near: f(1), far: f(-1) } }; };      // angles, not hand positions: the arms sweep like a propeller and stay straight
 P.q_tee = tee(0); P.q_teeL = tee(52); P.q_teeR = tee(-52);
+// ---- night of 31 Dec 2026 (w_): shoulders and neck · calisthenics on day one · evening on the floor with a side position (roll) · wake up · lying on the side · secret desk workout
+// shoulders: up to the ears, back, down (shrug, protract) · blades together, elbows back · nose to the armpit, hand on the head
+const wAr = (sh, el, o = {}) => ({ both: { sh, el, out: 14, grip: 0.2, ...o } });
+P.w_shFwd = { ...P.f_stand, flex: 8, protract: 5, shrug: 0.5, gaze: 4, headFwd: 3, arms: wAr(12, 18) };
+P.w_shUp = { ...P.f_stand, flex: -2, protract: 1, shrug: 11, arms: wAr(3, 24) };
+P.w_shBack = { ...P.f_stand, flex: -16, protract: -6.5, shrug: 5, gaze: -4, arms: wAr(-14, 24) };
+P.w_shDown = { ...P.f_stand, flex: -8, protract: -2, shrug: -3, arms: wAr(-2, 16) };
+P.w_blade0 = { ...P.f_stand, flex: 0, arms: { both: { sh: 26, el: 92, out: 14, outF: 4, fingers: [1, 0.05, 0], palm: [0, 0, -1], grip: 0.9 } } };
+P.w_blade = { ...P.f_stand, torso: -3, flex: -20, protract: -6, gaze: -5, arms: { both: { sh: -38, el: 116, out: 24, outF: 12, fingers: [0.95, 0.12, 0.2], palm: [0, 0, -1], grip: 0.9 } } };
+P.w_pit0 = { ...P.f_stand, flex: 0, twist: 14, gaze: 10, arms: { near: { sh: 4, el: 20, out: 14 }, far: { sh: 5, el: 20, out: 14 } } };
+P.w_pitup = { ...P.w_pit0, gaze: 14, tilt: 2, look: 42, arms: { near: { hand: [4, 176, 45], pole: [0.2, -0.4, 1], fingers: [-0.1, 0.9, -0.4], palm: [0.2, -0.3, -1], grip: 0.2 }, far: { ...hip, hand: [-2, 101, 23] } } };      // the hand goes up beside the head, not through the face
+P.w_pit = { ...P.f_stand, torso: 0, flex: 8, twist: -4, gaze: 46, headFwd: 4, look: 42, tilt: 8, arms: { near: { hand: [2, 171, 14], pole: [0.3, 0.4, 1], fingers: [-0.55, -0.15, -0.8], palm: [0, -1, 0], grip: 0.35 }, far: { ...hip, hand: [-4, 101, 23] } } };
+// calisthenics: knees up on the bar (props {bar:{x:12}}) · dip on the seat (props {block:{x:-50}}) · bear hold (hands x 46 like the push-up)
+P.w_kneeup = { pelvis: [2, 117.5], torso: -9, flex: 14, gaze: 4, legs: { both: { knee: [44, 134, 9], shin: -4, toes: -34 } }, arms: { both: { hand: [9.5, 218, 29], ...grip } } };
+const dipArm = (o = {}) => ({ both: { hand: [-31, 51, 22], pole: [-1, 0.1, 0.12], fingers: [0.9, -0.42, 0], palm: [-0.4, -0.9, 0], grip: 0.35, ...o } }), dipLeg = { both: { at: [28, 13], yaw: 8, pole: [1, 1, 0.2] } };
+P.w_dipsit = { pelvis: [-34, 57.5], torso: 10, flex: 8, gaze: 6, legs: dipLeg, arms: dipArm() };
+P.w_dip0 = { pelvis: [-10, 60], torso: -2, flex: 0, gaze: 0, legs: dipLeg, arms: dipArm() };
+P.w_dip1 = { pelvis: [-9, 36], torso: 2, flex: 2, gaze: 0, legs: dipLeg, arms: dipArm() };
+const bearLeg = { at: [-52, 9], yaw: 0, raise: 70, pole: [1, -0.5, 0.05] };
+P.w_bearstep = { pelvis: [0, 55], torso: 80, flex: 10, gaze: 68, legs: { near: bearLeg, far: { at: [2, 13], yaw: 6, raise: 30, pole: [1, 0.2, 0.3] } }, arms: P.n_pdown.arms };
+P.w_bear = { pelvis: [-3, 60.5], torso: 85, flex: 4, gaze: 72, legs: { both: bearLeg }, arms: P.n_pdown.arms };
+// evening on the floor: knees to one side (the shoulders stay down) · on the side: closed and open book · happy baby
+const outArms = { both: { hand: [-79, 7, 79.5], pole: [0, 0.3, 1], fingers: [0.1, 0.02, 1], palm: [0, 1, 0], grip: 0.12 } };
+P.w_lieT = { ...P.q_lie, arms: outArms };
+const drop = k => ({ ...P.q_lie, pelvis: [-36, 15.4, 0], roll: -36 * k, twist: 34 * k, headRoll: -30 * k, legs: { near: { at: [8, 15], yaw: 10, roll: 58 * k, pole: [0.5, 0.26, 1 * k] }, far: { at: [8, 15], yaw: 10, roll: -58 * k, pole: [0.5, 0.26, -1 * k] } }, arms: outArms });
+P.w_dropN = drop(1); P.w_dropF = drop(-1);
+const sideLegs = { near: { ankle: [12, 8, 46], toes: -6, yaw: 52, roll: 88, pole: [-1, 0, 1] }, far: { ankle: [12, 20, -47], toes: -6, yaw: -52, roll: -88, pole: [-1, 0, -1] } };
+P.w_side = { pelvis: [-36, 19.5, 0], torso: -74, flex: 6, roll: -88, gaze: -80, headFwd: 1, legs: sideLegs, arms: { near: { hand: [-84, 7, 56], pole: [0.4, 0, 0.5], fingers: [0, 0, 1], palm: [0, 1, 0], grip: 0.1 }, far: { sh: 180, el: 4, out: -84, outF: -88, free: 1, fingers: [0, -0.05, -1], palm: [0, -1, 0], grip: 0.08 } } };
+P.w_bookup = { ...P.w_side, twist: 34, arms: { near: P.w_side.arms.near, far: { sh: 180, el: 4, out: -4, outF: -6, free: 1, fingers: [0, 1, -0.1], palm: [0, 0, -1], grip: 0.08 } } };
+P.w_book = { ...P.w_side, twist: 82, arms: { near: P.w_side.arms.near, far: { sh: 184, el: 4, out: 98, outF: 104, free: 1, fingers: [-0.1, 0.05, 1], palm: [0, 1, 0], grip: 0.08 } } };
+// on the way from the back to the side: the knees lead, the top arm swings over through the air
+P.w_turn = { ...P.w_side, pelvis: [-36, 17, 0], roll: -46, twist: 10, legs: { near: { ankle: [11, 8, 34], toes: -4, yaw: 34, roll: 60, pole: [-0.4, 0.5, 1] }, far: { ankle: [11, 15, -26], toes: -4, yaw: -30, roll: -50, pole: [-0.4, 0.9, -1] } }, arms: { near: { hand: [-81, 7, 64], pole: [0.2, 0.2, 0.8], fingers: [0.05, 0, 1], palm: [0, 1, 0], grip: 0.1 }, far: { sh: 180, el: 4, out: -8, outF: -12, free: 1, fingers: [0, 1, -0.2], palm: [0, 0, -1], grip: 0.08 } } };
+P.w_baby = { pelvis: [-36, 16, 0], torso: -84, flex: 24, gaze: -72, headFwd: 1, legs: { both: { ankle: [-68, 68, 33], toes: 176, pole: [-0.5, -0.6, 1] } }, arms: { both: { hand: [-72, 62, 39], pole: [0.2, -0.4, 1], fingers: [0.2, 0.75, -0.6], palm: [0.2, 0.3, -1], grip: 0.9 } } };
+// wake up: tall on the toes · hip circles (forward, near, back, far) · roll down
+P.w_tall = { pelvis: [5, 104], torso: -1, flex: -8, gaze: -14, legs: { both: { at: [0, 13], yaw: 10, raise: 30 } }, arms: { both: { hand: [3, 207.5, 7], pole: [0.2, 0, 1], fingers: [0, 1, -0.05], palm: [0, 0, -1], grip: 0.05 } } };
+P.w_tallN = { ...P.w_tall, pelvis: [5, 103.4, 5], side: -9, arms: { both: { hand: [3, 205.5, 7], pole: [0.2, 0, 1], fingers: [0, 1, -0.05], palm: [0, 0, -1], grip: 0.05 } } };
+P.w_tallF = { ...P.w_tallN, pelvis: [5, 103.4, -5], side: 9 };
+P.w_front = { ...P.f_stand, arms: { both: { sh: 92, el: 8, out: 6, outF: 2, grip: 0.1 } } };
+P.w_sleepy = { ...P.f_stand, pelvis: [-1, 93], torso: 8, flex: 28, gaze: 16, headFwd: 4, tilt: 10, shrug: -2, arms: { both: { sh: 14, el: 14, out: 12, grip: 0.15 } } };
+P.w_sleepy2 = { ...P.w_sleepy, pelvis: [-1, 92.4, 3], torso: 11, flex: 32, gaze: 26, tilt: 15, side: 5 };
+const hoop = (x, z, t, sd) => ({ pelvis: [x, 90, z], torso: t, flex: t < 0 ? -10 : 4, side: sd, gaze: 0, legs: { both: { at: [0, 20], yaw: 16 } }, arms: { both: { ...hip, hand: [4 + x, 98, 23], grip: 0.35 } } });
+P.w_hoop0 = hoop(0, 0, -1, 0); P.w_hoopF = hoop(15, 0, -17, 0); P.w_hoopN = hoop(1, 15, -2, 19); P.w_hoopB = hoop(-14, 0, 18, 0); P.w_hoopX = hoop(1, -15, -2, -19);
+const hang = (x, h) => ({ both: { hand: [x, h, 14], pole: [-0.6, 0.2, 0.8], fingers: [0.1, -1, 0], palm: [-0.6, 0, -0.6], grip: 0.1 } });
+P.w_roll1 = { pelvis: [-1, 94], torso: 14, flex: 44, gaze: 62, headFwd: 4, legs: hf(), arms: hang(22, 84) };
+P.w_roll2 = { pelvis: [-6, 92], torso: 52, flex: 64, gaze: 104, headFwd: 3, legs: hf(), arms: hang(29, 66) };
+P.w_roll3 = { pelvis: [-11, 91], torso: 100, flex: 56, gaze: 128, headFwd: 2, legs: hf(), arms: hang(22, 31) };
+// lying on the side, chest to the viewer, near side on the floor: clamshell · side leg raise · side plank
+const propHead = { hand: [-104, 28, 9], pole: [-0.8, -0.6, 0.5], fingers: [-0.1, 0.75, -0.7], palm: [0.1, 0.8, 0.6], grip: 0.3 }, front = { hand: [-42, 41, -9], pole: [-0.4, 1, 0.2], fingers: [0.8, -0.1, -0.5], palm: [0, -1, 0], grip: 0.3 };
+const sl = { pelvis: [-36, 19.5, 0], torso: -58, flex: 4, side: 24, roll: -88, gaze: -40, headFwd: 1, arms: { near: propHead, far: front } };
+const lowLeg = { ankle: [24, 8, 2], toes: -8, yaw: 45, roll: 88, pole: [0, 0, 1] };
+P.w_lean = { pelvis: [-36, 15, 0], torso: -42, flex: 8, side: 6, roll: -52, headRoll: -30, gaze: -36, legs: { near: { ankle: [20, 8, 8], toes: -4, yaw: 40, roll: 60, pole: [-0.1, 0.5, 1] }, far: { ankle: [19, 12, -8], toes: -4, yaw: -30, roll: -46, pole: [-0.1, 1, -0.7] } }, arms: { near: { hand: [-88, 7, 32], pole: [-0.4, 0.9, 0.8], fingers: [-0.5, -0.05, 0.8], palm: [0, -1, 0], grip: 0.05 }, far: front } };      // from the seat onto the side
+P.w_clam0 = { ...sl, legs: { near: lowLeg, far: { ankle: [24, 19, -2], toes: -8, yaw: -45, roll: -88, pole: [0, 0, -1] } } };
+P.w_clam1 = { ...sl, legs: { near: lowLeg, far: { ankle: [23, 20, -2], toes: -8, yaw: -45, roll: -50, pole: [0, 1, -0.5] } } };
+P.w_leg0 = { ...sl, legs: { near: lowLeg, far: { ankle: [47, 24, -3], toes: -4, yaw: -70, roll: -88, pole: [0, 0, -1] } } };
+P.w_leg1 = { ...sl, legs: { near: lowLeg, far: { ankle: [34, 74, -3], toes: 26, yaw: -70, roll: -88, pole: [0, 0, -1] } } };
+P.w_sp0 = { pelvis: [-34, 20.5, 0], torso: -44, flex: 2, side: 0, roll: -90, gaze: -50, legs: { near: { ankle: [48, 8, 4], toes: -10, yaw: 75, roll: 88, pole: [0, 0, 1] }, far: { ankle: [50, 18, -2], toes: -10, yaw: -75, roll: -88, pole: [0, 0, -1] } }, arms: { near: { hand: [-73, 6, 28], pole: [-0.3, 0.5, -1], fingers: [0, 0, 1], palm: [0, -1, 0], grip: 0.9 }, far: { ...hip, hand: [-40, 40, -10] } } };
+P.w_sp = { ...P.w_sp0, pelvis: [-34, 42, 0], torso: -68, side: 0, gaze: -68, arms: { near: P.w_sp0.arms.near, far: { hand: [-34, 58, -10], pole: [-0.4, 1, 0], fingers: [0.8, 0.1, -0.5], palm: [0, -1, 0], grip: 0.3 } } };
+P.w_spk = { ...P.w_sp, pelvis: [-35, 39.2, 0], torso: -66, gaze: -64, legs: { near: { ankle: [4, 8, -36], toes: -20, yaw: -70, roll: 80, pole: [1, -0.5, 1] }, far: { ankle: [8, 18, 38], toes: -20, yaw: 70, roll: -80, pole: [1, -0.2, -1] } } };      // easier: on the knee, the lower legs point backwards
+// secret desk workout on the block (props {block:{x:-38}}): one leg out · heels up · hands push down on the knees
+P.w_legout = { ...sit38, torso: -2, gaze: 2, legs: { near: { ankle: [46, 60, 11], toes: 82, pole: [0.1, 1, 0] }, far: { at: [0, 13], yaw: 6 } }, arms: { both: { hand: [-36, 52, 26], pole: [-1, 0.2, 0.6], fingers: [0.8, -0.5, 0.1], palm: [0, -1, 0], grip: 0.4 } } };
+P.w_think = { ...sit38, torso: 12, flex: 12, gaze: 10, arms: { near: { hand: [-13, 107, 9], pole: [0.1, -1, 0.5], fingers: [-0.5, 0.8, -0.35], palm: [-1, 0, 0], grip: 0.9 }, far: { hand: [-14, 77, -2], pole: [-0.2, -0.6, 1], fingers: [0.2, 0, -1], palm: [0, 1, 0], grip: 0.4 } } };
+P.w_heels = { ...sit38, torso: 0, legs: { both: { at: [0, 13], yaw: 8, raise: 46 } }, arms: { both: { ...lap38, hand: [-12, 75, 16] } } };
+P.w_press = { ...sit38, torso: 6, flex: 10, gaze: 6, legs: { both: { at: [2, 11], yaw: 6 } }, arms: { both: { hand: [-6, 71, 13], pole: [-1, 0.3, 0.9], fingers: [0.95, -0.3, 0], palm: [0, -1, 0], grip: 0.25 } } };
 // ---- carved relief at the end of a reel: "frieze": ["j_quad", "j_hinge", "j_calf"] (figure3d.js places the three on their panels). dx = shift to the middle, col/block = x of the prop in pose coordinates
 P.RELIEF = {
   f_lunge: { dx: 4, focus: ['near:quad'] }, g_lunge: { dx: 14, focus: ['near:quad'] }, g_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_chest: { dx: 0, ry: -50, col: 23, focus: ['far:chest'] }, f_side: { dx: 0, ry: -62, focus: { 'near:lats': 1, 'near:obliques': 0.8 } },

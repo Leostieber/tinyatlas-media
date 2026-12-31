@@ -1,0 +1,658 @@
+{
+ "name": "2027-01-01-fm-26-back",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 36,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 126,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 MOVES · LYING DOWN",
+ "title": "Stiff back?\n*Roll over.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "rock+0.4",
+   "fx": "step",
+   "gain": 0.5
+  },
+  {
+   "at": "side",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "other",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "slow",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "ro",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "book",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h2",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "name",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "feet",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h3",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "baby",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "cta+0.5",
+   "fx": "step",
+   "gain": 0.5
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "My back is solid {rock}rock, mortal. Yours shouldn't {be}be.",
+   "emph": [
+    "back",
+    "solid",
+    "rock",
+    "Yours",
+    "shouldn't"
+   ],
+   "show": {
+    "pose": "g_stand",
+    "steps": [
+     {
+      "to": "q_squat",
+      "go": "hook+0.1",
+      "dur": 0.7
+     },
+     {
+      "to": "q_sit",
+      "go": "rock-0.05",
+      "dur": 0.7
+     },
+     {
+      "to": "q_half",
+      "go": "be-0.9",
+      "dur": 0.65
+     },
+     {
+      "to": "w_lieT",
+      "go": "be-0.2",
+      "dur": 0.85
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     }
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      2,
+      112,
+      0
+     ],
+     "span": 186,
+     "az": 42,
+     "el": 1,
+     "cy": 1060,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       -34,
+       38,
+       0
+      ],
+      "span": 150,
+      "az": 30,
+      "el": 12,
+      "cy": 980,
+      "go": "hook+0.2",
+      "dur": 2.0
+     }
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "one",
+   "say": "Arms wide. Drop your knees to one {side}side, then the {other}other. Ten {slow}slow ones. Now {ro}roll over.",
+   "emph": [
+    "wide.",
+    "Drop",
+    "knees",
+    "side,",
+    "other.",
+    "Ten",
+    "slow",
+    "roll",
+    "over"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "w_dropN",
+      "go": "side-1.0",
+      "dur": 1.2
+     },
+     {
+      "to": "w_dropF",
+      "go": "other-0.45",
+      "dur": 1.1
+     },
+     {
+      "to": "w_dropN",
+      "go": "slow-0.1",
+      "dur": 1.1
+     },
+     {
+      "to": "w_turn",
+      "go": "ro-0.3",
+      "dur": 0.75
+     },
+     {
+      "to": "w_side",
+      "go": "ro+0.4",
+      "dur": 0.7
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "focus": [
+     "obliques",
+     "lowerBack"
+    ],
+    "ramp": "side-0.3",
+    "focus_off": "ro-0.4",
+    "cam": {
+     "l": [
+      -42,
+      26,
+      0
+     ],
+     "span": 128,
+     "az": 24,
+     "el": 20,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       -38,
+       28,
+       0
+      ],
+      "span": 120,
+      "az": 58,
+      "el": 24,
+      "cy": 980,
+      "drift": 8,
+      "push": 0.08,
+      "go": "slow-0.55",
+      "cut": true
+     },
+     {
+      "l": [
+       -40,
+       32,
+       0
+      ],
+      "span": 134,
+      "az": 16,
+      "el": 20,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "ro-0.35",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "KNEE DROPS",
+     "dose": "10 SLOW ONES",
+     "dose_go": "slow"
+    },
+    "cue": {
+     "text": "SHOULDERS STAY DOWN",
+     "at": [
+      -80,
+      14,
+      22
+     ],
+     "x": 420,
+     "y": 1250,
+     "go": "side",
+     "size": 46,
+     "until": "slow-0.6"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Open your arm like a {book}book, look {after}after it, and {h2}hold for thirty seconds. The last one has a silly {name}name.",
+   "emph": [
+    "Open",
+    "arm",
+    "book,",
+    "look",
+    "hold",
+    "thirty",
+    "last",
+    "silly",
+    "name"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "w_bookup",
+      "go": "book-0.55",
+      "dur": 0.7
+     },
+     {
+      "to": "w_book",
+      "go": "book+0.1",
+      "dur": 1.0
+     },
+     {
+      "to": "w_bookup",
+      "go": "name-0.8",
+      "dur": 0.7
+     },
+     {
+      "to": "w_turn",
+      "go": "name-0.2",
+      "dur": 0.7
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "focus": [
+     "chest",
+     "obliques"
+    ],
+    "ramp": "book",
+    "focus_off": "name-0.8",
+    "cam": {
+     "l": [
+      -44,
+      34,
+      0
+     ],
+     "span": 128,
+     "az": 14,
+     "el": 22,
+     "cy": 990,
+     "drift": 6,
+     "push": 0.05,
+     "go": "two-0.3",
+     "dur": 0.7
+    },
+    "cams": [
+     {
+      "l": [
+       -48,
+       30,
+       0
+      ],
+      "span": 110,
+      "az": 18,
+      "el": 28,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "h2-0.12",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "OPEN BOOK",
+     "dose": "30 SEC EACH SIDE",
+     "dose_go": "h2"
+    },
+    "cue": {
+     "text": "KNEES STAY TOGETHER",
+     "at": [
+      -22,
+      24,
+      40
+     ],
+     "x": 640,
+     "y": 1250,
+     "go": "after-0.1",
+     "size": 46,
+     "until": "h2-0.15"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 640,
+     "go": "h2",
+     "until": "name-0.85"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "Grab your {feet}feet, knees {wd}wide, and {h3}hold for thirty seconds. It's called happy {baby}baby. This baby is two thousand {years}years old.",
+   "emph": [
+    "Grab",
+    "feet,",
+    "knees",
+    "wide,",
+    "hold",
+    "thirty",
+    "happy",
+    "baby.",
+    "two",
+    "thousand"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "w_baby",
+      "go": "feet-0.6",
+      "dur": 1.1
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "faces": [
+     {
+      "go": "baby-0.8",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "adductor",
+     "hamstring"
+    ],
+    "ramp": "wd-0.2",
+    "cam": {
+     "l": [
+      -48,
+      40,
+      0
+     ],
+     "span": 124,
+     "az": 22,
+     "el": 14,
+     "cy": 990,
+     "drift": 6,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       -48,
+       42,
+       0
+      ],
+      "span": 112,
+      "az": 50,
+      "el": 18,
+      "cy": 990,
+      "drift": 6,
+      "push": 0.08,
+      "go": "h3-0.12",
+      "cut": true
+     },
+     {
+      "l": [
+       -64,
+       46,
+       0
+      ],
+      "span": 106,
+      "az": 72,
+      "el": 14,
+      "cy": 980,
+      "drift": 5,
+      "push": 0.08,
+      "go": "baby-0.75",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "HAPPY BABY",
+     "dose": "30 SECONDS",
+     "dose_go": "h3"
+    },
+    "cue": {
+     "text": "BACK STAYS DOWN",
+     "at": [
+      -60,
+      8,
+      10
+     ],
+     "x": 640,
+     "y": 1250,
+     "go": "wd",
+     "size": 46,
+     "until": "h3-0.15"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 640,
+     "go": "h3",
+     "until": "baby-0.8"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Day one is {ov}over. Tomorrow, one {more}more. Stay {flex}flexible, mortal.",
+   "emph": [
+    "Day",
+    "one",
+    "over.",
+    "Tomorrow,",
+    "more.",
+    "flexible"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "q_hug",
+      "go": "cta-0.5",
+      "dur": 0.5
+     },
+     {
+      "to": "q_rock",
+      "go": "cta-0.1",
+      "dur": 0.65
+     },
+     {
+      "to": "q_squat",
+      "go": "cta+0.45",
+      "dur": 0.6
+     },
+     {
+      "to": "g_stand",
+      "go": "cta+0.9",
+      "dur": 0.85
+     },
+     {
+      "to": "f_hips",
+      "go": "more",
+      "dur": 0.65
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      -12,
+      80,
+      0
+     ],
+     "span": 180,
+     "az": 46,
+     "el": 3,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       144,
+       0
+      ],
+      "span": 84,
+      "az": 60,
+      "el": 0,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.12,
+      "go": "more-0.55",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       144,
+       0
+      ],
+      "span": 84,
+      "az": 66,
+      "el": -6,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       110,
+       0
+      ],
+      "span": 150,
+      "az": 26,
+      "el": 10,
+      "cy": 920,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 176,
+      "az": 58,
+      "el": -10,
+      "cy": 940,
+      "drift": 10,
+      "push": 0.14,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "twist",
+      "disco"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "Lying knee drops (lower trunk rotation, 10 slow), open book (thoracic rotation on the side, 30 s per side), happy baby (30 s). Common low-risk evening mobility."
+}

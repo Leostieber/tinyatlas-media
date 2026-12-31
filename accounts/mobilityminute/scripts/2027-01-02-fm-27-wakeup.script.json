@@ -1,0 +1,733 @@
+{
+ "name": "2027-01-02-fm-27-wakeup",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 36,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 132,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "WAKE UP · 90 SECONDS",
+ "title": "Still sleepy?\n*Reach up.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "coffee",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "at": "sky",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "times",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "good",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "circles",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "way",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "see",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "best",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "rdown",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "slow",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "proud",
+   "fx": "chime",
+   "gain": 0.4
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Three moves before your {coffee}coffee, mortal. Stand {sup}up.",
+   "emph": [
+    "Three",
+    "before",
+    "coffee",
+    "Stand",
+    "up"
+   ],
+   "show": {
+    "pose": "w_sleepy",
+    "steps": [
+     {
+      "to": "w_sleepy2",
+      "go": "hook+0.1",
+      "dur": 1.0
+     },
+     {
+      "to": "g_stand",
+      "go": "coffee+0.05",
+      "dur": 0.8
+     },
+     {
+      "to": "w_front",
+      "go": "sup-0.05",
+      "dur": 0.8
+     }
+    ],
+    "look": "cam",
+    "face": "sleep",
+    "wake": "coffee-0.05",
+    "faces": [
+     {
+      "go": "coffee-0.05",
+      "face": "shock"
+     },
+     {
+      "go": "coffee+0.7",
+      "face": "happy"
+     }
+    ],
+    "props": {
+     "temple": {},
+     "plinth": {}
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      6,
+      122,
+      0
+     ],
+     "span": 160,
+     "az": 50,
+     "el": 0,
+     "cy": 1050,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       5,
+       132,
+       0
+      ],
+      "span": 122,
+      "az": 57,
+      "el": 0,
+      "cy": 1010,
+      "go": "hook",
+      "dur": 2.0
+     }
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "one",
+   "say": "Hands to the {sky}sky, up on your {toes}toes, and breathe {br}in. Three {times}times. Wobbling? {good}Good, you're awake.",
+   "emph": [
+    "Hands",
+    "sky,",
+    "toes,",
+    "breathe",
+    "in.",
+    "Three",
+    "times.",
+    "Wobbling?",
+    "Good,",
+    "awake"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "w_tall",
+      "go": "one-0.15",
+      "dur": 1.3
+     },
+     {
+      "to": "w_tallN",
+      "go": "times+0.75",
+      "dur": 0.45
+     },
+     {
+      "to": "w_tallF",
+      "go": "times+1.15",
+      "dur": 0.45
+     },
+     {
+      "to": "w_tall",
+      "go": "times+1.5",
+      "dur": 0.4
+     },
+     {
+      "to": "w_front",
+      "go": "good-0.4",
+      "dur": 0.6
+     },
+     {
+      "to": "g_stand",
+      "go": "good+0.1",
+      "dur": 0.7
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "good-0.2",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "lats",
+     "calf",
+     "obliques"
+    ],
+    "ramp": "sky-0.1",
+    "focus_off": "good-0.3",
+    "cam": {
+     "l": [
+      4,
+      122,
+      0
+     ],
+     "span": 192,
+     "az": 48,
+     "el": 1,
+     "cy": 1020,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       26,
+       0
+      ],
+      "span": 78,
+      "az": 24,
+      "el": 5,
+      "cy": 1000,
+      "drift": 6,
+      "push": 0.08,
+      "go": "toes-0.3",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       128,
+       0
+      ],
+      "span": 178,
+      "az": 60,
+      "el": -3,
+      "cy": 1020,
+      "drift": 8,
+      "push": 0.08,
+      "go": "br-0.15",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 98,
+      "az": 58,
+      "el": 0,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.08,
+      "go": "good-0.45",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "REACH UP",
+     "dose": "3 DEEP BREATHS",
+     "dose_go": "times"
+    },
+    "cue": {
+     "text": "HEELS UP",
+     "at": "heel",
+     "x": 330,
+     "y": 1180,
+     "go": "toes-0.2",
+     "size": 46,
+     "until": "br-0.2"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Hands on your hips, draw big {circles}circles. Five each {way}way. Like a hula hoop nobody can {see}see.",
+   "emph": [
+    "hips,",
+    "big",
+    "circles.",
+    "Five",
+    "each",
+    "way.",
+    "hula",
+    "hoop",
+    "nobody"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "w_hoop0",
+      "go": "two-0.2",
+      "dur": 0.6
+     },
+     {
+      "to": "w_hoopF",
+      "go": "circles-0.75",
+      "dur": 0.5
+     },
+     {
+      "to": "w_hoopN",
+      "go": "circles-0.4",
+      "dur": 0.45
+     },
+     {
+      "to": "w_hoopB",
+      "go": "circles",
+      "dur": 0.45
+     },
+     {
+      "to": "w_hoopX",
+      "go": "circles+0.4",
+      "dur": 0.45
+     },
+     {
+      "to": "w_hoopF",
+      "go": "circles+0.8",
+      "dur": 0.45
+     },
+     {
+      "to": "w_hoopN",
+      "go": "circles+1.2",
+      "dur": 0.45
+     },
+     {
+      "to": "w_hoopB",
+      "go": "circles+1.6",
+      "dur": 0.45
+     },
+     {
+      "to": "w_hoopX",
+      "go": "circles+2.0",
+      "dur": 0.45
+     },
+     {
+      "to": "w_hoopF",
+      "go": "circles+2.4",
+      "dur": 0.45
+     },
+     {
+      "to": "w_hoopN",
+      "go": "circles+2.8",
+      "dur": 0.45
+     },
+     {
+      "to": "w_hoopB",
+      "go": "circles+3.2",
+      "dur": 0.45
+     },
+     {
+      "to": "w_hoop0",
+      "go": "see+0.2",
+      "dur": 0.6
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "focus": [
+     "obliques",
+     "lowerBack"
+    ],
+    "ramp": "circles-0.5",
+    "cam": {
+     "l": [
+      0,
+      104,
+      0
+     ],
+     "span": 128,
+     "az": 56,
+     "el": 12,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.05,
+     "go": "two-0.3",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       0,
+       104,
+       0
+      ],
+      "span": 116,
+      "az": 28,
+      "el": 6,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "way-0.5",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       134,
+       0
+      ],
+      "span": 96,
+      "az": 54,
+      "el": 0,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.08,
+      "go": "see-0.75",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "HIP CIRCLES",
+     "dose": "5 EACH WAY",
+     "dose_go": "way"
+    },
+    "arrow": {
+     "pts": [
+      [
+       40,
+       94,
+       6
+      ],
+      [
+       14,
+       92,
+       78
+      ],
+      [
+       -38,
+       94,
+       20
+      ]
+     ],
+     "go": "circles-0.5",
+     "until": "way-0.8"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "And the slowest is the {best}best. Chin down, roll {rdown}down, let your arms {hang}hang, and roll back {rup}up. Five {slow}slow ones.",
+   "emph": [
+    "slowest",
+    "best.",
+    "Chin",
+    "down,",
+    "roll",
+    "arms",
+    "hang,",
+    "back",
+    "up.",
+    "Five",
+    "slow"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "g_stand",
+      "go": "three-0.2",
+      "dur": 0.7
+     },
+     {
+      "to": "w_roll1",
+      "go": "best-0.1",
+      "dur": 1.3
+     },
+     {
+      "to": "w_roll2",
+      "go": "rdown-0.45",
+      "dur": 0.9
+     },
+     {
+      "to": "w_roll3",
+      "go": "rdown+0.35",
+      "dur": 0.9
+     },
+     {
+      "to": "w_roll2",
+      "go": "rup-0.75",
+      "dur": 0.8
+     },
+     {
+      "to": "w_roll1",
+      "go": "rup-0.1",
+      "dur": 0.7
+     },
+     {
+      "to": "g_stand",
+      "go": "slow-0.1",
+      "dur": 0.8
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "focus": [
+     "lowerBack",
+     "hamstring",
+     "upperBack"
+    ],
+    "ramp": "rdown-0.4",
+    "cam": {
+     "l": [
+      8,
+      118,
+      0
+     ],
+     "span": 128,
+     "az": 30,
+     "el": 1,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.05,
+     "go": "three-0.3",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       12,
+       72,
+       0
+      ],
+      "span": 124,
+      "az": 16,
+      "el": 3,
+      "cy": 990,
+      "drift": 6,
+      "push": 0.08,
+      "go": "rdown+0.2",
+      "cut": true
+     },
+     {
+      "l": [
+       6,
+       98,
+       0
+      ],
+      "span": 146,
+      "az": 40,
+      "el": 2,
+      "cy": 980,
+      "drift": 8,
+      "push": 0.08,
+      "go": "rup-0.3",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "ROLL DOWN",
+     "dose": "5 SLOW ONES",
+     "dose_go": "slow"
+    },
+    "cue": {
+     "text": "SOFT KNEES",
+     "at": "knee",
+     "x": 700,
+     "y": 1230,
+     "go": "hang-0.3",
+     "size": 46,
+     "until": "rup-0.35"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Day two, and you came {cb}back. I'm {proud}proud of you. Stay {flex}flexible, mortal.",
+   "emph": [
+    "Day",
+    "two,",
+    "came",
+    "back.",
+    "proud",
+    "flexible"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "i_heart",
+      "go": "cb-0.3",
+      "dur": 0.8
+     },
+     {
+      "to": "f_hips",
+      "go": "proud+0.5",
+      "dur": 0.7
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      4,
+      134,
+      0
+     ],
+     "span": 104,
+     "az": 58,
+     "el": 0,
+     "cy": 970,
+     "drift": 6,
+     "push": 0.08
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 170,
+      "az": 70,
+      "el": -8,
+      "cy": 930,
+      "drift": 12,
+      "push": 0.12,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 88,
+      "az": 44,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       108,
+       0
+      ],
+      "span": 122,
+      "az": 24,
+      "el": 8,
+      "cy": 910,
+      "drift": 12,
+      "push": 0.1,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "march",
+      "twist"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    },
+    "faces": [
+     {
+      "go": "cta",
+      "face": "calm"
+     },
+     {
+      "go": "proud+0.3",
+      "face": "happy"
+     }
+    ]
+   }
+  }
+ ],
+ "notes": "Morning mobility: overhead reach on the toes (3 deep breaths), hip circles (5 each way), slow standing roll-down with soft knees (5). Common low-risk wake-up drills."
+}

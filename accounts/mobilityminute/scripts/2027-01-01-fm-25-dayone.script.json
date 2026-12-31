@@ -1,0 +1,727 @@
+{
+ "name": "2027-01-01-fm-25-dayone",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 36,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 135,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "BEGINNERS · 3 ROUNDS",
+ "title": "Calisthenics?\n*Day one.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "play+0.15",
+   "fx": "step",
+   "gain": 0.5
+  },
+  {
+   "at": "knees",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "ten",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "sit-0.2",
+   "fx": "step",
+   "gain": 0.6
+  },
+  {
+   "at": "rest",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "at": "low",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "t2",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "looks",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "toes",
+   "fx": "step",
+   "gain": 0.5
+  },
+  {
+   "at": "h3",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "still",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "rounds-0.2",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "dtwo",
+   "fx": "chime",
+   "gain": 0.4
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Day one, mortal. The {play}playground is your gym.",
+   "emph": [
+    "Day",
+    "one",
+    "playground",
+    "gym"
+   ],
+   "show": {
+    "pose": "t_hang",
+    "steps": [
+     {
+      "to": "w_kneeup",
+      "go": "hook+0.25",
+      "dur": 0.8
+     },
+     {
+      "to": "t_hang",
+      "go": "play+0.05",
+      "dur": 0.9
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "props": {
+     "temple": {},
+     "plinth": {
+      "s": 1.25
+     },
+     "bar": {
+      "x": 12
+     },
+     "block": {
+      "x": -50
+     }
+    },
+    "focus": {
+     "abs": 1,
+     "hipFlexor": 1
+    },
+    "ramp": "hook+0.3",
+    "focus_off": "play+0.6",
+    "cam": {
+     "l": [
+      5,
+      142,
+      0
+     ],
+     "span": 196,
+     "az": 52,
+     "el": -1,
+     "cy": 1080,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       6,
+       148,
+       0
+      ],
+      "span": 150,
+      "az": 58,
+      "el": 0,
+      "cy": 1050,
+      "go": "hook",
+      "dur": 2.4
+     }
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "one",
+   "say": "Hang, and pull your {knees}knees up. No {swing}swinging. Do {ten}eight. Now sit {sit}down. Not to {rest}rest.",
+   "emph": [
+    "Hang,",
+    "knees",
+    "up.",
+    "No",
+    "swinging.",
+    "eight.",
+    "sit",
+    "down.",
+    "Not",
+    "rest"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "w_kneeup",
+      "go": "knees-0.3",
+      "dur": 0.8
+     },
+     {
+      "to": "t_hang",
+      "go": "swing-0.25",
+      "dur": 0.8
+     },
+     {
+      "to": "w_kneeup",
+      "go": "ten-0.45",
+      "dur": 0.7
+     },
+     {
+      "to": "t_hang",
+      "go": "ten+0.2",
+      "dur": 0.6
+     },
+     {
+      "to": "g_crouch",
+      "go": "ten+0.75",
+      "dur": 0.55
+     },
+     {
+      "to": "g_stand",
+      "go": "sit+0.05",
+      "dur": 0.6
+     },
+     {
+      "to": "w_dipsit",
+      "go": "sit+0.65",
+      "dur": 0.95
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "focus": [
+     "abs",
+     "hipFlexor"
+    ],
+    "ramp": "knees-0.2",
+    "focus_off": "ten+0.7",
+    "cam": {
+     "l": [
+      6,
+      140,
+      0
+     ],
+     "span": 166,
+     "az": 34,
+     "el": 1,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       8,
+       142,
+       0
+      ],
+      "span": 140,
+      "az": 58,
+      "el": -2,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "swing-0.3",
+      "cut": true
+     },
+     {
+      "l": [
+       -8,
+       86,
+       0
+      ],
+      "span": 176,
+      "az": 42,
+      "el": 2,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "sit-0.55",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "KNEE RAISE",
+     "dose": "8 REPS",
+     "dose_go": "ten"
+    },
+    "cue": {
+     "text": "NO SWINGING",
+     "at": "knee",
+     "x": 760,
+     "y": 1230,
+     "go": "swing-0.15",
+     "size": 46,
+     "until": "sit-0.6"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Hands on the edge, lower {low}slowly, and push back {pup}up. Do {t2}eight. The last one only {looks}looks easy.",
+   "emph": [
+    "Hands",
+    "edge,",
+    "slowly,",
+    "push",
+    "up.",
+    "eight.",
+    "last",
+    "only",
+    "looks",
+    "easy"
+   ],
+   "show": {
+    "camcut": true,
+    "props": {
+     "temple": {},
+     "plinth": {
+      "s": 1.25
+     },
+     "block": {
+      "x": -50
+     }
+    },
+    "steps": [
+     {
+      "to": "w_dip0",
+      "go": "two-0.05",
+      "dur": 0.6
+     },
+     {
+      "to": "w_dip1",
+      "go": "low-0.35",
+      "dur": 0.95
+     },
+     {
+      "to": "w_dip0",
+      "go": "pup-0.4",
+      "dur": 0.7
+     },
+     {
+      "to": "w_dip1",
+      "go": "t2-0.1",
+      "dur": 0.75
+     },
+     {
+      "to": "w_dip0",
+      "go": "t2+0.65",
+      "dur": 0.7
+     },
+     {
+      "to": "g_stand",
+      "go": "looks-0.35",
+      "dur": 0.85
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "focus": [
+     "triceps"
+    ],
+    "ramp": "low-0.2",
+    "focus_off": "looks-0.4",
+    "cam": {
+     "l": [
+      -10,
+      66,
+      0
+     ],
+     "span": 136,
+     "az": 26,
+     "el": 4,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       -14,
+       64,
+       0
+      ],
+      "span": 122,
+      "az": 14,
+      "el": 5,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "pup-0.5",
+      "cut": true
+     },
+     {
+      "l": [
+       -2,
+       100,
+       0
+      ],
+      "span": 168,
+      "az": 52,
+      "el": 1,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "looks-0.5",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "BENCH DIP",
+     "dose": "8 REPS",
+     "dose_go": "t2"
+    },
+    "cue": {
+     "text": "ELBOWS POINT BACK",
+     "at": "elbow",
+     "x": 320,
+     "y": 1255,
+     "go": "low+0.25",
+     "size": 46,
+     "until": "looks-0.55"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "Hands and {toes}toes on the floor, knees just {off}off it, and {h3}hold for twenty seconds. Still {still}easy?",
+   "emph": [
+    "Hands",
+    "toes",
+    "floor,",
+    "knees",
+    "off",
+    "hold",
+    "twenty",
+    "Still",
+    "easy?"
+   ],
+   "show": {
+    "camcut": true,
+    "props": {
+     "temple": {},
+     "plinth": {
+      "s": 1.25
+     },
+     "block": {
+      "x": -150,
+      "z": -64
+     }
+    },
+    "steps": [
+     {
+      "to": "n_pdown",
+      "go": "three-0.3",
+      "dur": 0.65
+     },
+     {
+      "to": "w_bearstep",
+      "go": "toes-0.1",
+      "dur": 0.6
+     },
+     {
+      "to": "w_bear",
+      "go": "off-0.45",
+      "dur": 0.55
+     }
+    ],
+    "look": 0,
+    "face": "strain",
+    "faces": [
+     {
+      "go": "still-0.3",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "abs",
+     "quad",
+     "deltoid"
+    ],
+    "ramp": "off-0.2",
+    "cam": {
+     "l": [
+      -2,
+      60,
+      0
+     ],
+     "span": 158,
+     "az": 34,
+     "el": 6,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       44,
+       0
+      ],
+      "span": 122,
+      "az": 18,
+      "el": 3,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "off-0.45",
+      "cut": true
+     },
+     {
+      "l": [
+       14,
+       52,
+       0
+      ],
+      "span": 104,
+      "az": 52,
+      "el": 3,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "still-0.6",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "BEAR HOLD",
+     "dose": "20 SECONDS",
+     "dose_go": "h3"
+    },
+    "cue": {
+     "text": "KNEES HOVER",
+     "at": [
+      6,
+      11,
+      11
+     ],
+     "x": 300,
+     "y": 1270,
+     "go": "off-0.1",
+     "size": 46,
+     "until": "still-0.65"
+    },
+    "timer": {
+     "secs": 20,
+     "x": 880,
+     "y": 640,
+     "go": "h3"
+    }
+   },
+   "pause_after": 0.55
+  },
+  {
+   "id": "cta",
+   "say": "Three {rounds}rounds, and day one is {done}done. See you on day {dtwo}two. Stay {flex}strong, mortal.",
+   "emph": [
+    "Three",
+    "rounds,",
+    "day",
+    "one",
+    "done.",
+    "See",
+    "two.",
+    "strong"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "w_bearstep",
+      "go": "cta-0.45",
+      "dur": 0.5
+     },
+     {
+      "to": "n_pdown",
+      "go": "cta",
+      "dur": 0.5
+     },
+     {
+      "to": "g_stand",
+      "go": "cta+0.45",
+      "dur": 0.9
+     },
+     {
+      "to": "f_flex",
+      "go": "done-0.1",
+      "dur": 0.7
+     },
+     {
+      "to": "f_point",
+      "go": "dtwo-0.55",
+      "dur": 0.65
+     },
+     {
+      "to": "f_hips",
+      "go": "dtwo+0.35",
+      "dur": 0.6
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      -4,
+      92,
+      0
+     ],
+     "span": 176,
+     "az": 50,
+     "el": 2,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.06
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 92,
+      "az": 60,
+      "el": 0,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.12,
+      "go": "dtwo-0.8",
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 170,
+      "az": 70,
+      "el": -8,
+      "cy": 930,
+      "drift": 12,
+      "push": 0.12,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 88,
+      "az": 44,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       108,
+       0
+      ],
+      "span": 122,
+      "az": 24,
+      "el": 8,
+      "cy": 910,
+      "drift": 12,
+      "push": 0.1,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "pharaoh",
+      "headbang"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    },
+    "props": {
+     "temple": {},
+     "plinth": {
+      "s": 1.25
+     }
+    },
+    "big": {
+     "text": "3 ROUNDS",
+     "go": "cta-0.05",
+     "until": "done-0.2",
+     "y": 440,
+     "size": 150
+    }
+   }
+  }
+ ],
+ "notes": "Beginner calisthenics: hanging knee raise (8, no swinging), bench dip with bent knees (8, only as deep as the shoulders like it), bear hold with the knees just off the floor (20 s), 3 rounds, two or more days a week (ACSM position stand 2026, PMC12965823)."
+}

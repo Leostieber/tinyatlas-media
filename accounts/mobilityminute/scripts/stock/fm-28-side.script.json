@@ -1,0 +1,710 @@
+{
+ "name": "fm-28-side",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 36,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal",
+  "clam"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 133,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "NO EQUIPMENT · 3 ROUNDS",
+ "title": "Strong hips?\n*Lie on your side.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "nap+0.3",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "knee",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "ten",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "clam",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "up",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "t2",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "wob",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "hup",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h3",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "bent",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "at": "rounds-0.2",
+   "fx": "pop",
+   "gain": 0.6
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "This is not a {nap}nap, mortal. This is {tr}training.",
+   "emph": [
+    "not",
+    "nap",
+    "This",
+    "training"
+   ],
+   "show": {
+    "pose": "w_clam0",
+    "steps": [
+     {
+      "to": "w_clam1",
+      "go": "tr-0.1",
+      "dur": 0.7
+     },
+     {
+      "to": "w_clam0",
+      "go": "tr+0.6",
+      "dur": 0.6
+     }
+    ],
+    "look": 0,
+    "face": "sleep",
+    "wake": "nap+0.3",
+    "faces": [
+     {
+      "go": "nap+0.3",
+      "face": "happy"
+     }
+    ],
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     }
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      -34,
+      34,
+      0
+     ],
+     "span": 168,
+     "az": 26,
+     "el": 8,
+     "cy": 1010,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       -40,
+       36,
+       0
+      ],
+      "span": 138,
+      "az": 14,
+      "el": 9,
+      "cy": 990,
+      "go": "hook",
+      "dur": 2.2
+     }
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "one",
+   "say": "Feet {tog}together, open your {knee}knee, and close it {slow}slowly. Do {ten}twelve. It's called the {clam}clam. Don't ask {me}me.",
+   "emph": [
+    "Feet",
+    "together,",
+    "open",
+    "knee,",
+    "slowly.",
+    "twelve.",
+    "clam.",
+    "Don't",
+    "me"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "w_clam1",
+      "go": "knee-0.45",
+      "dur": 0.75
+     },
+     {
+      "to": "w_clam0",
+      "go": "slow-0.4",
+      "dur": 0.9
+     },
+     {
+      "to": "w_clam1",
+      "go": "ten-0.15",
+      "dur": 0.7
+     },
+     {
+      "to": "w_clam0",
+      "go": "ten+0.55",
+      "dur": 0.7
+     },
+     {
+      "to": "w_clam1",
+      "go": "clam-0.3",
+      "dur": 0.6
+     },
+     {
+      "to": "w_clam0",
+      "go": "me-0.1",
+      "dur": 0.6
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "faces": [
+     {
+      "go": "clam-0.3",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "far:glute",
+     "far:hamstring"
+    ],
+    "ramp": "knee-0.3",
+    "cam": {
+     "l": [
+      -34,
+      34,
+      0
+     ],
+     "span": 134,
+     "az": 14,
+     "el": 12,
+     "cy": 990,
+     "drift": 6,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       -20,
+       34,
+       0
+      ],
+      "span": 110,
+      "az": 32,
+      "el": 16,
+      "cy": 990,
+      "drift": 6,
+      "push": 0.08,
+      "go": "ten-0.2",
+      "cut": true
+     },
+     {
+      "l": [
+       -58,
+       42,
+       0
+      ],
+      "span": 112,
+      "az": 30,
+      "el": 8,
+      "cy": 980,
+      "drift": 4,
+      "push": 0.08,
+      "go": "clam-0.35",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "THE CLAM",
+     "dose": "12 REPS",
+     "dose_go": "ten"
+    },
+    "cue": {
+     "text": "FEET TOGETHER",
+     "at": [
+      26,
+      16,
+      6
+     ],
+     "x": 700,
+     "y": 1250,
+     "go": "tog-0.1",
+     "size": 46,
+     "until": "ten-0.25"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Now the top leg {long}long. Lift it {up}up, lower it {slo}slowly. Do {t2}twelve. The last one {wob}wobbles.",
+   "emph": [
+    "top",
+    "leg",
+    "long.",
+    "Lift",
+    "up,",
+    "slowly.",
+    "twelve.",
+    "last",
+    "wobbles"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "w_leg0",
+      "go": "long-0.45",
+      "dur": 0.7
+     },
+     {
+      "to": "w_leg1",
+      "go": "up-0.35",
+      "dur": 0.75
+     },
+     {
+      "to": "w_leg0",
+      "go": "slo-0.35",
+      "dur": 0.9
+     },
+     {
+      "to": "w_leg1",
+      "go": "t2-0.15",
+      "dur": 0.75
+     },
+     {
+      "to": "w_leg0",
+      "go": "t2+0.6",
+      "dur": 0.8
+     },
+     {
+      "to": "w_sp0",
+      "go": "wob-0.2",
+      "dur": 0.8
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "focus": [
+     "far:glute",
+     "far:quad",
+     "far:hamstring"
+    ],
+    "ramp": "up-0.3",
+    "focus_off": "wob-0.4",
+    "cam": {
+     "l": [
+      -24,
+      42,
+      0
+     ],
+     "span": 158,
+     "az": 12,
+     "el": 8,
+     "cy": 990,
+     "drift": 6,
+     "push": 0.05,
+     "go": "two-0.3",
+     "dur": 0.7
+    },
+    "cams": [
+     {
+      "l": [
+       -22,
+       44,
+       0
+      ],
+      "span": 146,
+      "az": 30,
+      "el": 10,
+      "cy": 990,
+      "drift": 6,
+      "push": 0.08,
+      "go": "t2-0.2",
+      "cut": true
+     },
+     {
+      "l": [
+       -36,
+       38,
+       0
+      ],
+      "span": 140,
+      "az": 16,
+      "el": 8,
+      "cy": 980,
+      "drift": 5,
+      "push": 0.08,
+      "go": "wob-0.35",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "LEG LIFT",
+     "dose": "12 REPS",
+     "dose_go": "t2"
+    },
+    "cue": {
+     "text": "TOES FORWARD",
+     "at": [
+      36,
+      34,
+      8
+     ],
+     "x": 760,
+     "y": 1230,
+     "go": "up",
+     "size": 46,
+     "until": "t2-0.25"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "Elbow under your {sh}shoulder, hips {hup}up, and {h3}hold for twenty seconds. Too hard? Bend your {bent}knees.",
+   "emph": [
+    "Elbow",
+    "shoulder,",
+    "hips",
+    "up,",
+    "hold",
+    "twenty",
+    "hard?",
+    "Bend",
+    "knees"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "w_sp",
+      "go": "hup-0.4",
+      "dur": 0.8
+     },
+     {
+      "to": "w_spk",
+      "go": "bent-0.4",
+      "dur": 0.9
+     }
+    ],
+    "look": 0,
+    "face": "strain",
+    "faces": [
+     {
+      "go": "bent-0.6",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "obliques",
+     "abs"
+    ],
+    "ramp": "hup-0.1",
+    "cam": {
+     "l": [
+      -24,
+      42,
+      0
+     ],
+     "span": 158,
+     "az": 16,
+     "el": 6,
+     "cy": 990,
+     "drift": 6,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       -40,
+       48,
+       0
+      ],
+      "span": 122,
+      "az": 36,
+      "el": 5,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "h3+0.6",
+      "cut": true
+     },
+     {
+      "l": [
+       -40,
+       42,
+       0
+      ],
+      "span": 124,
+      "az": 40,
+      "el": 18,
+      "cy": 980,
+      "drift": 5,
+      "push": 0.08,
+      "go": "bent-0.65",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "SIDE PLANK",
+     "dose": "20 SECONDS",
+     "dose_go": "h3"
+    },
+    "cue": [
+     {
+      "text": "ONE STRAIGHT LINE",
+      "at": [
+       -34,
+       32,
+       14
+      ],
+      "x": 640,
+      "y": 1250,
+      "go": "hup",
+      "size": 46,
+      "until": "h3+0.5"
+     },
+     {
+      "text": "EASIER: ON YOUR KNEE",
+      "at": [
+       0,
+       8,
+       6
+      ],
+      "x": 640,
+      "y": 1265,
+      "go": "bent+0.3",
+      "size": 46
+     }
+    ],
+    "timer": {
+     "secs": 20,
+     "x": 860,
+     "y": 640,
+     "go": "h3",
+     "until": "bent-0.7"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Then the other {oside}side. Three {rounds}rounds. Now you may {snooze}nap. Stay {flex}strong, mortal.",
+   "emph": [
+    "other",
+    "side.",
+    "Three",
+    "rounds.",
+    "Now",
+    "nap.",
+    "strong"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "w_sp0",
+      "go": "cta-0.45",
+      "dur": 0.55
+     },
+     {
+      "to": "w_lean",
+      "go": "cta",
+      "dur": 0.55
+     },
+     {
+      "to": "q_sit",
+      "go": "cta+0.45",
+      "dur": 0.6
+     },
+     {
+      "to": "q_rock",
+      "go": "rounds-0.5",
+      "dur": 0.55
+     },
+     {
+      "to": "q_squat",
+      "go": "rounds-0.05",
+      "dur": 0.55
+     },
+     {
+      "to": "g_stand",
+      "go": "rounds+0.4",
+      "dur": 0.85
+     },
+     {
+      "to": "f_hips",
+      "go": "snooze+0.2",
+      "dur": 0.6
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      -20,
+      62,
+      0
+     ],
+     "span": 176,
+     "az": 40,
+     "el": 5,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.04,
+     "to": {
+      "l": [
+       -6,
+       98,
+       0
+      ],
+      "span": 170,
+      "go": "rounds-0.3",
+      "dur": 1.2
+     }
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       104,
+       0
+      ],
+      "span": 116,
+      "az": 18,
+      "el": -5,
+      "cy": 900,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       122,
+       0
+      ],
+      "span": 168,
+      "az": 66,
+      "el": -9,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       142,
+       0
+      ],
+      "span": 92,
+      "az": 32,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "headbang",
+      "rave"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    },
+    "big": {
+     "text": "3 ROUNDS",
+     "go": "rounds-0.15",
+     "until": "snooze-0.3",
+     "y": 440,
+     "size": 150
+    }
+   }
+  }
+ ],
+ "notes": "Clamshell (12), side-lying leg raise (12), side plank (20 s, easier with bent knees), both sides, 3 rounds, two or more days a week. Common beginner exercises for the side of the hip and the waist. ACSM position stand 2026 (PMC12965823)."
+}

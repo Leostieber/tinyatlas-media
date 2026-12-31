@@ -1,0 +1,658 @@
+{
+ "name": "2027-01-01-fm-24-shoulders",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 34,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 129,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 MOVES · NO EQUIPMENT",
+ "title": "Tight shoulders?\n*Roll them.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "hook+0.3",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "ears+0.5",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "rup",
+   "fx": "whoosh",
+   "gain": 0.25
+  },
+  {
+   "at": "ten",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "typing",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "at": "eb",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h2",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "weird",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "h3",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "marble",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "lower",
+   "fx": "pop",
+   "gain": 0.5
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Your shoulders live next to your {ears}ears, mortal.",
+   "emph": [
+    "shoulders",
+    "live",
+    "ears"
+   ],
+   "show": {
+    "pose": "g_stand",
+    "steps": [
+     {
+      "to": "w_shUp",
+      "go": "hook+0.1",
+      "dur": 0.7
+     },
+     {
+      "to": "w_shDown",
+      "go": "ears+0.45",
+      "dur": 0.55
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "props": {
+     "temple": {},
+     "plinth": {}
+    },
+    "focus": {
+     "trap": 1
+    },
+    "ramp": "hook+0.2",
+    "focus_off": "one",
+    "cam": {
+     "l": [
+      4,
+      130,
+      0
+     ],
+     "span": 150,
+     "az": 54,
+     "el": 0,
+     "cy": 1050,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 98,
+      "az": 60,
+      "el": 1,
+      "cy": 1010,
+      "go": "hook",
+      "dur": 2.0
+     }
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "one",
+   "say": "Roll them {rup}up, {rback}back, and {rdown}down. Do {ten}ten slow ones. Now the opposite of {typing}typing.",
+   "emph": [
+    "up,",
+    "back,",
+    "down.",
+    "ten",
+    "slow",
+    "opposite",
+    "typing"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "w_shFwd",
+      "go": "one-0.15",
+      "dur": 0.4
+     },
+     {
+      "to": "w_shUp",
+      "go": "rup-0.25",
+      "dur": 0.45
+     },
+     {
+      "to": "w_shBack",
+      "go": "rback-0.2",
+      "dur": 0.45
+     },
+     {
+      "to": "w_shDown",
+      "go": "rdown-0.15",
+      "dur": 0.45
+     },
+     {
+      "to": "w_shFwd",
+      "go": "rdown+0.35",
+      "dur": 0.45
+     },
+     {
+      "to": "w_shUp",
+      "go": "ten-0.1",
+      "dur": 0.45
+     },
+     {
+      "to": "w_shBack",
+      "go": "ten+0.3",
+      "dur": 0.45
+     },
+     {
+      "to": "w_shDown",
+      "go": "ten+0.7",
+      "dur": 0.45
+     },
+     {
+      "to": "w_blade0",
+      "go": "typing-0.7",
+      "dur": 0.8
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "focus": [
+     "trap",
+     "deltoid"
+    ],
+    "ramp": "rup-0.2",
+    "focus_off": "typing-0.5",
+    "cam": {
+     "l": [
+      2,
+      134,
+      0
+     ],
+     "span": 104,
+     "az": 24,
+     "el": 2,
+     "cy": 970,
+     "drift": 6,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 88,
+      "az": 58,
+      "el": 0,
+      "cy": 970,
+      "drift": 6,
+      "push": 0.08,
+      "go": "ten-0.15",
+      "cut": true
+     },
+     {
+      "l": [
+       6,
+       128,
+       0
+      ],
+      "span": 116,
+      "az": 50,
+      "el": 1,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.08,
+      "go": "typing-0.75",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "SHOULDER ROLLS",
+     "dose": "10 SLOW ONES",
+     "dose_go": "ten"
+    },
+    "arrow": {
+     "pts": [
+      [
+       16,
+       142,
+       26
+      ],
+      [
+       0,
+       172,
+       26
+      ],
+      [
+       -20,
+       142,
+       26
+      ]
+     ],
+     "go": "rup-0.25",
+     "until": "ten-0.2"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Elbows {eb}back, squeeze your shoulder {blades}blades, and hold for {h2}five seconds. Ten {times}times. The last one looks {weird}weird.",
+   "emph": [
+    "Elbows",
+    "back,",
+    "squeeze",
+    "blades,",
+    "hold",
+    "five",
+    "Ten",
+    "times.",
+    "weird"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "w_blade",
+      "go": "eb-0.3",
+      "dur": 0.8
+     },
+     {
+      "to": "w_blade0",
+      "go": "times-0.1",
+      "dur": 0.7
+     },
+     {
+      "to": "w_pit0",
+      "go": "weird-0.35",
+      "dur": 0.7
+     }
+    ],
+    "look": 0,
+    "look_go": "eb-0.4",
+    "face": "calm",
+    "focus": [
+     "upperBack"
+    ],
+    "ramp": "blades-0.3",
+    "focus_off": "weird-0.6",
+    "cam": {
+     "l": [
+      4,
+      126,
+      0
+     ],
+     "span": 120,
+     "az": 44,
+     "el": 2,
+     "cy": 970,
+     "drift": 6,
+     "push": 0.05,
+     "go": "two-0.3",
+     "dur": 0.7
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       126,
+       0
+      ],
+      "span": 112,
+      "az": -128,
+      "el": 6,
+      "cy": 970,
+      "drift": 8,
+      "push": 0.08,
+      "go": "eb+0.1",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 92,
+      "az": 62,
+      "el": 0,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.08,
+      "go": "weird-0.55",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "SQUEEZE BACK",
+     "dose": "5 SECONDS · 10 TIMES",
+     "dose_go": "h2"
+    },
+    "cue": {
+     "text": "BLADES TOGETHER",
+     "at": "upperBack",
+     "x": 330,
+     "y": 1240,
+     "go": "blades-0.1",
+     "size": 46,
+     "until": "weird-0.6"
+    },
+    "timer": {
+     "secs": 5,
+     "x": 880,
+     "y": 1210,
+     "go": "h2",
+     "until": "times-0.05"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "Nose to your {pit}armpit, pull {gently}gently, and {h3}hold for thirty seconds. Mine smells like {marble}marble.",
+   "emph": [
+    "Nose",
+    "armpit,",
+    "gently,",
+    "hold",
+    "thirty",
+    "marble"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "w_pitup",
+      "go": "pit-0.6",
+      "dur": 0.75
+     },
+     {
+      "to": "w_pit",
+      "go": "pit+0.05",
+      "dur": 0.8
+     },
+     {
+      "to": "w_pitup",
+      "go": "marble+0.2",
+      "dur": 0.5
+     },
+     {
+      "to": "g_stand",
+      "go": "marble+0.6",
+      "dur": 0.75
+     }
+    ],
+    "look": 42,
+    "face": "calm",
+    "faces": [
+     {
+      "go": "marble-0.5",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "far:neck",
+     "far:trap"
+    ],
+    "ramp": "gently-0.3",
+    "focus_off": "marble+0.2",
+    "cam": {
+     "l": [
+      4,
+      138,
+      0
+     ],
+     "span": 108,
+     "az": 62,
+     "el": 1,
+     "cy": 980,
+     "drift": 6,
+     "push": 0.05,
+     "go": "three-0.3",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       148,
+       0
+      ],
+      "span": 78,
+      "az": 74,
+      "el": 0,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "h3-0.12",
+      "cut": true
+     },
+     {
+      "l": [
+       6,
+       152,
+       0
+      ],
+      "span": 60,
+      "az": 60,
+      "el": -2,
+      "cy": 970,
+      "drift": 4,
+      "push": 0.08,
+      "go": "marble-0.55",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "NOSE TO ARMPIT",
+     "dose": "30 SEC EACH SIDE",
+     "dose_go": "h3"
+    },
+    "cue": {
+     "text": "NO HARD PULL",
+     "at": [
+      6,
+      150,
+      -14
+     ],
+     "x": 760,
+     "y": 1220,
+     "go": "gently-0.1",
+     "size": 46,
+     "until": "h3-0.15"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 640,
+     "go": "h3",
+     "until": "marble-0.6"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "New year, same shoulders. Just {lower}lower. Stay {flex}flexible, mortal.",
+   "emph": [
+    "New",
+    "same",
+    "shoulders.",
+    "lower.",
+    "flexible"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "w_shUp",
+      "go": "cta+0.35",
+      "dur": 0.5
+     },
+     {
+      "to": "w_shDown",
+      "go": "lower-0.25",
+      "dur": 0.45
+     },
+     {
+      "to": "f_hips",
+      "go": "lower+0.5",
+      "dur": 0.7
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      4,
+      136,
+      0
+     ],
+     "span": 104,
+     "az": 56,
+     "el": 0,
+     "cy": 970,
+     "drift": 6,
+     "push": 0.06
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       104,
+       0
+      ],
+      "span": 116,
+      "az": 18,
+      "el": -5,
+      "cy": 900,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       122,
+       0
+      ],
+      "span": 168,
+      "az": 66,
+      "el": -9,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       142,
+       0
+      ],
+      "span": 92,
+      "az": 32,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "rave",
+      "roof"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "Shoulder rolls (10 slow), scapular retraction (5 s hold, 10 times), levator scapulae stretch: nose towards the armpit with a light hand (30 s per side). Usual desk-break drills, low risk."
+}
