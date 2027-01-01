@@ -181,9 +181,14 @@
    "show": {
     "steps": [
      {
+      "to": "v_sweep",
+      "go": "one-0.1",
+      "dur": 0.75
+     },
+     {
       "to": "v_sph",
-      "go": "one-0.05",
-      "dur": 1.5
+      "go": "one+0.45",
+      "dur": 1.05
      }
     ],
     "look": "cam",
@@ -293,13 +298,18 @@
    "show": {
     "steps": [
      {
+      "to": "v_s1",
+      "go": "two-0.5",
+      "dur": 0.4
+     },
+     {
       "to": "v_q1",
-      "go": "two-0.35",
-      "dur": 0.6
+      "go": "two-0.15",
+      "dur": 0.5
      },
      {
       "to": "v_q2",
-      "go": "foot-0.45",
+      "go": "foot-0.4",
       "dur": 0.55
      },
      {
@@ -314,13 +324,18 @@
      },
      {
       "to": "v_q1",
-      "go": "knot-0.75",
-      "dur": 0.5
+      "go": "knot-0.85",
+      "dur": 0.45
+     },
+     {
+      "to": "v_q0",
+      "go": "knot-0.55",
+      "dur": 0.4
      },
      {
       "to": "v_press0",
-      "go": "knot-0.35",
-      "dur": 0.45
+      "go": "knot-0.25",
+      "dur": 0.4
      },
      {
       "to": "v_up1",
@@ -678,5 +693,11 @@
    }
   }
  ],
- "notes": "Sphinx (30 s), quadriceps stretch lying on the belly (30 s per side), thread the needle (30 s per side). Common low-risk evening stretches."
+ "notes": "Sphinx (30 s), quadriceps stretch lying on the belly (30 s per side), thread the needle (30 s per side). Common low-risk evening stretches.",
+ "loop": 0.95,
+ "loop_via": [
+  "t_push",
+  "t_push_low",
+  "v_lowout"
+ ]
 }

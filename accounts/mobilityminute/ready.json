@@ -267,5 +267,42 @@
    "sound": 4,
    "send": 5
   }
+ },
+ {
+  "slug": "fm-33-onebell",
+  "slot": "training (gym)",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/stock/fm-33-onebell.script.json",
+  "buffer_asset_id": "6b3716d400d17fdba37e2ac2",
+  "built": "2027-01-01",
+  "cliffhanger": "small loops",
+  "qa": "PASS",
+  "length_s": 29.7,
+  "thumbnail_ms": 1800,
+  "title": "Only 1 dumbbell? Enough. (goblet squat, one-arm row, one-arm press)",
+  "caption": "\"One dumbbell, mortal. That's your whole gym.\" 🏋️🏛️\n\n3 lifts, one dumbbell, whole body:\n1️⃣ Goblet squat: hold it at your chest, sit down, stand up. 10 reps\n2️⃣ One-arm row: hand on a bench, pull your elbow to your hip. 10 each side\n3️⃣ One-arm press: push it to the sky, ribs down. 10 each side\n⏱️ 3 rounds, two or more days a week. Start light\n\nSave this for the day when every bench is taken 📌\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#dumbbellworkout #fullbodyworkout #gobletsquat #beginnerfitness #gymtips",
+  "hook": "One dumbbell, mortal. That's your whole gym.",
+  "jokes": [
+   "Like starting a lawnmower."
+  ],
+  "poses": [
+   "v_gob1",
+   "v_row1",
+   "v_pr1"
+  ],
+  "dance": [
+   "headbang",
+   "disco"
+  ],
+  "cta": "save",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  },
+  "note": "Contains a squat: not before 6 Jan (squats on 1 and 3 Jan). Not on the same day as fm-16-gym (row and press in both)."
  }
 ]

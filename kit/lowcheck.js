@@ -1,0 +1,4 @@
+// Which limb is below the floor in which frame? (cm; only the finished movement, no rendering)  node lowcheck.js SCRIPT
+const fs=require('fs'),K=__dirname+'/';const {makeReel}=require(K+'figure3d.js');
+const f=process.argv[2],SC=JSON.parse(fs.readFileSync(f)),r=makeReel(f,K+'out/'+SC.name+'.timeline.json'),pl=r.plan();
+pl.frames.forEach((F,i)=>{const j=F.bodies[0].j,L=[];for(const s of ['near','far']){for(const [k,v,m] of [['knee',j.L[s].knee,5],['ankle',j.L[s].ankle,5],['elbow',j.A[s].el,3.6],['wrist',j.A[s].wr,3],['fingers',[0,j.A[s].wr[1]+(j.A[s].grip<.6?j.A[s].fg[1]*17:0),0],1],['toe',[0,j.L[s].ankle[1]+(j.L[s].td?0:j.L[s].fd[1]*15),0],0]])L.push([s+' '+k,v[1]-m]);}L.push(['pelvis',j.pel.o[1]-10]);const b=L.filter(q=>q[1]<-2.2);if(b.length)console.log(i,(i/30).toFixed(2),b.map(q=>q[0]+' '+q[1].toFixed(1)).join(', '));});console.log('warnings',pl.warnings);
