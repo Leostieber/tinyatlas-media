@@ -1177,5 +1177,47 @@
   "dueAt": "2027-01-02T13:00:00+01:00",
   "style": "Flexus Maximus v5 simple",
   "status": "scheduled"
+ },
+ {
+  "date": "2027-01-02",
+  "slug": "fm-31-firstpush",
+  "slot": "training (home)",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/2027-01-02-fm-31-firstpush.script.json",
+  "buffer_asset_id": "6b370a254d8747557a1af740",
+  "built": "2027-01-01",
+  "cliffhanger": "small loops",
+  "qa": "PASS",
+  "length_s": 32.4,
+  "thumbnail_ms": 3000,
+  "title": "First push-up? Start here. (wall push-up, sofa push-up, only down)",
+  "caption": "\"No push-up yet, mortal? Good. Start here.\" 💪🏛️\n\n3 steps to your first push-up, no equipment:\n1️⃣ Wall push-up: body straight, lean in. 10 reps\n2️⃣ Sofa push-up: hands on the edge, chest to the edge. 10 reps\n3️⃣ Only down: lower yourself for 5 seconds, knees down, push back up. 5 slow ones\n⏱️ 3 rounds, two or more days a week. Too hard? Stay at step one a little longer\n\nA small goal you keep beats a big one you don't 🤍\nSend this to your push-up buddy 📩\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#pushups #firstpushup #homeworkout #beginnerfitness #calisthenics",
+  "hook": "No push-up yet, mortal? Good. Start here.",
+  "jokes": [
+   "Gravity helps. For once."
+  ],
+  "warm": "A small goal you keep beats a big one you don't.",
+  "poses": [
+   "v_wall1",
+   "v_inc1",
+   "t_push_low"
+  ],
+  "dance": [
+   "pecs",
+   "march"
+  ],
+  "cta": "send",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 5
+  },
+  "buffer_post_id": "6b370a341ce30ac4b7cb32e8",
+  "dueAt": "2027-01-02T17:30:00+01:00",
+  "style": "Flexus Maximus v5 simple",
+  "status": "scheduled"
  }
 ]

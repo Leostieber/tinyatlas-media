@@ -107,11 +107,21 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 - **`roll`** in a pose (rig.js) turns the whole body around its long axis: he can lie on his side, roll over, do a side plank. Head at -x (`torso` about -75), `roll: -88` = chest towards the viewer, near side on the floor. `headRoll` turns the head separately. The far (upper) arm sweeps with angles (`sh: 180, out: …, free: 1`), never with a hand position; for more than a half circle put a pose in between (`w_bookup`).
 - The shorts lie down on the floor instead of sinking into it (`layCloth` in scene.js), so sitting and lying on the side gives no false `POSE WARNING`.
 - New poses `w_…`: shoulder roll, blades together, nose to the armpit; knee raise on the bar, dip on the block (`block:{x:-50}`), bear hold; knee drops, open book, happy baby; tall on the toes, hip circles, roll down; clam, leg lift, side plank (also on the knee), leaning on his hand; one leg out, heels up, hands against knees.
-- Reels in `tools/flexus_simple.py`: `shoulders`, `dayone`, `rollover`, `wakeup`, `onside`, `secret`.
+- Reels in `tools/flexus_simple.py`: `shoulders`, `dayone`, `rollover`, `wakeup`, `onside`, `secret`; since 1 Jan `unfold`, `firstpush`, `facedown`, `onebell`, `coffee`, `sitlike`.
 - The columns of the pull-up bar stand in front of every side view: when he leaves the bar, take it out of `props` at the next camera cut (`camcut: True`).
 - A hand that goes to the head: way beside the head (`w_pitup`), otherwise the forearm wipes through the face.
 - Before the long render, check a whole chain of poses for limbs below the floor: `node body3d/way.js pose1 pose2 pose3 …` prints every step between two poses where something is too low or a hand misses.
 - Two renders at the same time cost more than they save (3.5 s per frame instead of 2.6). Put the finished scripts in a queue, one after the other, and look at the next preview meanwhile with `WORKERS=1`.
+
+### News of the night of 1 Jan 2027
+- **`node plancheck.js SCRIPT`** (in `kit/`) prints every `MOTION` and `POSE` warning in seconds, before the long render; `node plancheck.js SCRIPT march,pecs pecs,march` tries dance orders. Known bad order: `march` → `pecs` (the raised foot lands too fast), the other way round is fine. Always run it before a script goes into the queue.
+- **Pictures in the floor exercises: the camera must show the shape of the legs.** Sitting or lying with open knees (90/90, straddle, soles together): `az` 76–84 with `el` 20–33, never `el` under 15. From the side the back leg disappears.
+- **Labels and timer**: first look where the body leans; label and ring go into the free sky on the other side. What the header already says needs no label, an arrow is enough.
+- New poses `v_…`: a man like a chair (typing in the air), kneeling lunge with the arm up, heel forward, desk stretch; push-up at the wall, on the sofa (`block` with `sv: [1,1,1.7]` and two cushions), only down, back up over the knees, `v_lowlook` (head up in the push-up for a joke); flat on his face, sphinx, heel to the seat lying on the belly, arm under (thread the needle); goblet squat, one-arm row, one-arm press; one-leg stand with wobble, leg back, push-up at the counter, `v_peer` (stares into the cup); 90/90, legs wide, lying with the soles together.
+- New props: `cup` (coffee; `empty: 1`, `steam: 1` with `burst: "cue"`), a marble desk or counter = `block` with `sv` (height 45.5 × the second number; scale the plinth with `TF`, otherwise it hangs over the edge), `"db": "near"` and `"db": "goblet"` = one dumbbell.
+- Legs on the belly: a lower leg that folds needs poses in between on its arc (`v_q1`, `v_q2`), and getting up from the belly goes over `v_press0 → v_up1 → v_half → v_up2 → n_four`, otherwise the knee dips below the floor.
+- A dance beside a counter: camera set `k` (views from the side).
+- Queue: put finished scripts into a list that is rendered one after the other. Every preview during a render makes the render about 1.5 times slower, so do the previews for the next two reels first and then let it run.
 
 ## Who he is
 A marble statue that woke up after two thousand years: gold laurel, gold eyes, imperial purple shorts. Dry, proud, kind. Speaks in the first person, calls the viewer "mortal", jokes about
