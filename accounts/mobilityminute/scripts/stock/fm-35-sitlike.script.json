@@ -1,0 +1,664 @@
+{
+ "name": "fm-35-sitlike",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 36,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 128,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 STRETCHES · HIPS",
+ "title": "Stiff hips?\n*Sit like this.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "this",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "lean",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h1",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "wider",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "l2",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h2",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "lazy",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "fall",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h3",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "nat",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "cta+0.4",
+   "fx": "step",
+   "gain": 0.5
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "You can sit all {day}day, mortal. But can you sit like {this}this?",
+   "emph": [
+    "sit",
+    "all",
+    "day,",
+    "can",
+    "you",
+    "like",
+    "this"
+   ],
+   "show": {
+    "pose": "g_stand",
+    "steps": [
+     {
+      "to": "q_squat",
+      "go": "hook+0.1",
+      "dur": 0.75
+     },
+     {
+      "to": "q_sit",
+      "go": "day-0.05",
+      "dur": 0.8
+     },
+     {
+      "to": "v_z",
+      "go": "this-1.1",
+      "dur": 1.2
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     }
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      2,
+      112,
+      0
+     ],
+     "span": 186,
+     "az": 46,
+     "el": 1,
+     "cy": 1060,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       -22,
+       46,
+       0
+      ],
+      "span": 136,
+      "az": 62,
+      "el": 11,
+      "cy": 1020,
+      "go": "hook+0.1",
+      "dur": 2.2
+     }
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "one",
+   "say": "One leg in {front}front, one leg {behind}behind. Lean {lean}forward, and {h1}hold for thirty seconds. The next one is {wider}wider.",
+   "emph": [
+    "One",
+    "leg",
+    "front,",
+    "behind.",
+    "Lean",
+    "forward,",
+    "hold",
+    "thirty",
+    "next",
+    "wider"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "v_zlean",
+      "go": "lean-0.25",
+      "dur": 1.1
+     },
+     {
+      "to": "v_z",
+      "go": "wider-0.8",
+      "dur": 0.7
+     },
+     {
+      "to": "v_wide",
+      "go": "wider-0.2",
+      "dur": 0.9
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "wider-0.6",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "near:glute",
+     "near:hamstring"
+    ],
+    "ramp": "lean-0.1",
+    "focus_off": "wider-0.8",
+    "cam": {
+     "l": [
+      -18,
+      40,
+      0
+     ],
+     "span": 132,
+     "az": 66,
+     "el": 14,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       -14,
+       36,
+       0
+      ],
+      "span": 118,
+      "az": 44,
+      "el": 13,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "h1-0.12",
+      "cut": true
+     },
+     {
+      "l": [
+       -16,
+       42,
+       0
+      ],
+      "span": 146,
+      "az": 64,
+      "el": 12,
+      "cy": 980,
+      "drift": 5,
+      "push": 0.08,
+      "go": "wider-0.75",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "FRONT AND BACK",
+     "dose": "30 SEC EACH SIDE",
+     "dose_go": "h1"
+    },
+    "cue": [
+     {
+      "text": "FRONT LEG",
+      "at": [
+       8,
+       10,
+       6
+      ],
+      "x": 330,
+      "y": 1240,
+      "go": "front-0.1",
+      "size": 46,
+      "until": "h1-0.15"
+     },
+     {
+      "text": "BACK LEG",
+      "at": [
+       -44,
+       12,
+       -44
+      ],
+      "x": 790,
+      "y": 1140,
+      "go": "behind-0.1",
+      "size": 46,
+      "until": "h1-0.15"
+     }
+    ],
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 640,
+     "go": "h1",
+     "until": "wider-0.9"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Legs {wide}wide, toes {tu}up, lean {l2}forward, and {h2}hold for thirty seconds. The last one is for {lazy}lazy people.",
+   "emph": [
+    "Legs",
+    "wide,",
+    "toes",
+    "up,",
+    "lean",
+    "forward,",
+    "hold",
+    "thirty",
+    "last",
+    "lazy"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "v_widelean",
+      "go": "l2-0.3",
+      "dur": 1.1
+     },
+     {
+      "to": "v_wide",
+      "go": "lazy-0.6",
+      "dur": 0.7
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "lazy-0.6",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "adductor",
+     "hamstring"
+    ],
+    "ramp": "l2-0.2",
+    "focus_off": "lazy-0.5",
+    "cam": {
+     "l": [
+      -10,
+      38,
+      0
+     ],
+     "span": 152,
+     "az": 76,
+     "el": 15,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05,
+     "go": "two-0.3",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       -8,
+       34,
+       0
+      ],
+      "span": 134,
+      "az": 62,
+      "el": 14,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "h2-0.12",
+      "cut": true
+     },
+     {
+      "l": [
+       -34,
+       52,
+       0
+      ],
+      "span": 92,
+      "az": 62,
+      "el": 6,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.08,
+      "go": "lazy-0.65",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "LEGS WIDE",
+     "dose": "30 SECONDS",
+     "dose_go": "h2"
+    },
+    "cue": {
+     "text": "FLAT BACK",
+     "at": [
+      -26,
+      44,
+      6
+     ],
+     "x": 300,
+     "y": 620,
+     "go": "l2",
+     "size": 46,
+     "until": "h2-0.15"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 640,
+     "go": "h2",
+     "until": "lazy-0.8"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "Lie {lb}back, soles {tog}together, let your knees {fall}fall, and {h3}hold for thirty seconds. Do {noth}nothing. You're a {nat}natural.",
+   "emph": [
+    "Lie",
+    "back,",
+    "soles",
+    "together,",
+    "knees",
+    "fall,",
+    "hold",
+    "thirty",
+    "nothing.",
+    "natural"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "q_half",
+      "go": "three-0.15",
+      "dur": 0.7
+     },
+     {
+      "to": "v_lazy",
+      "go": "lb+0.3",
+      "dur": 1.2
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "faces": [
+     {
+      "go": "h3+0.6",
+      "face": "sleep"
+     },
+     {
+      "go": "nat-0.5",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "adductor"
+    ],
+    "ramp": "fall-0.3",
+    "cam": {
+     "l": [
+      -32,
+      34,
+      0
+     ],
+     "span": 160,
+     "az": 52,
+     "el": 15,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05,
+     "go": "three-0.2",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       -40,
+       26,
+       0
+      ],
+      "span": 148,
+      "az": 62,
+      "el": 24,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "h3-0.12",
+      "cut": true
+     },
+     {
+      "l": [
+       -76,
+       32,
+       0
+      ],
+      "span": 90,
+      "az": 24,
+      "el": 18,
+      "cy": 980,
+      "drift": 5,
+      "push": 0.08,
+      "go": "noth-0.3",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "SOLES TOGETHER",
+     "dose": "30 SECONDS",
+     "dose_go": "h3"
+    },
+    "cue": {
+     "text": "LET THEM FALL",
+     "at": "knee",
+     "x": 330,
+     "y": 1240,
+     "go": "fall-0.1",
+     "size": 46,
+     "until": "noth-0.4"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 640,
+     "go": "h3",
+     "until": "noth-0.5"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Your hips will {thx}thank you. Stay {flex}flexible, mortal.",
+   "emph": [
+    "hips",
+    "thank",
+    "you.",
+    "flexible"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "q_rock",
+      "go": "cta-0.5",
+      "dur": 0.7
+     },
+     {
+      "to": "q_squat",
+      "go": "cta+0.1",
+      "dur": 0.6
+     },
+     {
+      "to": "g_stand",
+      "go": "cta+0.55",
+      "dur": 0.85
+     },
+     {
+      "to": "f_hips",
+      "go": "flex-0.3",
+      "dur": 0.6
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      -12,
+      80,
+      0
+     ],
+     "span": 180,
+     "az": 46,
+     "el": 3,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       144,
+       0
+      ],
+      "span": 84,
+      "az": 66,
+      "el": -6,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       110,
+       0
+      ],
+      "span": 150,
+      "az": 26,
+      "el": 10,
+      "cy": 920,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 176,
+      "az": 58,
+      "el": -10,
+      "cy": 940,
+      "drift": 10,
+      "push": 0.14,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "rave",
+      "pecs"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "90/90 sitting position with a forward lean (30 s per side), seated straddle with a forward lean (30 s), lying butterfly (30 s). Common low-risk hip stretches."
+}

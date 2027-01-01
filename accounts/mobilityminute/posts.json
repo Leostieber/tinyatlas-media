@@ -201,7 +201,10 @@
    "comments": 1,
    "shares": 0,
    "saves": 0,
-   "avg_watch_s": 8.73
+   "avg_watch_s": 8.73,
+   "read": "2027-01-01 (Buffer, 31 Dec 09:55 UTC)",
+   "watch_ratio": 0.21,
+   "sends": 0
   }
  },
  {
@@ -240,13 +243,16 @@
   "status": "sent",
   "metrics": {
    "as_of": "2026-12-30",
-   "views": 1338,
-   "reach": 1193,
+   "views": 1346,
+   "reach": 1196,
    "likes": 50,
    "comments": 1,
    "shares": 21,
    "saves": 8,
-   "avg_watch_s": 11.54
+   "avg_watch_s": 11.49,
+   "read": "2027-01-01 (Buffer, 31 Dec 09:55 UTC)",
+   "watch_ratio": 0.3,
+   "sends": 21
   }
  },
  {
@@ -390,13 +396,16 @@
   "kind": "story",
   "metrics": {
    "as_of": "2026-12-30",
-   "views": 146,
-   "reach": 132,
+   "views": 148,
+   "reach": 133,
    "likes": 4,
    "comments": 1,
    "shares": 0,
    "saves": 0,
-   "avg_watch_s": 8.89
+   "avg_watch_s": 8.89,
+   "read": "2027-01-01 (Buffer, 31 Dec 09:55 UTC)",
+   "watch_ratio": 0.22,
+   "sends": 0
   }
  },
  {
@@ -424,7 +433,18 @@
   "style": "Flexus Maximus v5 story",
   "approved": "Leo, 29 Dec 00:52 (project chat: \"ja\")",
   "status": "published now on 30 Dec 11:43 instead of 9:00 (channel was disconnected)",
-  "kind": "story"
+  "kind": "story",
+  "metrics": {
+   "read": "2027-01-01 (Buffer, 31 Dec 09:55 UTC)",
+   "reach": 105,
+   "views": 114,
+   "avg_watch_s": 5.4,
+   "watch_ratio": 0.16,
+   "likes": 1,
+   "sends": 0,
+   "saves": 0,
+   "comments": 0
+  }
  },
  {
   "date": "2026-12-31",
@@ -450,8 +470,19 @@
   "thumbnail_ms": 1000,
   "style": "Flexus Maximus v5 story",
   "approved": "Leo, 29 Dec 00:52 (project chat: \"ja\"); runner renamed David on his wish, 29 Dec 10:44",
-  "status": "scheduled",
-  "kind": "story"
+  "status": "sent",
+  "kind": "story",
+  "metrics": {
+   "read": "2027-01-01 (Buffer, 31 Dec 09:55 UTC)",
+   "reach": 185,
+   "views": 225,
+   "avg_watch_s": 12.09,
+   "watch_ratio": 0.38,
+   "likes": 6,
+   "sends": 0,
+   "saves": 0,
+   "comments": 0
+  }
  },
  {
   "date": "2027-01-01",
@@ -526,13 +557,16 @@
   "cliffhanger": "none",
   "metrics": {
    "as_of": "2026-12-30",
-   "views": 247,
-   "reach": 215,
-   "likes": 10,
+   "views": 348,
+   "reach": 302,
+   "likes": 11,
    "comments": 1,
    "shares": 1,
-   "saves": 3,
-   "avg_watch_s": 12.17
+   "saves": 4,
+   "avg_watch_s": 13.12,
+   "read": "2027-01-01 (Buffer, 31 Dec 09:55 UTC)",
+   "watch_ratio": 0.32,
+   "sends": 3
   }
  },
  {
@@ -576,7 +610,18 @@
    "send": 5
   },
   "status": "sent",
-  "cliffhanger": "none"
+  "cliffhanger": "none",
+  "metrics": {
+   "read": "2027-01-01 (Buffer, 31 Dec 09:55 UTC)",
+   "reach": 108,
+   "views": 114,
+   "avg_watch_s": 8.87,
+   "watch_ratio": 0.2,
+   "likes": 1,
+   "sends": 0,
+   "saves": 0,
+   "comments": 0
+  }
  },
  {
   "date": "2027-01-01",
@@ -601,7 +646,7 @@
   "thumbnail_ms": 600,
   "style": "Flexus Maximus v5 story",
   "approved": "Leo, 29 Dec 02:24 (decision card: 31 Dec 22:00)",
-  "status": "scheduled",
+  "status": "sent",
   "kind": "story"
  },
  {
@@ -646,7 +691,18 @@
    "send": 4
   },
   "status": "sent",
-  "cliffhanger": "none"
+  "cliffhanger": "none",
+  "metrics": {
+   "read": "2027-01-01 (Buffer, 31 Dec 09:55 UTC)",
+   "reach": 117,
+   "views": 136,
+   "avg_watch_s": 9.22,
+   "watch_ratio": 0.21,
+   "likes": 2,
+   "sends": 0,
+   "saves": 0,
+   "comments": 0
+  }
  },
  {
   "date": "2026-12-30",
@@ -690,7 +746,18 @@
    "send": 5
   },
   "status": "sent",
-  "kind": "gag"
+  "kind": "gag",
+  "metrics": {
+   "read": "2027-01-01 (Buffer, 31 Dec 09:55 UTC)",
+   "reach": 456,
+   "views": 554,
+   "avg_watch_s": 11.26,
+   "watch_ratio": 0.26,
+   "likes": 11,
+   "sends": 2,
+   "saves": 1,
+   "comments": 0
+  }
  },
  {
   "date": "2027-01-03",
@@ -800,7 +867,18 @@
   "buffer_post_id": "6b34df31816c717eb797f2d4",
   "dueAt": "2026-12-30T22:00:00+01:00",
   "style": "Flexus Maximus v5 simple",
-  "status": "sent"
+  "status": "sent",
+  "metrics": {
+   "read": "2027-01-01 (Buffer, 31 Dec 09:55 UTC)",
+   "reach": 283,
+   "views": 354,
+   "avg_watch_s": 9.66,
+   "watch_ratio": 0.33,
+   "likes": 10,
+   "sends": 0,
+   "saves": 3,
+   "comments": 0
+  }
  },
  {
   "date": "2026-12-31",
@@ -842,7 +920,7 @@
   "buffer_post_id": "6b34df31929979eff7bab953",
   "dueAt": "2026-12-31T13:00:00+01:00",
   "style": "Flexus Maximus v5 simple",
-  "status": "scheduled"
+  "status": "sent"
  },
  {
   "date": "2026-12-31",
@@ -884,7 +962,7 @@
   "buffer_post_id": "6b34df32131484acae746209",
   "dueAt": "2026-12-31T17:30:00+01:00",
   "style": "Flexus Maximus v5 simple",
-  "status": "scheduled"
+  "status": "sent"
  },
  {
   "date": "2027-01-01",
@@ -1009,6 +1087,94 @@
   },
   "buffer_post_id": "6b35b8ee066df54c82d4117d",
   "dueAt": "2027-01-01T22:00:00+01:00",
+  "style": "Flexus Maximus v5 simple",
+  "status": "scheduled"
+ },
+ {
+  "date": "2027-01-02",
+  "slug": "fm-27-wakeup",
+  "slot": "wake up",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/2027-01-02-fm-27-wakeup.script.json",
+  "buffer_asset_id": "6b35bb95a48f01aa3e224e54",
+  "built": "2026-12-31",
+  "cliffhanger": "small loops",
+  "qa": "PASS",
+  "length_s": 31.4,
+  "thumbnail_ms": 1000,
+  "title": "Still sleepy? Reach up. (reach up, hip circles, roll down)",
+  "caption": "\"Three moves before your coffee, mortal. Stand up.\" ☕🏛️\n\nYour 90-second wake-up, no equipment:\n1️⃣ Reach up: hands to the sky, up on your toes. 3 deep breaths\n2️⃣ Hip circles: big ones, 5 each way\n3️⃣ Roll down: chin first, soft knees, arms hang, slowly back up. 5 times\n\nDay two, and you came back. I'm proud of you 🤍\nTell me in the comments: coffee first or stretch first? 👇\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#morningroutine #morningstretch #wakeup #mobility #stretching",
+  "hook": "Three moves before your coffee, mortal. Stand up.",
+  "jokes": [
+   "Wobbling? Good, you're awake.",
+   "Like a hula hoop nobody can see."
+  ],
+  "warm": "Day two, and you came back. I'm proud of you.",
+  "poses": [
+   "w_tall",
+   "w_hoopF",
+   "w_roll3"
+  ],
+  "dance": [
+   "march",
+   "twist"
+  ],
+  "cta": "comment",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  },
+  "note": "Scheduled in the night of 1 Jan (was waiting because Buffer held 10 posts).",
+  "buffer_post_id": "6b36f2027dc5efb273f3be32",
+  "dueAt": "2027-01-02T09:00:00+01:00",
+  "style": "Flexus Maximus v5 simple",
+  "status": "scheduled"
+ },
+ {
+  "date": "2027-01-02",
+  "slug": "fm-30-unfold",
+  "slot": "desk",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/2027-01-02-fm-30-unfold.script.json",
+  "buffer_asset_id": "6b37032400d17fdba37e122c",
+  "built": "2027-01-01",
+  "cliffhanger": "small loops",
+  "qa": "PASS",
+  "length_s": 31.0,
+  "thumbnail_ms": 1700,
+  "title": "Sat all day? Unfold. (half-kneeling hip flexor with the arm up, heel forward, desk stretch)",
+  "caption": "\"You sat so long, you became a chair, mortal.\" 🪑🏛️\n\n3 stretches to unfold yourself, right next to your desk:\n1️⃣ Hips forward: one knee down, push your hips forward, arm up. 30 seconds each side\n2️⃣ Heel forward: toes up, back flat, push your hips back. 30 seconds each side\n3️⃣ Desk stretch: hands on the edge, hips back, let your chest sink. 30 seconds\n\nAnd your New Year goal? Still alive 🤍\nSend this to someone who is slowly turning into a chair 📩\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#deskstretch #sittingallday #hipflexorstretch #officestretch #mobility",
+  "hook": "You sat so long, you became a chair, mortal.",
+  "jokes": [
+   "became a chair (sits in the air and types)",
+   "use your desk for something good",
+   "Look! No longer a chair."
+  ],
+  "warm": "And your New Year goal is still alive.",
+  "poses": [
+   "v_hip",
+   "v_ham",
+   "v_desk"
+  ],
+  "dance": [
+   "pharaoh",
+   "rave"
+  ],
+  "cta": "send",
+  "score": {
+   "hook": 5,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 5
+  },
+  "buffer_post_id": "6b370343bb0f54f22d2ef9af",
+  "dueAt": "2027-01-02T13:00:00+01:00",
   "style": "Flexus Maximus v5 simple",
   "status": "scheduled"
  }

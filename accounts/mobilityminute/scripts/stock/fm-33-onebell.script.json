@@ -1,0 +1,750 @@
+{
+ "name": "fm-33-onebell",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 36,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 136,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "1 DUMBBELL · 3 ROUNDS",
+ "title": "Only 1 dumbbell?\n*Enough.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "hook+0.3",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "gym",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "sdn",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "ten",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "bk",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "hip",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "side",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "mower",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "sky",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "s3",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "body",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "rounds-0.2",
+   "fx": "pop",
+   "gain": 0.6
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "One dumbbell, mortal. That's your whole {gym}gym.",
+   "emph": [
+    "One",
+    "dumbbell,",
+    "whole",
+    "gym"
+   ],
+   "show": {
+    "db": "near",
+    "pose": "v_pr0",
+    "steps": [
+     {
+      "to": "v_pr1",
+      "go": "hook+0.15",
+      "dur": 0.8
+     },
+     {
+      "to": "v_pr0",
+      "go": "gym-0.3",
+      "dur": 0.8
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     }
+    },
+    "focus": {
+     "near:deltoid": 1,
+     "near:triceps": 0.8
+    },
+    "ramp": "hook+0.2",
+    "focus_off": "gym+0.4",
+    "cam": {
+     "l": [
+      2,
+      120,
+      0
+     ],
+     "span": 180,
+     "az": 50,
+     "el": 0,
+     "cy": 1060,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       2,
+       128,
+       0
+      ],
+      "span": 142,
+      "az": 56,
+      "el": 0,
+      "cy": 1040,
+      "go": "hook",
+      "dur": 2.3
+     }
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "one",
+   "say": "Hold it at your {chest}chest, sit {sdn}down, and stand {su}up. Do {ten}ten. That's your {legs}legs. Now your {bk}back.",
+   "emph": [
+    "Hold",
+    "chest,",
+    "sit",
+    "down,",
+    "stand",
+    "up.",
+    "ten.",
+    "legs.",
+    "back"
+   ],
+   "show": {
+    "db": "goblet",
+    "camcut": true,
+    "steps": [
+     {
+      "to": "v_gob0",
+      "go": "one-0.45",
+      "dur": 0.55
+     },
+     {
+      "to": "v_gob1",
+      "go": "sdn-0.45",
+      "dur": 0.95
+     },
+     {
+      "to": "v_gob0",
+      "go": "su-0.35",
+      "dur": 0.85
+     },
+     {
+      "to": "v_gob1",
+      "go": "ten-0.1",
+      "dur": 0.8
+     },
+     {
+      "to": "v_gob0",
+      "go": "ten+0.65",
+      "dur": 0.75
+     },
+     {
+      "to": "v_gob1",
+      "go": "legs+0.15",
+      "dur": 0.85
+     },
+     {
+      "to": "v_gob0",
+      "go": "bk-0.3",
+      "dur": 0.8
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "focus": [
+     "quad",
+     "glute"
+    ],
+    "ramp": "sdn-0.3",
+    "focus_off": "bk-0.3",
+    "cam": {
+     "l": [
+      2,
+      92,
+      0
+     ],
+     "span": 156,
+     "az": 46,
+     "el": 2,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       78,
+       0
+      ],
+      "span": 142,
+      "az": 62,
+      "el": 3,
+      "cy": 980,
+      "drift": 8,
+      "push": 0.08,
+      "go": "sdn-0.5",
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       84,
+       0
+      ],
+      "span": 152,
+      "az": 30,
+      "el": 3,
+      "cy": 980,
+      "drift": 8,
+      "push": 0.08,
+      "go": "ten-0.15",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "GOBLET SQUAT",
+     "dose": "10 REPS",
+     "dose_go": "ten"
+    },
+    "cue": {
+     "text": "ELBOWS BETWEEN KNEES",
+     "at": "elbow",
+     "x": 640,
+     "y": 1235,
+     "go": "sdn+0.1",
+     "size": 46,
+     "until": "su-0.2"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "One hand on a {bench}bench, pull your elbow to your {hip}hip. Ten each {side}side. Like starting a {mower}lawnmower.",
+   "emph": [
+    "One",
+    "hand",
+    "bench,",
+    "pull",
+    "elbow",
+    "hip.",
+    "Ten",
+    "side.",
+    "lawnmower"
+   ],
+   "show": {
+    "db": "near",
+    "camcut": true,
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     },
+     "block": {
+      "x": 58,
+      "s": 1
+     }
+    },
+    "steps": [
+     {
+      "to": "v_row0",
+      "go": "two-0.3",
+      "dur": 0.9
+     },
+     {
+      "to": "v_row1",
+      "go": "hip-0.5",
+      "dur": 0.7
+     },
+     {
+      "to": "v_row0",
+      "go": "hip+0.3",
+      "dur": 0.65
+     },
+     {
+      "to": "v_row1",
+      "go": "side-0.5",
+      "dur": 0.65
+     },
+     {
+      "to": "v_row0",
+      "go": "side+0.25",
+      "dur": 0.55
+     },
+     {
+      "to": "v_row1",
+      "go": "mower-0.55",
+      "dur": 0.4
+     },
+     {
+      "to": "v_row0",
+      "go": "mower-0.1",
+      "dur": 0.35
+     },
+     {
+      "to": "v_row1",
+      "go": "mower+0.25",
+      "dur": 0.4
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "mower-0.7",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "near:lats",
+     "upperBack",
+     "near:biceps"
+    ],
+    "ramp": "hip-0.4",
+    "cam": {
+     "l": [
+      14,
+      78,
+      0
+     ],
+     "span": 166,
+     "az": 30,
+     "el": 4,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       6,
+       84,
+       0
+      ],
+      "span": 134,
+      "az": 18,
+      "el": 15,
+      "cy": 980,
+      "drift": 8,
+      "push": 0.08,
+      "go": "hip-0.55",
+      "cut": true
+     },
+     {
+      "l": [
+       12,
+       88,
+       0
+      ],
+      "span": 128,
+      "az": 42,
+      "el": 5,
+      "cy": 980,
+      "drift": 5,
+      "push": 0.08,
+      "go": "mower-0.7",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "ONE-ARM ROW",
+     "dose": "10 EACH SIDE",
+     "dose_go": "side"
+    },
+    "cue": {
+     "text": "FLAT BACK",
+     "at": "upperBack",
+     "x": 330,
+     "y": 560,
+     "go": "bench+0.2",
+     "size": 46,
+     "until": "side-0.3"
+    },
+    "arrow": {
+     "pts": [
+      [
+       38,
+       48,
+       28
+      ],
+      [
+       20,
+       84,
+       28
+      ]
+     ],
+     "go": "hip-0.5",
+     "until": "side-0.6"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "Then push it to the {sky}sky, ribs {ribs}down. Ten each {s3}side. That's your whole {body}body.",
+   "emph": [
+    "push",
+    "sky,",
+    "ribs",
+    "down.",
+    "Ten",
+    "side.",
+    "whole",
+    "body"
+   ],
+   "show": {
+    "db": "near",
+    "camcut": true,
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     }
+    },
+    "steps": [
+     {
+      "to": "v_pr0",
+      "go": "three-0.5",
+      "dur": 0.9
+     },
+     {
+      "to": "v_pr1",
+      "go": "sky-0.35",
+      "dur": 0.8
+     },
+     {
+      "to": "v_pr0",
+      "go": "ribs+0.1",
+      "dur": 0.75
+     },
+     {
+      "to": "v_pr1",
+      "go": "s3-0.55",
+      "dur": 0.75
+     },
+     {
+      "to": "v_pr0",
+      "go": "s3+0.3",
+      "dur": 0.75
+     },
+     {
+      "to": "v_pr1",
+      "go": "body-0.35",
+      "dur": 0.75
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "body-0.6",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "near:deltoid",
+     "near:triceps"
+    ],
+    "ramp": "sky-0.3",
+    "cam": {
+     "l": [
+      2,
+      128,
+      0
+     ],
+     "span": 156,
+     "az": 44,
+     "el": 1,
+     "cy": 1010,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       136,
+       0
+      ],
+      "span": 138,
+      "az": 62,
+      "el": -1,
+      "cy": 1020,
+      "drift": 8,
+      "push": 0.08,
+      "go": "s3-0.6",
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       124,
+       0
+      ],
+      "span": 170,
+      "az": 54,
+      "el": 0,
+      "cy": 1010,
+      "drift": 6,
+      "push": 0.08,
+      "go": "body-0.6",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "ONE-ARM PRESS",
+     "dose": "10 EACH SIDE",
+     "dose_go": "s3"
+    },
+    "cue": {
+     "text": "RIBS DOWN",
+     "at": "ribs",
+     "x": 760,
+     "y": 1235,
+     "go": "ribs-0.1",
+     "size": 46,
+     "until": "s3-0.65"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Three {rounds}rounds. One dumbbell. No {exc}excuses. Stay {flex}strong, mortal.",
+   "emph": [
+    "Three",
+    "rounds.",
+    "One",
+    "No",
+    "excuses.",
+    "strong"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "v_pr0",
+      "go": "cta-0.35",
+      "dur": 0.55
+     },
+     {
+      "to": "f_hips",
+      "go": "cta+0.2",
+      "dur": 0.75
+     },
+     {
+      "to": "f_flex",
+      "go": "exc-0.5",
+      "dur": 0.65
+     },
+     {
+      "to": "f_hips",
+      "go": "exc+0.45",
+      "dur": 0.6
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      2,
+      118,
+      0
+     ],
+     "span": 150,
+     "az": 54,
+     "el": 1,
+     "cy": 960,
+     "drift": 8,
+     "push": 0.1
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       104,
+       0
+      ],
+      "span": 116,
+      "az": 18,
+      "el": -5,
+      "cy": 900,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       122,
+       0
+      ],
+      "span": 168,
+      "az": 66,
+      "el": -9,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       142,
+       0
+      ],
+      "span": 92,
+      "az": 32,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "headbang",
+      "disco"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    },
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     },
+     "db1": {
+      "x": 30,
+      "y": 8.4,
+      "z": 30,
+      "ax": [
+       1,
+       0,
+       0.3
+      ],
+      "s": 1
+     }
+    },
+    "big": {
+     "text": "3 ROUNDS",
+     "go": "cta-0.05",
+     "until": "exc-0.5",
+     "y": 440,
+     "size": 150
+    }
+   }
+  }
+ ],
+ "notes": "Goblet squat (10), one-arm dumbbell row with a hand on the bench (10 per side), one-arm overhead press (10 per side), 3 rounds, light start, two or more days a week (ACSM position stand 2026, PMC12965823)."
+}

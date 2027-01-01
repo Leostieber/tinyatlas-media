@@ -1,0 +1,682 @@
+{
+ "name": "2027-01-02-fm-32-facedown",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 36,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 127,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 STRETCHES · ON THE RUG",
+ "title": "Day done?\n*Face down.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "over",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "cu",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h1",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "her",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "close",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h2",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "knot",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "under",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h3",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "surv",
+   "fx": "chime",
+   "gain": 0.4
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Face {fd}down, mortal. Your day is {over}over.",
+   "emph": [
+    "Face",
+    "down,",
+    "day",
+    "over"
+   ],
+   "show": {
+    "pose": "v_flat",
+    "steps": [
+     {
+      "to": "v_flatup",
+      "go": "over-0.45",
+      "dur": 0.8
+     }
+    ],
+    "look": "cam",
+    "look_go": "over-0.45",
+    "face": "sleep",
+    "wake": "over-0.3",
+    "faces": [
+     {
+      "go": "over-0.3",
+      "face": "happy"
+     }
+    ],
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     }
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      12,
+      22,
+      0
+     ],
+     "span": 160,
+     "az": 36,
+     "el": 10,
+     "cy": 960,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       34,
+       27,
+       0
+      ],
+      "span": 114,
+      "az": 50,
+      "el": 6,
+      "cy": 980,
+      "go": "hook+0.2",
+      "dur": 2.2
+     }
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "one",
+   "say": "Elbows under your {sh}shoulders, {cu}chest up, and {h1}hold for thirty seconds. They call it the {sphinx}sphinx. I knew {her}her.",
+   "emph": [
+    "Elbows",
+    "shoulders,",
+    "chest",
+    "up,",
+    "hold",
+    "thirty",
+    "sphinx.",
+    "knew",
+    "her"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "v_sph",
+      "go": "one-0.05",
+      "dur": 1.5
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "sphinx-0.5",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "abs",
+     "lowerBack"
+    ],
+    "ramp": "cu-0.3",
+    "focus_off": "sphinx-0.4",
+    "cam": {
+     "l": [
+      16,
+      34,
+      0
+     ],
+     "span": 142,
+     "az": 34,
+     "el": 6,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       20,
+       34,
+       0
+      ],
+      "span": 124,
+      "az": 56,
+      "el": 5,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "h1-0.12",
+      "cut": true
+     },
+     {
+      "l": [
+       48,
+       48,
+       0
+      ],
+      "span": 70,
+      "az": 62,
+      "el": 2,
+      "cy": 960,
+      "drift": 4,
+      "push": 0.08,
+      "go": "sphinx-0.5",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "THE SPHINX",
+     "dose": "30 SECONDS",
+     "dose_go": "h1"
+    },
+    "cue": {
+     "text": "HIPS STAY DOWN",
+     "at": [
+      12,
+      8,
+      15
+     ],
+     "x": 420,
+     "y": 1240,
+     "go": "cu",
+     "size": 46,
+     "until": "h1-0.15"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 640,
+     "go": "h1",
+     "until": "sphinx-0.65"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Grab one {foot}foot, pull your heel {close}close, and {h2}hold for thirty seconds. The last one looks like a {knot}knot.",
+   "emph": [
+    "Grab",
+    "foot,",
+    "pull",
+    "heel",
+    "close,",
+    "hold",
+    "thirty",
+    "last",
+    "knot"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "v_q1",
+      "go": "two-0.35",
+      "dur": 0.6
+     },
+     {
+      "to": "v_q2",
+      "go": "foot-0.45",
+      "dur": 0.55
+     },
+     {
+      "to": "v_quad",
+      "go": "close-0.55",
+      "dur": 0.85
+     },
+     {
+      "to": "v_q2",
+      "go": "knot-1.15",
+      "dur": 0.5
+     },
+     {
+      "to": "v_q1",
+      "go": "knot-0.75",
+      "dur": 0.5
+     },
+     {
+      "to": "v_press0",
+      "go": "knot-0.35",
+      "dur": 0.45
+     },
+     {
+      "to": "v_up1",
+      "go": "knot",
+      "dur": 0.45
+     },
+     {
+      "to": "v_half",
+      "go": "knot+0.35",
+      "dur": 0.4
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "focus": [
+     "near:quad"
+    ],
+    "ramp": "close-0.4",
+    "focus_off": "knot-0.9",
+    "cam": {
+     "l": [
+      6,
+      30,
+      0
+     ],
+     "span": 154,
+     "az": 18,
+     "el": 9,
+     "cy": 930,
+     "drift": 8,
+     "push": 0.05,
+     "go": "two-0.3",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       28,
+       0
+      ],
+      "span": 134,
+      "az": 32,
+      "el": 13,
+      "cy": 930,
+      "drift": 8,
+      "push": 0.08,
+      "go": "h2-0.12",
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       36,
+       0
+      ],
+      "span": 152,
+      "az": 26,
+      "el": 7,
+      "cy": 960,
+      "drift": 6,
+      "push": 0.08,
+      "go": "knot-1.0",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "HEEL TO SEAT",
+     "dose": "30 SEC EACH SIDE",
+     "dose_go": "h2"
+    },
+    "cue": {
+     "text": "PULL GENTLY",
+     "at": "heel",
+     "x": 330,
+     "y": 640,
+     "go": "close",
+     "size": 46,
+     "until": "h2-0.15"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 640,
+     "go": "h2",
+     "until": "knot-1.1"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "On your {knees}knees, slide one arm {under}under, shoulder {sd}down, and {h3}hold for thirty seconds. And {br}breathe.",
+   "emph": [
+    "knees,",
+    "slide",
+    "arm",
+    "under,",
+    "shoulder",
+    "down,",
+    "hold",
+    "thirty",
+    "breathe"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "v_up2",
+      "go": "three-0.15",
+      "dur": 0.4
+     },
+     {
+      "to": "n_four",
+      "go": "three+0.15",
+      "dur": 0.5
+     },
+     {
+      "to": "v_thread0",
+      "go": "under-0.65",
+      "dur": 0.6
+     },
+     {
+      "to": "v_thread",
+      "go": "under-0.1",
+      "dur": 1.2
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "faces": [
+     {
+      "go": "h3+0.5",
+      "face": "sleep"
+     }
+    ],
+    "focus": [
+     "upperBack",
+     "far:deltoid"
+    ],
+    "ramp": "sd-0.3",
+    "cam": {
+     "l": [
+      -4,
+      40,
+      0
+     ],
+     "span": 146,
+     "az": 26,
+     "el": 7,
+     "cy": 970,
+     "drift": 8,
+     "push": 0.05,
+     "go": "three-0.2",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       32,
+       0
+      ],
+      "span": 130,
+      "az": 18,
+      "el": 7,
+      "cy": 960,
+      "drift": 8,
+      "push": 0.08,
+      "go": "sd-0.3",
+      "cut": true
+     },
+     {
+      "l": [
+       14,
+       28,
+       0
+      ],
+      "span": 112,
+      "az": 30,
+      "el": 8,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "h3+0.35",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "ARM UNDER",
+     "dose": "30 SEC EACH SIDE",
+     "dose_go": "h3"
+    },
+    "cue": {
+     "text": "SHOULDER TO THE FLOOR",
+     "at": [
+      10,
+      12,
+      -12
+     ],
+     "x": 620,
+     "y": 1240,
+     "go": "sd-0.1",
+     "size": 46,
+     "until": "h3+0.3"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 890,
+     "y": 620,
+     "go": "h3"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "A little, every {ev}evening. That's how goals {surv}survive. Stay {flex}flexible, mortal.",
+   "emph": [
+    "little,",
+    "every",
+    "evening.",
+    "goals",
+    "survive.",
+    "flexible"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "v_thread0",
+      "go": "cta-0.5",
+      "dur": 0.6
+     },
+     {
+      "to": "n_four",
+      "go": "cta-0.05",
+      "dur": 0.45
+     },
+     {
+      "to": "w_bearstep",
+      "go": "cta+0.35",
+      "dur": 0.5
+     },
+     {
+      "to": "n_pdown",
+      "go": "cta+0.75",
+      "dur": 0.45
+     },
+     {
+      "to": "g_stand",
+      "go": "cta+1.1",
+      "dur": 0.85
+     },
+     {
+      "to": "f_hips",
+      "go": "surv-0.1",
+      "dur": 0.7
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      -10,
+      74,
+      0
+     ],
+     "span": 158,
+     "az": 42,
+     "el": 4,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       142,
+       0
+      ],
+      "span": 88,
+      "az": 60,
+      "el": 0,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.12,
+      "go": "surv-0.55",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       144,
+       0
+      ],
+      "span": 84,
+      "az": 66,
+      "el": -6,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       110,
+       0
+      ],
+      "span": 150,
+      "az": 26,
+      "el": 10,
+      "cy": 920,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 176,
+      "az": 58,
+      "el": -10,
+      "cy": 940,
+      "drift": 10,
+      "push": 0.14,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "roof",
+      "twist"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "Sphinx (30 s), quadriceps stretch lying on the belly (30 s per side), thread the needle (30 s per side). Common low-risk evening stretches."
+}

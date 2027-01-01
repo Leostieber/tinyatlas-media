@@ -1,0 +1,751 @@
+{
+ "name": "fm-34-coffee",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 34,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 131,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 MOVES · 2 MINUTES",
+ "title": "Waiting for coffee?\n*Train.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "mins",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "at": "leg",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h1",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "ny",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "kb",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "side",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "r2",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "e3",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "ten",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "ready-0.3",
+   "fx": "chime",
+   "gain": 0.6
+  },
+  {
+   "at": "you",
+   "fx": "pop",
+   "gain": 0.4
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Your coffee takes two {mins}minutes, mortal. Use {them}them.",
+   "emph": [
+    "coffee",
+    "two",
+    "minutes,",
+    "Use",
+    "them"
+   ],
+   "show": {
+    "pose": "v_ctr",
+    "steps": [
+     {
+      "to": "g_stand",
+      "go": "mins+0.2",
+      "dur": 0.8
+     },
+     {
+      "to": "f_point",
+      "go": "them-0.6",
+      "dur": 0.7
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "them-0.4",
+      "face": "happy"
+     }
+    ],
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     },
+     "block": {
+      "x": 76,
+      "sv": [
+       1.24,
+       2.04,
+       2.2
+      ]
+     },
+     "cup": {
+      "x": 70,
+      "y": 93,
+      "z": 20,
+      "ry": 200,
+      "s": 1.7,
+      "empty": 1
+     }
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      24,
+      112,
+      0
+     ],
+     "span": 150,
+     "az": 58,
+     "el": 5,
+     "cy": 1030,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       16,
+       122,
+       0
+      ],
+      "span": 124,
+      "az": 52,
+      "el": 2,
+      "cy": 1020,
+      "go": "hook",
+      "dur": 2.3
+     }
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "one",
+   "say": "Stand on one {leg}leg, hands {off}off, and {h1}hold for twenty seconds. Is it {r1}ready? Not {ny}yet.",
+   "emph": [
+    "Stand",
+    "one",
+    "leg,",
+    "hands",
+    "off,",
+    "hold",
+    "twenty",
+    "ready?",
+    "Not",
+    "yet"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "v_bal0",
+      "go": "leg-0.55",
+      "dur": 0.7
+     },
+     {
+      "to": "v_bal",
+      "go": "off-0.3",
+      "dur": 0.7
+     },
+     {
+      "to": "v_balN",
+      "go": "h1+0.1",
+      "dur": 0.6
+     },
+     {
+      "to": "v_balF",
+      "go": "h1+0.7",
+      "dur": 0.65
+     },
+     {
+      "to": "v_bal",
+      "go": "h1+1.25",
+      "dur": 0.4
+     },
+     {
+      "to": "v_ctr",
+      "go": "r1-0.5",
+      "dur": 0.4
+     },
+     {
+      "to": "v_peer",
+      "go": "r1-0.1",
+      "dur": 0.7
+     },
+     {
+      "to": "v_ctr",
+      "go": "ny+0.5",
+      "dur": 0.7
+     }
+    ],
+    "look": 22,
+    "face": "calm",
+    "faces": [
+     {
+      "go": "h1",
+      "face": "strain"
+     },
+     {
+      "go": "h1+1.3",
+      "face": "calm"
+     },
+     {
+      "go": "r1-0.2",
+      "face": "happy"
+     },
+     {
+      "go": "ny-0.1",
+      "face": "sad"
+     }
+    ],
+    "focus": [
+     "far:calf",
+     "far:quad",
+     "near:hipFlexor"
+    ],
+    "ramp": "leg-0.2",
+    "focus_off": "r1-0.1",
+    "cam": {
+     "l": [
+      8,
+      92,
+      0
+     ],
+     "span": 186,
+     "az": 16,
+     "el": 2,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       6,
+       94,
+       0
+      ],
+      "span": 176,
+      "az": 22,
+      "el": 1,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "h1-0.12",
+      "cut": true
+     },
+     {
+      "l": [
+       50,
+       114,
+       8
+      ],
+      "span": 74,
+      "az": 46,
+      "el": 9,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "r1-0.35",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "ONE-LEG STAND",
+     "dose": "20 SEC EACH LEG",
+     "dose_go": "h1"
+    },
+    "cue": {
+     "text": "STAND TALL",
+     "at": [
+      0,
+      142,
+      10
+     ],
+     "x": 300,
+     "y": 620,
+     "go": "off-0.1",
+     "size": 46,
+     "until": "h1-0.15"
+    },
+    "timer": {
+     "secs": 20,
+     "x": 880,
+     "y": 640,
+     "go": "h1",
+     "until": "r1-0.4"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Hands on the {edge}counter, one leg {kb}back, and {sq}squeeze. Twelve each {side}side. {r2}Ready? Almost.",
+   "emph": [
+    "Hands",
+    "counter,",
+    "one",
+    "leg",
+    "back,",
+    "squeeze.",
+    "Twelve",
+    "side.",
+    "Ready?",
+    "Almost"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "v_ctr",
+      "go": "two-0.2",
+      "dur": 0.7
+     },
+     {
+      "to": "v_kick",
+      "go": "kb-0.45",
+      "dur": 0.85
+     },
+     {
+      "to": "v_ctr",
+      "go": "sq+0.5",
+      "dur": 0.7
+     },
+     {
+      "to": "v_kick",
+      "go": "side-0.5",
+      "dur": 0.7
+     },
+     {
+      "to": "v_ctr",
+      "go": "side+0.2",
+      "dur": 0.5
+     },
+     {
+      "to": "v_peer2",
+      "go": "r2-0.25",
+      "dur": 0.65
+     },
+     {
+      "to": "v_ctr",
+      "go": "r2+1.05",
+      "dur": 0.6
+     }
+    ],
+    "look": 22,
+    "face": "calm",
+    "faces": [
+     {
+      "go": "r2-0.3",
+      "face": "happy"
+     },
+     {
+      "go": "r2+0.55",
+      "face": "shock"
+     }
+    ],
+    "focus": [
+     "near:glute",
+     "near:hamstring"
+    ],
+    "ramp": "kb-0.3",
+    "focus_off": "r2-0.1",
+    "cam": {
+     "l": [
+      4,
+      84,
+      0
+     ],
+     "span": 178,
+     "az": 20,
+     "el": 4,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       -2,
+       76,
+       0
+      ],
+      "span": 150,
+      "az": 8,
+      "el": 4,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "sq-0.15",
+      "cut": true
+     },
+     {
+      "l": [
+       52,
+       113,
+       8
+      ],
+      "span": 66,
+      "az": 62,
+      "el": 7,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "r2-0.3",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "LEG BACK",
+     "dose": "12 EACH SIDE",
+     "dose_go": "side"
+    },
+    "cue": {
+     "text": "SQUEEZE YOUR GLUTE",
+     "at": "glute",
+     "x": 330,
+     "y": 620,
+     "go": "kb",
+     "size": 46,
+     "until": "r2-0.35"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "Now step {sb}back, chest to the {e3}edge, and push {pa}away. Do {ten}ten.",
+   "emph": [
+    "step",
+    "back,",
+    "chest",
+    "edge,",
+    "push",
+    "away.",
+    "ten"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "v_cpstep",
+      "go": "sb-0.35",
+      "dur": 0.55
+     },
+     {
+      "to": "v_cp0",
+      "go": "sb+0.15",
+      "dur": 0.55
+     },
+     {
+      "to": "v_cp1",
+      "go": "e3-0.45",
+      "dur": 0.85
+     },
+     {
+      "to": "v_cp0",
+      "go": "pa-0.3",
+      "dur": 0.75
+     },
+     {
+      "to": "v_cp1",
+      "go": "ten-0.15",
+      "dur": 0.65
+     },
+     {
+      "to": "v_cp0",
+      "go": "ten+0.35",
+      "dur": 0.5
+     }
+    ],
+    "look": 20,
+    "face": "calm",
+    "focus": [
+     "chest",
+     "triceps"
+    ],
+    "ramp": "e3-0.3",
+    "cam": {
+     "l": [
+      8,
+      84,
+      0
+     ],
+     "span": 180,
+     "az": 24,
+     "el": 3,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       14,
+       90,
+       0
+      ],
+      "span": 150,
+      "az": 12,
+      "el": 3,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "e3-0.5",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "COUNTER PUSH-UP",
+     "dose": "10 REPS",
+     "dose_go": "ten"
+    },
+    "cue": {
+     "text": "BODY STRAIGHT",
+     "at": [
+      -22,
+      72,
+      10
+     ],
+     "x": 330,
+     "y": 1240,
+     "go": "e3-0.1",
+     "size": 46,
+     "until": "cta-0.3"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Now it's {ready}ready. And so are {you}you. Stay {flex}strong, mortal.",
+   "emph": [
+    "Now",
+    "ready.",
+    "so",
+    "you.",
+    "strong"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "v_cpstep",
+      "go": "cta-0.25",
+      "dur": 0.65
+     },
+     {
+      "to": "v_ctr",
+      "go": "ready-0.05",
+      "dur": 0.7
+     },
+     {
+      "to": "g_stand",
+      "go": "you-0.55",
+      "dur": 0.6
+     },
+     {
+      "to": "f_hips",
+      "go": "you",
+      "dur": 0.55
+     }
+    ],
+    "face": "happy",
+    "look": 22,
+    "focus": {},
+    "cam": {
+     "l": [
+      56,
+      112,
+      10
+     ],
+     "span": 84,
+     "az": 50,
+     "el": 9,
+     "cy": 980,
+     "drift": 6,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       10,
+       122,
+       0
+      ],
+      "span": 128,
+      "az": 54,
+      "el": 2,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "you-0.45",
+      "cut": true
+     },
+     {
+      "l": [
+       8,
+       112,
+       0
+      ],
+      "span": 150,
+      "az": 14,
+      "el": -6,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       8,
+       140,
+       0
+      ],
+      "span": 92,
+      "az": 42,
+      "el": -2,
+      "cy": 930,
+      "drift": -8,
+      "push": 0.08,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       6,
+       108,
+       0
+      ],
+      "span": 134,
+      "az": 20,
+      "el": 4,
+      "cy": 910,
+      "drift": 10,
+      "push": 0.08,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "pharaoh",
+      "pecs"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    },
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     },
+     "block": {
+      "x": 76,
+      "sv": [
+       1.24,
+       2.04,
+       2.2
+      ]
+     },
+     "cup": {
+      "x": 70,
+      "y": 93,
+      "z": 20,
+      "ry": 200,
+      "s": 1.7,
+      "steam": 1,
+      "burst": "ready-0.35"
+     }
+    }
+   }
+  }
+ ],
+ "notes": "Single-leg stand (20 s per leg), standing hip extension with the hands on the counter (12 per side), hands-elevated push-up at the counter (10). Short kitchen or office break, low risk."
+}

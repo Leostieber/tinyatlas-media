@@ -1,0 +1,814 @@
+{
+ "name": "2027-01-02-fm-31-firstpush",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.8,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 36,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 135,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "BEGINNERS · 3 STEPS",
+ "title": "First push-up?\n*Start here.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "yet",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "at": "lin",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "ten",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "easy",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "edge",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "t2",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "trick",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "gd",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "five",
+   "fx": "tick",
+   "gain": 0.5
+  },
+  {
+   "at": "kn",
+   "fx": "step",
+   "gain": 0.5
+  },
+  {
+   "at": "t3",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "once",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "rounds-0.2",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "dont",
+   "fx": "chime",
+   "gain": 0.4
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "No push-up {yet}yet, mortal? Good. Start {here}here.",
+   "emph": [
+    "No",
+    "push-up",
+    "yet,",
+    "Good.",
+    "Start",
+    "here"
+   ],
+   "show": {
+    "pose": "v_wall0",
+    "steps": [
+     {
+      "to": "v_wall1",
+      "go": "hook+0.15",
+      "dur": 0.85
+     },
+     {
+      "to": "v_wall0",
+      "go": "here-0.75",
+      "dur": 0.85
+     }
+    ],
+    "look": "cam",
+    "face": "happy",
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     },
+     "column": {
+      "x": 65
+     }
+    },
+    "focus": {
+     "chest": 1,
+     "triceps": 0.8
+    },
+    "ramp": "hook+0.2",
+    "focus_off": "here+0.3",
+    "cam": {
+     "l": [
+      0,
+      96,
+      0
+     ],
+     "span": 190,
+     "az": 32,
+     "el": 2,
+     "cy": 1040,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       8,
+       108,
+       0
+      ],
+      "span": 138,
+      "az": 38,
+      "el": 1,
+      "cy": 1020,
+      "go": "hook",
+      "dur": 2.4
+     }
+    }
+   },
+   "pause_after": 0.35
+  },
+  {
+   "id": "one",
+   "say": "Hands on a {wall}wall, body {st}straight, and lean {lin}in. Do {ten}ten. Too {easy}easy? Then go {lower}lower.",
+   "emph": [
+    "Hands",
+    "wall,",
+    "body",
+    "straight,",
+    "lean",
+    "in.",
+    "ten.",
+    "easy?",
+    "lower"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "v_wall1",
+      "go": "lin-0.45",
+      "dur": 0.9
+     },
+     {
+      "to": "v_wall0",
+      "go": "ten-0.35",
+      "dur": 0.75
+     },
+     {
+      "to": "v_wall1",
+      "go": "ten+0.3",
+      "dur": 0.75
+     },
+     {
+      "to": "v_wall0",
+      "go": "easy-0.25",
+      "dur": 0.7
+     },
+     {
+      "to": "v_wallup",
+      "go": "lower-0.55",
+      "dur": 0.8
+     }
+    ],
+    "look": 20,
+    "face": "calm",
+    "faces": [
+     {
+      "go": "easy-0.3",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "chest",
+     "triceps"
+    ],
+    "ramp": "lin-0.3",
+    "focus_off": "easy",
+    "cam": {
+     "l": [
+      2,
+      92,
+      0
+     ],
+     "span": 172,
+     "az": 22,
+     "el": 3,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       10,
+       104,
+       0
+      ],
+      "span": 138,
+      "az": 12,
+      "el": 2,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "lin-0.5",
+      "cut": true
+     },
+     {
+      "l": [
+       0,
+       94,
+       0
+      ],
+      "span": 168,
+      "az": 30,
+      "el": 2,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "easy-0.3",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "WALL PUSH-UP",
+     "dose": "10 REPS",
+     "dose_go": "ten"
+    },
+    "cue": {
+     "text": "ONE STRAIGHT LINE",
+     "at": [
+      -24,
+      84,
+      10
+     ],
+     "x": 330,
+     "y": 1240,
+     "go": "st",
+     "size": 46,
+     "until": "ten-0.3"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Hands on your {sofa}sofa, chest to the {edge}edge, and push {pu}up. Do {t2}ten. Now comes the {trick}trick.",
+   "emph": [
+    "Hands",
+    "sofa,",
+    "chest",
+    "edge,",
+    "push",
+    "up.",
+    "ten.",
+    "trick"
+   ],
+   "show": {
+    "camcut": true,
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     },
+     "block": {
+      "x": 86,
+      "sv": [
+       1,
+       1,
+       1.7
+      ]
+     },
+     "cush1": {
+      "x": 103,
+      "y": 64,
+      "z": 21,
+      "ry": 90,
+      "rz": 10,
+      "s": 0.92
+     },
+     "cush2": {
+      "x": 103,
+      "y": 64,
+      "z": -21,
+      "ry": 90,
+      "rz": 10,
+      "s": 0.92
+     }
+    },
+    "steps": [
+     {
+      "to": "v_inc0",
+      "go": "two-0.1",
+      "dur": 0.95
+     },
+     {
+      "to": "v_inc1",
+      "go": "edge-0.5",
+      "dur": 0.9
+     },
+     {
+      "to": "v_inc0",
+      "go": "pu-0.35",
+      "dur": 0.75
+     },
+     {
+      "to": "v_inc1",
+      "go": "t2-0.1",
+      "dur": 0.75
+     },
+     {
+      "to": "v_inc0",
+      "go": "t2+0.6",
+      "dur": 0.75
+     },
+     {
+      "to": "t_push",
+      "go": "trick-0.35",
+      "dur": 0.95
+     }
+    ],
+    "look": 20,
+    "face": "calm",
+    "focus": [
+     "chest",
+     "triceps"
+    ],
+    "ramp": "edge-0.4",
+    "focus_off": "trick-0.3",
+    "cam": {
+     "l": [
+      12,
+      62,
+      0
+     ],
+     "span": 184,
+     "az": 26,
+     "el": 6,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       18,
+       62,
+       0
+      ],
+      "span": 156,
+      "az": 14,
+      "el": 5,
+      "cy": 990,
+      "drift": 8,
+      "push": 0.08,
+      "go": "edge-0.55",
+      "cut": true
+     },
+     {
+      "l": [
+       12,
+       56,
+       0
+      ],
+      "span": 176,
+      "az": 34,
+      "el": 7,
+      "cy": 980,
+      "drift": 6,
+      "push": 0.08,
+      "go": "trick-0.5",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "SOFA PUSH-UP",
+     "dose": "10 REPS",
+     "dose_go": "t2"
+    },
+    "cue": {
+     "text": "CHEST TO THE EDGE",
+     "at": "chest",
+     "x": 660,
+     "y": 1235,
+     "go": "edge-0.1",
+     "size": 46,
+     "until": "t2-0.15"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "On the {floor}floor, only go {gd}down. Take {five}five seconds. Knees {kn}down, push {p3}up. Do {t3}five. Gravity helps. For {once}once.",
+   "emph": [
+    "floor,",
+    "only",
+    "down.",
+    "five",
+    "seconds.",
+    "Knees",
+    "push",
+    "up.",
+    "Gravity",
+    "helps.",
+    "once"
+   ],
+   "show": {
+    "camcut": true,
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     }
+    },
+    "steps": [
+     {
+      "to": "t_push",
+      "go": "three-0.35",
+      "dur": 0.5
+     },
+     {
+      "to": "t_push_low",
+      "go": "gd-0.1",
+      "dur": 2.5
+     },
+     {
+      "to": "v_klow",
+      "go": "kn-0.15",
+      "dur": 0.5
+     },
+     {
+      "to": "v_kup",
+      "go": "p3-0.2",
+      "dur": 0.7
+     },
+     {
+      "to": "t_push",
+      "go": "t3-0.2",
+      "dur": 0.6
+     },
+     {
+      "to": "v_lowlook",
+      "go": "t3+0.45",
+      "dur": 2.1
+     }
+    ],
+    "look": 20,
+    "face": "strain",
+    "faces": [
+     {
+      "go": "once-1.3",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "chest",
+     "triceps",
+     "abs"
+    ],
+    "ramp": "gd-0.1",
+    "cam": {
+     "l": [
+      -8,
+      44,
+      0
+     ],
+     "span": 172,
+     "az": 26,
+     "el": 7,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       40,
+       0
+      ],
+      "span": 150,
+      "az": 14,
+      "el": 5,
+      "cy": 990,
+      "drift": 6,
+      "push": 0.08,
+      "go": "gd-0.15",
+      "cut": true
+     },
+     {
+      "l": [
+       38,
+       46,
+       0
+      ],
+      "span": 92,
+      "az": 62,
+      "el": 4,
+      "cy": 970,
+      "drift": 5,
+      "push": 0.08,
+      "go": "once-1.25",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "ONLY DOWN",
+     "dose": "5 SLOW ONES",
+     "dose_go": "t3"
+    },
+    "cue": [
+     {
+      "text": "SLOWLY DOWN",
+      "at": "chest",
+      "x": 640,
+      "y": 1235,
+      "go": "gd",
+      "size": 46,
+      "until": "kn-0.2"
+     },
+     {
+      "text": "KNEES DOWN, PUSH UP",
+      "at": "knee",
+      "x": 560,
+      "y": 1235,
+      "go": "kn-0.1",
+      "size": 46,
+      "until": "t3+0.3"
+     }
+    ],
+    "arrow": {
+     "pts": [
+      [
+       40,
+       88,
+       0
+      ],
+      [
+       40,
+       62,
+       0
+      ]
+     ],
+     "go": "gd-0.05",
+     "until": "kn-0.25"
+    },
+    "timer": {
+     "secs": 5,
+     "x": 880,
+     "y": 640,
+     "go": "gd",
+     "until": "kn-0.3"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Three {rounds}rounds. A small goal you {keep}keep beats a big one you {dont}don't. Stay {flex}strong, mortal.",
+   "emph": [
+    "Three",
+    "rounds.",
+    "small",
+    "goal",
+    "keep",
+    "beats",
+    "big",
+    "don't.",
+    "strong"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "t_push",
+      "go": "cta-0.5",
+      "dur": 0.5
+     },
+     {
+      "to": "n_pstep",
+      "go": "cta-0.1",
+      "dur": 0.5
+     },
+     {
+      "to": "n_pdown",
+      "go": "cta+0.3",
+      "dur": 0.5
+     },
+     {
+      "to": "g_stand",
+      "go": "cta+0.7",
+      "dur": 0.85
+     },
+     {
+      "to": "i_heart",
+      "go": "keep-0.35",
+      "dur": 0.8
+     },
+     {
+      "to": "f_hips",
+      "go": "dont+0.2",
+      "dur": 0.7
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      -8,
+      90,
+      0
+     ],
+     "span": 184,
+     "az": 46,
+     "el": 3,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       142,
+       0
+      ],
+      "span": 88,
+      "az": 60,
+      "el": 0,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.12,
+      "go": "keep-0.5",
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 170,
+      "az": 70,
+      "el": -8,
+      "cy": 930,
+      "drift": 12,
+      "push": 0.12,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 88,
+      "az": 44,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       108,
+       0
+      ],
+      "span": 122,
+      "az": 24,
+      "el": 8,
+      "cy": 910,
+      "drift": 12,
+      "push": 0.1,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "pecs",
+      "march"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    },
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     }
+    },
+    "faces": [
+     {
+      "go": "cta",
+      "face": "calm"
+     },
+     {
+      "go": "dont",
+      "face": "happy"
+     }
+    ],
+    "big": {
+     "text": "3 ROUNDS",
+     "go": "cta-0.05",
+     "until": "keep-0.6",
+     "y": 440,
+     "size": 150
+    }
+   }
+  }
+ ],
+ "notes": "Progression to the first push-up: wall push-up (10), hands-elevated push-up (10), lowering phase only from the plank, back up over the knees (5). 3 rounds, two or more days a week (ACSM position stand 2026, PMC12965823)."
+}
