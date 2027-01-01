@@ -304,5 +304,43 @@
    "send": 4
   },
   "note": "Contains a squat: not before 6 Jan (squats on 1 and 3 Jan). Not on the same day as fm-16-gym (row and press in both)."
+ },
+ {
+  "slug": "fm-34-coffee",
+  "slot": "desk",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/stock/fm-34-coffee.script.json",
+  "buffer_asset_id": "6b371d588396a525d2ac4972",
+  "built": "2027-01-01",
+  "cliffhanger": "small loops (is the coffee ready?)",
+  "qa": "PASS",
+  "length_s": 27.4,
+  "thumbnail_ms": 3400,
+  "title": "Waiting for coffee? Train. (one-leg stand, leg back, counter push-up)",
+  "caption": "\"Your coffee takes two minutes, mortal. Use them.\" ☕🏛️\n\n3 moves while you wait:\n1️⃣ One-leg stand: hands off, stand tall. 20 seconds each leg\n2️⃣ Leg back: hands on the counter, one leg back, squeeze. 12 each side\n3️⃣ Counter push-up: step back, chest to the edge, push away. 10 reps\n\nNow it's ready. And so are you 💪\nSend this to your coffee buddy 📩\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#coffeebreak #officeworkout #deskbreak #balance #beginnerfitness",
+  "hook": "Your coffee takes two minutes, mortal. Use them.",
+  "jokes": [
+   "Is it ready? Not yet. (stares into the cup)",
+   "Ready? Almost."
+  ],
+  "poses": [
+   "v_bal",
+   "v_kick",
+   "v_cp1"
+  ],
+  "dance": [
+   "pharaoh",
+   "pecs"
+  ],
+  "cta": "send",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 5
+  },
+  "note": "Push-up with raised hands as in fm-31 (2 Jan): not before 5 Jan."
  }
 ]
