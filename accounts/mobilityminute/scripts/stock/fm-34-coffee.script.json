@@ -538,6 +538,7 @@
      "triceps"
     ],
     "ramp": "e3-0.3",
+    "focus_off": "ten+0.6",
     "cam": {
      "l": [
       8,

@@ -1219,5 +1219,47 @@
   "dueAt": "2027-01-02T17:30:00+01:00",
   "style": "Flexus Maximus v5 simple",
   "status": "scheduled"
+ },
+ {
+  "date": "2027-01-02",
+  "slug": "fm-32-facedown",
+  "slot": "evening",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/2027-01-02-fm-32-facedown.script.json",
+  "buffer_asset_id": "6b371c34a48f01aa3e249d23",
+  "built": "2027-01-01",
+  "cliffhanger": "small loops",
+  "qa": "PASS",
+  "length_s": 29.7,
+  "thumbnail_ms": 2500,
+  "title": "Day done? Face down. (sphinx, heel to seat, arm under)",
+  "caption": "\"Face down, mortal. Your day is over.\" 😌🏛️\n\n3 evening stretches on the rug, no equipment:\n1️⃣ The sphinx: elbows under your shoulders, chest up, hips stay down. 30 seconds\n2️⃣ Heel to seat: grab one foot, pull it gently. 30 seconds each side\n3️⃣ Arm under: on your knees, slide one arm under, shoulder to the floor. 30 seconds each side\n\nA little, every evening. That's how goals survive 🤍\nSave this for tonight 📌\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#stretching #eveningroutine #threadtheneedle #quadstretch #mobility",
+  "hook": "Face down, mortal. Your day is over.",
+  "jokes": [
+   "They call it the sphinx. I knew her."
+  ],
+  "warm": "A little, every evening. That's how goals survive.",
+  "poses": [
+   "v_sph",
+   "v_quad",
+   "v_thread"
+  ],
+  "dance": [
+   "roof",
+   "twist"
+  ],
+  "cta": "save",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  },
+  "buffer_post_id": "6b371c421ce30ac4b7d15204",
+  "dueAt": "2027-01-02T22:00:00+01:00",
+  "style": "Flexus Maximus v5 simple",
+  "status": "scheduled"
  }
 ]

@@ -442,9 +442,9 @@ P.v_pr1 = { ...P.f_stand, flex: -2, torso: 0, gaze: -4, arms: { near: pr(190, 27
 // at the kitchen counter (props {block:{x:76, sv:[1.24,2.04,2.2]}}, top 93): one-leg stand and its wobble · leg back · push away from the edge
 const balLeg = { near: { knee: [31, 62, 11], shin: -55, toes: -46 }, far: { at: [0, 6], yaw: 6 } }, balArm = (a, b) => ({ near: { sh: 8, el: 14, out: a, outF: a + 6, grip: 0.1 }, far: { sh: 8, el: 14, out: b, outF: b + 6, grip: 0.1 } });
 P.v_bal0 = { pelvis: [0, 93.6, -4], torso: 0, flex: -4, legs: { near: balLeg.near, far: balLeg.far }, arms: { both: hip } };
-P.v_bal = { ...P.v_bal0, arms: balArm(38, 38) };
-P.v_balN = { ...P.v_bal0, pelvis: [1, 93.4, -5], side: 7, torso: 2, arms: balArm(56, 26) };
-P.v_balF = { ...P.v_bal0, pelvis: [-1, 93.4, -3], side: -7, torso: -2, arms: balArm(26, 56) };
+P.v_bal = { ...P.v_bal0, arms: balArm(72, 72) };
+P.v_balN = { ...P.v_bal0, pelvis: [1, 93.4, -5], side: 7, torso: 2, arms: balArm(84, 56) };
+P.v_balF = { ...P.v_bal0, pelvis: [-1, 93.4, -3], side: -7, torso: -2, arms: balArm(56, 84) };
 const ctr = (o = {}) => ({ both: { hand: [56, 98, 20], pole: [-0.6, -1, 0.7], fingers: [1, -0.12, 0], palm: [0, -1, 0], grip: 0.15, ...o } });
 P.v_ctr = { pelvis: [2, 94], torso: 16, flex: -4, gaze: 8, legs: hf(), arms: ctr() };
 P.v_kick = { pelvis: [5, 93], torso: 26, flex: -10, gaze: 10, legs: { near: { ankle: [-54, 35, 12], toes: -42, pole: [1, -0.3, 0.1] }, far: { at: [0, 12], yaw: 6, pole: [1, 0.3, 0.2] } }, arms: ctr() };
