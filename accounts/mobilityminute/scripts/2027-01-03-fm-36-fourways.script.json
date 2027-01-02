@@ -1,0 +1,698 @@
+{
+ "name": "2027-01-03-fm-36-fourways",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 38,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 131,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 MOVES · STANDING UP",
+ "title": "Your back: 4 ways.\n*You use 1.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "uone",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "bk",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "five",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "over",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "h2",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "left",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "genie",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "ten",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "fo",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "day",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "keep",
+   "fx": "chime",
+   "gain": 0.4
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Your back can move four {ways}ways, mortal. You use {uone}one.",
+   "emph": [
+    "back",
+    "four",
+    "ways,",
+    "You",
+    "use",
+    "one"
+   ],
+   "show": {
+    "pose": "y_hunch",
+    "steps": [
+     {
+      "to": "g_stand",
+      "go": "uone-0.05",
+      "dur": 0.85
+     }
+    ],
+    "look": "cam",
+    "look_go": "uone-0.1",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "uone-0.2",
+      "face": "happy"
+     }
+    ],
+    "props": {
+     "temple": {},
+     "plinth": {}
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      4,
+      112,
+      0
+     ],
+     "span": 176,
+     "az": 34,
+     "el": 1,
+     "cy": 1040,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       5,
+       124,
+       0
+      ],
+      "span": 124,
+      "az": 48,
+      "el": 1,
+      "cy": 1010,
+      "go": "hook",
+      "dur": 2.4
+     }
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "one",
+   "say": "Hands on your {hips}hips, {bk}lean back {gent}gently. Do {five}five slow ones. Now the {sd}sides.",
+   "emph": [
+    "Hands",
+    "hips,",
+    "lean",
+    "back",
+    "gently.",
+    "five",
+    "slow",
+    "sides"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "y_back0",
+      "go": "one-0.25",
+      "dur": 0.75
+     },
+     {
+      "to": "y_back",
+      "go": "bk-0.25",
+      "dur": 1.15
+     },
+     {
+      "to": "y_back0",
+      "go": "five-0.35",
+      "dur": 0.85
+     },
+     {
+      "to": "y_back",
+      "go": "five+0.55",
+      "dur": 0.95
+     },
+     {
+      "to": "y_back0",
+      "go": "sd-0.55",
+      "dur": 0.6
+     },
+     {
+      "to": "g_stand",
+      "go": "sd-0.05",
+      "dur": 0.65
+     }
+    ],
+    "look": 14,
+    "face": "calm",
+    "focus": [
+     "abs",
+     "hipFlexor"
+    ],
+    "ramp": "bk-0.1",
+    "focus_off": "sd-0.5",
+    "cam": {
+     "l": [
+      0,
+      104,
+      0
+     ],
+     "span": 152,
+     "az": 24,
+     "el": 2,
+     "cy": 1000,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       112,
+       0
+      ],
+      "span": 124,
+      "az": 44,
+      "el": 1,
+      "cy": 1000,
+      "drift": 8,
+      "push": 0.08,
+      "go": "five-0.4",
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       112,
+       0
+      ],
+      "span": 150,
+      "az": 58,
+      "el": 1,
+      "cy": 990,
+      "drift": 6,
+      "push": 0.08,
+      "go": "sd-0.5",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "LEAN BACK",
+     "dose": "5 SLOW ONES",
+     "dose_go": "five"
+    },
+    "arrow": {
+     "pts": [
+      [
+       22,
+       150,
+       0
+      ],
+      [
+       6,
+       168,
+       0
+      ],
+      [
+       -22,
+       166,
+       0
+      ]
+     ],
+     "go": "bk-0.2",
+     "until": "five-0.45"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "One arm {up}up, lean {over}over, and {h2}hold for thirty seconds. Two ways {left}left.",
+   "emph": [
+    "One",
+    "arm",
+    "up,",
+    "lean",
+    "over,",
+    "hold",
+    "thirty",
+    "Two",
+    "left"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "f_reach",
+      "go": "up-0.45",
+      "dur": 0.85
+     },
+     {
+      "to": "f_side",
+      "go": "over-0.15",
+      "dur": 1.05
+     },
+     {
+      "to": "f_reach",
+      "go": "left-0.75",
+      "dur": 0.75
+     },
+     {
+      "to": "g_stand",
+      "go": "left-0.1",
+      "dur": 0.7
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "left-0.5",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "near:lats",
+     "near:obliques"
+    ],
+    "ramp": "over-0.1",
+    "focus_off": "left-0.6",
+    "cam": {
+     "l": [
+      0,
+      116,
+      0
+     ],
+     "span": 160,
+     "az": 64,
+     "el": 1,
+     "cy": 1020,
+     "drift": 8,
+     "push": 0.05,
+     "go": "two-0.3",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       0,
+       122,
+       0
+      ],
+      "span": 138,
+      "az": 78,
+      "el": 0,
+      "cy": 1030,
+      "drift": 8,
+      "push": 0.08,
+      "go": "h2-0.12",
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       124,
+       0
+      ],
+      "span": 126,
+      "az": 56,
+      "el": 1,
+      "cy": 990,
+      "drift": 6,
+      "push": 0.08,
+      "go": "left-0.65",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "LEAN OVER",
+     "dose": "30 SEC EACH SIDE",
+     "dose_go": "h2"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 640,
+     "go": "h2",
+     "until": "left-0.7"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "Fold your arms like a {genie}genie. Feet stay {still}still, turn {tl}left, turn {tr}right. Do {ten}ten. And the {fo}fourth way?",
+   "emph": [
+    "Fold",
+    "arms",
+    "genie.",
+    "Feet",
+    "still,",
+    "left,",
+    "right.",
+    "ten.",
+    "fourth",
+    "way?"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "y_fold",
+      "go": "three-0.1",
+      "dur": 0.85
+     },
+     {
+      "to": "y_turnN",
+      "go": "still-0.45",
+      "dur": 0.95
+     },
+     {
+      "to": "y_turnF",
+      "go": "tr-0.3",
+      "dur": 1.15
+     },
+     {
+      "to": "y_fold",
+      "go": "fo-0.15",
+      "dur": 0.8
+     }
+    ],
+    "look": 0,
+    "face": "happy",
+    "faces": [
+     {
+      "go": "still-0.3",
+      "face": "calm"
+     },
+     {
+      "go": "fo-0.4",
+      "face": "shock"
+     }
+    ],
+    "focus": [
+     "obliques"
+    ],
+    "ramp": "still-0.3",
+    "focus_off": "fo",
+    "cam": {
+     "l": [
+      2,
+      126,
+      0
+     ],
+     "span": 120,
+     "az": 60,
+     "el": 1,
+     "cy": 1000,
+     "drift": 6,
+     "push": 0.05,
+     "go": "three-0.3",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 138,
+      "az": 90,
+      "el": 6,
+      "cy": 1000,
+      "drift": 4,
+      "push": 0.08,
+      "go": "still-0.5",
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       138,
+       0
+      ],
+      "span": 88,
+      "az": 84,
+      "el": 0,
+      "cy": 970,
+      "drift": 5,
+      "push": 0.08,
+      "go": "fo-0.25",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "TURN",
+     "dose": "10 SLOW TURNS",
+     "dose_go": "ten"
+    },
+    "cue": {
+     "text": "FEET STAY STILL",
+     "at": "heel",
+     "x": 330,
+     "y": 1230,
+     "go": "still-0.1",
+     "size": 46,
+     "until": "fo-0.5"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "{fwd}Forward. You do that all {day}day. Two minutes for the other three. That's a goal you can {keep}keep. Stay {flex}flexible, mortal.",
+   "emph": [
+    "Forward.",
+    "all",
+    "day.",
+    "Two",
+    "minutes",
+    "three.",
+    "goal",
+    "keep.",
+    "flexible"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "y_hunch",
+      "go": "cta-0.35",
+      "dur": 0.75
+     },
+     {
+      "to": "y_back",
+      "go": "day+0.25",
+      "dur": 0.85
+     },
+     {
+      "to": "f_reach",
+      "go": "day+1.0",
+      "dur": 0.65
+     },
+     {
+      "to": "f_side",
+      "go": "day+1.5",
+      "dur": 0.8
+     },
+     {
+      "to": "y_fold",
+      "go": "day+2.35",
+      "dur": 0.6
+     },
+     {
+      "to": "y_turnF",
+      "go": "day+2.7",
+      "dur": 0.75
+     },
+     {
+      "to": "i_heart",
+      "go": "keep-0.7",
+      "dur": 0.8
+     },
+     {
+      "to": "f_hips",
+      "go": "keep+0.35",
+      "dur": 0.65
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      4,
+      112,
+      0
+     ],
+     "span": 150,
+     "az": 40,
+     "el": 1,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.06
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       142,
+       0
+      ],
+      "span": 88,
+      "az": 60,
+      "el": 0,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.12,
+      "go": "keep-0.85",
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 170,
+      "az": 70,
+      "el": -8,
+      "cy": 930,
+      "drift": 12,
+      "push": 0.12,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 88,
+      "az": 44,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       108,
+       0
+      ],
+      "span": 122,
+      "az": 24,
+      "el": 8,
+      "cy": 910,
+      "drift": 12,
+      "push": 0.1,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "disco",
+      "pharaoh"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    },
+    "faces": [
+     {
+      "go": "cta",
+      "face": "calm"
+     },
+     {
+      "go": "day",
+      "face": "happy"
+     }
+    ],
+    "look_go": "day"
+   }
+  }
+ ],
+ "notes": "Standing back extension with the hands on the hips (5 slow ones, gently), standing side bend (30 s per side), standing trunk rotation with folded arms (10 slow turns). Usual desk-break mobility in the three directions that sitting leaves out."
+}

@@ -1,0 +1,660 @@
+{
+ "name": "fm-39-meeting",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 36,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 129,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "3 STRETCHES · ON YOUR CHAIR",
+ "title": "Boring meeting?\n*Stretch.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "stretch",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "off",
+   "fx": "pop",
+   "gain": 0.5
+  },
+  {
+   "at": "fwd",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "five",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "rh",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "hh",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "question",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "long",
+   "fx": "step",
+   "gain": 0.5
+  },
+  {
+   "at": "hhh",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "int",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "ever",
+   "fx": "pop",
+   "gain": 0.4
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "This meeting could have been a {stretch}stretch, mortal.",
+   "emph": [
+    "meeting",
+    "could",
+    "have",
+    "been",
+    "stretch"
+   ],
+   "show": {
+    "pose": "y_mBored",
+    "steps": [
+     {
+      "to": "y_mBored2",
+      "go": "hook+0.2",
+      "dur": 1.1
+     },
+     {
+      "to": "n_sit",
+      "go": "stretch-0.15",
+      "dur": 0.8
+     }
+    ],
+    "look": "cam",
+    "look_go": "stretch-0.2",
+    "face": "sleep",
+    "wake": "stretch-0.2",
+    "faces": [
+     {
+      "go": "stretch-0.2",
+      "face": "happy"
+     }
+    ],
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     },
+     "block": {
+      "x": -38
+     }
+    },
+    "focus": {},
+    "cam": {
+     "l": [
+      -26,
+      92,
+      0
+     ],
+     "span": 168,
+     "az": 40,
+     "el": 3,
+     "cy": 1040,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       -20,
+       106,
+       0
+      ],
+      "span": 118,
+      "az": 50,
+      "el": 2,
+      "cy": 1010,
+      "go": "hook",
+      "dur": 2.3
+     }
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "one",
+   "say": "Camera {off}off. Round your {bk}back, then push your chest {fwd}forward. Do {five}five slow ones. Now raise your {rh}hand.",
+   "emph": [
+    "Camera",
+    "off.",
+    "Round",
+    "back,",
+    "chest",
+    "forward.",
+    "five",
+    "slow",
+    "raise",
+    "hand"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "y_mRound",
+      "go": "bk-0.45",
+      "dur": 1.05
+     },
+     {
+      "to": "y_mArch",
+      "go": "fwd-0.45",
+      "dur": 1.05
+     },
+     {
+      "to": "y_mRound",
+      "go": "five-0.1",
+      "dur": 1.0
+     },
+     {
+      "to": "y_mArch",
+      "go": "rh-0.95",
+      "dur": 0.75
+     },
+     {
+      "to": "y_mUp",
+      "go": "rh-0.15",
+      "dur": 0.85
+     }
+    ],
+    "look": 0,
+    "face": "calm",
+    "faces": [
+     {
+      "go": "rh-0.5",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "upperBack",
+     "lowerBack",
+     "chest"
+    ],
+    "ramp": "bk-0.3",
+    "focus_off": "rh-0.5",
+    "cam": {
+     "l": [
+      -26,
+      88,
+      0
+     ],
+     "span": 146,
+     "az": 22,
+     "el": 3,
+     "cy": 1000,
+     "drift": 8,
+     "push": 0.05,
+     "go": "one-0.3",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       -24,
+       92,
+       0
+      ],
+      "span": 124,
+      "az": 10,
+      "el": 3,
+      "cy": 1000,
+      "drift": 8,
+      "push": 0.08,
+      "go": "fwd-0.5",
+      "cut": true
+     },
+     {
+      "l": [
+       -26,
+       104,
+       0
+      ],
+      "span": 164,
+      "az": 56,
+      "el": 2,
+      "cy": 1010,
+      "drift": 6,
+      "push": 0.08,
+      "go": "rh-0.45",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "ROUND AND ARCH",
+     "dose": "5 SLOW ONES",
+     "dose_go": "five"
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Hold your {seat}seat, lean {over}over, and {hh}hold for thirty seconds. No, you have no {question}question. The last one looks {pol}polite.",
+   "emph": [
+    "Hold",
+    "seat,",
+    "lean",
+    "over,",
+    "hold",
+    "thirty",
+    "no",
+    "question.",
+    "last",
+    "polite"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "y_mSide",
+      "go": "over-0.25",
+      "dur": 1.1
+     },
+     {
+      "to": "y_mUp",
+      "go": "pol-1.35",
+      "dur": 0.7
+     },
+     {
+      "to": "n_sit",
+      "go": "pol-0.6",
+      "dur": 0.75
+     }
+    ],
+    "look": "cam",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "question-0.9",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "near:lats",
+     "near:obliques"
+    ],
+    "ramp": "over-0.1",
+    "focus_off": "pol-1.2",
+    "cam": {
+     "l": [
+      -30,
+      102,
+      0
+     ],
+     "span": 156,
+     "az": 64,
+     "el": 2,
+     "cy": 1020,
+     "drift": 8,
+     "push": 0.05,
+     "go": "two-0.3",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       -30,
+       106,
+       0
+      ],
+      "span": 134,
+      "az": 76,
+      "el": 1,
+      "cy": 1030,
+      "drift": 6,
+      "push": 0.08,
+      "go": "hh-0.12",
+      "cut": true
+     },
+     {
+      "l": [
+       -24,
+       112,
+       0
+      ],
+      "span": 96,
+      "az": 62,
+      "el": 1,
+      "cy": 980,
+      "drift": 5,
+      "push": 0.08,
+      "go": "question-0.9",
+      "cut": true
+     },
+     {
+      "l": [
+       -26,
+       92,
+       0
+      ],
+      "span": 150,
+      "az": 44,
+      "el": 3,
+      "cy": 1000,
+      "drift": 6,
+      "push": 0.08,
+      "go": "pol-1.35",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "ARM UP, LEAN OVER",
+     "dose": "30 SEC EACH SIDE",
+     "dose_go": "hh"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 640,
+     "go": "hh",
+     "until": "question-0.95"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "One leg {long}long, toes {tu}up. Flat {fb}back, lean {li}in, and {hhh}hold for thirty seconds. You look very {int}interested.",
+   "emph": [
+    "One",
+    "leg",
+    "long,",
+    "toes",
+    "up.",
+    "Flat",
+    "back,",
+    "lean",
+    "in,",
+    "hold",
+    "thirty",
+    "very",
+    "interested"
+   ],
+   "show": {
+    "steps": [
+     {
+      "to": "y_mLeg",
+      "go": "long-0.45",
+      "dur": 0.9
+     },
+     {
+      "to": "y_mLean",
+      "go": "fb+0.1",
+      "dur": 1.15
+     },
+     {
+      "to": "y_mChin",
+      "go": "int-0.85",
+      "dur": 0.85
+     }
+    ],
+    "look": 14,
+    "face": "calm",
+    "faces": [
+     {
+      "go": "int-0.9",
+      "face": "shock"
+     },
+     {
+      "go": "int+0.4",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "near:hamstring",
+     "near:calf"
+    ],
+    "ramp": "fb",
+    "cam": {
+     "l": [
+      -10,
+      78,
+      0
+     ],
+     "span": 156,
+     "az": 24,
+     "el": 4,
+     "cy": 1000,
+     "drift": 8,
+     "push": 0.05,
+     "go": "three-0.3",
+     "dur": 0.9
+    },
+    "cams": [
+     {
+      "l": [
+       -6,
+       72,
+       0
+      ],
+      "span": 136,
+      "az": 12,
+      "el": 5,
+      "cy": 1000,
+      "drift": 8,
+      "push": 0.08,
+      "go": "hhh-0.12",
+      "cut": true
+     },
+     {
+      "l": [
+       -8,
+       96,
+       0
+      ],
+      "span": 116,
+      "az": 40,
+      "el": 3,
+      "cy": 980,
+      "drift": 5,
+      "push": 0.08,
+      "go": "int-0.95",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "ONE LEG LONG",
+     "dose": "30 SEC EACH SIDE",
+     "dose_go": "hhh"
+    },
+    "cue": {
+     "text": "FLAT BACK",
+     "at": "upperBack",
+     "x": 300,
+     "y": 640,
+     "go": "fb",
+     "size": 46,
+     "until": "hhh-0.15"
+    },
+    "timer": {
+     "secs": 30,
+     "x": 880,
+     "y": 640,
+     "go": "hhh",
+     "until": "int-1.0"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Best meeting {ever}ever. Stay {flex}flexible, mortal.",
+   "emph": [
+    "Best",
+    "meeting",
+    "ever.",
+    "flexible"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "n_sit",
+      "go": "cta-0.5",
+      "dur": 0.85
+     },
+     {
+      "to": "g_crouch",
+      "go": "cta+0.25",
+      "dur": 0.6
+     },
+     {
+      "to": "g_stand",
+      "go": "cta+0.75",
+      "dur": 0.7
+     },
+     {
+      "to": "f_hips",
+      "go": "flex-0.3",
+      "dur": 0.6
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      -12,
+      96,
+      0
+     ],
+     "span": 168,
+     "az": 48,
+     "el": 3,
+     "cy": 990,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       144,
+       0
+      ],
+      "span": 84,
+      "az": 66,
+      "el": -6,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       110,
+       0
+      ],
+      "span": 150,
+      "az": 26,
+      "el": 10,
+      "cy": 920,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       118,
+       0
+      ],
+      "span": 176,
+      "az": 58,
+      "el": -10,
+      "cy": 940,
+      "drift": 10,
+      "push": 0.14,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "march",
+      "roof"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    }
+   }
+  }
+ ],
+ "notes": "Seated cat-cow (5 slow ones), seated side bend (30 s per side), seated hamstring stretch with one leg long and a flat back (30 s per side). Usual chair stretches, low risk."
+}

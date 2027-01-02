@@ -1,0 +1,788 @@
+{
+ "name": "2027-01-03-fm-37-deadlift",
+ "module": "figure3d.js",
+ "narration": 3,
+ "character": "flexus",
+ "brand": {
+  "name": "Flexus Maximus",
+  "handle": "FLEXUS MAXIMUS",
+  "accent": "#FFD24A",
+  "logo": null
+ },
+ "ui": {
+  "pill": "rgba(46,14,84,.94)",
+  "hot": "#FFB52E",
+  "hotText": "#2E0E54",
+  "glow": "255,170,50",
+  "shade": "10,34,96"
+ },
+ "voice": "kokoro:am_adam",
+ "speed": 1.0,
+ "depth": 1,
+ "warm": 2,
+ "pace": 4.9,
+ "pause": {
+  "sentence": 0.38
+ },
+ "lead_in": 0.1,
+ "tail": 3.1,
+ "max_length": 38,
+ "listen_ok": [
+  "ha",
+  "Flexus",
+  "mortal"
+ ],
+ "caption_y": 1440,
+ "music": {
+  "style": "phalanx",
+  "bpm": 136,
+  "gain": 2.3,
+  "drop": "one",
+  "party": "flex"
+ },
+ "chip": "BEGINNERS · 3 STEPS",
+ "title": "First deadlift?\n*3 easy steps.*",
+ "title_until": "one-0.4",
+ "sfx": [
+  {
+   "at": "dl",
+   "fx": "pop",
+   "gain": 0.4
+  },
+  {
+   "at": "bk",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "touch",
+   "fx": "step",
+   "gain": 0.5
+  },
+  {
+   "at": "ten",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "fridge",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "flat",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "tw",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "floor",
+   "fx": "chime",
+   "gain": 0.4
+  },
+  {
+   "at": "away",
+   "fx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "at": "te",
+   "fx": "tick",
+   "gain": 0.6
+  },
+  {
+   "at": "real",
+   "fx": "chime",
+   "gain": 0.5
+  },
+  {
+   "at": "rounds-0.2",
+   "fx": "pop",
+   "gain": 0.6
+  },
+  {
+   "at": "start",
+   "fx": "chime",
+   "gain": 0.4
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Push your hips back, mortal. That's the {dl}deadlift.",
+   "emph": [
+    "Push",
+    "hips",
+    "back,",
+    "That's",
+    "deadlift"
+   ],
+   "show": {
+    "db": true,
+    "pose": "n_dltop",
+    "steps": [
+     {
+      "to": "t_dl_low",
+      "go": "hook+0.1",
+      "dur": 1.1
+     },
+     {
+      "to": "n_dltop",
+      "go": "dl-0.25",
+      "dur": 0.95
+     }
+    ],
+    "look": "cam",
+    "look_go": "dl-0.2",
+    "face": "calm",
+    "faces": [
+     {
+      "go": "dl-0.2",
+      "face": "happy"
+     }
+    ],
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     }
+    },
+    "focus": {
+     "hamstring": 1,
+     "glute": 1
+    },
+    "ramp": "hook+0.3",
+    "focus_off": "dl+0.3",
+    "cam": {
+     "l": [
+      -2,
+      84,
+      0
+     ],
+     "span": 186,
+     "az": 26,
+     "el": 2,
+     "cy": 1040,
+     "drift": 0,
+     "push": 0,
+     "to": {
+      "l": [
+       0,
+       92,
+       0
+      ],
+      "span": 142,
+      "az": 36,
+      "el": 2,
+      "cy": 1020,
+      "go": "hook",
+      "dur": 2.3
+     }
+    }
+   },
+   "pause_after": 0.4
+  },
+  {
+   "id": "one",
+   "say": "Stand one foot from a {wall}wall. Push your hips {bk}back until they {touch}touch it. Do {ten}ten. Hands full? That's how you close the {fridge}fridge.",
+   "emph": [
+    "one",
+    "foot",
+    "wall.",
+    "hips",
+    "back",
+    "touch",
+    "ten.",
+    "Hands",
+    "full?",
+    "close",
+    "fridge"
+   ],
+   "show": {
+    "db": false,
+    "camcut": true,
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     },
+     "mwall": {
+      "x": -35,
+      "ry": 180
+     }
+    },
+    "steps": [
+     {
+      "to": "y_hinge0",
+      "go": "one-0.45",
+      "dur": 0.55
+     },
+     {
+      "to": "y_hinge",
+      "go": "bk-0.3",
+      "dur": 1.1
+     },
+     {
+      "to": "y_hinge0",
+      "go": "ten-0.45",
+      "dur": 0.8
+     },
+     {
+      "to": "y_hinge",
+      "go": "ten+0.3",
+      "dur": 0.8
+     },
+     {
+      "to": "y_full0",
+      "go": "fridge-1.75",
+      "dur": 0.9
+     },
+     {
+      "to": "y_full",
+      "go": "fridge-0.3",
+      "dur": 0.5
+     },
+     {
+      "to": "y_full0",
+      "go": "fridge+0.4",
+      "dur": 0.6
+     }
+    ],
+    "look": 16,
+    "face": "calm",
+    "faces": [
+     {
+      "go": "fridge-1.8",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "hamstring",
+     "glute"
+    ],
+    "ramp": "bk-0.1",
+    "focus_off": "fridge-1.7",
+    "cam": {
+     "l": [
+      -10,
+      86,
+      0
+     ],
+     "span": 172,
+     "az": 30,
+     "el": 3,
+     "cy": 1000,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       -14,
+       82,
+       0
+      ],
+      "span": 142,
+      "az": 14,
+      "el": 3,
+      "cy": 1000,
+      "drift": 8,
+      "push": 0.08,
+      "go": "bk-0.35",
+      "cut": true
+     },
+     {
+      "l": [
+       -8,
+       92,
+       0
+      ],
+      "span": 150,
+      "az": 20,
+      "el": 2,
+      "cy": 990,
+      "drift": 6,
+      "push": 0.08,
+      "go": "fridge-1.7",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 1,
+     "name": "HIPS TO THE WALL",
+     "dose": "10 REPS",
+     "dose_go": "ten"
+    },
+    "arrow": {
+     "pts": [
+      [
+       8,
+       96,
+       24
+      ],
+      [
+       -26,
+       94,
+       24
+      ]
+     ],
+     "go": "bk-0.35",
+     "until": "ten-0.5"
+    },
+    "cue": {
+     "text": "ONE FOOT AWAY",
+     "at": [
+      -20,
+      3,
+      14
+     ],
+     "x": 420,
+     "y": 1255,
+     "go": "one+0.15",
+     "size": 46,
+     "until": "bk-0.4"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "two",
+   "say": "Now two light {weights}weights, close to your {legs}legs. Flat {flat}back, down to your {knees}knees, and {up}up. Do {tw}ten. The last one starts on the {floor}floor.",
+   "emph": [
+    "two",
+    "light",
+    "weights,",
+    "close",
+    "legs.",
+    "Flat",
+    "back,",
+    "knees,",
+    "up.",
+    "ten.",
+    "last",
+    "floor"
+   ],
+   "show": {
+    "db": true,
+    "camcut": true,
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     }
+    },
+    "steps": [
+     {
+      "to": "n_dltop",
+      "go": "two-0.45",
+      "dur": 0.5
+     },
+     {
+      "to": "t_dl_low",
+      "go": "flat-0.2",
+      "dur": 1.2
+     },
+     {
+      "to": "n_dltop",
+      "go": "up-0.3",
+      "dur": 0.85
+     },
+     {
+      "to": "t_dl_low",
+      "go": "tw+0.05",
+      "dur": 0.95
+     },
+     {
+      "to": "n_dltop",
+      "go": "floor-1.15",
+      "dur": 0.8
+     },
+     {
+      "to": "n_dbpick",
+      "go": "floor-0.3",
+      "dur": 1.0
+     }
+    ],
+    "look": 16,
+    "face": "calm",
+    "focus": [
+     "hamstring",
+     "glute",
+     "lowerBack"
+    ],
+    "ramp": "flat-0.1",
+    "focus_off": "floor-1.0",
+    "cam": {
+     "l": [
+      0,
+      88,
+      0
+     ],
+     "span": 160,
+     "az": 30,
+     "el": 3,
+     "cy": 1000,
+     "drift": 8,
+     "push": 0.05
+    },
+    "cams": [
+     {
+      "l": [
+       -2,
+       82,
+       0
+      ],
+      "span": 136,
+      "az": 12,
+      "el": 3,
+      "cy": 1000,
+      "drift": 8,
+      "push": 0.08,
+      "go": "flat-0.2",
+      "cut": true
+     },
+     {
+      "l": [
+       0,
+       80,
+       0
+      ],
+      "span": 166,
+      "az": 34,
+      "el": 3,
+      "cy": 990,
+      "drift": 6,
+      "push": 0.08,
+      "go": "floor-1.1",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 2,
+     "name": "DOWN TO THE KNEES",
+     "dose": "10 REPS",
+     "dose_go": "tw"
+    },
+    "cue": {
+     "text": "FLAT BACK",
+     "at": "upperBack",
+     "x": 300,
+     "y": 640,
+     "go": "flat",
+     "size": 46,
+     "until": "tw-0.1"
+    }
+   },
+   "pause_after": 0.45
+  },
+  {
+   "id": "three",
+   "say": "Chest {ch}up, and push the floor {away}away. Do {te}eight. That's a {real}real deadlift.",
+   "emph": [
+    "Chest",
+    "up,",
+    "push",
+    "floor",
+    "away.",
+    "eight.",
+    "real",
+    "deadlift"
+   ],
+   "show": {
+    "db": true,
+    "steps": [
+     {
+      "to": "n_dltop",
+      "go": "away-0.35",
+      "dur": 1.05
+     },
+     {
+      "to": "n_dbpick",
+      "go": "te+0.1",
+      "dur": 1.05
+     },
+     {
+      "to": "n_dltop",
+      "go": "real-0.45",
+      "dur": 1.0
+     }
+    ],
+    "look": 16,
+    "face": "strain",
+    "faces": [
+     {
+      "go": "real-0.3",
+      "face": "happy"
+     }
+    ],
+    "focus": [
+     "glute",
+     "hamstring",
+     "quad"
+    ],
+    "ramp": "away-0.3",
+    "cam": {
+     "l": [
+      0,
+      72,
+      0
+     ],
+     "span": 148,
+     "az": 26,
+     "el": 4,
+     "cy": 1000,
+     "drift": 8,
+     "push": 0.05,
+     "go": "three-0.2",
+     "dur": 0.8
+    },
+    "cams": [
+     {
+      "l": [
+       0,
+       84,
+       0
+      ],
+      "span": 158,
+      "az": 48,
+      "el": 2,
+      "cy": 1000,
+      "drift": 8,
+      "push": 0.08,
+      "go": "te-0.15",
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       104,
+       0
+      ],
+      "span": 136,
+      "az": 40,
+      "el": 1,
+      "cy": 990,
+      "drift": 6,
+      "push": 0.08,
+      "go": "real-0.35",
+      "cut": true
+     }
+    ],
+    "move": {
+     "n": 3,
+     "name": "FROM THE FLOOR",
+     "dose": "8 REPS",
+     "dose_go": "te"
+    },
+    "cue": {
+     "text": "PUSH THE FLOOR AWAY",
+     "at": "heel",
+     "x": 640,
+     "y": 1235,
+     "go": "away-0.15",
+     "size": 46,
+     "until": "te-0.2"
+    }
+   },
+   "pause_after": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "Three {rounds}rounds. Nobody starts {heavy}heavy. You just {start}start. Stay {flex}strong, mortal.",
+   "emph": [
+    "Three",
+    "rounds.",
+    "Nobody",
+    "heavy.",
+    "just",
+    "start.",
+    "strong"
+   ],
+   "show": {
+    "camcut": true,
+    "steps": [
+     {
+      "to": "g_stand",
+      "go": "cta-0.35",
+      "dur": 0.6
+     },
+     {
+      "to": "i_heart",
+      "go": "heavy-0.6",
+      "dur": 0.8
+     },
+     {
+      "to": "f_point",
+      "go": "start-0.35",
+      "dur": 0.65
+     },
+     {
+      "to": "f_hips",
+      "go": "start+0.4",
+      "dur": 0.6
+     }
+    ],
+    "face": "happy",
+    "look": "cam",
+    "focus": {},
+    "cam": {
+     "l": [
+      2,
+      100,
+      0
+     ],
+     "span": 172,
+     "az": 50,
+     "el": 2,
+     "cy": 980,
+     "drift": 8,
+     "push": 0.06
+    },
+    "cams": [
+     {
+      "l": [
+       4,
+       140,
+       0
+      ],
+      "span": 92,
+      "az": 60,
+      "el": 0,
+      "cy": 960,
+      "drift": 5,
+      "push": 0.12,
+      "go": "heavy-0.75",
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       104,
+       0
+      ],
+      "span": 116,
+      "az": 18,
+      "el": -5,
+      "cy": 900,
+      "drift": -14,
+      "push": 0.1,
+      "go": {
+       "beat": 2
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       2,
+       122,
+       0
+      ],
+      "span": 168,
+      "az": 66,
+      "el": -9,
+      "cy": 930,
+      "drift": 10,
+      "push": 0.12,
+      "go": {
+       "beat": 4
+      },
+      "cut": true
+     },
+     {
+      "l": [
+       4,
+       142,
+       0
+      ],
+      "span": 92,
+      "az": 32,
+      "el": -4,
+      "cy": 930,
+      "drift": -10,
+      "push": 0.08,
+      "go": {
+       "beat": 6
+      },
+      "cut": true
+     }
+    ],
+    "dance": {
+     "moves": [
+      "roof",
+      "headbang"
+     ],
+     "go": "flex",
+     "beats": 4,
+     "party": 1
+    },
+    "db": false,
+    "props": {
+     "temple": {},
+     "plinth": {
+      "sv": [
+       1.3,
+       1,
+       1.3
+      ]
+     },
+     "db1": {
+      "x": 14,
+      "y": 8.4,
+      "z": 29.4,
+      "ax": [
+       1,
+       0,
+       0
+      ],
+      "s": 1
+     },
+     "db2": {
+      "x": 14,
+      "y": 8.4,
+      "z": -29.4,
+      "ax": [
+       -1,
+       0,
+       0
+      ],
+      "s": 1
+     }
+    },
+    "faces": [
+     {
+      "go": "cta",
+      "face": "calm"
+     },
+     {
+      "go": "start-0.3",
+      "face": "happy"
+     }
+    ],
+    "big": {
+     "text": "3 ROUNDS",
+     "go": "cta-0.05",
+     "until": "heavy-0.8",
+     "y": 440,
+     "size": 150
+    }
+   }
+  }
+ ],
+ "notes": "Hip hinge progression for beginners: hips to the wall (10), dumbbell Romanian deadlift to the knees (10), dumbbell deadlift from the floor (8), light weights, 3 rounds, two or more days a week (ACSM position stand 2026, PMC12965823)."
+}
