@@ -196,9 +196,14 @@
    "show": {
     "steps": [
      {
+      "to": "n_sitpoint",
+      "go": "off-0.4",
+      "dur": 0.65
+     },
+     {
       "to": "y_mRound",
-      "go": "bk-0.45",
-      "dur": 1.05
+      "go": "bk-0.4",
+      "dur": 1.0
      },
      {
       "to": "y_mArch",
@@ -439,13 +444,13 @@
     "steps": [
      {
       "to": "y_mLeg",
-      "go": "long-0.45",
-      "dur": 0.9
+      "go": "long-0.35",
+      "dur": 1.35
      },
      {
       "to": "y_mLean",
-      "go": "fb+0.1",
-      "dur": 1.15
+      "go": "fb-0.15",
+      "dur": 1.35
      },
      {
       "to": "y_mChin",

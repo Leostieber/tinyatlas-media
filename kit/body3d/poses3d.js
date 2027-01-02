@@ -482,7 +482,12 @@ const limp = { both: { hand: [-54, 7, 58], pole: [0.1, 0.3, 1], fingers: [0.75, 
 P.y_L = { ...onWall, legs: { both: { ankle: [-27.5, 98.6, 10], toes: 158, pole: [-1, 0.2, 0.05] } }, arms: limp };
 P.y_O = { ...onWall, legs: { both: { ankle: [-28, 63, 8.5], toes: 92, yaw: -6, roll: 82, pole: [-0.1, 0.1, 1] } }, arms: limp };
 P.y_Ok = { ...onWall, legs: { both: { ankle: [-29, 74, 11], toes: 118, yaw: -2, roll: 40, pole: [-0.6, 0.1, 0.8] } }, arms: limp };      // from the O to the straight legs
+P.y_V2 = { ...onWall, legs: { both: { ankle: [-27.5, 75, 67], toes: 158, yaw: 0, pole: [-1, 0.2, 0.3] } }, arms: limp };
 P.y_V = { ...onWall, legs: { both: { ankle: [-27.5, 82, 60], toes: 158, yaw: 0, pole: [-1, 0.2, 0.3] } }, arms: limp };
+// the feet walk up the wall step by step · toes pulled towards the head (ankle pumps in the hold)
+const wf = h => ({ ankle: [-37 + (h - 40) * 0.16, h, 10], toes: 92 + (h - 40) * 0.95, pole: [-1, 0.3, 0.05] });
+P.y_Lk0 = { ...onWall, legs: { both: wf(54) }, arms: limp }; P.y_LkN = { ...onWall, legs: { near: wf(70), far: wf(55) }, arms: limp }; P.y_LkF = { ...onWall, legs: { near: wf(71), far: wf(84) }, arms: limp }; P.y_LN = { ...onWall, legs: { near: wf(96), far: wf(86) }, arms: limp };
+P.y_Lp = { ...onWall, legs: { both: { ankle: [-27.5, 98.6, 10], toes: 186, pole: [-1, 0.2, 0.05] } }, arms: limp };
 P.y_Lk = { ...onWall, legs: { both: { ankle: [-31, 72, 10], toes: 128, pole: [-1, 0.3, 0.05] } }, arms: limp };      // knees bent, the feet walk down the wall
 // in a meeting, on the block behind him (props {block:{x:-38}}): round · chest forward · lean over, one arm up · one leg long, lean in · very interested
 P.y_mRound = { ...sit38, pelvis: [-40, 57.3], torso: 12, flex: 66, gaze: 62, headFwd: 4, protract: 4, arms: { both: { ...lap38, hand: [-7, 69, 16] } } };

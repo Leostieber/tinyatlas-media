@@ -126,7 +126,7 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 - Queue: put finished scripts into a list that is rendered one after the other. Every preview during a render makes the render about 1.5 times slower, so do the previews for the next two reels first and then let it run.
 
 ### News of the night of 2 Jan 2027
-- **`"word": {text, cues, go, until, x, y, size}`** (script key) = letter tiles that fill up one by one, the viewer guesses the word. Put them at y 440 under the header (the dose pill ends at 415). One letter per exercise, the last one is the sign-off. Reference: `love` in `tools/flexus_simple.py`.
+- **`"word": {text, cues, go, until, x, y, size}`** (script key) = letter tiles that fill up one by one, the viewer guesses the word. Put them at y 462 under the header (the dose pill ends at 440). One letter per exercise, the last one is the sign-off. Reference: `love` in `tools/flexus_simple.py`.
 - **`"mirror": true`** flips the whole picture (he looks to the left; labels and arrows follow, label x/y stay screen positions). Needed for shapes and letters, also good for variety in the profile grid.
 - **`"loop_wipe": true`** = a cloud hides the cut from the dance to the first picture. Use it when the reel begins lying down or in another scene; better than `loop_via`.
 - **New prop `mwall`**: free-standing marble wall with a red panel. In front of him `{"x": …}`, behind him `{"x": -35, "ry": 180}`. Lying with the legs on it: `{"x": -18}`, poses `y_L` (up), `y_O` (soles together), `y_V` (wide), `y_Lk` (knees bent).

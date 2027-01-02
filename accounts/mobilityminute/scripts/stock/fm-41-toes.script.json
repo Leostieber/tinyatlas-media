@@ -469,13 +469,13 @@
     "steps": [
      {
       "to": "y_soft",
-      "go": "hg+0.1",
-      "dur": 0.95
+      "go": "hg+0.2",
+      "dur": 1.6
      },
      {
       "to": "y_touch",
-      "go": "st8-0.15",
-      "dur": 1.1
+      "go": "st8-0.45",
+      "dur": 1.5
      },
      {
       "to": "y_soft",

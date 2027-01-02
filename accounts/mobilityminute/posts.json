@@ -1388,5 +1388,47 @@
   "dueAt": "2027-01-03T17:30:00+01:00",
   "style": "Flexus Maximus v5 simple",
   "status": "scheduled"
+ },
+ {
+  "date": "2027-01-03",
+  "slug": "fm-38-love",
+  "slot": "evening",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/2027-01-03-fm-38-love.script.json",
+  "buffer_asset_id": "6b3867da28e81da6694d1d49",
+  "built": "2027-01-02",
+  "cliffhanger": "puzzle (which word do the legs spell?)",
+  "qa": "PASS",
+  "length_s": 32.7,
+  "thumbnail_ms": 2800,
+  "title": "Legs on the wall. Guess the word. (legs up, feet together, legs wide)",
+  "hook": "Your legs can spell a word, mortal. Watch.",
+  "jokes": [
+   "That's your L. That's your O. That's your V.",
+   "The wall does the work."
+  ],
+  "warm": "It's an E. For every evening. Send this to someone you love.",
+  "poses": [
+   "y_L",
+   "y_O",
+   "y_V"
+  ],
+  "dance": [
+   "twist",
+   "rave"
+  ],
+  "cta": "send",
+  "score": {
+   "hook": 5,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 5
+  },
+  "buffer_post_id": "6b3867e45491fab3507c9867",
+  "dueAt": "2027-01-03T22:00:00+01:00",
+  "style": "Flexus Maximus v5 simple",
+  "status": "scheduled"
  }
 ]
