@@ -107,7 +107,7 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 - **`roll`** in a pose (rig.js) turns the whole body around its long axis: he can lie on his side, roll over, do a side plank. Head at -x (`torso` about -75), `roll: -88` = chest towards the viewer, near side on the floor. `headRoll` turns the head separately. The far (upper) arm sweeps with angles (`sh: 180, out: …, free: 1`), never with a hand position; for more than a half circle put a pose in between (`w_bookup`).
 - The shorts lie down on the floor instead of sinking into it (`layCloth` in scene.js), so sitting and lying on the side gives no false `POSE WARNING`.
 - New poses `w_…`: shoulder roll, blades together, nose to the armpit; knee raise on the bar, dip on the block (`block:{x:-50}`), bear hold; knee drops, open book, happy baby; tall on the toes, hip circles, roll down; clam, leg lift, side plank (also on the knee), leaning on his hand; one leg out, heels up, hands against knees.
-- Reels in `tools/flexus_simple.py`: `shoulders`, `dayone`, `rollover`, `wakeup`, `onside`, `secret`; since 1 Jan `unfold`, `firstpush`, `facedown`, `onebell`, `coffee`, `sitlike`.
+- Reels in `tools/flexus_simple.py`: `shoulders`, `dayone`, `rollover`, `wakeup`, `onside`, `secret`; since 1 Jan `unfold`, `firstpush`, `facedown`, `onebell`, `coffee`, `sitlike`; since 2 Jan `fourways`, `deadlift`, `love`, `meeting`, `halfway`, `toes`.
 - The columns of the pull-up bar stand in front of every side view: when he leaves the bar, take it out of `props` at the next camera cut (`camcut: True`).
 - A hand that goes to the head: way beside the head (`w_pitup`), otherwise the forearm wipes through the face.
 - Before the long render, check a whole chain of poses for limbs below the floor: `node body3d/way.js pose1 pose2 pose3 …` prints every step between two poses where something is too low or a hand misses.
@@ -124,6 +124,17 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 - Legs on the belly: a lower leg that folds needs poses in between on its arc (`v_q1`, `v_q2`), and getting up from the belly goes over `v_press0 → v_up1 → v_half → v_up2 → n_four`, otherwise the knee dips below the floor.
 - A dance beside a counter: camera set `k` (views from the side).
 - Queue: put finished scripts into a list that is rendered one after the other. Every preview during a render makes the render about 1.5 times slower, so do the previews for the next two reels first and then let it run.
+
+### News of the night of 2 Jan 2027
+- **`"word": {text, cues, go, until, x, y, size}`** (script key) = letter tiles that fill up one by one, the viewer guesses the word. Put them at y 440 under the header (the dose pill ends at 415). One letter per exercise, the last one is the sign-off. Reference: `love` in `tools/flexus_simple.py`.
+- **`"mirror": true`** flips the whole picture (he looks to the left; labels and arrows follow, label x/y stay screen positions). Needed for shapes and letters, also good for variety in the profile grid.
+- **`"loop_wipe": true`** = a cloud hides the cut from the dance to the first picture. Use it when the reel begins lying down or in another scene; better than `loop_via`.
+- **New prop `mwall`**: free-standing marble wall with a red panel. In front of him `{"x": …}`, behind him `{"x": -35, "ry": 180}`. Lying with the legs on it: `{"x": -18}`, poses `y_L` (up), `y_O` (soles together), `y_V` (wide), `y_Lk` (knees bent).
+- **Turn the temple** when its columns stand in front of the camera: `"temple": {"ry": -110}` keeps az -140 to 30 free (normal: -30 to 140). Only change it at a cut that a cloud hides or together with the camera.
+- **Low bar** = `"bar": {"x": -42, "sv": [1, 0.44, 1]}` (99 cm), poses `y_row0`, `y_row1`; afterwards the high bar needs `"s": 1`, otherwise it stays low. Head up at the high bar: camera target h 196, `span` 136, `cy` 1070.
+- New poses `y_…`: hunched over the phone, lean back, arms folded and turn (`fold3(degrees)`); hinge to the wall, both hands full; seated round and arch, arm up and over, one leg long, chin on the hand ("very interested"), bored; halfway on the bar; nearly at the toes, toes touched, downward dog with one knee and the other, half split, hanging with soft knees.
+- **Trunk rotation**: camera straight from the front (az 84–90), `look: 0` so that the head turns with the body, one move per side with time to arrive (0.7 s between two steps, otherwise they blend into each other and nothing is seen).
+- A first picture that is a question in itself (legs on a wall, hanging halfway, a test "Try it now") and a last line that answers it: see the hypothesis of 2 Jan in `LEARNINGS.md`.
 
 ## Who he is
 A marble statue that woke up after two thousand years: gold laurel, gold eyes, imperial purple shorts. Dry, proud, kind. Speaks in the first person, calls the viewer "mortal", jokes about

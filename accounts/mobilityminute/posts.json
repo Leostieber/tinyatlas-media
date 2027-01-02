@@ -1347,5 +1347,46 @@
   "dueAt": "2027-01-03T13:00:00+01:00",
   "style": "Flexus Maximus v5 simple",
   "status": "scheduled"
+ },
+ {
+  "date": "2027-01-03",
+  "slug": "fm-37-deadlift",
+  "slot": "training (gym)",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/2027-01-03-fm-37-deadlift.script.json",
+  "buffer_asset_id": "6b3861258396a525d2ae4cdd",
+  "built": "2027-01-02",
+  "cliffhanger": "small loops (way to a first goal)",
+  "qa": "PASS",
+  "length_s": 31.9,
+  "thumbnail_ms": 1300,
+  "title": "First deadlift? 3 easy steps. (hips to the wall, down to the knees, from the floor)",
+  "hook": "Push your hips back, mortal. That's the deadlift.",
+  "jokes": [
+   "Hands full? That's how you close the fridge."
+  ],
+  "warm": "Nobody starts heavy. You just start.",
+  "poses": [
+   "y_hinge",
+   "t_dl_low",
+   "n_dbpick"
+  ],
+  "dance": [
+   "roof",
+   "headbang"
+  ],
+  "cta": "save",
+  "score": {
+   "hook": 4,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 4
+  },
+  "buffer_post_id": "6b3861317dc5efb2739136e3",
+  "dueAt": "2027-01-03T17:30:00+01:00",
+  "style": "Flexus Maximus v5 simple",
+  "status": "scheduled"
  }
 ]

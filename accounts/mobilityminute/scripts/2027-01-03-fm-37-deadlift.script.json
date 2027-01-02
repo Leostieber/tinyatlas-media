@@ -395,8 +395,18 @@
      },
      {
       "to": "t_dl_low",
-      "go": "flat-0.2",
-      "dur": 1.2
+      "go": "weights-0.25",
+      "dur": 1.05
+     },
+     {
+      "to": "n_dltop",
+      "go": "legs-0.05",
+      "dur": 0.95
+     },
+     {
+      "to": "t_dl_low",
+      "go": "flat-0.1",
+      "dur": 1.15
      },
      {
       "to": "n_dltop",
