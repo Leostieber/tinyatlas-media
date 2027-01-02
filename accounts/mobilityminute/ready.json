@@ -455,5 +455,42 @@
    "send": 5
   },
   "note": "Not in the same week as fm-29-secret (both on a chair at work)."
+ },
+ {
+  "slug": "fm-41-toes",
+  "slot": "evening",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/stock/fm-41-toes.script.json",
+  "buffer_asset_id": "6b387ed128e81da6694d3cc0",
+  "built": "2027-01-02",
+  "cliffhanger": "test first, test again at the end",
+  "qa": "PASS",
+  "length_s": 31.4,
+  "thumbnail_ms": 2400,
+  "title": "Touch your toes? Try it now. (downward dog walk, front leg long, bend and straighten)",
+  "caption": "\"Touch your toes, mortal. Not even close? Good.\" 🦶🏛️\n\nTest first, then 3 stretches, then test again:\n1️⃣ Hips up, walk: hands on the floor, bend one knee, then the other. 10 slow ones\n2️⃣ Front leg long: back knee down, hips back, toes up. 30 seconds each side\n3️⃣ Bend and straighten: hang down, hands on the floor, slowly straighten your knees. 5 slow ones\n\nSoft knees are fine. Come back tomorrow and try again.\nToes, shins or knees: how far did you get? 👇\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#toetouch #hamstringstretch #flexibility #stretching #mobility",
+  "hook": "Touch your toes, mortal. Not even close? Good.",
+  "jokes": [
+   "The last one feels like cheating."
+  ],
+  "poses": [
+   "y_dogN",
+   "y_split",
+   "y_touch"
+  ],
+  "dance": [
+   "pharaoh",
+   "disco"
+  ],
+  "cta": "comment",
+  "score": {
+   "hook": 5,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 5
+  },
+  "note": "Roll-down and heel-forward hamstring stretch were on 2 Jan: not before 6 Jan. fm-17 also has a hamstring stretch: three days apart."
  }
 ]

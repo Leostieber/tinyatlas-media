@@ -135,6 +135,8 @@ Leo's second account, run by Claude. English. One character, three exercises a d
 - New poses `y_…`: hunched over the phone, lean back, arms folded and turn (`fold3(degrees)`); hinge to the wall, both hands full; seated round and arch, arm up and over, one leg long, chin on the hand ("very interested"), bored; halfway on the bar; nearly at the toes, toes touched, downward dog with one knee and the other, half split, hanging with soft knees.
 - **`node idlecheck.js SCRIPT`** (in `kit/`) lists every moment in which he stands still for more than 1.2 s. Holds with a ring are fine, everything else gets a small movement (feet walk up the wall, one more repetition, a hand that taps the camera off). Run it together with `plancheck.js` and `lowcheck.js` before the long render; tonight two reels were rendered twice because I saw it only in the film strip.
 - **Trunk rotation**: camera straight from the front (az 84–90), `look: 0` so that the head turns with the body, one move per side with time to arrive (0.7 s between two steps, otherwise they blend into each other and nothing is seen).
+- **`POSE WARNING` lines are not part of the PASS**: read the log with `grep "POSE\|MOTION"`. Tonight two came only in the long render: the thigh of a long leg sank into the seat (sit on the edge, pelvis x -20) and the toes of a back foot turned through the floor (lift the foot first, `y_splitup`).
+- The key moment never behind the captions (y 1390–1490): for hands on the toes put the camera at `cy` 850.
 - A first picture that is a question in itself (legs on a wall, hanging halfway, a test "Try it now") and a last line that answers it: see the hypothesis of 2 Jan in `LEARNINGS.md`.
 
 ## Who he is
