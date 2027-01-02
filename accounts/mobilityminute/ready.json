@@ -416,5 +416,44 @@
    "send": 5
   },
   "note": "Follow-up to fm-7 (29 Dec, the reel that travelled): a good 17:30 on a day after a home or gym reel."
+ },
+ {
+  "slug": "fm-39-meeting",
+  "slot": "desk",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/stock/fm-39-meeting.script.json",
+  "buffer_asset_id": "6b387da13334fdbea48f55d8",
+  "built": "2027-01-02",
+  "cliffhanger": "small loops",
+  "qa": "PASS",
+  "length_s": 29.7,
+  "thumbnail_ms": 2300,
+  "title": "Boring meeting? Stretch. (round and arch, arm up and lean over, one leg long)",
+  "caption": "\"This meeting could have been a stretch, mortal.\" 💻🏛️\n\n3 stretches on your chair:\n1️⃣ Round your back, then push your chest forward. 5 slow ones\n2️⃣ One arm up, hold your seat, lean over. 30 seconds each side (no, you have no question)\n3️⃣ One leg long, toes up, flat back, lean in. 30 seconds each side\n\nYou look very interested 🤓\nSend this to the person who books the meetings 📩\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#deskstretch #officestretch #chairstretch #mobility #stretching",
+  "hook": "This meeting could have been a stretch, mortal.",
+  "jokes": [
+   "Camera off. (taps it)",
+   "No, you have no question. (arm up)",
+   "You look very interested. (leans in, chin on his hand)"
+  ],
+  "poses": [
+   "y_mArch",
+   "y_mSide",
+   "y_mLean"
+  ],
+  "dance": [
+   "march",
+   "roof"
+  ],
+  "cta": "send",
+  "score": {
+   "hook": 5,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 5
+  },
+  "note": "Not in the same week as fm-29-secret (both on a chair at work)."
  }
 ]
