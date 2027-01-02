@@ -497,10 +497,11 @@ P.y_mUp = { ...sit38, torso: -1, flex: -4, arms: { near: { sh: 177, el: 4, out: 
 P.y_mSide = { ...sit38, torso: 0, flex: -4, side: -30, arms: { near: { sh: 178, el: 0, out: -20, outF: -42, grip: 0.08 }, far: { ...seatHand, hand: [-38, 52, 29] } } };
 P.y_mBored = { ...sit38, torso: 16, flex: 26, gaze: 24, headFwd: 4, tilt: 12, arms: { near: { hand: [-7, 98, 11], pole: [0.2, -1, 0.5], fingers: [-0.5, 0.8, -0.2], palm: [-1, 0, 0], grip: 0.5 }, far: { hand: [-8, 70, -2], pole: [-0.2, -0.3, 1], fingers: [0.2, 0, -1], palm: [0, -1, 0], grip: 0.3 } } };      // head on the hand, falling asleep
 P.y_mBored2 = { ...P.y_mBored, torso: 19, flex: 32, gaze: 36, tilt: 17, arms: { near: { ...P.y_mBored.arms.near, hand: [-4, 94, 11] }, far: P.y_mBored.arms.far } };
-const longLeg = { near: { ankle: [44, 9, 11], toes: 62, pole: [0.1, 1, 0.05] }, far: { at: [-4, 13], yaw: 6 } };
-P.y_mLeg = { ...sit38, torso: 2, flex: -2, legs: longLeg, arms: { near: { ...lap38, hand: [-15, 59, 16], fingers: [0.9, -0.5, 0] }, far: { ...lap38, hand: [-12, 67, 15] } } };
-P.y_mLean = { ...sit38, torso: 38, flex: -8, gaze: 22, legs: longLeg, arms: { near: { ...lap38, hand: [-6, 52, 16], fingers: [0.9, -0.5, 0] }, far: { ...lap38, hand: [-7, 64, 14] } } };
-P.y_mChin = { ...sit38, torso: 31, flex: 2, gaze: 8, legs: longLeg, arms: { near: { hand: [9, 101, 8], pole: [0.1, -1, 0.5], fingers: [-0.55, 0.8, -0.3], palm: [-1, 0, 0], grip: 0.9 }, far: { hand: [3, 75, -3], pole: [-0.2, -0.6, 1], fingers: [0.2, 0, -1], palm: [0, 1, 0], grip: 0.4 } } };
+const edge38 = { ...sit38, pelvis: [-20, 57.6] }, longLeg = { near: { ankle: [62, 9, 11], toes: 62, pole: [0.1, 1, 0.05] }, far: { at: [4, 13], yaw: 6 } };      // he slides to the edge of the seat, otherwise the thigh of the long leg sinks into the block
+P.y_mLeg = { ...edge38, torso: 2, flex: -2, legs: longLeg, arms: { near: { ...lap38, hand: [3, 59, 16], fingers: [0.9, -0.5, 0] }, far: { ...lap38, hand: [6, 67, 15] } } };
+P.y_mLean = { ...edge38, torso: 38, flex: -8, gaze: 22, legs: longLeg, arms: { near: { ...lap38, hand: [13, 52, 16], fingers: [0.9, -0.5, 0] }, far: { ...lap38, hand: [13, 65, 14] } } };
+P.y_mChin = { ...edge38, torso: 31, flex: 2, gaze: 8, legs: longLeg, arms: { near: { hand: [27, 101, 8], pole: [0.1, -1, 0.5], fingers: [-0.55, 0.8, -0.3], palm: [-1, 0, 0], grip: 0.9 }, far: { hand: [21, 75, -3], pole: [-0.2, -0.6, 1], fingers: [0.2, 0, -1], palm: [0, 1, 0], grip: 0.4 } } };
+P.y_mEdge = { ...edge38, torso: 8, flex: 2, gaze: 4, legs: { both: { at: [6, 13], yaw: 8 } }, arms: { both: { ...lap38, hand: [7, 70, 16] } } };
 // low bar (props {bar:{x:-42, sv:[1,.44,1]}}, bar 99 cm high): body row, hanging and pulled up · under it from the seat · halfway on the high bar
 const rowHand = (o = {}) => ({ both: { hand: [-44.5, 91.5, 27], pole: [0.1, -1, 0.55], fingers: [-0.2, 1, 0], palm: [1, 0.2, 0], grip: 1.05, ...o } }), heel = { both: { ankle: [72, 8.5, 9], toes: 72, pole: [0, 1, 0] } };
 P.y_row0 = { pelvis: [-12.5, 27.5], torso: -75, flex: 0, gaze: -72, headFwd: 1, legs: heel, arms: rowHand() };

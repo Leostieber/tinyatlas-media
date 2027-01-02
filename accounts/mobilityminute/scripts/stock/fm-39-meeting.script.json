@@ -477,11 +477,11 @@
     "ramp": "fb",
     "cam": {
      "l": [
-      -10,
+      6,
       78,
       0
      ],
-     "span": 156,
+     "span": 158,
      "az": 24,
      "el": 4,
      "cy": 1000,
@@ -493,11 +493,11 @@
     "cams": [
      {
       "l": [
-       -6,
+       10,
        72,
        0
       ],
-      "span": 136,
+      "span": 140,
       "az": 12,
       "el": 5,
       "cy": 1000,
@@ -508,7 +508,7 @@
      },
      {
       "l": [
-       -8,
+       8,
        96,
        0
       ],
@@ -528,15 +528,30 @@
      "dose": "30 SEC EACH SIDE",
      "dose_go": "hhh"
     },
-    "cue": {
-     "text": "FLAT BACK",
-     "at": "upperBack",
-     "x": 300,
-     "y": 640,
-     "go": "fb",
-     "size": 46,
-     "until": "hhh-0.15"
-    },
+    "cue": [
+     {
+      "text": "SIT ON THE EDGE",
+      "at": [
+       -13,
+       47,
+       14
+      ],
+      "x": 780,
+      "y": 800,
+      "go": "long-0.1",
+      "size": 46,
+      "until": "fb-0.15"
+     },
+     {
+      "text": "FLAT BACK",
+      "at": "upperBack",
+      "x": 300,
+      "y": 640,
+      "go": "fb",
+      "size": 46,
+      "until": "hhh-0.15"
+     }
+    ],
     "timer": {
      "secs": 30,
      "x": 880,
@@ -560,7 +575,7 @@
     "camcut": true,
     "steps": [
      {
-      "to": "n_sit",
+      "to": "y_mEdge",
       "go": "cta-0.5",
       "dur": 0.85
      },

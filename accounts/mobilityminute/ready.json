@@ -379,5 +379,42 @@
    "sound": 4,
    "send": 4
   }
+ },
+ {
+  "slug": "fm-40-halfway",
+  "slot": "training (calisthenics)",
+  "kind": "simple",
+  "script": "accounts/mobilityminute/scripts/stock/fm-40-halfway.script.json",
+  "buffer_asset_id": "6b38751428e81da6694d2fbe",
+  "built": "2027-01-02",
+  "cliffhanger": "small loops (way to a first goal, level two)",
+  "qa": "PASS",
+  "length_s": 28.6,
+  "thumbnail_ms": 1200,
+  "title": "Almost a pull-up? Do these 3. (low bar row, hold the top, top half only)",
+  "caption": "\"Stuck halfway, mortal? Good. Half counts.\" 💪🏛️\n\n3 steps from half a pull-up to a whole one:\n1️⃣ Low bar row: lie under a low bar, body straight, chest to the bar. 8 reps\n2️⃣ Hold the top: jump up, chin over the bar. 10 seconds\n3️⃣ Top half only: halfway down, pull back up. 3 reps\n⏱️ 3 rounds, two or more days a week\n\nHow many can you do? Zero counts too 👇\nSend this to your pull-up partner 📩\n\nFollow for 3 moves a day: stretching, home workouts, gym and calisthenics.\nMove within a pain-free range. Not medical advice.\n\n#pullups #calisthenics #pullupprogression #beginnerfitness #strengthtraining",
+  "hook": "Stuck halfway, mortal? Good. Half counts.",
+  "jokes": [
+   "Two halves make a whole one."
+  ],
+  "poses": [
+   "y_row1",
+   "t_top",
+   "y_half"
+  ],
+  "dance": [
+   "headbang",
+   "twist"
+  ],
+  "cta": "send",
+  "score": {
+   "hook": 5,
+   "clarity": 5,
+   "anatomy": 4,
+   "motion": 4,
+   "sound": 4,
+   "send": 5
+  },
+  "note": "Follow-up to fm-7 (29 Dec, the reel that travelled): a good 17:30 on a day after a home or gym reel."
  }
 ]
